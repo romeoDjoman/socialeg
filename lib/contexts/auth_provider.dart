@@ -1,0 +1,112 @@
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import '../core/api_constants.dart';
+
+class AuthStateProvider extends ChangeNotifier {
+  bool _isLoading = false;
+  Map<String, dynamic>? _currentUser;
+  String? _token;
+
+  bool get isLoading => _isLoading;
+  Map<String, dynamic>? get currentUser => _currentUser;
+  String? get token => _token;
+
+  AuthStateProvider() {
+    _checkAuth();
+  }
+
+  Future<void> _checkAuth() async {
+    final prefs = await SharedPreferences.getInstance();
+    final tokenStr = prefs.getString('jwt_token');
+    final userStr = prefs.getString('current_user');
+    
+    if (tokenStr != null && userStr != null) {
+      _token = tokenStr;
+      _currentUser = jsonDecode(userStr);
+      notifyListeners();
+    }
+  }
+
+  Future<bool> login(String email, String password) async {
+    _isLoading = true;
+    notifyListeners();
+    try {
+      final response = await http.post(
+        Uri.parse(ApiConstants.loginEndpoint),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'email': email, 'password': password}),
+      );
+      
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        _token = data['token'];
+        _currentUser = data['user'];
+        
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('jwt_token', _token!);
+        await prefs.setString('current_user', jsonEncode(_currentUser));
+        
+        _isLoading = false;
+        notifyListeners();
+        return true;
+      }
+    } catch (e) {
+      debugPrint('Login error: $e');
+    }
+    
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<bool> register(String firstName, String lastName, String email, String password, String profileType) async {
+    _isLoading = true;
+    notifyListeners();
+    try {
+      final response = await http.post(
+        Uri.parse(ApiConstants.registerEndpoint),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'firstName': firstName,
+          'lastName': lastName,
+          'email': email,
+          'password': password,
+          'profileType': profileType,
+        }),
+      );
+      
+      if (response.statusCode == 200) {
+        // Automatic login right after registration
+        return await login(email, password);
+      }
+    } catch (e) {
+      debugPrint('Register error: $e');
+    }
+    
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<void> logout() async {
+    _currentUser = null;
+    _token = null;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('jwt_token');
+    await prefs.remove('current_user');
+    notifyListeners();
+  }
+
+  Future<bool> updateProfile({required String displayName}) async {
+    if (_currentUser != null) {
+      _currentUser!['displayName'] = displayName;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('current_user', jsonEncode(_currentUser));
+      notifyListeners();
+      return true;
+    }
+    return false;
+  }
+}

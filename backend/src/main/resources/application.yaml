@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: legal.api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/flinsc_legal_db
+    username: ${DB_USERNAME:flinsc_app_user}
+    password: ${DB_PASSWORD:flinsc123}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database: postgresql
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  sql:
+    init:
+      mode: never

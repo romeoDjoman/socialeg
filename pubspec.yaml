@@ -1,0 +1,32 @@
+name: flinsc_legal_app
+description: "A new Flutter project for Flinsc Legal"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  provider: ^6.1.1
+  go_router: ^12.1.1
+  flutter_animate: ^4.2.0-hotfix.1
+  lucide_icons: ^0.257.0
+  cached_network_image: ^3.3.0
+  shared_preferences: ^2.2.2
+  google_fonts: ^6.1.0
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
