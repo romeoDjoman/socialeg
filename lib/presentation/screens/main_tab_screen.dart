@@ -7,7 +7,7 @@ import '../../contexts/cart_provider.dart';
 import '../../contexts/box_provider.dart';
 import '../../contexts/notifications_provider.dart';
 import 'tabs/library_tab.dart';
-import 'tabs/services_tab.dart';
+import 'tabs/news_tab.dart';
 import 'tabs/publications_tab.dart';
 import 'tabs/box_tab.dart';
 import 'tabs/settings_tab.dart';
@@ -30,7 +30,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
 
   // Tab views
   final List<Widget> _tabs = [
-    const ServicesTab(),
+    const NewsTab(),
     const PublicationsTab(),
     const LibraryTab(),
     const BoxTab(),
@@ -156,7 +156,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildNavItem(0, LucideIcons.briefcase),
+                _buildNavItem(0, LucideIcons.newspaper),
                 _buildNavItem(1, LucideIcons.bookOpen),
                 _buildCenterNavButton(),
                 _buildNavItem(3, LucideIcons.archive, badgeCount: _currentIndex != 3 ? box.totalItems : 0),

@@ -22,13 +22,13 @@ class _MainAppContentState extends State<MainAppContent> {
   @override
   void initState() {
     super.initState();
-    // Simulate splash screen check
     Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) {
-        setState(() {
-          _appState = AppState.onboarding;
-        });
-      }
+      if (!mounted) return;
+      // Si un token est déjà enregistré, on restaure la session directement
+      final auth = context.read<AuthStateProvider>();
+      setState(() {
+        _appState = auth.token != null ? AppState.mainApp : AppState.onboarding;
+      });
     });
   }
 

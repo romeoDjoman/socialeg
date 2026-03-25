@@ -8,6 +8,7 @@ import 'contexts/cart_provider.dart';
 import 'contexts/box_provider.dart';
 import 'contexts/notifications_provider.dart';
 import 'contexts/resource_provider.dart';
+import 'contexts/news_provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,6 +27,7 @@ class FlinscLegalApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => BoxStateProvider()),
         ChangeNotifierProvider(create: (_) => NotificationsStateProvider()),
         ChangeNotifierProvider(create: (_) => ResourceProvider()),
+        ChangeNotifierProvider(create: (_) => NewsProvider()),
       ],
       child: MaterialApp(
         title: 'Flinsc Legal',

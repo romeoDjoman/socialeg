@@ -3,7 +3,9 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../contexts/resource_provider.dart';
+import '../../../contexts/news_provider.dart';
 import '../details/domain_detail_screen.dart';
+import '../details/news_detail_screen.dart';
 
 class LibraryTab extends StatefulWidget {
   const LibraryTab({super.key});
@@ -29,33 +31,6 @@ class _LibraryTabState extends State<LibraryTab> {
     'Retraite CNPS',
     'Démission',
     'Accident travail',
-  ];
-
-  final List<Map<String, dynamic>> _actualites = [
-    {
-      'id': 'a1',
-      'title': 'Réforme du Code de la famille : ce qui change pour les Ivoiriens',
-      'excerpt': 'Une proposition de loi majeure visant à moderniser le droit de la famille est en débat à l\'Assemblée Nationale.',
-      'category': 'Droit de la famille',
-      'date': '14 Mar 2026',
-      'color': 0xFF4A7FC1,
-    },
-    {
-      'id': 'a2',
-      'title': 'Nouvelle loi sur la cybersécurité adoptée',
-      'excerpt': 'Face à la montée des menaces numériques, l\'arsenal juridique ivoirien s\'étend à la cybersécurité et aux données personnelles.',
-      'category': 'Droit numérique',
-      'date': '10 Mar 2026',
-      'color': 0xFF2E7D5E,
-    },
-    {
-      'id': 'a3',
-      'title': 'CNPS : Revalorisation des pensions de retraite dès avril',
-      'excerpt': 'Le gouvernement annonce une revalorisation de 8% des pensions de retraite servies par la CNPS à compter du 1er avril.',
-      'category': 'Prévoyance sociale',
-      'date': '8 Mar 2026',
-      'color': 0xFFB07D2E,
-    },
   ];
 
   @override
@@ -266,6 +241,8 @@ class _LibraryTabState extends State<LibraryTab> {
   Widget _buildActualitesSection(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final newsProvider = context.watch<NewsProvider>();
+    final actualites = newsProvider.newsList;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -275,35 +252,13 @@ class _LibraryTabState extends State<LibraryTab> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Row(
-              children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: colors.primary.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  alignment: Alignment.center,
-                  child: Icon(LucideIcons.newspaper, size: 16, color: colors.primary),
-                ),
-                const SizedBox(width: 10),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Actualités',
-                      style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                    Text(
-                      'Restez informé des changements qui vous concernent.',
-                      style: textTheme.labelMedium?.copyWith(
-                        color: colors.onSurface.withOpacity(0.55),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+            Text(
+              'ACTUALITÉS',
+              style: textTheme.labelLarge?.copyWith(
+                color: colors.onSurface.withOpacity(0.6),
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.5,
+              ),
             ),
             GestureDetector(
               onTap: () {},
@@ -328,119 +283,143 @@ class _LibraryTabState extends State<LibraryTab> {
         // Horizontal scrollable cards
         SizedBox(
           height: 260,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
-            itemCount: _actualites.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 14),
-            itemBuilder: (context, index) {
-              final actu = _actualites[index];
-              final color = Color(actu['color'] as int);
-              return Container(
-                width: 220,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Theme.of(context).dividerColor),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.04),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Color banner (replaces image)
-                    ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-                      child: Container(
-                        height: 110,
-                        width: double.infinity,
-                        color: color.withOpacity(0.15),
-                        alignment: Alignment.center,
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            Icon(LucideIcons.newspaper, size: 48, color: color.withOpacity(0.3)),
-                            Positioned(
-                              top: 10, left: 10,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: color,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Text(
-                                  actu['category'],
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
+          child: newsProvider.isLoading 
+              ? const Center(child: CircularProgressIndicator())
+              : actualites.isEmpty 
+                  ? Center(child: Text('Aucune actualité', style: textTheme.bodyLarge))
+                  : ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      clipBehavior: Clip.none,
+                      itemCount: actualites.length,
+                      separatorBuilder: (_, __) => const SizedBox(width: 14),
+                      itemBuilder: (context, index) {
+                        final actu = actualites[index];
+                        final color = _getColor(actu['colorHex']);
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => NewsDetailScreen(news: actu),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    // Text content
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              actu['title'],
-                              style: textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                height: 1.3,
-                              ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: 6),
-                            Expanded(
-                              child: Text(
-                                actu['excerpt'],
-                                style: textTheme.bodySmall?.copyWith(
-                                  color: colors.onSurface.withOpacity(0.6),
-                                  height: 1.4,
+                            );
+                          },
+                          child: Container(
+                            width: 220,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).cardColor,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: Theme.of(context).dividerColor),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.04),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
                                 ),
-                                maxLines: 3,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                              ],
                             ),
-                            const SizedBox(height: 8),
-                            GestureDetector(
-                              onTap: () {},
-                              child: Row(
-                                children: [
-                                  Text(
-                                    'Lire plus',
-                                    style: textTheme.labelMedium?.copyWith(
-                                      color: colors.primary,
-                                      fontWeight: FontWeight.w600,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // True Image from backend with Hero Animation
+                                ClipRRect(
+                                  borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                                  child: Container(
+                                    height: 110,
+                                    width: double.infinity,
+                                    color: color.withOpacity(0.15),
+                                    alignment: Alignment.center,
+                                    child: Stack(
+                                      alignment: Alignment.center,
+                                      fit: StackFit.expand,
+                                      children: [
+                                        Hero(
+                                          tag: 'news_image_${actu['id']}',
+                                          child: Material(
+                                            color: Colors.transparent,
+                                            child: actu['imageUrl'] != null
+                                                ? Image.network(
+                                                    actu['imageUrl'],
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder: (ctx, err, stack) => Icon(LucideIcons.newspaper, size: 48, color: color.withOpacity(0.3)),
+                                                  )
+                                                : Icon(LucideIcons.newspaper, size: 48, color: color.withOpacity(0.3)),
+                                          ),
+                                        ),
+                                        Positioned(
+                                          top: 10, left: 10,
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                            decoration: BoxDecoration(
+                                              color: color,
+                                              borderRadius: BorderRadius.circular(6),
+                                            ),
+                                            child: Text(
+                                              actu['category'] ?? 'Actualité',
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                  const SizedBox(width: 4),
-                                  Icon(LucideIcons.arrowRight, size: 14, color: colors.primary),
-                                ],
-                              ),
+                                ),
+                                // Text content
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(12),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          actu['title'] ?? '',
+                                          style: textTheme.bodyMedium?.copyWith(
+                                            fontWeight: FontWeight.w700,
+                                            height: 1.3,
+                                          ),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Expanded(
+                                          child: Text(
+                                            actu['excerpt'] ?? actu['content'] ?? '',
+                                            style: textTheme.bodySmall?.copyWith(
+                                              color: colors.onSurface.withOpacity(0.6),
+                                              height: 1.4,
+                                            ),
+                                            maxLines: 3,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Row(
+                                          children: [
+                                            Text(
+                                              'Lire plus',
+                                              style: textTheme.labelMedium?.copyWith(
+                                                color: colors.primary,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Icon(LucideIcons.arrowRight, size: 14, color: colors.primary),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
+                          ),
+                        );
+                      },
                     ),
-                  ],
-                ),
-              );
-            },
-          ),
         ),
       ],
     );

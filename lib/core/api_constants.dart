@@ -15,4 +15,7 @@ class ApiConstants {
   static const String checkoutEndpoint = '$baseUrl/orders/checkout';
   static const String userOrdersEndpoint = '$baseUrl/orders';
   static const String userBoxEndpoint = '$baseUrl/users/me/box';
+
+  // News endpoints
+  static const String newsEndpoint = '$baseUrl/news';
 }
