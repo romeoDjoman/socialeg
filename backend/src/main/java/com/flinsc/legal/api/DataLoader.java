@@ -98,6 +98,7 @@ public class DataLoader implements CommandLineRunner {
                         resourceRepository.saveAll(List.of(t1, t2, t3, t4, ps1, ps3));
                 }
 
+                if (newsRepository.count() == 0) {
                         com.flinsc.legal.api.model.News n1 = new com.flinsc.legal.api.model.News(null,
                                         "Réforme du Code de la famille : ce qui change pour les Ivoiriens",
                                         "Une proposition de loi majeure visant à moderniser le droit de la famille est en débat à l'Assemblée Nationale.",
@@ -147,34 +148,38 @@ public class DataLoader implements CommandLineRunner {
                         newsRepository.saveAll(List.of(n1, n2, n3, n4, n5));
                 }
 
-        if(articleAnalysisRepository.count()==0)
+                if (articleAnalysisRepository.count() == 0)
 
-        {
-                com.flinsc.legal.api.model.ArticleAnalysis a1 = new com.flinsc.legal.api.model.ArticleAnalysis(null,
-                                "Le Code du Travail ivoirien : Guide complet 2026",
-                                "Analyse détaillée des nouvelles dispositions du Code du Travail en vigueur...",
-                                "L'année 2026 marque un tournant dans la législation du travail en Côte d'Ivoire. Cette analyse détaillée passe en revue les grandes modifications apportées par le nouveau code.\n\nChapitre 1: Les contrats de travail et la flexibilité\nIl est désormais plus aisé de conclure des contrats à durée déterminée successifs, sous certaines conditions strictes de formation et d'accompagnement de l'employé.\n\nChapitre 2: Le télétravail\nPour la première fois, le télétravail fait son entrée dans le Code, avec des obligations claires en matière de droit à la déconnexion et de prise en charge des frais professionnels.\n\nEn conclusion, ce nouveau code tente un équilibre délicat entre compétitivité des entreprises et protection renforcée des travailleurs face aux nouvelles réalités économiques.",
-                                "Me. Kouassi Jean-Baptiste",
-                                "Droit du travail",
-                                true, // isPremium
-                                LocalDateTime.now().minusDays(50));
-                com.flinsc.legal.api.model.ArticleAnalysis a2 = new com.flinsc.legal.api.model.ArticleAnalysis(null,
-                                "CNPS : Cotisations et prestations sociales",
-                                "Guide pratique sur les obligations de cotisation à la Caisse Nationale...",
-                                "Comprendre le système de la CNPS est essentiel pour tout employeur ou salarié en Côte d'Ivoire. Ce guide pratique déchiffre les taux de cotisation applicables en 2026.\n\nLes prestations familiales : qui y a droit ?\nNous détaillons les conditions d'octroi des allocations familiales, de l'assurance maternité et des indemnités journalières de maladie.\n\nLa retraite : comment la préparer ?\nL'âge légal de départ et le mode de calcul de la pension sont expliqués à l'aide d'exemples concrets. Il est crucial de vérifier régulièrement son relevé de carrière.\n\nCe document est une ressource incontournable pour sécuriser la paie et garantir les droits sociaux de tous.",
-                                "Me. Diallo Aminata",
-                                "Prévoyance sociale",
-                                false, // isPremium
-                                LocalDateTime.now().minusDays(53));
-                com.flinsc.legal.api.model.ArticleAnalysis a3 = new com.flinsc.legal.api.model.ArticleAnalysis(null,
-                                "Les contrats de travail : Types et réglementation",
-                                "Présentation détaillée des différents types de contrats de travail...",
-                                "Le choix du contrat de travail (CDI, CDD, intérim, stage) est une étape déterminante dans la relation employeur-employé. Cette réglementation complexe comporte de nombreux pièges.\n\nLe CDI : la norme, mais avec des exceptions.\nNous analysons les conditions de rupture (licenciement, démission, rupture conventionnelle) et les indemnités associées.\n\nLe CDD : attention au formalisme.\nLa rédaction d'un CDD répond à des exigences très strictes (motif, durée, renouvellement). Le non-respect de ces règles entraîne automatiquement la requalification en CDI.\n\nNotre analyse fournit des modèles types et des conseils pour sécuriser vos embauches.",
-                                "Me. Koné Ibrahim",
-                                "Droit du travail",
-                                true, // isPremium
-                                LocalDateTime.now().minusDays(56));
+                {
+                        com.flinsc.legal.api.model.ArticleAnalysis a1 = new com.flinsc.legal.api.model.ArticleAnalysis(
+                                        null,
+                                        "Le Code du Travail ivoirien : Guide complet 2026",
+                                        "Analyse détaillée des nouvelles dispositions du Code du Travail en vigueur...",
+                                        "L'année 2026 marque un tournant dans la législation du travail en Côte d'Ivoire. Cette analyse détaillée passe en revue les grandes modifications apportées par le nouveau code.\n\nChapitre 1: Les contrats de travail et la flexibilité\nIl est désormais plus aisé de conclure des contrats à durée déterminée successifs, sous certaines conditions strictes de formation et d'accompagnement de l'employé.\n\nChapitre 2: Le télétravail\nPour la première fois, le télétravail fait son entrée dans le Code, avec des obligations claires en matière de droit à la déconnexion et de prise en charge des frais professionnels.\n\nEn conclusion, ce nouveau code tente un équilibre délicat entre compétitivité des entreprises et protection renforcée des travailleurs face aux nouvelles réalités économiques.",
+                                        "Me. Kouassi Jean-Baptiste",
+                                        "Droit du travail",
+                                        true, // isPremium
+                                        LocalDateTime.now().minusDays(50));
+                        com.flinsc.legal.api.model.ArticleAnalysis a2 = new com.flinsc.legal.api.model.ArticleAnalysis(
+                                        null,
+                                        "CNPS : Cotisations et prestations sociales",
+                                        "Guide pratique sur les obligations de cotisation à la Caisse Nationale...",
+                                        "Comprendre le système de la CNPS est essentiel pour tout employeur ou salarié en Côte d'Ivoire. Ce guide pratique déchiffre les taux de cotisation applicables en 2026.\n\nLes prestations familiales : qui y a droit ?\nNous détaillons les conditions d'octroi des allocations familiales, de l'assurance maternité et des indemnités journalières de maladie.\n\nLa retraite : comment la préparer ?\nL'âge légal de départ et le mode de calcul de la pension sont expliqués à l'aide d'exemples concrets. Il est crucial de vérifier régulièrement son relevé de carrière.\n\nCe document est une ressource incontournable pour sécuriser la paie et garantir les droits sociaux de tous.",
+                                        "Me. Diallo Aminata",
+                                        "Prévoyance sociale",
+                                        false, // isPremium
+                                        LocalDateTime.now().minusDays(53));
+                        com.flinsc.legal.api.model.ArticleAnalysis a3 = new com.flinsc.legal.api.model.ArticleAnalysis(
+                                        null,
+                                        "Les contrats de travail : Types et réglementation",
+                                        "Présentation détaillée des différents types de contrats de travail...",
+                                        "Le choix du contrat de travail (CDI, CDD, intérim, stage) est une étape déterminante dans la relation employeur-employé. Cette réglementation complexe comporte de nombreux pièges.\n\nLe CDI : la norme, mais avec des exceptions.\nNous analysons les conditions de rupture (licenciement, démission, rupture conventionnelle) et les indemnités associées.\n\nLe CDD : attention au formalisme.\nLa rédaction d'un CDD répond à des exigences très strictes (motif, durée, renouvellement). Le non-respect de ces règles entraîne automatiquement la requalification en CDI.\n\nNotre analyse fournit des modèles types et des conseils pour sécuriser vos embauches.",
+                                        "Me. Koné Ibrahim",
+                                        "Droit du travail",
+                                        true, // isPremium
+                                        LocalDateTime.now().minusDays(56));
 
-                articleAnalysisRepository.saveAll(List.of(a1, a2, a3));
+                        articleAnalysisRepository.saveAll(List.of(a1, a2, a3));
+                }
         }
-}}
+}
