@@ -33,6 +33,10 @@ const SidebarNavigation: React.FC = () => {
         <span className="material-symbols-outlined" style={{ marginRight: '16px' }}>article</span>
         Actualités
       </NavLink>
+      <NavLink to="/articles" style={getLinkStyle}>
+        <span className="material-symbols-outlined" style={{ marginRight: '16px' }}>gavel</span>
+        Ressources Juridiques
+      </NavLink>
       <NavLink to="/users" style={getLinkStyle}>
         <span className="material-symbols-outlined" style={{ marginRight: '16px' }}>group</span>
         Users

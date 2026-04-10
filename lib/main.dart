@@ -10,6 +10,7 @@ import 'contexts/box_provider.dart';
 import 'contexts/notifications_provider.dart';
 import 'contexts/resource_provider.dart';
 import 'contexts/news_provider.dart';
+import 'contexts/article_provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,6 +31,7 @@ class SocialegApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => NotificationsStateProvider()),
         ChangeNotifierProvider(create: (_) => ResourceProvider()),
         ChangeNotifierProvider(create: (_) => NewsProvider()),
+        ChangeNotifierProvider(create: (_) => ArticleProvider()),
       ],
       child: MaterialApp.router(
         title: 'Socialeg',

@@ -48,3 +48,4 @@ app.*.map.json
 node_modules/
 admin/node_modules/
 admin/dist/
+admin/.vite/
