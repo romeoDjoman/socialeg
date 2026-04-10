@@ -52,7 +52,7 @@ class SplashScreen extends StatelessWidget {
               const SizedBox(height: 24),
               // Title
               Text(
-                'Flinsc Légal',
+                'Socialeg',
                 style: Theme.of(context).textTheme.displayLarge?.copyWith(
                       color: Colors.white,
                     ),

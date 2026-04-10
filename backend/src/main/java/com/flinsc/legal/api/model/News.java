@@ -34,4 +34,6 @@ public class News {
     private String author;
 
     private LocalDateTime publishDate;
+
+    private String status; // 'draft', 'published', 'archived'
 }

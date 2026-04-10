@@ -1,11 +1,11 @@
 {
-    "name": "flinsc_legal_app",
-    "short_name": "flinsc_legal_app",
+    "name": "Socialeg",
+    "short_name": "Socialeg",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Socialeg - Plateforme juridique de référence en Côte d'Ivoire.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -3,7 +3,9 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 enum SubscriptionPlan { monthly, annual }
+
 enum PaymentMethod { mobileMoney, card }
+
 enum PaymentStep { plan, paymentMethod, paymentDetails, processing, success }
 
 class PremiumSubscriptionModal extends StatefulWidget {
@@ -12,14 +14,15 @@ class PremiumSubscriptionModal extends StatefulWidget {
   const PremiumSubscriptionModal({super.key, required this.onSuccess});
 
   @override
-  State<PremiumSubscriptionModal> createState() => _PremiumSubscriptionModalState();
+  State<PremiumSubscriptionModal> createState() =>
+      _PremiumSubscriptionModalState();
 }
 
 class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
   PaymentStep _currentStep = PaymentStep.plan;
   SubscriptionPlan _selectedPlan = SubscriptionPlan.monthly;
   PaymentMethod _paymentMethod = PaymentMethod.mobileMoney;
-  
+
   final _phoneController = TextEditingController();
   final _cardNumberController = TextEditingController();
   final _cardExpiryController = TextEditingController();
@@ -105,10 +108,11 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
     }
   }
 
-  bool _isPhoneNumberValid() => _phoneController.text.replaceAll(RegExp(r'\D'), '').length >= 10;
-  bool _isCardValid() => 
-      _cardNumberController.text.replaceAll(RegExp(r'\D'), '').length >= 16 && 
-      _cardExpiryController.text.length >= 5 && 
+  bool _isPhoneNumberValid() =>
+      _phoneController.text.replaceAll(RegExp(r'\D'), '').length >= 10;
+  bool _isCardValid() =>
+      _cardNumberController.text.replaceAll(RegExp(r'\D'), '').length >= 16 &&
+      _cardExpiryController.text.length >= 5 &&
       _cardCvvController.text.replaceAll(RegExp(r'\D'), '').length >= 3;
 
   @override
@@ -194,7 +198,9 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
             ),
             child: const Icon(LucideIcons.crown, color: Colors.white, size: 32),
           ),
-          Text('Flinsc Légal Premium', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Socialeg Premium',
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Text(
             'Choisissez votre formule d\'abonnement',
@@ -213,7 +219,9 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                 margin: const EdgeInsets.only(bottom: 16),
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: isSelected ? Colors.amber.withOpacity(0.05) : theme.cardColor,
+                  color: isSelected
+                      ? Colors.amber.withOpacity(0.05)
+                      : theme.cardColor,
                   border: Border.all(
                     color: isSelected ? Colors.amber : theme.dividerColor,
                     width: 2,
@@ -227,14 +235,18 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                         top: -4,
                         right: -4,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
                             color: Colors.amber,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
                             planData['savings'],
-                            style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold),
                           ),
                         ),
                       ),
@@ -248,13 +260,19 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: isSelected ? Colors.amber : theme.dividerColor,
+                              color: isSelected
+                                  ? Colors.amber
+                                  : theme.dividerColor,
                               width: 2,
                             ),
-                            color: isSelected ? Colors.amber : Colors.transparent,
+                            color:
+                                isSelected ? Colors.amber : Colors.transparent,
                           ),
                           alignment: Alignment.center,
-                          child: isSelected ? const Icon(Icons.circle, size: 10, color: Colors.white) : null,
+                          child: isSelected
+                              ? const Icon(Icons.circle,
+                                  size: 10, color: Colors.white)
+                              : null,
                         ),
                         Expanded(
                           child: Column(
@@ -264,23 +282,39 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                                 crossAxisAlignment: CrossAxisAlignment.baseline,
                                 textBaseline: TextBaseline.alphabetic,
                                 children: [
-                                  Text(planData['name'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                                  Text(planData['name'],
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 18)),
                                   const SizedBox(width: 8),
-                                  Text(planData['price'], style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 24)),
-                                  Text(' CFA${planData['period']}', style: const TextStyle(color: Colors.grey, fontSize: 14)),
+                                  Text(planData['price'],
+                                      style: const TextStyle(
+                                          color: Colors.amber,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 24)),
+                                  Text(' CFA${planData['period']}',
+                                      style: const TextStyle(
+                                          color: Colors.grey, fontSize: 14)),
                                 ],
                               ),
                               const SizedBox(height: 12),
-                              ...(planData['features'] as List<String>).map((feature) => Padding(
-                                padding: const EdgeInsets.only(bottom: 4),
-                                child: Row(
-                                  children: [
-                                    const Icon(LucideIcons.check, size: 16, color: Colors.amber),
-                                    const SizedBox(width: 8),
-                                    Expanded(child: Text(feature, style: const TextStyle(color: Colors.grey, fontSize: 14))),
-                                  ],
-                                ),
-                              )).toList(),
+                              ...(planData['features'] as List<String>)
+                                  .map((feature) => Padding(
+                                        padding:
+                                            const EdgeInsets.only(bottom: 4),
+                                        child: Row(
+                                          children: [
+                                            const Icon(LucideIcons.check,
+                                                size: 16, color: Colors.amber),
+                                            const SizedBox(width: 8),
+                                            Expanded(
+                                                child: Text(feature,
+                                                    style: const TextStyle(
+                                                        color: Colors.grey,
+                                                        fontSize: 14))),
+                                          ],
+                                        ),
+                                      )),
                             ],
                           ),
                         ),
@@ -290,7 +324,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                 ),
               ),
             );
-          }).toList(),
+          }),
 
           // CTA
           const SizedBox(height: 8),
@@ -300,10 +334,12 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
               backgroundColor: Colors.amber,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               minimumSize: const Size(double.infinity, 56),
             ),
-            child: const Text('Continuer', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            child: const Text('Continuer',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           ),
           const SizedBox(height: 8),
           TextButton(
@@ -327,21 +363,29 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
             alignment: Alignment.centerLeft,
           ),
           const SizedBox(height: 8),
-          Text('Méthode de paiement', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Méthode de paiement',
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          Text('Choisissez comment vous souhaitez payer', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+          Text('Choisissez comment vous souhaitez payer',
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
           const SizedBox(height: 24),
 
           // Mobile Money
           GestureDetector(
-            onTap: () => setState(() => _paymentMethod = PaymentMethod.mobileMoney),
+            onTap: () =>
+                setState(() => _paymentMethod = PaymentMethod.mobileMoney),
             child: Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: _paymentMethod == PaymentMethod.mobileMoney ? Colors.amber.withOpacity(0.05) : theme.cardColor,
+                color: _paymentMethod == PaymentMethod.mobileMoney
+                    ? Colors.amber.withOpacity(0.05)
+                    : theme.cardColor,
                 border: Border.all(
-                  color: _paymentMethod == PaymentMethod.mobileMoney ? Colors.amber : theme.dividerColor,
+                  color: _paymentMethod == PaymentMethod.mobileMoney
+                      ? Colors.amber
+                      : theme.dividerColor,
                   width: 2,
                 ),
                 borderRadius: BorderRadius.circular(16),
@@ -355,15 +399,20 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                       color: Colors.orange.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(LucideIcons.smartphone, color: Colors.orange),
+                    child: const Icon(LucideIcons.smartphone,
+                        color: Colors.orange),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Mobile Money', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                        Text('Orange Money, MTN, Moov', style: TextStyle(color: Colors.grey.shade600, fontSize: 14)),
+                        const Text('Mobile Money',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 16)),
+                        Text('Orange Money, MTN, Moov',
+                            style: TextStyle(
+                                color: Colors.grey.shade600, fontSize: 14)),
                       ],
                     ),
                   ),
@@ -373,13 +422,20 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: _paymentMethod == PaymentMethod.mobileMoney ? Colors.amber : theme.dividerColor,
+                        color: _paymentMethod == PaymentMethod.mobileMoney
+                            ? Colors.amber
+                            : theme.dividerColor,
                         width: 2,
                       ),
-                      color: _paymentMethod == PaymentMethod.mobileMoney ? Colors.amber : Colors.transparent,
+                      color: _paymentMethod == PaymentMethod.mobileMoney
+                          ? Colors.amber
+                          : Colors.transparent,
                     ),
                     alignment: Alignment.center,
-                    child: _paymentMethod == PaymentMethod.mobileMoney ? const Icon(Icons.circle, size: 10, color: Colors.white) : null,
+                    child: _paymentMethod == PaymentMethod.mobileMoney
+                        ? const Icon(Icons.circle,
+                            size: 10, color: Colors.white)
+                        : null,
                   ),
                 ],
               ),
@@ -393,9 +449,13 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
               margin: const EdgeInsets.only(bottom: 24),
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: _paymentMethod == PaymentMethod.card ? Colors.amber.withOpacity(0.05) : theme.cardColor,
+                color: _paymentMethod == PaymentMethod.card
+                    ? Colors.amber.withOpacity(0.05)
+                    : theme.cardColor,
                 border: Border.all(
-                  color: _paymentMethod == PaymentMethod.card ? Colors.amber : theme.dividerColor,
+                  color: _paymentMethod == PaymentMethod.card
+                      ? Colors.amber
+                      : theme.dividerColor,
                   width: 2,
                 ),
                 borderRadius: BorderRadius.circular(16),
@@ -409,31 +469,43 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                       color: theme.colorScheme.primary.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(LucideIcons.creditCard, color: theme.colorScheme.primary),
+                    child: Icon(LucideIcons.creditCard,
+                        color: theme.colorScheme.primary),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Carte bancaire', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                        Text('Visa, Mastercard', style: TextStyle(color: Colors.grey.shade600, fontSize: 14)),
+                        const Text('Carte bancaire',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 16)),
+                        Text('Visa, Mastercard',
+                            style: TextStyle(
+                                color: Colors.grey.shade600, fontSize: 14)),
                       ],
                     ),
                   ),
-                   Container(
+                  Container(
                     width: 24,
                     height: 24,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: _paymentMethod == PaymentMethod.card ? Colors.amber : theme.dividerColor,
+                        color: _paymentMethod == PaymentMethod.card
+                            ? Colors.amber
+                            : theme.dividerColor,
                         width: 2,
                       ),
-                      color: _paymentMethod == PaymentMethod.card ? Colors.amber : Colors.transparent,
+                      color: _paymentMethod == PaymentMethod.card
+                          ? Colors.amber
+                          : Colors.transparent,
                     ),
-                     alignment: Alignment.center,
-                    child: _paymentMethod == PaymentMethod.card ? const Icon(Icons.circle, size: 10, color: Colors.white) : null,
+                    alignment: Alignment.center,
+                    child: _paymentMethod == PaymentMethod.card
+                        ? const Icon(Icons.circle,
+                            size: 10, color: Colors.white)
+                        : null,
                   ),
                 ],
               ),
@@ -450,8 +522,13 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Total à payer', style: TextStyle(color: Colors.grey, fontSize: 16)),
-                Text('${_plans[_selectedPlan]!['price']} CFA', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 24)),
+                const Text('Total à payer',
+                    style: TextStyle(color: Colors.grey, fontSize: 16)),
+                Text('${_plans[_selectedPlan]!['price']} CFA',
+                    style: const TextStyle(
+                        color: Colors.amber,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 24)),
               ],
             ),
           ),
@@ -464,16 +541,19 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
               backgroundColor: Colors.amber,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               minimumSize: const Size(double.infinity, 56),
             ),
-            child: const Text('Continuer', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            child: const Text('Continuer',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           ),
           const SizedBox(height: 8),
           Center(
             child: TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Annuler', style: TextStyle(color: Colors.grey)),
+              child:
+                  const Text('Annuler', style: TextStyle(color: Colors.grey)),
             ),
           ),
         ],
@@ -486,23 +566,28 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-           IconButton(
+          IconButton(
             icon: const Icon(LucideIcons.arrowLeft),
             onPressed: _handleBack,
             padding: EdgeInsets.zero,
             alignment: Alignment.centerLeft,
           ),
           const SizedBox(height: 8),
-          Text('Informations de paiement', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Informations de paiement',
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Text(
-            _paymentMethod == PaymentMethod.mobileMoney ? 'Entrez votre numéro de téléphone' : 'Entrez vos informations de carte',
+            _paymentMethod == PaymentMethod.mobileMoney
+                ? 'Entrez votre numéro de téléphone'
+                : 'Entrez vos informations de carte',
             style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
           ),
           const SizedBox(height: 24),
 
           if (_paymentMethod == PaymentMethod.mobileMoney) ...[
-            const Text('Numéro de téléphone', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('Numéro de téléphone',
+                style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             TextFormField(
               controller: _phoneController,
@@ -511,15 +596,22 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                 hintText: '+225 07 00 00 00 00',
                 filled: true,
                 fillColor: theme.colorScheme.onSurface.withOpacity(0.05),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.amber, width: 2)),
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none),
+                focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide:
+                        const BorderSide(color: Colors.amber, width: 2)),
               ),
               onChanged: (v) => setState(() {}),
             ),
             const SizedBox(height: 8),
-            const Text('Vous recevrez une notification de paiement', style: TextStyle(color: Colors.grey, fontSize: 12)),
+            const Text('Vous recevrez une notification de paiement',
+                style: TextStyle(color: Colors.grey, fontSize: 12)),
           ] else ...[
-            const Text('Numéro de carte', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('Numéro de carte',
+                style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             TextFormField(
               controller: _cardNumberController,
@@ -528,8 +620,13 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                 hintText: '1234 5678 9012 3456',
                 filled: true,
                 fillColor: theme.colorScheme.onSurface.withOpacity(0.05),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.amber, width: 2)),
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none),
+                focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide:
+                        const BorderSide(color: Colors.amber, width: 2)),
               ),
               onChanged: (v) => setState(() {}),
             ),
@@ -540,7 +637,8 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Date d\'expiration', style: TextStyle(fontWeight: FontWeight.bold)),
+                      const Text('Date d\'expiration',
+                          style: TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 8),
                       TextFormField(
                         controller: _cardExpiryController,
@@ -548,22 +646,30 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                         decoration: InputDecoration(
                           hintText: 'MM/YY',
                           filled: true,
-                          fillColor: theme.colorScheme.onSurface.withOpacity(0.05),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.amber, width: 2)),
+                          fillColor:
+                              theme.colorScheme.onSurface.withOpacity(0.05),
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none),
+                          focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                  color: Colors.amber, width: 2)),
                         ),
                         onChanged: (value) {
-                           String val = value.replaceAll(RegExp(r'\D'), '');
-                           if (val.length >= 2) {
-                             val = '${val.substring(0, 2)}/${val.substring(2, val.length > 4 ? 4 : val.length)}';
-                           }
-                           if (val != _cardExpiryController.text) {
-                              _cardExpiryController.value = TextEditingValue(
-                                text: val,
-                                selection: TextSelection.collapsed(offset: val.length),
-                              );
-                           }
-                           setState(() {});
+                          String val = value.replaceAll(RegExp(r'\D'), '');
+                          if (val.length >= 2) {
+                            val =
+                                '${val.substring(0, 2)}/${val.substring(2, val.length > 4 ? 4 : val.length)}';
+                          }
+                          if (val != _cardExpiryController.text) {
+                            _cardExpiryController.value = TextEditingValue(
+                              text: val,
+                              selection:
+                                  TextSelection.collapsed(offset: val.length),
+                            );
+                          }
+                          setState(() {});
                         },
                       ),
                     ],
@@ -574,7 +680,8 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('CVV', style: TextStyle(fontWeight: FontWeight.bold)),
+                      const Text('CVV',
+                          style: TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 8),
                       TextFormField(
                         controller: _cardCvvController,
@@ -584,9 +691,15 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                           counterText: '',
                           hintText: '123',
                           filled: true,
-                          fillColor: theme.colorScheme.onSurface.withOpacity(0.05),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.amber, width: 2)),
+                          fillColor:
+                              theme.colorScheme.onSurface.withOpacity(0.05),
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none),
+                          focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                  color: Colors.amber, width: 2)),
                         ),
                         onChanged: (v) => setState(() {}),
                       ),
@@ -610,8 +723,10 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Formule ${_plans[_selectedPlan]!['name']}', style: const TextStyle(color: Colors.grey)),
-                    Text('${_plans[_selectedPlan]!['price']} CFA', style: const TextStyle(fontWeight: FontWeight.bold)),
+                    Text('Formule ${_plans[_selectedPlan]!['name']}',
+                        style: const TextStyle(color: Colors.grey)),
+                    Text('${_plans[_selectedPlan]!['price']} CFA',
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
                   ],
                 ),
                 const Padding(
@@ -621,8 +736,14 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Total', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    Text('${_plans[_selectedPlan]!['price']} CFA', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 24)),
+                    const Text('Total',
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text('${_plans[_selectedPlan]!['price']} CFA',
+                        style: const TextStyle(
+                            color: Colors.amber,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 24)),
                   ],
                 ),
               ],
@@ -632,22 +753,29 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
 
           // CTA
           ElevatedButton(
-            onPressed: (_paymentMethod == PaymentMethod.mobileMoney ? _isPhoneNumberValid() : _isCardValid()) ? _handlePayment : null,
+            onPressed: (_paymentMethod == PaymentMethod.mobileMoney
+                    ? _isPhoneNumberValid()
+                    : _isCardValid())
+                ? _handlePayment
+                : null,
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.amber,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               minimumSize: const Size(double.infinity, 56),
               disabledBackgroundColor: Colors.amber.withOpacity(0.5),
             ),
-            child: const Text('Confirmer le paiement', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            child: const Text('Confirmer le paiement',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           ),
           const SizedBox(height: 8),
           Center(
             child: TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Annuler', style: TextStyle(color: Colors.grey)),
+              child:
+                  const Text('Annuler', style: TextStyle(color: Colors.grey)),
             ),
           ),
         ],
@@ -675,15 +803,17 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                 ),
               ),
               child: const Center(
-                child: SizedBox(
-                   width: 40,
-                   height: 40,
-                   child: CircularProgressIndicator(color: Colors.white, strokeWidth: 3),
-                )
-              ),
+                  child: SizedBox(
+                width: 40,
+                height: 40,
+                child: CircularProgressIndicator(
+                    color: Colors.white, strokeWidth: 3),
+              )),
             ),
             const SizedBox(height: 24),
-            Text('Traitement en cours...', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+            Text('Traitement en cours...',
+                style: theme.textTheme.headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Text(
               'Veuillez patienter pendant que nous traitons votre paiement',
@@ -715,7 +845,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
     return _buildStepWrapper(
       showHandle: false,
       child: Container(
-         padding: const EdgeInsets.symmetric(vertical: 32),
+        padding: const EdgeInsets.symmetric(vertical: 32),
         alignment: Alignment.center,
         child: Column(
           children: [
@@ -730,10 +860,13 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                   end: Alignment.bottomRight,
                 ),
               ),
-              child: const Icon(LucideIcons.checkCircle2, color: Colors.white, size: 40),
+              child: const Icon(LucideIcons.checkCircle2,
+                  color: Colors.white, size: 40),
             ).animate().scale(duration: 400.ms, curve: Curves.easeOutBack),
             const SizedBox(height: 24),
-            Text('Paiement réussi !', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+            Text('Paiement réussi !',
+                style: theme.textTheme.headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Text(
               'Votre abonnement Premium est maintenant actif',
@@ -754,11 +887,16 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                     children: [
                       Icon(LucideIcons.crown, color: Colors.amber, size: 20),
                       SizedBox(width: 8),
-                      Text('Flinsc Légal Premium', style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text('Socialeg Premium',
+                          style: TextStyle(
+                              color: Colors.amber,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16)),
                     ],
                   ),
                   SizedBox(height: 4),
-                  Text('Accès illimité à tous les textes juridiques', style: TextStyle(color: Colors.grey, fontSize: 14)),
+                  Text('Accès illimité à tous les textes juridiques',
+                      style: TextStyle(color: Colors.grey, fontSize: 14)),
                 ],
               ),
             ),
@@ -768,7 +906,9 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
               children: [
                 Icon(LucideIcons.checkCircle2, color: Colors.green, size: 20),
                 SizedBox(width: 8),
-                Text('Vous allez être redirigé...', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
+                Text('Vous allez être redirigé...',
+                    style: TextStyle(
+                        color: Colors.green, fontWeight: FontWeight.bold)),
               ],
             ),
           ],

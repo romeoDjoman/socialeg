@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Node
+node_modules/
+admin/node_modules/
+admin/dist/

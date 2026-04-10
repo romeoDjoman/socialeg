@@ -9,24 +9,38 @@ class AuthStateProvider extends ChangeNotifier {
   Map<String, dynamic>? _currentUser;
   String? _token;
 
+  bool _isInitialized = false;
+  bool _hasSeenOnboarding = false;
+
   bool get isLoading => _isLoading;
+  bool get isInitialized => _isInitialized;
+  bool get hasSeenOnboarding => _hasSeenOnboarding;
   Map<String, dynamic>? get currentUser => _currentUser;
   String? get token => _token;
 
   AuthStateProvider() {
-    _checkAuth();
+    checkAuth();
   }
 
-  Future<void> _checkAuth() async {
+  Future<void> checkAuth() async {
     final prefs = await SharedPreferences.getInstance();
     final tokenStr = prefs.getString('jwt_token');
     final userStr = prefs.getString('current_user');
+    _hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
     
     if (tokenStr != null && userStr != null) {
       _token = tokenStr;
       _currentUser = jsonDecode(userStr);
-      notifyListeners();
     }
+    _isInitialized = true;
+    notifyListeners();
+  }
+
+  Future<void> completeOnboarding() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('has_seen_onboarding', true);
+    _hasSeenOnboarding = true;
+    notifyListeners();
   }
 
   Future<bool> login(String email, String password) async {

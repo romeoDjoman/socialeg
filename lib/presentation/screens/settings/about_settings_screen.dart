@@ -12,38 +12,45 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
   final List<Map<String, String>> _appInfo = [
     {'label': 'Version', 'value': '1.0.0'},
     {'label': 'Dernière mise à jour', 'value': '3 Février 2026'},
-    {'label': 'Développé par', 'value': 'Flinsc Team'},
+    {'label': 'Développé par', 'value': 'Socialeg'},
     {'label': 'Plateforme', 'value': 'Android, iOS, Web'},
   ];
 
   final List<Map<String, dynamic>> _sections = [
     {
       'icon': LucideIcons.info,
-      'title': 'À propos de Flinsc Légal',
-      'description': 'Flinsc Légal est votre plateforme de référence pour accéder aux ressources juridiques en Côte d\'Ivoire. Nous mettons à votre disposition des textes de loi, publications, et outils juridiques pour faciliter votre compréhension du droit ivoirien.'
+      'title': 'À propos de Socialeg',
+      'description':
+          'Socialeg est votre plateforme de référence pour accéder aux ressources juridiques en Côte d\'Ivoire. Nous mettons à votre disposition des textes de loi, publications, et outils juridiques pour faciliter votre compréhension du droit ivoirien.'
     },
     {
       'icon': LucideIcons.shield,
       'title': 'Notre mission',
-      'description': 'Démocratiser l\'accès au droit en rendant les ressources juridiques accessibles, compréhensibles et utilisables par tous les citoyens et professionnels de Côte d\'Ivoire.'
+      'description':
+          'Démocratiser l\'accès au droit en rendant les ressources juridiques accessibles, compréhensibles et utilisables par tous les citoyens et professionnels de Côte d\'Ivoire.'
     },
     {
       'icon': LucideIcons.users,
       'title': 'Notre équipe',
-      'description': 'Une équipe passionnée de juristes, développeurs et designers travaillant ensemble pour créer la meilleure expérience d\'accès au droit.'
+      'description':
+          'Une équipe passionnée de juristes, développeurs et designers travaillant ensemble pour créer la meilleure expérience d\'accès au droit.'
     }
   ];
 
   final List<Map<String, String>> _links = [
-    {'label': 'Site web', 'url': 'https://flinsc.com'},
-    {'label': 'Conditions d\'utilisation', 'url': 'https://flinsc.com/terms'},
-    {'label': 'Politique de confidentialité', 'url': 'https://flinsc.com/privacy'},
-    {'label': 'Licences open source', 'url': 'https://flinsc.com/licenses'},
+    {'label': 'Site web', 'url': 'https://socialegci.com'},
+    {'label': 'Conditions d\'utilisation', 'url': 'https://socialegci.com/terms'},
+    {
+      'label': 'Politique de confidentialité',
+      'url': 'https://socialegci.com/privacy'
+    },
+    {'label': 'Licences open source', 'url': 'https://socialegci.com/licenses'},
   ];
 
   void _openLink(String url) {
     // In a real app, use url_launcher
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Ouverture de $url')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Ouverture de $url')));
   }
 
   @override
@@ -52,7 +59,8 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('À propos', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('À propos',
+            style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -71,7 +79,10 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                     height: 80,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [theme.colorScheme.primary, theme.colorScheme.primary.withOpacity(0.6)],
+                        colors: [
+                          theme.colorScheme.primary,
+                          theme.colorScheme.primary.withOpacity(0.6)
+                        ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -79,7 +90,7 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                     ),
                     child: Center(
                       child: Text(
-                        'FL',
+                        'SL',
                         style: TextStyle(
                           color: theme.colorScheme.onPrimary,
                           fontSize: 32,
@@ -89,9 +100,13 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text('Flinsc Légal', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+                  Text('Socialeg',
+                      style: theme.textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
-                  Text('Votre compagnon juridique en Côte d\'Ivoire', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+                  Text('Votre compagnon juridique en Côte d\'Ivoire',
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: Colors.grey)),
                 ],
               ),
             ),
@@ -114,13 +129,20 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                   return Container(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     decoration: BoxDecoration(
-                      border: isLast ? null : Border(bottom: BorderSide(color: theme.dividerColor)),
+                      border: isLast
+                          ? null
+                          : Border(
+                              bottom: BorderSide(color: theme.dividerColor)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(info['label']!, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
-                        Text(info['value']!, style: const TextStyle(fontWeight: FontWeight.w600)),
+                        Text(info['label']!,
+                            style: theme.textTheme.bodyMedium
+                                ?.copyWith(color: Colors.grey)),
+                        Text(info['value']!,
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w600)),
                       ],
                     ),
                   );
@@ -151,21 +173,25 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                             color: theme.colorScheme.primary.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Icon(section['icon'], color: theme.colorScheme.primary),
+                          child: Icon(section['icon'],
+                              color: theme.colorScheme.primary),
                         ),
                         const SizedBox(width: 12),
-                        Text(section['title'], style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                        Text(section['title'],
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 16)),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Text(
                       section['description'],
-                      style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey, height: 1.5),
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: Colors.grey, height: 1.5),
                     ),
                   ],
                 ),
               );
-            }).toList(),
+            }),
             const SizedBox(height: 8),
 
             // Links
@@ -187,13 +213,23 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        border: isLast ? null : Border(bottom: BorderSide(color: theme.dividerColor.withOpacity(0.5))),
+                        border: isLast
+                            ? null
+                            : Border(
+                                bottom: BorderSide(
+                                    color:
+                                        theme.dividerColor.withOpacity(0.5))),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(link['label']!, style: const TextStyle(fontWeight: FontWeight.w500)),
-                          Icon(LucideIcons.externalLink, size: 16, color: theme.colorScheme.onSurface.withOpacity(0.5)),
+                          Text(link['label']!,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w500)),
+                          Icon(LucideIcons.externalLink,
+                              size: 16,
+                              color:
+                                  theme.colorScheme.onSurface.withOpacity(0.5)),
                         ],
                       ),
                     ),
@@ -207,16 +243,21 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('Fait avec ', style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
+                Text('Fait avec ',
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: Colors.grey)),
                 const Icon(LucideIcons.heart, size: 14, color: Colors.red),
-                Text(' en Côte d\'Ivoire', style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
+                Text(' en Côte d\'Ivoire',
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: Colors.grey)),
               ],
             ),
             const SizedBox(height: 8),
             Text(
-              '© ${DateTime.now().year} Flinsc. Tous droits réservés.',
+              '© ${DateTime.now().year} Socialeg. Tous droits réservés.',
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey, fontSize: 10),
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: Colors.grey, fontSize: 10),
             ),
           ],
         ),

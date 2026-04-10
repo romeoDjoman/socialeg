@@ -65,33 +65,33 @@ public class DataLoader implements CommandLineRunner {
                         // category, publishDate
                         Resource t1 = new Resource(null, "Code du travail de Côte d'Ivoire",
                                         "Loi n° 2015-532 du 20 juillet 2015 portant Code du travail", "code",
-                                        "subscription", 9900.0, 150, "Flinsc Legal", 1245, 4.8,
+                                        "subscription", 9900.0, 150, "Socialeg", 1245, 4.8,
                                         "Contenu du document de démonstration pour Code du travail de Côte d'Ivoire",
                                         code, LocalDateTime.now());
                         Resource t2 = new Resource(null, "Textes d'application du Code du travail",
                                         "Ensemble des textes réglementaires", "textes", "one-time", 15000.0, 200,
-                                        "Flinsc Legal", 856, 4.6,
+                                        "Socialeg", 856, 4.6,
                                         "Contenu du document de démonstration pour Textes d'application du Code du travail",
                                         textes, LocalDateTime.now());
                         Resource t3 = new Resource(null, "Décret sur les congés payés",
                                         "Conditions et modalités d'attribution", "decrets", "free", 0.0, 15,
-                                        "Flinsc Legal", 2341, 4.9,
+                                        "Socialeg", 2341, 4.9,
                                         "Contenu du document de démonstration pour Décret sur les congés payés",
                                         decrets, LocalDateTime.now());
                         Resource t4 = new Resource(null, "Modèle de contrat de travail CDI",
                                         "Modèle conforme au Code du travail ivoirien", "modeles", "one-time", 5000.0, 5,
-                                        "Flinsc Legal", 3421, 4.7,
+                                        "Socialeg", 3421, 4.7,
                                         "Contenu du document de démonstration pour Modèle de contrat de travail CDI",
                                         modeles, LocalDateTime.now());
 
                         Resource ps1 = new Resource(null, "Code de prévoyance sociale",
                                         "Loi n° 99-477 du 2 août 1999", "code", "subscription", 9900.0, 120,
-                                        "Flinsc Legal", 892, 4.7,
+                                        "Socialeg", 892, 4.7,
                                         "Contenu du document de démonstration pour Code de prévoyance sociale",
                                         codeSocial, LocalDateTime.now());
                         Resource ps3 = new Resource(null, "Décret sur les prestations",
                                         "Conditions d'attribution des prestations", "decrets", "free", 0.0, 20,
-                                        "Flinsc Legal", 1876, 4.6,
+                                        "Socialeg", 1876, 4.6,
                                         "Contenu du document de démonstration pour Décret sur les prestations",
                                         decretsSocial, LocalDateTime.now());
 
@@ -107,7 +107,8 @@ public class DataLoader implements CommandLineRunner {
                                         "#4A7FC1",
                                         "https://images.unsplash.com/photo-1581057434517-5e8cd665b16f?w=800&q=80",
                                         "Me. Jean Kacou",
-                                        LocalDateTime.now().minusDays(2));
+                                        LocalDateTime.now().minusDays(2),
+                                        "published");
                         com.flinsc.legal.api.model.News n2 = new com.flinsc.legal.api.model.News(null,
                                         "Nouvelle loi sur la cybersécurité adoptée",
                                         "Face à la montée des menaces numériques, l'arsenal juridique ivoirien s'étend à la cybersécurité et aux données personnelles.",
@@ -116,7 +117,8 @@ public class DataLoader implements CommandLineRunner {
                                         "#2E7D5E",
                                         "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80",
                                         "Koffi Franck",
-                                        LocalDateTime.now().minusDays(6));
+                                        LocalDateTime.now().minusDays(6),
+                                        "published");
                         com.flinsc.legal.api.model.News n3 = new com.flinsc.legal.api.model.News(null,
                                         "CNPS : Revalorisation des pensions de retraite dès avril",
                                         "Le gouvernement annonce une revalorisation de 8% des pensions de retraite servies par la CNPS à compter du 1er avril.",
@@ -124,8 +126,9 @@ public class DataLoader implements CommandLineRunner {
                                         "Prévoyance sociale",
                                         "#B07D2E",
                                         "https://images.unsplash.com/photo-1556740714-a8395b3bf30f?w=800&q=80",
-                                        "Rédaction Flinsc",
-                                        LocalDateTime.now().minusDays(8));
+                                        "Rédaction Socialeg",
+                                        LocalDateTime.now().minusDays(8),
+                                        "published");
                         com.flinsc.legal.api.model.News n4 = new com.flinsc.legal.api.model.News(null,
                                         "Fiscalité : les nouvelles mesures pour les PME en 2026",
                                         "La loi de finances 2026 prévoit des allègements fiscaux ciblés pour soutenir les petites et moyennes entreprises.",
@@ -134,7 +137,8 @@ public class DataLoader implements CommandLineRunner {
                                         "#8E44AD",
                                         "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&q=80",
                                         "Aminata Ouattara",
-                                        LocalDateTime.now().minusDays(12));
+                                        LocalDateTime.now().minusDays(12),
+                                        "published");
                         com.flinsc.legal.api.model.News n5 = new com.flinsc.legal.api.model.News(null,
                                         "Immobilier : le nouveau cadre juridique pour la location",
                                         "Des règles plus strictes entrent en vigueur concernant les baux d'habitation et la protection des locataires.",
@@ -143,7 +147,8 @@ public class DataLoader implements CommandLineRunner {
                                         "#D35400",
                                         "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80",
                                         "Me. Yéo",
-                                        LocalDateTime.now().minusDays(15));
+                                        LocalDateTime.now().minusDays(15),
+                                        "published");
 
                         newsRepository.saveAll(List.of(n1, n2, n3, n4, n5));
                 }

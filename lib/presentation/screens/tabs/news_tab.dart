@@ -55,7 +55,10 @@ class NewsTab extends StatelessWidget {
                       fontWeight: FontWeight.w900,
                       letterSpacing: -0.5,
                     ),
-                  ).animate().fadeIn(duration: 400.ms).slideX(begin: -0.1, end: 0),
+                  )
+                      .animate()
+                      .fadeIn(duration: 400.ms)
+                      .slideX(begin: -0.1, end: 0),
                   const SizedBox(height: 8),
                   Text(
                     'Retrouvez les dernières informations juridiques du moment.',
@@ -68,7 +71,7 @@ class NewsTab extends StatelessWidget {
               ),
             ),
           ),
-          
+
           if (newsProvider.isLoading)
             const SliverFillRemaining(
               child: Center(child: CircularProgressIndicator()),
@@ -79,11 +82,13 @@ class NewsTab extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(LucideIcons.newspaper, size: 64, color: colors.onSurface.withOpacity(0.2)),
+                    Icon(LucideIcons.newspaper,
+                        size: 64, color: colors.onSurface.withOpacity(0.2)),
                     const SizedBox(height: 16),
                     Text(
                       'Aucune actualité pour le moment',
-                      style: textTheme.titleMedium?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+                      style: textTheme.titleMedium
+                          ?.copyWith(color: colors.onSurface.withOpacity(0.5)),
                     ),
                   ],
                 ),
@@ -91,24 +96,26 @@ class NewsTab extends StatelessWidget {
             )
           else
             SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {
                     final actu = actualites[index];
                     final isFirst = index == 0;
-                    
+
                     if (isFirst) {
                       return _buildFeaturedNewsCard(context, actu)
                           .animate()
-                          .fadeIn(delay: Duration(milliseconds: 150))
+                          .fadeIn(delay: const Duration(milliseconds: 150))
                           .slideY(begin: 0.1, end: 0);
                     }
                     return Padding(
                       padding: const EdgeInsets.only(top: 24.0),
                       child: _buildStandardNewsCard(context, actu)
                           .animate()
-                          .fadeIn(delay: Duration(milliseconds: 150 + (index * 50)))
+                          .fadeIn(
+                              delay: Duration(milliseconds: 150 + (index * 50)))
                           .slideY(begin: 0.1, end: 0),
                     );
                   },
@@ -116,7 +123,7 @@ class NewsTab extends StatelessWidget {
                 ),
               ),
             ),
-            
+
           const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
         ],
       ),
@@ -124,11 +131,12 @@ class NewsTab extends StatelessWidget {
   }
 
   // Carte principale "A la une"
-  Widget _buildFeaturedNewsCard(BuildContext context, Map<String, dynamic> news) {
+  Widget _buildFeaturedNewsCard(
+      BuildContext context, Map<String, dynamic> news) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final heroTag = 'news_image_${news['id']}';
-    
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
@@ -162,7 +170,8 @@ class NewsTab extends StatelessWidget {
                       ? Image.network(
                           news['imageUrl'],
                           fit: BoxFit.cover,
-                          errorBuilder: (ctx, err, stack) => _buildPlaceholderImage(colors),
+                          errorBuilder: (ctx, err, stack) =>
+                              _buildPlaceholderImage(colors),
                         )
                       : _buildPlaceholderImage(colors),
                 ),
@@ -177,7 +186,8 @@ class NewsTab extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: colors.primary.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(6),
@@ -230,11 +240,12 @@ class NewsTab extends StatelessWidget {
   }
 
   // Cartes standards
-  Widget _buildStandardNewsCard(BuildContext context, Map<String, dynamic> news) {
+  Widget _buildStandardNewsCard(
+      BuildContext context, Map<String, dynamic> news) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final heroTag = 'news_image_${news['id']}';
-    
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
@@ -260,9 +271,11 @@ class NewsTab extends StatelessWidget {
                   ? Image.network(
                       news['imageUrl'],
                       fit: BoxFit.cover,
-                      errorBuilder: (ctx, err, stack) => Icon(LucideIcons.image, color: colors.onSurface.withOpacity(0.2)),
+                      errorBuilder: (ctx, err, stack) => Icon(LucideIcons.image,
+                          color: colors.onSurface.withOpacity(0.2)),
                     )
-                  : Icon(LucideIcons.image, color: colors.onSurface.withOpacity(0.2)),
+                  : Icon(LucideIcons.image,
+                      color: colors.onSurface.withOpacity(0.2)),
             ),
           ),
           const SizedBox(width: 16),
@@ -308,12 +321,13 @@ class NewsTab extends StatelessWidget {
       ),
     );
   }
-  
+
   Widget _buildPlaceholderImage(ColorScheme colors) {
     return Container(
       color: colors.onSurface.withOpacity(0.05),
       child: Center(
-        child: Icon(LucideIcons.newspaper, size: 48, color: colors.onSurface.withOpacity(0.2)),
+        child: Icon(LucideIcons.newspaper,
+            size: 48, color: colors.onSurface.withOpacity(0.2)),
       ),
     );
   }

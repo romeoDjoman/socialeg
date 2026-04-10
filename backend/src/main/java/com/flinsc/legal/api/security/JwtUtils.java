@@ -2,6 +2,7 @@ package com.flinsc.legal.api.security;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
@@ -11,9 +12,11 @@ import java.util.Date;
 @Component
 public class JwtUtils {
 
-    // Ideally loaded from application.yaml
-    private final String jwtSecret = "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970";
-    private final int jwtExpirationMs = 86400000; // 24 hours
+    @Value("${app.jwt.secret}")
+    private String jwtSecret;
+
+    @Value("${app.jwt.expiration-ms}")
+    private int jwtExpirationMs;
 
     private Key key() {
         return Keys.hmacShaKeyFor(jwtSecret.getBytes());

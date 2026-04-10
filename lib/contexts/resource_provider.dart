@@ -8,8 +8,8 @@ class ResourceProvider extends ChangeNotifier {
   String? _error;
 
   List<dynamic> _domains = [];
-  Map<String, List<dynamic>> _categoriesByDomain = {};
-  Map<String, List<dynamic>> _resourcesByCategory = {};
+  final Map<String, List<dynamic>> _categoriesByDomain = {};
+  final Map<String, List<dynamic>> _resourcesByCategory = {};
 
   bool get isLoading => _isLoading;
   String? get error => _error;
@@ -45,7 +45,8 @@ class ResourceProvider extends ChangeNotifier {
       return _categoriesByDomain[domainId]!;
     }
     try {
-      final response = await http.get(Uri.parse('${ApiConstants.domainsEndpoint}/$domainId/categories'));
+      final response = await http.get(
+          Uri.parse('${ApiConstants.domainsEndpoint}/$domainId/categories'));
       if (response.statusCode == 200) {
         final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
         _categoriesByDomain[domainId] = data;
@@ -53,14 +54,15 @@ class ResourceProvider extends ChangeNotifier {
         return data;
       }
     } catch (e) {
-       debugPrint('Error fetching categories for $domainId: $e');
+      debugPrint('Error fetching categories for $domainId: $e');
     }
     return [];
   }
 
   Future<List<dynamic>> getResourcesForDomain(String domainId) async {
     try {
-      final response = await http.get(Uri.parse('${ApiConstants.domainsEndpoint}/$domainId/resources'));
+      final response = await http.get(
+          Uri.parse('${ApiConstants.domainsEndpoint}/$domainId/resources'));
       if (response.statusCode == 200) {
         final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
         return data;
@@ -76,7 +78,8 @@ class ResourceProvider extends ChangeNotifier {
       return _resourcesByCategory[categoryId]!;
     }
     try {
-      final response = await http.get(Uri.parse('${ApiConstants.categoriesEndpoint}/$categoryId/resources'));
+      final response = await http.get(Uri.parse(
+          '${ApiConstants.categoriesEndpoint}/$categoryId/resources'));
       if (response.statusCode == 200) {
         final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
         _resourcesByCategory[categoryId] = data;

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 enum AccessType { subscription, oneTimePurchase }
 
@@ -79,7 +78,7 @@ class _PaywallModalState extends State<PaywallModal> {
               borderRadius: BorderRadius.circular(2),
             ),
           ),
-          
+
           Flexible(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
@@ -93,7 +92,10 @@ class _PaywallModalState extends State<PaywallModal> {
                       height: 64,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [theme.primaryColor, theme.colorScheme.secondary],
+                          colors: [
+                            theme.primaryColor,
+                            theme.colorScheme.secondary
+                          ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
@@ -136,7 +138,8 @@ class _PaywallModalState extends State<PaywallModal> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.5),
+                      color: theme.colorScheme.surfaceContainerHighest
+                          .withOpacity(0.5),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Column(
@@ -165,10 +168,14 @@ class _PaywallModalState extends State<PaywallModal> {
 
                   if (isSub) ...[
                     // Benefits
-                    _buildBenefit(context, "Accès illimité", "Tous les articles, analyses et guides"),
-                    _buildBenefit(context, "Modèles téléchargeables", "Contrats, lettres et formulaires"),
-                    _buildBenefit(context, "Mises à jour quotidiennes", "Nouveau contenu chaque jour"),
-                    _buildBenefit(context, "Support prioritaire", "Assistance juridique rapide"),
+                    _buildBenefit(context, "Accès illimité",
+                        "Tous les articles, analyses et guides"),
+                    _buildBenefit(context, "Modèles téléchargeables",
+                        "Contrats, lettres et formulaires"),
+                    _buildBenefit(context, "Mises à jour quotidiennes",
+                        "Nouveau contenu chaque jour"),
+                    _buildBenefit(context, "Support prioritaire",
+                        "Assistance juridique rapide"),
                     const SizedBox(height: 24),
 
                     // Pricing Box
@@ -246,7 +253,9 @@ class _PaywallModalState extends State<PaywallModal> {
                         children: [
                           Icon(LucideIcons.sparkles, size: 20),
                           SizedBox(width: 8),
-                          Text("S'abonner maintenant", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                          Text("S'abonner maintenant",
+                              style: TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),
@@ -263,7 +272,8 @@ class _PaywallModalState extends State<PaywallModal> {
                     Container(
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.5),
+                        color: theme.colorScheme.surfaceContainerHighest
+                            .withOpacity(0.5),
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: Column(
@@ -287,8 +297,10 @@ class _PaywallModalState extends State<PaywallModal> {
                             ],
                           ),
                           const SizedBox(height: 16),
-                          _buildSmallBenefit(context, "Accès permanent à cet article"),
-                          _buildSmallBenefit(context, "Téléchargement illimité"),
+                          _buildSmallBenefit(
+                              context, "Accès permanent à cet article"),
+                          _buildSmallBenefit(
+                              context, "Téléchargement illimité"),
                           _buildSmallBenefit(context, "Mises à jour gratuites"),
                         ],
                       ),
@@ -315,7 +327,9 @@ class _PaywallModalState extends State<PaywallModal> {
                         children: [
                           Icon(LucideIcons.zap, size: 20),
                           SizedBox(width: 8),
-                          Text("Acheter maintenant", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                          Text("Acheter maintenant",
+                              style: TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),

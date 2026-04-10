@@ -188,7 +188,7 @@ class NewsDetailScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Par Flinsc Legal',
+                            'Par Socialeg',
                             style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
                           ),
                           Text(

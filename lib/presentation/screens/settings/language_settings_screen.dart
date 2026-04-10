@@ -33,7 +33,9 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
 
     // TODO: Save to shared_preferences or a Provider, then rebuild app
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Langue modifiée avec succès'), backgroundColor: Colors.green),
+      const SnackBar(
+          content: Text('Langue modifiée avec succès'),
+          backgroundColor: Colors.green),
     );
   }
 
@@ -43,7 +45,8 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Langue', style: TextStyle(fontWeight: FontWeight.bold)),
+        title:
+            const Text('Langue', style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -68,12 +71,15 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12.0),
                 child: Material(
-                  color: isSelected 
+                  color: isSelected
                       ? theme.colorScheme.primary.withOpacity(0.05)
-                      : (isAvailable ? theme.cardColor : theme.colorScheme.onSurface.withOpacity(0.02)),
+                      : (isAvailable
+                          ? theme.cardColor
+                          : theme.colorScheme.onSurface.withOpacity(0.02)),
                   borderRadius: BorderRadius.circular(16),
                   child: InkWell(
-                    onTap: () => _handleLanguageSelect(language['code'], isAvailable),
+                    onTap: () =>
+                        _handleLanguageSelect(language['code'], isAvailable),
                     borderRadius: BorderRadius.circular(16),
                     child: Container(
                       padding: const EdgeInsets.all(16),
@@ -81,13 +87,16 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
                         border: Border.all(
                           color: isSelected
                               ? theme.colorScheme.primary
-                              : (isAvailable ? theme.dividerColor : Colors.transparent),
+                              : (isAvailable
+                                  ? theme.dividerColor
+                                  : Colors.transparent),
                         ),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
                         children: [
-                          Text(language['flag'], style: const TextStyle(fontSize: 32)),
+                          Text(language['flag'],
+                              style: const TextStyle(fontSize: 32)),
                           const SizedBox(width: 16),
                           Expanded(
                             child: Column(
@@ -97,7 +106,10 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
                                   language['name'],
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: isAvailable ? theme.colorScheme.onSurface : theme.colorScheme.onSurface.withOpacity(0.5),
+                                    color: isAvailable
+                                        ? theme.colorScheme.onSurface
+                                        : theme.colorScheme.onSurface
+                                            .withOpacity(0.5),
                                   ),
                                 ),
                                 if (!isAvailable) ...[
@@ -105,7 +117,8 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
                                   Text(
                                     'Bientôt disponible',
                                     style: theme.textTheme.bodySmall?.copyWith(
-                                      color: theme.colorScheme.onSurface.withOpacity(0.5),
+                                      color: theme.colorScheme.onSurface
+                                          .withOpacity(0.5),
                                     ),
                                   ),
                                 ],
@@ -120,7 +133,8 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
                                 color: theme.colorScheme.primary,
                                 shape: BoxShape.circle,
                               ),
-                              child: Icon(LucideIcons.check, size: 16, color: theme.colorScheme.onPrimary),
+                              child: Icon(LucideIcons.check,
+                                  size: 16, color: theme.colorScheme.onPrimary),
                             ),
                         ],
                       ),
@@ -128,7 +142,7 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
                   ),
                 ),
               );
-            }).toList(),
+            }),
 
             const SizedBox(height: 24),
             // Info block
@@ -136,15 +150,20 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: theme.colorScheme.primary.withOpacity(0.05),
-                border: Border.all(color: theme.colorScheme.primary.withOpacity(0.2)),
+                border: Border.all(
+                    color: theme.colorScheme.primary.withOpacity(0.2)),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Text.rich(
-                TextSpan(
+                const TextSpan(
                   children: [
-                    const TextSpan(text: '💡 '),
-                    const TextSpan(text: 'Astuce : ', style: TextStyle(fontWeight: FontWeight.bold)),
-                    const TextSpan(text: 'La langue sélectionnée s\'appliquera à l\'ensemble de l\'application, y compris les notifications et les emails.'),
+                    TextSpan(text: '💡 '),
+                    TextSpan(
+                        text: 'Astuce : ',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    TextSpan(
+                        text:
+                            'La langue sélectionnée s\'appliquera à l\'ensemble de l\'application, y compris les notifications et les emails.'),
                   ],
                 ),
                 style: theme.textTheme.bodyMedium?.copyWith(

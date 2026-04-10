@@ -36,16 +36,29 @@ class PaymentSettingsScreen extends StatefulWidget {
 
 class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
   List<PaymentMethod> _methods = [
-    PaymentMethod(id: '1', type: 'card', name: 'Visa', details: '**** **** **** 4242', isDefault: true),
-    PaymentMethod(id: '2', type: 'mobile', name: 'Orange Money', details: '+225 07 XX XX XX XX', isDefault: false),
+    PaymentMethod(
+        id: '1',
+        type: 'card',
+        name: 'Visa',
+        details: '**** **** **** 4242',
+        isDefault: true),
+    PaymentMethod(
+        id: '2',
+        type: 'mobile',
+        name: 'Orange Money',
+        details: '+225 07 XX XX XX XX',
+        isDefault: false),
   ];
 
   void _handleSetDefault(String id) {
     setState(() {
-      _methods = _methods.map((m) => m.copyWith(isDefault: m.id == id)).toList();
+      _methods =
+          _methods.map((m) => m.copyWith(isDefault: m.id == id)).toList();
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Moyen de paiement par défaut modifié'), backgroundColor: Colors.green),
+      const SnackBar(
+          content: Text('Moyen de paiement par défaut modifié'),
+          backgroundColor: Colors.green),
     );
   }
 
@@ -53,7 +66,10 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
     final method = _methods.firstWhere((m) => m.id == id);
     if (method.isDefault && _methods.length > 1) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Vous ne pouvez pas supprimer le moyen de paiement par défaut'), backgroundColor: Colors.red),
+        const SnackBar(
+            content: Text(
+                'Vous ne pouvez pas supprimer le moyen de paiement par défaut'),
+            backgroundColor: Colors.red),
       );
       return;
     }
@@ -88,7 +104,9 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('Ajouter un moyen de paiement', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                    Text('Ajouter un moyen de paiement',
+                        style: theme.textTheme.titleLarge
+                            ?.copyWith(fontWeight: FontWeight.bold)),
                     const SizedBox(height: 16),
                     Text(
                       'Fonctionnalité disponible prochainement. Vous pourrez bientôt ajouter vos cartes bancaires et comptes mobile money.',
@@ -107,9 +125,12 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                           backgroundColor: theme.colorScheme.primary,
                           foregroundColor: theme.colorScheme.onPrimary,
                           padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12)),
                         ),
-                        child: const Text('Compris', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                        child: const Text('Compris',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 16)),
                       ),
                     ),
                   ],
@@ -129,7 +150,8 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Moyens de paiement', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Moyens de paiement',
+            style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -144,7 +166,8 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  border: Border.all(color: theme.dividerColor, style: BorderStyle.solid),
+                  border: Border.all(
+                      color: theme.dividerColor, style: BorderStyle.solid),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
@@ -154,7 +177,10 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                     const SizedBox(width: 8),
                     Text(
                       'Ajouter un moyen de paiement',
-                      style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w600, fontSize: 16),
+                      style: TextStyle(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16),
                     ),
                   ],
                 ),
@@ -168,8 +194,13 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: method.isDefault ? theme.colorScheme.primary.withOpacity(0.05) : theme.cardColor,
-                  border: Border.all(color: method.isDefault ? theme.colorScheme.primary : theme.dividerColor),
+                  color: method.isDefault
+                      ? theme.colorScheme.primary.withOpacity(0.05)
+                      : theme.cardColor,
+                  border: Border.all(
+                      color: method.isDefault
+                          ? theme.colorScheme.primary
+                          : theme.dividerColor),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
@@ -178,12 +209,18 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(
-                        color: method.type == 'card' ? theme.colorScheme.primary.withOpacity(0.1) : Colors.green.withOpacity(0.1),
+                        color: method.type == 'card'
+                            ? theme.colorScheme.primary.withOpacity(0.1)
+                            : Colors.green.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
-                        method.type == 'card' ? LucideIcons.creditCard : LucideIcons.smartphone,
-                        color: method.type == 'card' ? theme.colorScheme.primary : Colors.green,
+                        method.type == 'card'
+                            ? LucideIcons.creditCard
+                            : LucideIcons.smartphone,
+                        color: method.type == 'card'
+                            ? theme.colorScheme.primary
+                            : Colors.green,
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -193,22 +230,32 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                         children: [
                           Row(
                             children: [
-                              Text(method.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                              Text(method.name,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 16)),
                               if (method.isDefault) ...[
                                 const SizedBox(width: 8),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 2),
                                   decoration: BoxDecoration(
                                     color: theme.colorScheme.primary,
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: Text('Par défaut', style: TextStyle(color: theme.colorScheme.onPrimary, fontSize: 10, fontWeight: FontWeight.bold)),
+                                  child: Text('Par défaut',
+                                      style: TextStyle(
+                                          color: theme.colorScheme.onPrimary,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.bold)),
                                 ),
                               ]
                             ],
                           ),
                           const SizedBox(height: 4),
-                          Text(method.details, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+                          Text(method.details,
+                              style: theme.textTheme.bodyMedium
+                                  ?.copyWith(color: Colors.grey)),
                         ],
                       ),
                     ),
@@ -216,7 +263,9 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                       IconButton(
                         onPressed: () => _handleSetDefault(method.id),
                         icon: const Icon(LucideIcons.check),
-                        style: IconButton.styleFrom(backgroundColor: theme.colorScheme.onSurface.withOpacity(0.05)),
+                        style: IconButton.styleFrom(
+                            backgroundColor:
+                                theme.colorScheme.onSurface.withOpacity(0.05)),
                         tooltip: 'Définir par défaut',
                       ),
                     const SizedBox(width: 8),
@@ -232,7 +281,7 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                   ],
                 ),
               );
-            }).toList(),
+            }),
 
             const SizedBox(height: 24),
             // Info
@@ -243,11 +292,15 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Text.rich(
-                TextSpan(
+                const TextSpan(
                   children: [
-                    const TextSpan(text: '🔒 '),
-                    const TextSpan(text: 'Paiement sécurisé : ', style: TextStyle(fontWeight: FontWeight.bold)),
-                    const TextSpan(text: 'Toutes vos informations de paiement sont cryptées et sécurisées. Nous ne stockons jamais les détails complets de votre carte.'),
+                    TextSpan(text: '🔒 '),
+                    TextSpan(
+                        text: 'Paiement sécurisé : ',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    TextSpan(
+                        text:
+                            'Toutes vos informations de paiement sont cryptées et sécurisées. Nous ne stockons jamais les détails complets de votre carte.'),
                   ],
                 ),
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -258,7 +311,9 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
             ),
 
             const SizedBox(height: 32),
-            Text('Moyens de paiement acceptés', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text('Moyens de paiement acceptés',
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             GridView.count(
               shrinkWrap: true,

@@ -89,7 +89,7 @@ class _ContactFormScreenState extends State<ContactFormScreen> {
                           const SizedBox(height: 8),
                           const Text('Email', style: TextStyle(fontWeight: FontWeight.w600)),
                           const SizedBox(height: 4),
-                          Text('support@flinsc-legal.ci', style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
+                          Text('support@socialegci.com', style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
                         ],
                       ),
                     ),

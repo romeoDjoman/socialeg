@@ -46,7 +46,8 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Apparence', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Apparence',
+            style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -70,7 +71,9 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color: isSelected ? theme.colorScheme.primary : theme.dividerColor,
+                          color: isSelected
+                              ? theme.colorScheme.primary
+                              : theme.dividerColor,
                           width: isSelected ? 2 : 1,
                         ),
                         borderRadius: BorderRadius.circular(16),
@@ -81,12 +84,17 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
                             width: 48,
                             height: 48,
                             decoration: BoxDecoration(
-                              color: isSelected ? theme.colorScheme.primary : theme.colorScheme.onSurface.withOpacity(0.05),
+                              color: isSelected
+                                  ? theme.colorScheme.primary
+                                  : theme.colorScheme.onSurface
+                                      .withOpacity(0.05),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Icon(
                               themeOption['icon'],
-                              color: isSelected ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface,
+                              color: isSelected
+                                  ? theme.colorScheme.onPrimary
+                                  : theme.colorScheme.onSurface,
                             ),
                           ),
                           const SizedBox(width: 16),
@@ -104,7 +112,8 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
                                 Text(
                                   themeOption['description'],
                                   style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.onSurface.withOpacity(0.6),
+                                    color: theme.colorScheme.onSurface
+                                        .withOpacity(0.6),
                                   ),
                                 ),
                               ],
@@ -137,10 +146,10 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
                   ),
                 ),
               );
-            }).toList(),
+            }),
 
             const SizedBox(height: 32),
-            
+
             // Preview Section
             Text(
               'APERÇU',
@@ -164,7 +173,9 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Titre d\'exemple', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                      Text('Titre d\'exemple',
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold)),
                       Container(
                         width: 32,
                         height: 32,
@@ -172,39 +183,49 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
                           color: theme.colorScheme.primary.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Icon(LucideIcons.sun, size: 16, color: theme.colorScheme.primary),
+                        child: Icon(LucideIcons.sun,
+                            size: 16, color: theme.colorScheme.primary),
                       ),
                     ],
                   ),
                   const SizedBox(height: 12),
                   Text(
                     'Ceci est un texte d\'exemple pour visualiser le rendu du thème sélectionné dans l\'interface.',
-                    style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.6)),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurface.withOpacity(0.6)),
                   ),
                   const SizedBox(height: 12),
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
                           color: theme.colorScheme.primary,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           'Primaire',
-                          style: TextStyle(color: theme.colorScheme.onPrimary, fontSize: 12, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              color: theme.colorScheme.onPrimary,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold),
                         ),
                       ),
                       const SizedBox(width: 8),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
                           color: theme.colorScheme.onSurface.withOpacity(0.05),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           'Secondaire',
-                          style: TextStyle(color: theme.colorScheme.onSurface, fontSize: 12, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              color: theme.colorScheme.onSurface,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold),
                         ),
                       ),
                     ],

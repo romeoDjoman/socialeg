@@ -22,15 +22,18 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
       'questions': [
         {
           'question': 'Comment modifier mes informations personnelles ?',
-          'answer': 'Rendez-vous dans Paramètres > Informations personnelles pour modifier votre nom, photo de profil et autres détails.',
+          'answer':
+              'Rendez-vous dans Paramètres > Informations personnelles pour modifier votre nom, photo de profil et autres détails.',
         },
         {
           'question': 'Comment changer mon mot de passe ?',
-          'answer': 'Allez dans Paramètres > Sécurité et confidentialité, puis cliquez sur "Modifier le mot de passe".',
+          'answer':
+              'Allez dans Paramètres > Sécurité et confidentialité, puis cliquez sur "Modifier le mot de passe".',
         },
         {
           'question': 'Comment supprimer mon compte ?',
-          'answer': 'Contactez notre support à support@flinsc-legal.ci pour demander la suppression de votre compte. Vos données seront supprimées conformément au RGPD.',
+          'answer':
+              'Contactez notre support à support@socialegci.com pour demander la suppression de votre compte. Vos données seront supprimées conformément au RGPD.',
         },
       ],
     },
@@ -41,15 +44,18 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
       'questions': [
         {
           'question': 'Quels sont les avantages du Premium ?',
-          'answer': 'L\'abonnement Premium vous donne accès illimité à tous les contenus juridiques, consultations prioritaires, et support dédié.',
+          'answer':
+              'L\'abonnement Premium vous donne accès illimité à tous les contenus juridiques, consultations prioritaires, et support dédié.',
         },
         {
           'question': 'Comment souscrire au Premium ?',
-          'answer': 'Cliquez sur le bouton Premium dans les Paramètres et choisissez votre formule (mensuelle ou annuelle).',
+          'answer':
+              'Cliquez sur le bouton Premium dans les Paramètres et choisissez votre formule (mensuelle ou annuelle).',
         },
         {
           'question': 'Puis-je annuler mon abonnement ?',
-          'answer': 'Oui, vous pouvez annuler à tout moment depuis les Paramètres > Abonnement Premium. Vous garderez l\'accès jusqu\'à la fin de la période payée.',
+          'answer':
+              'Oui, vous pouvez annuler à tout moment depuis les Paramètres > Abonnement Premium. Vous garderez l\'accès jusqu\'à la fin de la période payée.',
         },
       ],
     },
@@ -60,15 +66,18 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
       'questions': [
         {
           'question': 'Quels moyens de paiement sont acceptés ?',
-          'answer': 'Nous acceptons les cartes Visa/Mastercard, Orange Money, MTN Money et Moov Money.',
+          'answer':
+              'Nous acceptons les cartes Visa/Mastercard, Orange Money, MTN Money et Moov Money.',
         },
         {
           'question': 'Mes paiements sont-ils sécurisés ?',
-          'answer': 'Oui, tous les paiements sont cryptés et sécurisés. Nous ne stockons jamais les détails complets de votre carte.',
+          'answer':
+              'Oui, tous les paiements sont cryptés et sécurisés. Nous ne stockons jamais les détails complets de votre carte.',
         },
         {
           'question': 'Comment obtenir une facture ?',
-          'answer': 'Les factures sont automatiquement envoyées par email après chaque paiement. Vous pouvez aussi les retrouver dans votre espace compte.',
+          'answer':
+              'Les factures sont automatiquement envoyées par email après chaque paiement. Vous pouvez aussi les retrouver dans votre espace compte.',
         },
       ],
     },
@@ -79,15 +88,18 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
       'questions': [
         {
           'question': 'Comment rechercher un article spécifique ?',
-          'answer': 'Utilisez la barre de recherche avancée dans la Bibliothèque pour rechercher par mot-clé, catégorie, ou date de publication.',
+          'answer':
+              'Utilisez la barre de recherche avancée dans la Bibliothèque pour rechercher par mot-clé, catégorie, ou date de publication.',
         },
         {
           'question': 'Puis-je télécharger les documents ?',
-          'answer': 'Oui, les abonnés Premium peuvent télécharger tous les documents au format PDF.',
+          'answer':
+              'Oui, les abonnés Premium peuvent télécharger tous les documents au format PDF.',
         },
         {
           'question': 'Comment sauvegarder mes contenus préférés ?',
-          'answer': 'Cliquez sur l\'icône Archive pour ajouter un contenu à votre Boîte personnelle.',
+          'answer':
+              'Cliquez sur l\'icône Archive pour ajouter un contenu à votre Boîte personnelle.',
         },
       ],
     },
@@ -111,20 +123,24 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
     final theme = Theme.of(context);
 
     // Filter categories based on search query
-    final filteredCategories = _faqCategories.map((category) {
-      final questions = (category['questions'] as List).where((q) {
-        if (_searchQuery.trim().isEmpty) return true;
-        final qText = q['question'].toString().toLowerCase();
-        final aText = q['answer'].toString().toLowerCase();
-        final search = _searchQuery.toLowerCase();
-        return qText.contains(search) || aText.contains(search);
-      }).toList();
-      return {...category, 'questions': questions};
-    }).where((category) => (category['questions'] as List).isNotEmpty).toList();
+    final filteredCategories = _faqCategories
+        .map((category) {
+          final questions = (category['questions'] as List).where((q) {
+            if (_searchQuery.trim().isEmpty) return true;
+            final qText = q['question'].toString().toLowerCase();
+            final aText = q['answer'].toString().toLowerCase();
+            final search = _searchQuery.toLowerCase();
+            return qText.contains(search) || aText.contains(search);
+          }).toList();
+          return {...category, 'questions': questions};
+        })
+        .where((category) => (category['questions'] as List).isNotEmpty)
+        .toList();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Centre d\'aide', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Centre d\'aide',
+            style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -142,7 +158,8 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
               ),
               child: Row(
                 children: [
-                  Icon(LucideIcons.search, color: theme.colorScheme.onSurface.withOpacity(0.5)),
+                  Icon(LucideIcons.search,
+                      color: theme.colorScheme.onSurface.withOpacity(0.5)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: TextField(
@@ -151,7 +168,9 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                       decoration: InputDecoration(
                         hintText: 'Rechercher dans la FAQ...',
                         border: InputBorder.none,
-                        hintStyle: TextStyle(color: theme.colorScheme.onSurface.withOpacity(0.5)),
+                        hintStyle: TextStyle(
+                            color:
+                                theme.colorScheme.onSurface.withOpacity(0.5)),
                       ),
                     ),
                   ),
@@ -174,24 +193,30 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 48),
                 child: Column(
                   children: [
-                    Icon(LucideIcons.book, size: 64, color: theme.colorScheme.onSurface.withOpacity(0.3)),
+                    Icon(LucideIcons.book,
+                        size: 64,
+                        color: theme.colorScheme.onSurface.withOpacity(0.3)),
                     const SizedBox(height: 16),
                     Text(
                       'Aucun résultat pour "$_searchQuery"',
-                      style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.6)),
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                          color: theme.colorScheme.onSurface.withOpacity(0.6)),
                     ),
                   ],
                 ),
               )
             else
-              ...filteredCategories.map((category) => _buildCategorySection(theme, category)).toList(),
+              ...filteredCategories
+                  .map((category) => _buildCategorySection(theme, category)),
 
             const SizedBox(height: 16),
             const Divider(),
             const SizedBox(height: 32),
 
             // Contact Options
-            Text('Besoin d\'aide supplémentaire ?', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+            Text('Besoin d\'aide supplémentaire ?',
+                style: theme.textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             _buildContactOption(
               theme: theme,
@@ -200,7 +225,8 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
               description: 'Disponible de 8h à 18h',
               actionText: 'Démarrer le chat',
               onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Chat non implémenté')));
+                ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Chat non implémenté')));
               },
             ),
             const SizedBox(height: 12),
@@ -208,7 +234,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
               theme: theme,
               icon: LucideIcons.mail,
               title: 'Email',
-              description: 'support@flinsc-legal.ci',
+              description: 'support@socialegci.com',
               actionText: 'Nous contacter',
               onTap: _openContactForm,
             ),
@@ -220,7 +246,8 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
               description: '+225 XX XX XX XX XX',
               actionText: 'Nous appeler',
               onTap: () {
-                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Lancement de l\'appel...')));
+                ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Lancement de l\'appel...')));
               },
             ),
           ],
@@ -239,7 +266,9 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
             children: [
               Text(category['icon'], style: const TextStyle(fontSize: 24)),
               const SizedBox(width: 8),
-              Text(category['title'], style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text(category['title'],
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
             ],
           ),
           const SizedBox(height: 12),
@@ -267,10 +296,15 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                   },
                   title: Text(
                     q['question'],
-                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: theme.colorScheme.onSurface),
+                    style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        color: theme.colorScheme.onSurface),
                   ),
                   trailing: Icon(
-                    isExpanded ? LucideIcons.chevronDown : LucideIcons.chevronRight,
+                    isExpanded
+                        ? LucideIcons.chevronDown
+                        : LucideIcons.chevronRight,
                     color: theme.colorScheme.onSurface.withOpacity(0.5),
                   ),
                   childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -289,7 +323,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                 ),
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );
@@ -325,9 +359,13 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                Text(title,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w600, fontSize: 16)),
                 const SizedBox(height: 4),
-                Text(description, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.6))),
+                Text(description,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurface.withOpacity(0.6))),
               ],
             ),
           ),
@@ -338,9 +376,12 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
               foregroundColor: theme.colorScheme.onPrimary,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
             ),
-            child: Text(actionText, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+            child: Text(actionText,
+                style:
+                    const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
           ),
         ],
       ),

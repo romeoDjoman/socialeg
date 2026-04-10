@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'core/theme/app_theme.dart';
-import 'presentation/app.dart';
+import 'core/router/app_router.dart';
 import 'contexts/auth_provider.dart';
 import 'contexts/cart_provider.dart';
 import 'contexts/box_provider.dart';
@@ -12,11 +13,12 @@ import 'contexts/news_provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const FlinscLegalApp());
+  usePathUrlStrategy();
+  runApp(const SocialegApp());
 }
 
-class FlinscLegalApp extends StatelessWidget {
-  const FlinscLegalApp({super.key});
+class SocialegApp extends StatelessWidget {
+  const SocialegApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +31,13 @@ class FlinscLegalApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ResourceProvider()),
         ChangeNotifierProvider(create: (_) => NewsProvider()),
       ],
-      child: MaterialApp(
-        title: 'Flinsc Legal',
+      child: MaterialApp.router(
+        title: 'Socialeg',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.light, // Set light mode as default per user request
-        home: const MainAppContent(),
+        routerConfig: AppRouter.router,
       ),
     );
   }

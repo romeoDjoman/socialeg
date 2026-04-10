@@ -4,9 +4,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../contexts/box_provider.dart';
 import '../../../contexts/cart_provider.dart';
-import '../../../contexts/notifications_provider.dart';
 import '../details/resource_detail_screen.dart';
-import '../premium/premium_subscription_modal.dart';
 import '../modals/paywall_modal.dart';
 
 class BoxDrawer extends StatefulWidget {
@@ -18,7 +16,8 @@ class BoxDrawer extends StatefulWidget {
   State<BoxDrawer> createState() => _BoxDrawerState();
 }
 
-class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMixin {
+class _BoxDrawerState extends State<BoxDrawer>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Offset> _offsetAnimation;
 
@@ -58,14 +57,17 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
           color: Colors.green.withOpacity(0.1),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Row(
+        child: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(LucideIcons.unlock, size: 14, color: Colors.green),
-            const SizedBox(width: 6),
-            const Text(
+            Icon(LucideIcons.unlock, size: 14, color: Colors.green),
+            SizedBox(width: 6),
+            Text(
               'Gratuit',
-              style: TextStyle(color: Colors.green, fontSize: 12, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                  color: Colors.green,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -86,7 +88,10 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
             const SizedBox(width: 6),
             Text(
               price != null ? '${price.toStringAsFixed(0)} FCFA' : 'Payant',
-              style: const TextStyle(color: Colors.orange, fontSize: 12, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                  color: Colors.orange,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -106,14 +111,18 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
           const SizedBox(width: 6),
           Text(
             'Premium',
-            style: TextStyle(color: theme.colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold),
+            style: TextStyle(
+                color: theme.colorScheme.primary,
+                fontSize: 12,
+                fontWeight: FontWeight.bold),
           ),
         ],
       ),
     );
   }
 
-  Widget _getActionButton(ThemeData theme, Map<String, dynamic> item, CartStateProvider cart) {
+  Widget _getActionButton(
+      ThemeData theme, Map<String, dynamic> item, CartStateProvider cart) {
     final pricing = item['pricing'];
     final price = item['price'];
     final isInCart = cart.items.any((i) => i['id'] == item['id']);
@@ -122,21 +131,24 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
       return ElevatedButton(
         onPressed: () {
           _closeDrawer();
-          Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => ResourceDetailScreen(id: item['id'])));
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (ctx) => ResourceDetailScreen(id: item['id'])));
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: theme.colorScheme.primary,
           foregroundColor: theme.colorScheme.onPrimary,
           padding: const EdgeInsets.symmetric(vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           elevation: 0,
         ),
-        child: Row(
+        child: const Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
+          children: [
             Icon(LucideIcons.bookOpen, size: 16),
             SizedBox(width: 8),
-            Text('Lire gratuitement', style: TextStyle(fontWeight: FontWeight.bold)),
+            Text('Lire gratuitement',
+                style: TextStyle(fontWeight: FontWeight.bold)),
           ],
         ),
       );
@@ -144,23 +156,33 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
 
     if (pricing == 'one-time') {
       return ElevatedButton(
-        onPressed: isInCart ? null : () {
-          cart.addItem(item);
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Ajouté au panier')));
-        },
+        onPressed: isInCart
+            ? null
+            : () {
+                cart.addItem(item);
+                ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Ajouté au panier')));
+              },
         style: ElevatedButton.styleFrom(
-          backgroundColor: isInCart ? theme.colorScheme.onSurface.withOpacity(0.1) : Colors.orange.withOpacity(0.1),
-          foregroundColor: isInCart ? theme.colorScheme.onSurface.withOpacity(0.5) : Colors.orange,
+          backgroundColor: isInCart
+              ? theme.colorScheme.onSurface.withOpacity(0.1)
+              : Colors.orange.withOpacity(0.1),
+          foregroundColor: isInCart
+              ? theme.colorScheme.onSurface.withOpacity(0.5)
+              : Colors.orange,
           padding: const EdgeInsets.symmetric(vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           elevation: 0,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(isInCart ? LucideIcons.checkCircle : LucideIcons.shoppingCart, size: 16),
+            Icon(isInCart ? LucideIcons.checkCircle : LucideIcons.shoppingCart,
+                size: 16),
             const SizedBox(width: 8),
-            Text(isInCart ? 'Dans le panier' : 'Ajouter au panier', style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text(isInCart ? 'Dans le panier' : 'Ajouter au panier',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
           ],
         ),
       );
@@ -174,14 +196,18 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
           item: PaywallItem(
             id: item['id'].toString(),
             title: item['title'] ?? 'Document Premium',
-            accessType: item['pricing'] == 'one-time' ? AccessType.oneTimePurchase : AccessType.subscription,
+            accessType: item['pricing'] == 'one-time'
+                ? AccessType.oneTimePurchase
+                : AccessType.subscription,
             price: item['price']?.toString(),
           ),
           onSubscribe: () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => ResourceDetailScreen(id: item['id'])));
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (ctx) => ResourceDetailScreen(id: item['id'])));
           },
           onPurchase: () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => ResourceDetailScreen(id: item['id'])));
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (ctx) => ResourceDetailScreen(id: item['id'])));
           },
         );
       },
@@ -192,17 +218,17 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         elevation: 0,
       ),
-      child: Row(
+      child: const Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: const [
+        children: [
           Icon(LucideIcons.crown, size: 16),
           SizedBox(width: 8),
-          Text('S\'abonner Premium', style: TextStyle(fontWeight: FontWeight.bold)),
+          Text('S\'abonner Premium',
+              style: TextStyle(fontWeight: FontWeight.bold)),
         ],
       ),
     );
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -239,72 +265,77 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
               child: Consumer<BoxStateProvider>(
                 builder: (context, box, child) {
                   return Column(
-                     children: [
-                       // Header
-                       Padding(
-                         padding: const EdgeInsets.all(24.0),
-                         child: Row(
-                           children: [
-                             Container(
-                               width: 40,
-                               height: 40,
-                               decoration: BoxDecoration(
-                                 color: theme.colorScheme.primary.withOpacity(0.1),
-                                 shape: BoxShape.circle,
-                               ),
-                               child: Icon(
-                                 LucideIcons.archive,
-                                 size: 20,
-                                 color: theme.colorScheme.primary,
-                               ),
-                             ),
-                             const SizedBox(width: 12),
-                             Expanded(
-                               child: Column(
-                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                 children: [
-                                   Text(
-                                     'Ma Boîte',
-                                     style: theme.textTheme.headlineSmall?.copyWith(
-                                           fontWeight: FontWeight.w600,
-                                         ),
-                                   ),
-                                   Text(
-                                     '${box.items.length} document(s)',
-                                     style: theme.textTheme.bodyMedium?.copyWith(
-                                           color: theme.colorScheme.onSurface.withOpacity(0.6),
-                                         ),
-                                   ),
-                                 ],
-                               ),
-                             ),
-                             IconButton(
-                               onPressed: _closeDrawer,
-                               icon: const Icon(LucideIcons.x),
-                               style: IconButton.styleFrom(
-                                 backgroundColor: theme.colorScheme.onSurface.withOpacity(0.05),
-                               ),
-                             ),
-                           ],
-                         ),
-                       ),
-                       const Divider(height: 1),
+                    children: [
+                      // Header
+                      Padding(
+                        padding: const EdgeInsets.all(24.0),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color:
+                                    theme.colorScheme.primary.withOpacity(0.1),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                LucideIcons.archive,
+                                size: 20,
+                                color: theme.colorScheme.primary,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Ma Boîte',
+                                    style:
+                                        theme.textTheme.headlineSmall?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  Text(
+                                    '${box.items.length} document(s)',
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: theme.colorScheme.onSurface
+                                          .withOpacity(0.6),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            IconButton(
+                              onPressed: _closeDrawer,
+                              icon: const Icon(LucideIcons.x),
+                              style: IconButton.styleFrom(
+                                backgroundColor: theme.colorScheme.onSurface
+                                    .withOpacity(0.05),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Divider(height: 1),
 
-                       // Content
-                       Expanded(
-                         child: box.items.isEmpty
-                             ? _buildEmptyState()
-                             : ListView.separated(
-                                 padding: const EdgeInsets.all(24),
-                                 itemCount: box.items.length,
-                                 separatorBuilder: (context, index) => const SizedBox(height: 12),
-                                 itemBuilder: (context, index) {
-                                   final item = box.items[index];
-                                   return _buildBoxItem(item, box, cart, theme);
-                                 },
-                               ),
-                       ),
-                     ],
+                      // Content
+                      Expanded(
+                        child: box.items.isEmpty
+                            ? _buildEmptyState()
+                            : ListView.separated(
+                                padding: const EdgeInsets.all(24),
+                                itemCount: box.items.length,
+                                separatorBuilder: (context, index) =>
+                                    const SizedBox(height: 12),
+                                itemBuilder: (context, index) {
+                                  final item = box.items[index];
+                                  return _buildBoxItem(item, box, cart, theme);
+                                },
+                              ),
+                      ),
+                    ],
                   );
                 },
               ),
@@ -340,16 +371,16 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
             Text(
               'Votre boîte est vide',
               style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 8),
             Text(
               'Les documents que vous ajouterez apparaîtront ici',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurface.withOpacity(0.6),
-                  ),
+                color: theme.colorScheme.onSurface.withOpacity(0.6),
+              ),
             ),
           ],
         ),
@@ -357,7 +388,8 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
     );
   }
 
-  Widget _buildBoxItem(Map<String, dynamic> item, BoxStateProvider box, CartStateProvider cart, ThemeData theme) {
+  Widget _buildBoxItem(Map<String, dynamic> item, BoxStateProvider box,
+      CartStateProvider cart, ThemeData theme) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -386,43 +418,47 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                   crossAxisAlignment: CrossAxisAlignment.start,
-                   children: [
-                      Expanded(
-                         child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                               Text(
-                                 item['title'],
-                                 style: theme.textTheme.bodyLarge?.copyWith(
-                                       fontWeight: FontWeight.w600,
-                                     ),
-                                 maxLines: 2,
-                                 overflow: TextOverflow.ellipsis,
-                               ),
-                               if (item['subtitle'] != null) ...[
-                                 const SizedBox(height: 2),
-                                 Text(
-                                   item['subtitle'],
-                                   style: theme.textTheme.bodySmall?.copyWith(
-                                         color: theme.colorScheme.onSurface.withOpacity(0.6),
-                                       ),
-                                   maxLines: 1,
-                                   overflow: TextOverflow.ellipsis,
-                                 ),
-                               ],
-                            ],
-                         ),
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item['title'],
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          if (item['subtitle'] != null) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              item['subtitle'],
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurface
+                                    .withOpacity(0.6),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ],
                       ),
-                      if (item['rating'] != null)
-                         Row(
-                           children: [
-                             const Icon(LucideIcons.star, size: 14, color: Colors.amber),
-                             const SizedBox(width: 4),
-                             Text(item['rating'].toString(), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
-                           ],
-                         ),
-                   ],
+                    ),
+                    if (item['rating'] != null)
+                      Row(
+                        children: [
+                          const Icon(LucideIcons.star,
+                              size: 14, color: Colors.amber),
+                          const SizedBox(width: 4),
+                          Text(item['rating'].toString(),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 12)),
+                        ],
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -432,7 +468,8 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
                   children: [
                     if (item['type'] != null)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
                           color: theme.colorScheme.primary.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(4),
@@ -440,25 +477,28 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
                         child: Text(
                           item['type'],
                           style: theme.textTheme.labelSmall?.copyWith(
-                                color: theme.colorScheme.primary,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     if (item['pages'] != null)
                       Text(
                         '${item['pages']} pages',
                         style: theme.textTheme.labelSmall?.copyWith(
-                              color: theme.colorScheme.onSurface.withOpacity(0.6),
-                            ),
+                          color: theme.colorScheme.onSurface.withOpacity(0.6),
+                        ),
                       ),
                     if (item['year'] != null) ...[
-                      Text('•', style: TextStyle(color: theme.colorScheme.onSurface.withOpacity(0.6))),
+                      Text('•',
+                          style: TextStyle(
+                              color: theme.colorScheme.onSurface
+                                  .withOpacity(0.6))),
                       Text(
                         item['year'],
                         style: theme.textTheme.labelSmall?.copyWith(
-                              color: theme.colorScheme.onSurface.withOpacity(0.6),
-                            ),
+                          color: theme.colorScheme.onSurface.withOpacity(0.6),
+                        ),
                       ),
                     ],
                   ],
@@ -467,25 +507,29 @@ class _BoxDrawerState extends State<BoxDrawer> with SingleTickerProviderStateMix
                 _getPricingBadge(theme, item['pricing'], item['price']),
                 const SizedBox(height: 12),
                 Row(
-                   children: [
-                      Expanded(
-                         child: _getActionButton(theme, item, cart),
+                  children: [
+                    Expanded(
+                      child: _getActionButton(theme, item, cart),
+                    ),
+                    const SizedBox(width: 8),
+                    IconButton(
+                      onPressed: () {
+                        box.removeItem(item['id']);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                                content: Text('Retiré de la Boîte')));
+                      },
+                      icon: const Icon(LucideIcons.trash2, size: 20),
+                      color: theme.colorScheme.error,
+                      style: IconButton.styleFrom(
+                        backgroundColor:
+                            theme.colorScheme.error.withOpacity(0.1),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
+                        padding: const EdgeInsets.all(12),
                       ),
-                      const SizedBox(width: 8),
-                      IconButton(
-                        onPressed: () {
-                           box.removeItem(item['id']);
-                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Retiré de la Boîte')));
-                        },
-                        icon: const Icon(LucideIcons.trash2, size: 20),
-                        color: theme.colorScheme.error,
-                        style: IconButton.styleFrom(
-                          backgroundColor: theme.colorScheme.error.withOpacity(0.1),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                          padding: const EdgeInsets.all(12),
-                        ),
-                      ),
-                   ],
+                    ),
+                  ],
                 ),
               ],
             ),

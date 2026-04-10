@@ -7,8 +7,6 @@ import 'screens/onboarding_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/main_tab_screen.dart';
 
-enum AppState { splash, onboarding, auth, mainApp }
-
 class MainAppContent extends StatefulWidget {
   const MainAppContent({super.key});
 
@@ -17,43 +15,40 @@ class MainAppContent extends StatefulWidget {
 }
 
 class _MainAppContentState extends State<MainAppContent> {
-  AppState _appState = AppState.splash;
+  bool _showSplash = true;
 
   @override
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 2), () {
-      if (!mounted) return;
-      // Si un token est déjà enregistré, on restaure la session directement
-      final auth = context.read<AuthStateProvider>();
-      setState(() {
-        _appState = auth.token != null ? AppState.mainApp : AppState.onboarding;
-      });
-    });
-  }
-
-  void _completeOnboarding() {
-    setState(() {
-      _appState = AppState.auth;
-    });
-  }
-
-  void _completeAuth() {
-    setState(() {
-      _appState = AppState.mainApp;
+      if (mounted) {
+        setState(() {
+          _showSplash = false;
+        });
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthStateProvider>();
+
+    Widget content;
+    if (_showSplash || !auth.isInitialized) {
+      content = const SplashScreen(key: ValueKey('splash'));
+    } else if (auth.token != null) {
+      content = const MainTabScreen(key: ValueKey('main'));
+    } else if (auth.hasSeenOnboarding) {
+      content = AuthScreen(key: const ValueKey('auth'), onSuccess: () {});
+    } else {
+      content = OnboardingScreen(key: const ValueKey('onboarding'), onComplete: () {
+        auth.completeOnboarding();
+      });
+    }
+
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 300),
-      child: switch (_appState) {
-        AppState.splash => const SplashScreen(),
-        AppState.onboarding => OnboardingScreen(onComplete: _completeOnboarding),
-        AppState.auth => AuthScreen(onSuccess: _completeAuth),
-        AppState.mainApp => const MainTabScreen(),
-      },
+      child: content,
     );
   }
 }
