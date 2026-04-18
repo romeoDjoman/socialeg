@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { articlesApi, Article } from '../../services/api/articles';
+import { legalApi, LegalArticle } from '../../services/api/legal';
 
 const ArticlesList: React.FC = () => {
   const navigate = useNavigate();
-  const [data, setData] = useState<Article[]>([]);
+  const [data, setData] = useState<LegalArticle[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => { fetchArticles(); }, []);
@@ -12,7 +12,7 @@ const ArticlesList: React.FC = () => {
   const fetchArticles = async () => {
     try {
       setLoading(true);
-      const articles = await articlesApi.getAll();
+      const articles = await legalApi.getAllArticles();
       setData(articles);
     } catch (err) {
       console.error('Error fetching articles:', err);
@@ -25,7 +25,7 @@ const ArticlesList: React.FC = () => {
     e.stopPropagation();
     if (window.confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
       try {
-        await articlesApi.delete(id.toString());
+        await legalApi.deleteArticle(id);
         setData(prev => prev.filter(a => a.id !== id));
       } catch (err) {
         console.error('Error deleting article:', err);

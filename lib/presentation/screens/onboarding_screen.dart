@@ -18,7 +18,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final List<Map<String, dynamic>> _slides = [
     {
       'icon': LucideIcons.bookOpen,
-      'title': 'Bibliothèque juridique complète',
+      'title': 'Portail d\'Accueil Juridique',
       'description': "Accédez à une vaste collection de documents juridiques pour la Côte d'Ivoire",
     },
     {

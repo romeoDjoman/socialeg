@@ -18,4 +18,8 @@ class ApiConstants {
 
   // News endpoints
   static const String newsEndpoint = '$baseUrl/news';
+
+  // Legal endpoints
+  static const String legalDocumentsEndpoint = '$baseUrl/legal/documents';
+  static const String legalSearchEndpoint = '$baseUrl/legal/search';
 }

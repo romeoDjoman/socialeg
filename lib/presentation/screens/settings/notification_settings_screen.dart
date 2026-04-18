@@ -121,7 +121,7 @@ class _NotificationSettingsScreenState
             const SizedBox(height: 12),
             _buildCategorySwitch(
               icon: LucideIcons.bookOpen,
-              title: 'Publications',
+              title: 'Ressources juridiques',
               subtitle: 'Nouveaux articles',
               value: _publications,
               onChanged: (val) {
@@ -132,7 +132,7 @@ class _NotificationSettingsScreenState
             const SizedBox(height: 12),
             _buildCategorySwitch(
               icon: LucideIcons.bookOpen,
-              title: 'Bibliothèque',
+              title: 'Accueil',
               subtitle: 'Nouveaux contenus',
               value: _library,
               onChanged: (val) {

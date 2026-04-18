@@ -83,13 +83,12 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
     },
     {
       'id': 'library',
-      'title': 'Bibliothèque',
+      'title': 'Accueil',
       'icon': '📚',
       'questions': [
         {
           'question': 'Comment rechercher un article spécifique ?',
-          'answer':
-              'Utilisez la barre de recherche avancée dans la Bibliothèque pour rechercher par mot-clé, catégorie, ou date de publication.',
+          'answer': "Utilisez la barre de recherche avancée sur la page d'Accueil pour rechercher par mot-clé, catégorie, ou date de publication.",
         },
         {
           'question': 'Puis-je télécharger les documents ?',

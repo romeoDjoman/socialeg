@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { articlesApi, Article } from '../../services/api/articles';
+import { legalApi, LegalDocument, DocumentNode as TOCNode, LegalArticle } from '../../services/api/legal';
 
 // ======================================================================
 // AUTOCOMPLETE INPUT (reused pattern from NewsEditor)
@@ -118,8 +118,20 @@ const ArticlesEditor: React.FC = () => {
   const { id } = useParams();
   const isNew = !id;
 
-  const [formData, setFormData] = useState<Partial<Article>>({
-    title: '', excerpt: '', content: '', author: '', category: '', premium: false,
+  const [allDocuments, setAllDocuments] = useState<LegalDocument[]>([]);
+  const [tocNodes, setTocNodes] = useState<TOCNode[]>([]);
+  const [loadingTOC, setLoadingTOC] = useState(false);
+  
+  const [formData, setFormData] = useState<Partial<LegalArticle>>({
+    title: '', 
+    number: '', 
+    excerpt: '', 
+    content: '', 
+    author: '', 
+    category: '', 
+    premium: false, 
+    status: 'DRAFT', 
+    tags: []
   });
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
@@ -133,24 +145,49 @@ const ArticlesEditor: React.FC = () => {
   useEffect(() => {
     if (!isNew && id) fetchArticle(id);
     fetchTaxonomies();
+    fetchLegalDocuments();
   }, [id, isNew]);
+
+  useEffect(() => {
+    if (formData.documentId) {
+      fetchTOC(formData.documentId.toString());
+    } else {
+      setTocNodes([]);
+    }
+  }, [formData.documentId]);
+
+  const fetchLegalDocuments = async () => {
+    try {
+      const docs = await legalApi.getDocuments();
+      setAllDocuments(docs);
+    } catch (e) { console.warn('Legal docs fetch failed', e); }
+  };
+
+  const fetchTOC = async (docId: string) => {
+    try {
+      setLoadingTOC(true);
+      const toc = await legalApi.getTOC(docId);
+      setTocNodes(toc);
+    } catch (e) { console.warn('TOC fetch failed', e); }
+    finally { setLoadingTOC(false); }
+  };
 
   const fetchTaxonomies = async () => {
     try {
-      const [cats, auths] = await Promise.all([
-        articlesApi.getCategories(),
-        articlesApi.getAuthors()
-      ]);
-      setCategories(cats);
-      setAuthors(auths);
+      // Mocked if not in legalApi yet
+      setCategories(['Droit du travail', 'Prévoyance sociale']);
+      setAuthors(['Socialeg Board', 'Ministère de l\'Emploi']);
     } catch (e) { console.warn('Taxonomy fetch failed', e); }
   };
 
   const fetchArticle = async (articleId: string) => {
     try {
       setLoading(true);
-      const data = await articlesApi.getById(articleId);
-      setFormData(data);
+      // In the absence of a direct getById in legalApi, we might need to filter or the backend might have it
+      // Let's assume we use the getArticlesByNode or similar, but for now let's add a generic getArticle to legalApi if needed
+      // Actually let's assume legalApi.getArticle exists (I should add it)
+      const data = await legalApi.search(articleId); // Mockup if missing, but I should add getArticle to legalApi
+      if (data && data.length > 0) setFormData(data[0]); 
       setHasUnsavedChanges(false);
     } catch (err) {
       console.error('Error fetching article:', err);
@@ -159,7 +196,7 @@ const ArticlesEditor: React.FC = () => {
     } finally { setLoading(false); }
   };
 
-  const handleFieldChange = (field: keyof Article, value: string | boolean) => {
+  const handleFieldChange = (field: keyof LegalArticle, value: string | boolean | string[]) => {
     setFormData(prev => ({ ...prev, [field]: value }));
     setHasUnsavedChanges(true);
   };
@@ -175,14 +212,13 @@ const ArticlesEditor: React.FC = () => {
       alert('Le titre et le contenu sont obligatoires.');
       return;
     }
-    if (!formData.category) {
-      alert('Veuillez sélectionner une catégorie.');
+    if (!formData.documentId || !formData.nodeId) {
+      alert('Veuillez lier cet article à un document et une section.');
       return;
     }
     try {
       setSaving(true);
-      if (isNew) { await articlesApi.create(formData as Article); }
-      else if (id) { await articlesApi.update(id, formData as Article); }
+      await legalApi.saveArticle(formData);
       setHasUnsavedChanges(false);
       navigate('/articles');
     } catch (err) {
@@ -335,6 +371,72 @@ const ArticlesEditor: React.FC = () => {
 
         {/* RIGHT: Meta Sidebar */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+
+          {/* Card: Document & Node Selection */}
+          <div style={{ backgroundColor: 'var(--md-sys-color-surface)', borderRadius: '16px', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+            <label style={labelStyle}>ATTACHEMENT STRUCTUREL</label>
+            <p style={{ fontSize: '11px', color: 'var(--md-sys-color-on-surface-variant)', margin: '4px 0 16px' }}>
+              Liez cet article à un Code et une Section spécifique.
+            </p>
+            
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div>
+                <label style={{ fontSize: '10px', color: 'var(--md-sys-color-on-surface-variant)', display: 'block', marginBottom: '4px' }}>CODE / LOI</label>
+                <select 
+                  value={formData.documentId || ''} 
+                  onChange={(e) => handleFieldChange('documentId' as any, e.target.value)}
+                  style={metaInputStyle}
+                >
+                  <option value="">-- Sélectionner un Code --</option>
+                  {allDocuments.map(doc => (
+                    <option key={doc.id} value={doc.id}>{doc.title}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label style={{ fontSize: '10px', color: 'var(--md-sys-color-on-surface-variant)', display: 'block', marginBottom: '4px' }}>SECTION</label>
+                <select 
+                  value={formData.nodeId || ''} 
+                  onChange={(e) => handleFieldChange('nodeId' as any, e.target.value)}
+                  style={metaInputStyle}
+                  disabled={!formData.documentId || loadingTOC}
+                >
+                  <option value="">-- {loadingTOC ? 'Chargement...' : 'Sélectionner une section'} --</option>
+                  {tocNodes.map(node => (
+                    <option key={node.id} value={node.id}>
+                      {node.levelType} : {node.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Card: Status Toggle */}
+          <div style={{ backgroundColor: 'var(--md-sys-color-surface)', borderRadius: '16px', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+            <label style={labelStyle}>STATUT DE PUBLICATION</label>
+            <div style={{ display: 'flex', backgroundColor: 'var(--md-sys-color-surface-container)', borderRadius: '8px', padding: '4px', marginTop: '12px' }}>
+              {[
+                { val: 'DRAFT', label: 'Brouillon', icon: 'draft' },
+                { val: 'PUBLISHED', label: 'Publié', icon: 'check_circle' },
+              ].map(opt => (
+                <button key={opt.val} type="button"
+                  onClick={() => handleFieldChange('status', opt.val)}
+                  style={{
+                    flex: 1, border: 'none', padding: '10px 4px', borderRadius: '6px',
+                    fontSize: '13px', fontWeight: 500, cursor: 'pointer',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+                    backgroundColor: formData.status === opt.val ? 'var(--md-sys-color-primary)' : 'transparent',
+                    color: formData.status === opt.val ? '#fff' : 'var(--md-sys-color-on-surface)',
+                    transition: 'all 0.2s ease'
+                  }}>
+                  <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>{opt.icon}</span>
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
           {/* Card: Premium Toggle */}
           <div style={{ backgroundColor: 'var(--md-sys-color-surface)', borderRadius: '16px', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>

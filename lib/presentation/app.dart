@@ -37,7 +37,7 @@ class _MainAppContentState extends State<MainAppContent> {
     if (_showSplash || !auth.isInitialized) {
       content = const SplashScreen(key: ValueKey('splash'));
     } else if (auth.token != null) {
-      content = const MainTabScreen(key: ValueKey('main'));
+      content = MainTabScreen(key: MainTabScreen.navigationKey);
     } else if (auth.hasSeenOnboarding) {
       content = AuthScreen(key: const ValueKey('auth'), onSuccess: () {});
     } else {

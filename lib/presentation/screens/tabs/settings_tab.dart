@@ -85,44 +85,54 @@ class SettingsTab extends StatelessWidget {
       context.read<AuthStateProvider>().logout();
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // Header
-        Container(
-          padding: const EdgeInsets.all(24.0),
-          decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.95),
-            border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.4))),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: colors.primary.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                alignment: Alignment.center,
-                child: Icon(LucideIcons.settings, size: 20, color: colors.primary),
-              ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Paramètres', style: textTheme.displayMedium),
-                  Text(
-                    email,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
-                    ),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Paramètres', style: const TextStyle(fontWeight: FontWeight.bold)),
+        centerTitle: true,
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // User Info Header
+          Container(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+            decoration: BoxDecoration(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.4))),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: colors.primary.withOpacity(0.1),
+                    shape: BoxShape.circle,
                   ),
-                ],
-              ),
-            ],
+                  alignment: Alignment.center,
+                  child: Icon(LucideIcons.user, size: 24, color: colors.primary),
+                ),
+                const SizedBox(width: 16),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      email,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      'Mon Compte Socialeg',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colors.onSurface.withOpacity(0.6),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
 
         // Settings Content
         Expanded(
@@ -283,6 +293,6 @@ class SettingsTab extends StatelessWidget {
           ),
         ),
       ],
-    );
+    ));
   }
 }

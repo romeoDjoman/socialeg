@@ -43,7 +43,6 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
   double _fontSize = 18;
   final double _lineHeight = 1.8;
   bool _isSearchOpen = false;
-  String _searchQuery = '';
   final List<int> _bookmarks = [];
   ReadingTheme _readingTheme = ReadingTheme.light;
   bool _showTableOfContents = false;
@@ -225,7 +224,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                             borderRadius: BorderRadius.circular(24),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.05),
+                                color: Colors.black.withValues(alpha: 0.05),
                                 blurRadius: 20,
                                 offset: const Offset(0, 10),
                               )
@@ -279,7 +278,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                   decoration: BoxDecoration(
-                    color: accentColor.withOpacity(0.95),
+                    color: accentColor.withValues(alpha: 0.95),
                     border: Border(bottom: BorderSide(color: borderColor)),
                   ),
                   child: Row(
@@ -290,7 +289,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                         onPressed: widget.onClose,
                         icon: Icon(LucideIcons.x, color: textColor),
                         style: IconButton.styleFrom(
-                          backgroundColor: primaryColor.withOpacity(0.1),
+                          backgroundColor: primaryColor.withValues(alpha: 0.1),
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12)),
                         ),
@@ -356,7 +355,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                   decoration: BoxDecoration(
-                    color: accentColor.withOpacity(0.95),
+                    color: accentColor.withValues(alpha: 0.95),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -390,21 +389,16 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 24, vertical: 12),
                     decoration: BoxDecoration(
-                      color: accentColor.withOpacity(0.95),
+                      color: accentColor.withValues(alpha: 0.95),
                     ),
                     child: TextField(
                       controller: _searchController,
-                      onChanged: (val) {
-                        setState(() {
-                          _searchQuery = val;
-                        });
-                      },
                       style: TextStyle(color: textColor),
                       decoration: InputDecoration(
                         hintText: "Rechercher dans le document...",
-                        hintStyle: TextStyle(color: textColor.withOpacity(0.5)),
+                        hintStyle: TextStyle(color: textColor.withValues(alpha: 0.5)),
                         prefixIcon: Icon(LucideIcons.search,
-                            color: textColor.withOpacity(0.5)),
+                            color: textColor.withValues(alpha: 0.5)),
                         filled: true,
                         fillColor: cardColor,
                         border: OutlineInputBorder(
@@ -445,7 +439,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                 ),
                 // Controls
                 Container(
-                  color: accentColor.withOpacity(0.95),
+                  color: accentColor.withValues(alpha: 0.95),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   child: Row(
@@ -457,7 +451,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                         label: const Text("Précédent"),
                         style: TextButton.styleFrom(
                           foregroundColor: textColor,
-                          disabledForegroundColor: textColor.withOpacity(0.4),
+                          disabledForegroundColor: textColor.withValues(alpha: 0.4),
                         ),
                       ),
                       Column(
@@ -473,7 +467,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                             "${(((_currentPage + 1) / widget.document.content.length) * 100).round()}% complété",
                             style: TextStyle(
                                 fontSize: 12,
-                                color: textColor.withOpacity(0.6)),
+                                color: textColor.withValues(alpha: 0.6)),
                           )
                         ],
                       ),

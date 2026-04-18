@@ -11,15 +11,25 @@ import 'contexts/notifications_provider.dart';
 import 'contexts/resource_provider.dart';
 import 'contexts/news_provider.dart';
 import 'contexts/article_provider.dart';
+import 'contexts/legal_resource_provider.dart';
+import 'contexts/analysis_provider.dart';
+import 'contexts/tools_provider.dart';
+import 'contexts/global_search_provider.dart';
+import 'core/services/user_preferences_service.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
-  runApp(const SocialegApp());
+  
+  final prefsService = UserPreferencesService();
+  await prefsService.init();
+  
+  runApp(SocialegApp(prefsService: prefsService));
 }
 
 class SocialegApp extends StatelessWidget {
-  const SocialegApp({super.key});
+  final UserPreferencesService prefsService;
+  const SocialegApp({super.key, required this.prefsService});
 
   @override
   Widget build(BuildContext context) {
@@ -32,14 +42,23 @@ class SocialegApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ResourceProvider()),
         ChangeNotifierProvider(create: (_) => NewsProvider()),
         ChangeNotifierProvider(create: (_) => ArticleProvider()),
+        ChangeNotifierProvider(create: (_) => LegalResourceProvider()),
+        ChangeNotifierProvider(create: (_) => AnalysisProvider()),
+        ChangeNotifierProvider(create: (_) => ToolsProvider()),
+        ChangeNotifierProvider(create: (_) => GlobalSearchProvider()),
+        ChangeNotifierProvider.value(value: prefsService),
       ],
-      child: MaterialApp.router(
-        title: 'Socialeg',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        darkTheme: AppTheme.darkTheme,
-        themeMode: ThemeMode.light, // Set light mode as default per user request
-        routerConfig: AppRouter.router,
+      child: Consumer<UserPreferencesService>(
+        builder: (context, prefs, _) {
+          return MaterialApp.router(
+            title: 'Socialeg',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: prefs.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+            routerConfig: AppRouter.router,
+          );
+        },
       ),
     );
   }

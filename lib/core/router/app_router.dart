@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../presentation/app.dart';
+import '../../presentation/screens/analyses/analysis_reader_screen.dart';
+import '../../core/models/analysis_model.dart';
 import '../../admin/presentation/layouts/admin_layout.dart';
 import '../../admin/presentation/screens/dashboard/admin_dashboard_screen.dart';
 import '../../admin/presentation/screens/news/admin_news_list_screen.dart';
@@ -18,6 +20,13 @@ class AppRouter {
       GoRoute(
         path: '/',
         builder: (context, state) => const MainAppContent(),
+      ),
+      GoRoute(
+        path: '/analyses/:id',
+        builder: (context, state) {
+          final analysis = state.extra as Analysis;
+          return AnalysisReaderScreen(analysis: analysis);
+        },
       ),
       ShellRoute(
         navigatorKey: adminNavigatorKey,

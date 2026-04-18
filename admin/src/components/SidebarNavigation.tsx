@@ -35,7 +35,19 @@ const SidebarNavigation: React.FC = () => {
       </NavLink>
       <NavLink to="/articles" style={getLinkStyle}>
         <span className="material-symbols-outlined" style={{ marginRight: '16px' }}>gavel</span>
-        Ressources Juridiques
+        Articles Juridiques
+      </NavLink>
+      <NavLink to="/legal" style={getLinkStyle}>
+        <span className="material-symbols-outlined" style={{ marginRight: '16px' }}>account_balance</span>
+        Codes & Lois
+      </NavLink>
+      <NavLink to="/analyses" style={getLinkStyle}>
+        <span className="material-symbols-outlined" style={{ marginRight: '16px' }}>history_edu</span>
+        Analyses & Revues
+      </NavLink>
+      <NavLink to="/tools" style={getLinkStyle}>
+        <span className="material-symbols-outlined" style={{ marginRight: '16px' }}>work</span>
+        Outils Pratiques
       </NavLink>
       <NavLink to="/users" style={getLinkStyle}>
         <span className="material-symbols-outlined" style={{ marginRight: '16px' }}>group</span>

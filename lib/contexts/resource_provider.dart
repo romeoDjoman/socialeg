@@ -10,10 +10,18 @@ class ResourceProvider extends ChangeNotifier {
   List<dynamic> _domains = [];
   final Map<String, List<dynamic>> _categoriesByDomain = {};
   final Map<String, List<dynamic>> _resourcesByCategory = {};
+  
+  String? _selectedLegalDomainId;
 
   bool get isLoading => _isLoading;
   String? get error => _error;
   List<dynamic> get domains => _domains;
+  String? get selectedLegalDomainId => _selectedLegalDomainId;
+
+  void setSelectedLegalDomain(String? domainId) {
+    _selectedLegalDomainId = domainId;
+    notifyListeners();
+  }
 
   ResourceProvider() {
     fetchDomains();

@@ -1,0 +1,37 @@
+class Tool {
+  final int? id;
+  final String title;
+  final String? description;
+  final String category;
+  final String? fileUrl;
+  final String? fileFormat;
+  final String? fileSize;
+  final DateTime? publishedAt;
+  final int downloadCount;
+
+  Tool({
+    this.id,
+    required this.title,
+    this.description,
+    required this.category,
+    this.fileUrl,
+    this.fileFormat,
+    this.fileSize,
+    this.publishedAt,
+    this.downloadCount = 0,
+  });
+
+  factory Tool.fromJson(Map<String, dynamic> json) {
+    return Tool(
+      id: json['id'],
+      title: json['title'] ?? '',
+      description: json['description'],
+      category: json['category'] ?? '',
+      fileUrl: json['fileUrl'],
+      fileFormat: json['fileFormat'],
+      fileSize: json['fileSize'],
+      publishedAt: json['publishedAt'] != null ? DateTime.parse(json['publishedAt']) : null,
+      downloadCount: json['downloadCount'] ?? 0,
+    );
+  }
+}

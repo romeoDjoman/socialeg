@@ -4,41 +4,18 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../contexts/resource_provider.dart';
 import '../../../contexts/news_provider.dart';
-import '../details/domain_detail_screen.dart';
+import '../main_tab_screen.dart';
 import '../details/news_detail_screen.dart';
+import '../search/global_search_screen.dart';
 
-class LibraryTab extends StatefulWidget {
-  const LibraryTab({super.key});
+class HomeTab extends StatefulWidget {
+  const HomeTab({super.key});
 
   @override
-  State<LibraryTab> createState() => _LibraryTabState();
+  State<HomeTab> createState() => _HomeTabState();
 }
 
-class _LibraryTabState extends State<LibraryTab> {
-  bool _isSearchFocused = false;
-  final TextEditingController _searchController = TextEditingController();
-
-  final List<String> _recentSearches = [
-    'Code du travail',
-    'CNPS prestations',
-    'Contrats de travail',
-  ];
-
-  final List<String> _popularSearches = [
-    'Congés payés',
-    'Licenciement',
-    'CDI',
-    'Retraite CNPS',
-    'Démission',
-    'Accident travail',
-  ];
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
-
+class _HomeTabState extends State<HomeTab> {
   IconData _getIconData(String? iconName) {
     switch (iconName) {
       case 'bookOpen': return LucideIcons.bookOpen;
@@ -63,9 +40,6 @@ class _LibraryTabState extends State<LibraryTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_isSearchFocused) {
-      return _buildSearchOverlay(context);
-    }
     return _buildMainContent(context);
   }
 
@@ -85,7 +59,7 @@ class _LibraryTabState extends State<LibraryTab> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Bibliothèque',
+                'Accueil',
                 style: textTheme.displayMedium,
               ),
               const SizedBox(height: 4),
@@ -97,7 +71,9 @@ class _LibraryTabState extends State<LibraryTab> {
               ),
               const SizedBox(height: 16),
               GestureDetector(
-                onTap: () => setState(() => _isSearchFocused = true),
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const GlobalSearchScreen()));
+                },
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   decoration: BoxDecoration(
@@ -138,7 +114,7 @@ class _LibraryTabState extends State<LibraryTab> {
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.5,
                 ),
-              ),
+              ).animate().fadeIn(delay: 200.ms).slideX(begin: -0.1, end: 0),
               const SizedBox(height: 12),
               GridView.builder(
                 shrinkWrap: true,
@@ -147,7 +123,7 @@ class _LibraryTabState extends State<LibraryTab> {
                   crossAxisCount: 2,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
-                  childAspectRatio: 0.85,
+                  childAspectRatio: 0.8,
                 ),
                 itemCount: resourceProvider.isLoading ? 4 : domains.length,
                 itemBuilder: (context, index) {
@@ -169,9 +145,8 @@ class _LibraryTabState extends State<LibraryTab> {
                   return InkWell(
                     onTap: () {
                       final domainId = domain['slugId']?.toString() ?? domain['id']?.toString() ?? '';
-                      Navigator.of(context).push(MaterialPageRoute(
-                        builder: (ctx) => DomainDetailScreen(domainId: domainId),
-                      ));
+                      context.read<ResourceProvider>().setSelectedLegalDomain(domainId);
+                      MainTabScreen.setTabIndex(1);
                     },
                     borderRadius: BorderRadius.circular(15),
                     child: Container(
@@ -228,9 +203,12 @@ class _LibraryTabState extends State<LibraryTab> {
                         ],
                       ),
                     ),
-                  );
+                  ).animate().fadeIn(delay: Duration(milliseconds: 200 + (index * 50))).slideY(begin: 0.1, end: 0);
                 },
               ),
+              const SizedBox(height: 32),
+              // ── OUTILS ──────────────────────────────────────────────────
+              _buildOutilsSection(context),
             ],
           ),
         ),
@@ -425,164 +403,96 @@ class _LibraryTabState extends State<LibraryTab> {
     );
   }
 
-  Widget _buildSearchOverlay(BuildContext context) {
+  Widget _buildOutilsSection(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      body: SafeArea(
-        child: Column(
+    final List<Map<String, dynamic>> tools = [
+      {'title': 'Contrats', 'icon': LucideIcons.fileSignature, 'color': const Color(0xFF6366F1)},
+      {'title': 'Modèles', 'icon': LucideIcons.fileOutput, 'color': const Color(0xFF10B981)},
+      {'title': 'Guides', 'icon': LucideIcons.library, 'color': const Color(0xFFF59E0B)},
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // Search Header
-            Container(
-              padding: const EdgeInsets.all(16.0),
+            Text(
+              'OUTILS',
+              style: textTheme.labelLarge?.copyWith(
+                color: colors.onSurface.withOpacity(0.6),
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.5,
+              ),
+            ),
+            GestureDetector(
+              onTap: () => MainTabScreen.setTabIndex(4), // Redirige vers l'onglet Outils
               child: Row(
                 children: [
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      decoration: BoxDecoration(
-                        color: colors.onSurface.withOpacity(0.05),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(LucideIcons.search, size: 20, color: colors.primary),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: TextField(
-                              controller: _searchController,
-                              autofocus: true,
-                              style: textTheme.bodyLarge,
-                              decoration: InputDecoration(
-                                hintText: 'Rechercher dans la bibliothèque...',
-                                hintStyle: textTheme.bodyLarge?.copyWith(color: colors.onSurface.withOpacity(0.5)),
-                                border: InputBorder.none,
-                              ),
-                              onChanged: (val) => setState(() {}),
-                              onSubmitted: (_) => setState(() => _isSearchFocused = false),
-                            ),
-                          ),
-                          if (_searchController.text.isNotEmpty)
-                            GestureDetector(
-                              onTap: () {
-                                _searchController.clear();
-                                setState(() {});
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(
-                                  color: colors.onSurface.withOpacity(0.1),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(LucideIcons.x, size: 12, color: colors.onSurface.withOpacity(0.6)),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
+                  Text(
+                    'Voir tout',
+                    style: textTheme.labelLarge?.copyWith(color: colors.primary, fontWeight: FontWeight.w600),
                   ),
-                  const SizedBox(width: 8),
-                  TextButton(
-                    onPressed: () {
-                      _searchController.clear();
-                      setState(() => _isSearchFocused = false);
-                    },
-                    child: Text(
-                      'Annuler',
-                      style: textTheme.bodyLarge?.copyWith(
-                        color: colors.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+                  const SizedBox(width: 2),
+                  Icon(LucideIcons.chevronRight, size: 16, color: colors.primary),
                 ],
               ),
-            ).animate().slideY(begin: -0.2, end: 0).fadeIn(),
-
-            // Content
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  // Recent Searches
-                  Text(
-                    'RECHERCHES RÉCENTES',
-                    style: textTheme.labelLarge?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  ..._recentSearches.map((item) => _buildListTile(icon: LucideIcons.bookOpen, title: item)),
-                  
-                  const SizedBox(height: 32),
-                  
-                  // Popular Searches
-                  Text(
-                    'RECHERCHES POPULAIRES',
-                    style: textTheme.labelLarge?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: _popularSearches.map((term) => ActionChip(
-                      label: Text(term),
-                      backgroundColor: colors.onSurface.withOpacity(0.05),
-                      labelStyle: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
-                      side: BorderSide.none,
-                      onPressed: () {
-                         _searchController.text = term;
-                         setState(() => _isSearchFocused = false);
-                      },
-                    )).toList(),
-                  ),
-                ],
-              ).animate().slideY(begin: 0.1, end: 0, delay: 100.ms).fadeIn(),
             ),
           ],
+        ).animate().fadeIn(delay: 300.ms).slideX(begin: -0.1, end: 0),
+        const SizedBox(height: 16),
+        SizedBox(
+          height: 110,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            itemCount: tools.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              final tool = tools[index];
+              final color = tool['color'] as Color;
+              return GestureDetector(
+                onTap: () {
+                  // Ouvre l'onglet Tools global
+                  MainTabScreen.setTabIndex(4);
+                },
+                child: Container(
+                  width: 140,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Theme.of(context).dividerColor),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: color.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Icon(tool['icon'] as IconData, size: 20, color: color),
+                      ),
+                      Text(
+                        tool['title'] as String,
+                        style: textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ).animate().fadeIn(delay: Duration(milliseconds: 300 + (index * 50))).slideY(begin: 0.1, end: 0);
+            },
+          ),
         ),
-      ),
+      ],
     );
   }
 
-  Widget _buildListTile({required IconData icon, required String title}) {
-    return InkWell(
-      onTap: () {
-        _searchController.text = title;
-        setState(() => _isSearchFocused = false);
-      },
-      borderRadius: BorderRadius.circular(16),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-        child: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(icon, color: Theme.of(context).colorScheme.onSurface),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                title,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            ),
-            Icon(LucideIcons.chevronRight, size: 20, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
-          ],
-        ),
-      ),
-    );
-  }
 }

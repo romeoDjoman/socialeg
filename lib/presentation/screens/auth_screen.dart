@@ -83,6 +83,7 @@ class _LoginViewState extends State<_LoginView> {
     final auth = context.read<AuthStateProvider>();
     final success =
         await auth.login(_emailController.text, _passwordController.text);
+    if (!mounted) return;
     if (success) {
       widget.onSuccess();
     } else {
@@ -113,7 +114,7 @@ class _LoginViewState extends State<_LoginView> {
                 height: 80,
                 margin: const EdgeInsets.only(bottom: 16),
                 decoration: BoxDecoration(
-                  color: colors.primary.withOpacity(0.1),
+                  color: colors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(24),
                 ),
                 alignment: Alignment.center,
@@ -128,7 +129,7 @@ class _LoginViewState extends State<_LoginView> {
               Text(
                 'Connectez-vous à votre compte',
                 style: textTheme.bodyLarge?.copyWith(
-                  color: colors.onSurface.withOpacity(0.6),
+                  color: colors.onSurface.withValues(alpha: 0.6),
                 ),
                 textAlign: TextAlign.center,
               ),
