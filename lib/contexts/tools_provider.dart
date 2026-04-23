@@ -8,10 +8,22 @@ class ToolsProvider extends ChangeNotifier {
   List<Tool> _tools = [];
   bool _isLoading = false;
   String? _error;
+  String? _requestedCategoryName;
 
   List<Tool> get tools => _tools;
   bool get isLoading => _isLoading;
   String? get error => _error;
+  String? get requestedCategoryName => _requestedCategoryName;
+  
+  set requestedCategoryName(String? value) {
+    _requestedCategoryName = value;
+    notifyListeners();
+  }
+
+  void clearRequestedCategory() {
+    _requestedCategoryName = null;
+    notifyListeners();
+  }
 
   ToolsProvider() {
     loadTools();

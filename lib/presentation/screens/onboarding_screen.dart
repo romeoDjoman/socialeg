@@ -17,19 +17,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final List<Map<String, dynamic>> _slides = [
     {
-      'icon': LucideIcons.bookOpen,
-      'title': 'Portail d\'Accueil Juridique',
-      'description': "Accédez à une vaste collection de documents juridiques pour la Côte d'Ivoire",
+      'icon': LucideIcons.gavel,
+      'title': 'Le droit à votre portée',
+      'description': "Accédez instantanément aux textes de lois, codes et analyses juridiques de Côte d'Ivoire. Simple, rapide et partout avec vous.",
     },
     {
-      'icon': LucideIcons.shield,
-      'title': 'Services professionnels',
-      'description': 'Consultez des avocats et notaires qualifiés pour vos besoins juridiques',
+      'icon': LucideIcons.shieldCheck,
+      'title': 'Confiance & Sérénité',
+      'description': 'Protégez vos activités et vos proches avec un accompagnement juridique fiable et transparent, sans frais cachés.',
     },
     {
-      'icon': LucideIcons.sparkles,
-      'title': 'Prêt à commencer ?',
-      'description': 'Créez votre compte et découvrez tous nos services',
+      'icon': LucideIcons.briefcase,
+      'title': 'Partenaire des Pros',
+      'description': 'Entrepreneurs, PME ou indépendants : sécurisez vos contrats et démarches administratives pour faire grandir votre business.',
     }
   ];
 
@@ -71,7 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           width: 128,
                           height: 128,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(24),
                           ),
                           alignment: Alignment.center,
@@ -94,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Text(
                           slide['description'] as String,
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                               ),
                           textAlign: TextAlign.center,
                         ).animate(key: ValueKey('desc_$index')).fadeIn(delay: 200.ms).slideY(begin: 0.1, end: 0),
@@ -118,7 +118,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   decoration: BoxDecoration(
                     color: _currentSlide == index
                         ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).colorScheme.secondary.withOpacity(0.2),
+                        : Theme.of(context).colorScheme.secondary.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),

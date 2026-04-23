@@ -23,12 +23,13 @@ class NewsProvider extends ChangeNotifier {
 
     try {
       final response = await http.get(
-        Uri.parse(ApiConstants.newsEndpoint),
+        Uri.parse('${ApiConstants.newsEndpoint}?populate=*'),
         headers: {'Content-Type': 'application/json'},
       );
 
       if (response.statusCode == 200) {
-        final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
+        final Map<String, dynamic> body = jsonDecode(utf8.decode(response.bodyBytes));
+        final List<dynamic> data = body['data'] ?? [];
         _newsList = List<Map<String, dynamic>>.from(data);
       } else {
         _error = 'Erreur serveur: ${response.statusCode}';

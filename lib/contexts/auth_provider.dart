@@ -17,6 +17,7 @@ class AuthStateProvider extends ChangeNotifier {
   bool get hasSeenOnboarding => _hasSeenOnboarding;
   Map<String, dynamic>? get currentUser => _currentUser;
   String? get token => _token;
+  bool get isSubscribed => _currentUser != null && _currentUser!['subscriptionStatus'] == 'active';
 
   AuthStateProvider() {
     checkAuth();
@@ -50,12 +51,12 @@ class AuthStateProvider extends ChangeNotifier {
       final response = await http.post(
         Uri.parse(ApiConstants.loginEndpoint),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'email': email, 'password': password}),
+        body: jsonEncode({'identifier': email, 'password': password}),
       );
       
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        _token = data['token'];
+        _token = data['jwt'];
         _currentUser = data['user'];
         
         final prefs = await SharedPreferences.getInstance();
@@ -83,11 +84,9 @@ class AuthStateProvider extends ChangeNotifier {
         Uri.parse(ApiConstants.registerEndpoint),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
-          'firstName': firstName,
-          'lastName': lastName,
+          'username': '$firstName $lastName',
           'email': email,
           'password': password,
-          'profileType': profileType,
         }),
       );
       

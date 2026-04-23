@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:go_router/go_router.dart';
+import '../components/socialeg_logo.dart';
 
 import '../../contexts/auth_provider.dart';
-import '../../contexts/cart_provider.dart';
+
 import '../../contexts/box_provider.dart';
 import '../../contexts/notifications_provider.dart';
 import '../../contexts/resource_provider.dart';
@@ -14,7 +16,7 @@ import 'tabs/box_tab.dart';
 import 'tabs/tools_tab.dart';
 import 'tabs/settings_tab.dart';
 import 'drawers/box_drawer.dart';
-import 'drawers/cart_drawer.dart';
+
 import 'drawers/notifications_drawer.dart';
 import 'search/global_search_screen.dart';
 
@@ -36,7 +38,7 @@ class MainTabScreen extends StatefulWidget {
 class _MainTabScreenState extends State<MainTabScreen> {
   int _currentIndex = 2; // Default to Library (center)
   bool _isBoxOpen = false;
-  bool _isCartOpen = false;
+
   bool _isNotificationsOpen = false;
 
   // Tab views
@@ -49,11 +51,20 @@ class _MainTabScreenState extends State<MainTabScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final token = context.read<AuthStateProvider>().token;
+      context.read<NotificationsStateProvider>().fetchNotifications(token);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final auth = context.watch<AuthStateProvider>();
-    final cart = context.watch<CartStateProvider>();
+
     final box = context.watch<BoxStateProvider>();
     final notifications = context.watch<NotificationsStateProvider>();
 
@@ -86,57 +97,32 @@ class _MainTabScreenState extends State<MainTabScreen> {
                   MaterialPageRoute(builder: (context) => const SettingsTab()),
                 );
               },
-              child: Row(
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [colors.primary, colors.primary.withValues(alpha: 0.8)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      shape: BoxShape.circle,
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      firstName.isNotEmpty ? firstName[0].toUpperCase() : 'U',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: colors.primary.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  firstName.isNotEmpty ? firstName[0].toUpperCase() : 'U',
+                  style: TextStyle(
+                    color: colors.primary,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
                   ),
-                  const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        userType,
-                        style: textTheme.labelLarge?.copyWith(
-                          color: colors.onSurface.withValues(alpha: 0.6),
-                        ),
-                      ),
-                      Text(
-                        firstName,
-                        style: textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+                ),
               ),
             ),
+            // Center: Logo
+            const SocialegLogo(size: 20),
             // Right: Actions
             Row(
               children: [
                 _buildActionButton(
                   icon: LucideIcons.search,
                   onTap: () {
-                    // Open Global Search Overlay
                     Navigator.push(context, MaterialPageRoute(builder: (_) => const GlobalSearchScreen()));
                   },
                 ),
@@ -145,17 +131,14 @@ class _MainTabScreenState extends State<MainTabScreen> {
                   icon: LucideIcons.archive,
                   count: box.totalItems,
                   onTap: () {
-                    // Open Box Drawer
                     setState(() => _isBoxOpen = true);
                   },
                 ),
                 const SizedBox(width: 8),
                 _buildActionButton(
-                  icon: LucideIcons.shoppingCart,
-                  count: cart.totalItems,
+                  icon: LucideIcons.star,
                   onTap: () {
-                    // Open Cart Drawer
-                    setState(() => _isCartOpen = true);
+                    // TODO: Open Subscription Screen
                   },
                 ),
                 const SizedBox(width: 8),
@@ -164,8 +147,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
                   count: notifications.unreadCount,
                   isDot: true,
                   onTap: () {
-                    // Open Notifications Drawer
-                    setState(() => _isNotificationsOpen = true);
+                    context.push('/notifications');
                   },
                 ),
               ],
@@ -206,8 +188,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
         scaffold,
         if (_isBoxOpen)
           BoxDrawer(onClose: () => setState(() => _isBoxOpen = false)),
-        if (_isCartOpen)
-          CartDrawer(onClose: () => setState(() => _isCartOpen = false)),
+
         if (_isNotificationsOpen)
           NotificationsDrawer(onClose: () => setState(() => _isNotificationsOpen = false)),
       ],

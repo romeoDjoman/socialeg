@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "legal_articles",
+  "info": {
+    "singularName": "legal-article",
+    "pluralName": "legal-articles",
+    "displayName": "Article Juridique"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "number": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "content": {
+      "type": "richtext"
+    },
+    "effectiveDate": {
+      "type": "datetime"
+    },
+    "tags": {
+      "type": "string"
+    },
+    "document_node": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::document-node.document-node",
+      "inversedBy": "legal_articles"
+    },
+    "legal_document": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::legal-document.legal-document",
+      "inversedBy": "legal_articles"
+    },
+    "isPremium": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

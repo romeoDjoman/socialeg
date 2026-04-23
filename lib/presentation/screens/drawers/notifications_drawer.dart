@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../contexts/notifications_provider.dart';
+import '../../../contexts/auth_provider.dart';
 
 class NotificationsDrawer extends StatefulWidget {
   final VoidCallback onClose;
@@ -124,7 +125,7 @@ class _NotificationsDrawerState extends State<NotificationsDrawer> with SingleTi
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: TextButton(
-                              onPressed: notifs.markAllAsRead,
+                              onPressed: () => notifs.markAllAsRead(context.read<AuthStateProvider>().token),
                               style: TextButton.styleFrom(
                                 foregroundColor: Theme.of(context).colorScheme.primary,
                                 padding: EdgeInsets.zero,
@@ -148,9 +149,13 @@ class _NotificationsDrawerState extends State<NotificationsDrawer> with SingleTi
                                 itemCount: notifs.items.length,
                                 itemBuilder: (context, index) {
                                   final item = notifs.items[index];
-                                  final bool isRead = item['read'] ?? false;
+                                  final bool isRead = item['isRead'] ?? false;
                                   return InkWell(
-                                    onTap: () => notifs.markAsRead(item['id']),
+                                    onTap: () => notifs.markAsRead(
+                                      context.read<AuthStateProvider>().token, 
+                                      item['id'], 
+                                      item['documentId']
+                                    ),
                                     child: Container(
                                       padding: const EdgeInsets.all(16),
                                       decoration: BoxDecoration(

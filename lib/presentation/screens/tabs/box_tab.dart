@@ -4,7 +4,9 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import '../../../contexts/analysis_provider.dart';
+import '../../../contexts/auth_provider.dart';
 import '../../../core/models/analysis_model.dart';
+import '../../components/premium_paywall.dart';
 
 class BoxTab extends StatefulWidget {
   const BoxTab({super.key});
@@ -148,10 +150,28 @@ class _BoxTabState extends State<BoxTab> {
       BuildContext context, Analysis analysis) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final auth = context.read<AuthStateProvider>();
+    final isLocked = analysis.isPremium && !auth.isSubscribed;
 
     return GestureDetector(
       onTap: () {
-        context.push('/analyses/${analysis.id}', extra: analysis);
+        if (isLocked) {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (context) => Container(
+              height: MediaQuery.of(context).size.height * 0.7,
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+              ),
+              child: const PremiumPaywall(),
+            ),
+          );
+        } else {
+          context.push('/analyses/${analysis.id}', extra: analysis);
+        }
       },
       child: Container(
         decoration: BoxDecoration(
@@ -169,14 +189,34 @@ class _BoxTabState extends State<BoxTab> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Using a placeholder graphic representing "analysis" since we don't have imageUrl on Analysis entity yet
             AspectRatio(
                aspectRatio: 16 / 10,
-               child: Container(
-                  color: colors.primaryContainer.withOpacity(0.3),
-                  child: Center(
-                    child: Icon(LucideIcons.bookOpen, size: 64, color: colors.primary.withOpacity(0.5)),
-                  ),
+               child: Stack(
+                 children: [
+                   Container(
+                      color: colors.primaryContainer.withOpacity(0.3),
+                      child: Center(
+                        child: Icon(LucideIcons.bookOpen, size: 64, color: colors.primary.withOpacity(0.5)),
+                      ),
+                   ),
+                   if (isLocked)
+                     Container(
+                       color: Colors.black.withOpacity(0.4),
+                       child: Center(
+                         child: Column(
+                           mainAxisAlignment: MainAxisAlignment.center,
+                           children: [
+                             const Icon(LucideIcons.lock, color: Colors.white, size: 40),
+                             const SizedBox(height: 8),
+                             Text(
+                               'CONTENU PREMIUM',
+                               style: textTheme.labelLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                             ),
+                           ],
+                         ),
+                       ),
+                     ),
+                 ],
                ),
             ),
             Padding(
@@ -187,21 +227,29 @@ class _BoxTabState extends State<BoxTab> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: colors.primary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          (analysis.category?.name ?? 'ÉDITORIAL').toUpperCase(),
-                          style: textTheme.labelSmall?.copyWith(
-                            color: colors.primary,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.5,
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: colors.primary.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              (analysis.category?.name ?? 'ÉDITORIAL').toUpperCase(),
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colors.primary,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
                           ),
-                        ),
+                          if (analysis.isPremium) ...[
+                            const SizedBox(width: 8),
+                            Icon(LucideIcons.crown, size: 16, color: colors.primary),
+                          ],
+                        ],
                       ),
                       Text(
                         _formatDate(analysis.publishedAt),
@@ -272,10 +320,28 @@ class _BoxTabState extends State<BoxTab> {
       BuildContext context, Analysis analysis) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final auth = context.read<AuthStateProvider>();
+    final isLocked = analysis.isPremium && !auth.isSubscribed;
 
     return GestureDetector(
       onTap: () {
-        context.push('/analyses/${analysis.id}', extra: analysis);
+        if (isLocked) {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (context) => Container(
+              height: MediaQuery.of(context).size.height * 0.7,
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+              ),
+              child: const PremiumPaywall(),
+            ),
+          );
+        } else {
+          context.push('/analyses/${analysis.id}', extra: analysis);
+        }
       },
       behavior: HitTestBehavior.opaque,
       child: Row(
@@ -290,7 +356,11 @@ class _BoxTabState extends State<BoxTab> {
              ),
              clipBehavior: Clip.antiAlias,
              child: Center(
-               child: Icon(LucideIcons.fileText, size: 32, color: colors.primary.withOpacity(0.6)),
+               child: Icon(
+                 isLocked ? LucideIcons.lock : LucideIcons.fileText, 
+                 size: 32, 
+                 color: isLocked ? colors.onSurface.withOpacity(0.3) : colors.primary.withOpacity(0.6)
+               ),
              ),
           ),
           const SizedBox(width: 16),
@@ -301,13 +371,21 @@ class _BoxTabState extends State<BoxTab> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      (analysis.category?.name ?? 'ANALYSE').toUpperCase(),
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colors.primary,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.2,
-                      ),
+                    Row(
+                      children: [
+                        Text(
+                          (analysis.category?.name ?? 'ANALYSE').toUpperCase(),
+                          style: textTheme.labelSmall?.copyWith(
+                            color: colors.primary,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.2,
+                          ),
+                        ),
+                        if (analysis.isPremium) ...[
+                          const SizedBox(width: 8),
+                          Icon(LucideIcons.crown, size: 14, color: colors.primary),
+                        ],
+                      ],
                     ),
                   ],
                 ),
@@ -318,6 +396,7 @@ class _BoxTabState extends State<BoxTab> {
                     fontWeight: FontWeight.w700,
                     fontFamily: 'serif',
                     height: 1.2,
+                    color: isLocked ? colors.onSurface.withOpacity(0.5) : colors.onSurface,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -340,8 +419,8 @@ class _BoxTabState extends State<BoxTab> {
                     Text(
                       _formatDate(analysis.publishedAt),
                       style: textTheme.labelSmall?.copyWith(
-                        color: colors.onSurface.withOpacity(0.5),
-                        fontWeight: FontWeight.w500,
+                         color: colors.onSurface.withOpacity(0.5),
+                         fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],

@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 class LegalDocument {
   final int id;
@@ -21,16 +20,16 @@ class LegalDocument {
 
   factory LegalDocument.fromJson(Map<String, dynamic> json) {
     return LegalDocument(
-      id: json['id'],
-      type: json['type'],
-      title: json['title'],
-      status: json['status'],
-      officialSource: json['officialSource'],
+      id: json['id'] ?? 0,
+      type: json['type'] ?? '',
+      title: json['title'] ?? 'Sans titre',
+      status: json['status'] ?? '',
+      officialSource: json['officialSource'] ?? json['source'],
       promulgationDate: json['promulgationDate'] != null 
-          ? DateTime.parse(json['promulgationDate']) 
+          ? DateTime.tryParse(json['promulgationDate']) 
           : null,
       lastRevisionDate: json['lastRevisionDate'] != null 
-          ? DateTime.parse(json['lastRevisionDate']) 
+          ? DateTime.tryParse(json['lastRevisionDate']) 
           : null,
     );
   }
@@ -112,6 +111,7 @@ class LegalArticle {
   final List<String> tags;
   final String status;
   final List<LegalArticleRevision> revisions;
+  final bool isPremium;
 
   LegalArticle({
     required this.id,
@@ -125,6 +125,7 @@ class LegalArticle {
     required this.tags,
     required this.status,
     this.revisions = const [],
+    this.isPremium = false,
   });
 
   factory LegalArticle.fromJson(Map<String, dynamic> json) {
@@ -144,6 +145,7 @@ class LegalArticle {
       revisions: (json['revisions'] as List? ?? [])
           .map((r) => LegalArticleRevision.fromJson(r))
           .toList(),
+      isPremium: json['isPremium'] ?? false,
     );
   }
 }

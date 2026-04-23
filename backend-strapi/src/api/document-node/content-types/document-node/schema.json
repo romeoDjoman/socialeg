@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "document_nodes",
+  "info": {
+    "singularName": "document-node",
+    "pluralName": "document-nodes",
+    "displayName": "Structure Document",
+    "description": "Niveaux hiérarchiques (Livre, Titre, Chapitre...)"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "levelType": {
+      "type": "enumeration",
+      "enum": [
+        "LIVRE",
+        "TITRE",
+        "CHAPITRE",
+        "SECTION",
+        "SOUS-SECTION",
+        "AUTRE"
+      ],
+      "default": "CHAPITRE"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "orderIndex": {
+      "type": "integer",
+      "default": 1
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::document-node.document-node",
+      "inversedBy": "children"
+    },
+    "children": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::document-node.document-node",
+      "mappedBy": "parent"
+    },
+    "legal_document": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::legal-document.legal-document",
+      "inversedBy": "document_nodes"
+    },
+    "legal_articles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::legal-article.legal-article",
+      "mappedBy": "document_node"
+    }
+  }
+}

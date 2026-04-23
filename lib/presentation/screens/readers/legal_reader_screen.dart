@@ -16,7 +16,8 @@ class LegalReaderScreen extends StatefulWidget {
 class _LegalReaderScreenState extends State<LegalReaderScreen> {
   final ScrollController _scrollController = ScrollController();
   List<DocumentNode> _toc = [];
-  bool _isLoadingTOC = true;
+  List<LegalArticle> _flatArticles = [];
+  bool _isLoading = true;
   double _fontSize = 16.0;
 
   @override
@@ -29,14 +30,31 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
     final provider = context.read<LegalResourceProvider>();
     try {
       final toc = await provider.getTableOfContents(widget.document.id!);
-      setState(() {
-        _toc = toc;
-        _isLoadingTOC = false;
-      });
+      
+      if (toc.isEmpty) {
+        // Fallback: If no TOC, load articles directly for the document
+        final articles = await provider.loadMoreArticles(widget.document.id!, page: 0);
+        if (mounted) {
+          setState(() {
+            _toc = [];
+            _flatArticles = articles;
+            _isLoading = false;
+          });
+        }
+      } else {
+        if (mounted) {
+          setState(() {
+            _toc = toc;
+            _flatArticles = [];
+            _isLoading = false;
+          });
+        }
+      }
     } catch (e) {
       if (mounted) {
+        setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erreur de chargement du sommaire: $e')),
+          SnackBar(content: Text('Erreur de chargement: $e')),
         );
       }
     }
@@ -60,8 +78,8 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
           ),
         ],
       ),
-      drawer: _buildTOCDrawer(),
-      body: _isLoadingTOC 
+      drawer: _toc.isNotEmpty ? _buildTOCDrawer() : null,
+      body: _isLoading 
         ? const Center(child: CircularProgressIndicator())
         : _buildReaderBody(),
     );
@@ -129,6 +147,56 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
   }
 
   Widget _buildReaderBody() {
+    if (_toc.isEmpty && _flatArticles.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(LucideIcons.fileX, size: 48, color: Colors.grey.withValues(alpha: 0.5)),
+            const SizedBox(height: 16),
+            const Text('Aucun article trouvé pour ce document.', style: TextStyle(color: Colors.grey)),
+          ],
+        ),
+      );
+    }
+
+    if (_toc.isEmpty) {
+      // Flat view for articles without nodes
+      return ListView.builder(
+        controller: _scrollController,
+        padding: const EdgeInsets.all(24),
+        itemCount: _flatArticles.length,
+        itemBuilder: (context, index) {
+          final article = _flatArticles[index];
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  article.number,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: _fontSize - 2,
+                    color: Colors.grey,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  article.content,
+                  style: TextStyle(
+                    fontSize: _fontSize,
+                    height: 1.6,
+                    fontFamily: 'Roboto',
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+    }
+
     return ListView.builder(
       controller: _scrollController,
       padding: const EdgeInsets.all(24),

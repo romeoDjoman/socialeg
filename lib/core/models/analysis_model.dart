@@ -59,6 +59,7 @@ class Analysis {
   final int readingTimeMinutes;
   final Expert? expert;
   final AnalysisCategory? category;
+  final bool isPremium;
 
   Analysis({
     required this.id,
@@ -72,6 +73,7 @@ class Analysis {
     required this.readingTimeMinutes,
     this.expert,
     this.category,
+    this.isPremium = false,
   });
 
   factory Analysis.fromJson(Map<String, dynamic> json) {
@@ -91,6 +93,7 @@ class Analysis {
       category: json['category'] != null
           ? AnalysisCategory.fromJson(json['category'])
           : null,
+      isPremium: json['isPremium'] ?? false,
     );
   }
 }

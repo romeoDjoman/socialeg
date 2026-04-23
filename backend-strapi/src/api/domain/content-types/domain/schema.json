@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "domains",
+  "info": {
+    "singularName": "domain",
+    "pluralName": "domains",
+    "displayName": "Domaine Juridique"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "slugId": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "resourceCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "experts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::expert.expert",
+      "inversedBy": "domains"
+    },
+    "categories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::category.category",
+      "mappedBy": "domain"
+    },
+    "legal_documents": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::legal-document.legal-document",
+      "mappedBy": "domain"
+    }
+  }
+}

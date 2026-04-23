@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 import '../core/models/legal_models.dart';
+import '../core/models/resource_model.dart';
 import '../core/services/legal_resource_service.dart';
 
 class LegalResourceProvider extends ChangeNotifier {
   final LegalResourceService _service = LegalResourceService();
 
   List<LegalDocument> _documents = [];
+  List<ResourceModel> _resources = [];
   Map<int, List<LegalArticle>> _documentArticles = {};
   Map<int, List<DocumentNode>> _documentNodes = {};
   bool _isLoading = false;
   String? _error;
 
   List<LegalDocument> get documents => _documents;
+  List<ResourceModel> get resources => _resources;
   bool get isLoading => _isLoading;
   String? get error => _error;
 
@@ -19,15 +22,31 @@ class LegalResourceProvider extends ChangeNotifier {
     return _documentArticles[documentId] ?? [];
   }
 
-  Future<void> loadDocuments() async {
+  Future<void> loadDocuments({String? domainSlug}) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
-      _documents = await _service.getDocuments();
+      _documents = await _service.getDocuments(domainSlug: domainSlug);
     } catch (e) {
       _error = e.toString();
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> loadResources({int? categoryId, String? domainSlug, int? documentId}) async {
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      _resources = await _service.getResources(categoryId: categoryId, domainSlug: domainSlug, documentId: documentId);
+    } catch (e) {
+      _error = e.toString();
+      debugPrint("Error loading resources: $e");
     } finally {
       _isLoading = false;
       notifyListeners();

@@ -8,8 +8,6 @@ class ResourceProvider extends ChangeNotifier {
   String? _error;
 
   List<dynamic> _domains = [];
-  final Map<String, List<dynamic>> _categoriesByDomain = {};
-  final Map<String, List<dynamic>> _resourcesByCategory = {};
   
   String? _selectedLegalDomainId;
 
@@ -33,70 +31,23 @@ class ResourceProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final response = await http.get(Uri.parse(ApiConstants.domainsEndpoint));
+      final response = await http.get(
+        Uri.parse('${ApiConstants.domainsEndpoint}?populate=*'),
+        headers: {'Content-Type': 'application/json'},
+      );
       if (response.statusCode == 200) {
-        final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
-        _domains = data;
+        final Map<String, dynamic> body = jsonDecode(utf8.decode(response.bodyBytes));
+        _domains = body['data'] ?? [];
       } else {
-        _error = 'Failed to load domains';
+        _error = 'Erreur serveur: ${response.statusCode}';
+        debugPrint('Domains fetch error: ${response.statusCode} - ${response.body}');
       }
     } catch (e) {
-      _error = e.toString();
+      _error = 'Erreur de connexion au serveur';
+      debugPrint('Error fetching domains: $e');
     }
 
     _isLoading = false;
     notifyListeners();
-  }
-
-  Future<List<dynamic>> getCategories(String domainId) async {
-    if (_categoriesByDomain.containsKey(domainId)) {
-      return _categoriesByDomain[domainId]!;
-    }
-    try {
-      final response = await http.get(
-          Uri.parse('${ApiConstants.domainsEndpoint}/$domainId/categories'));
-      if (response.statusCode == 200) {
-        final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
-        _categoriesByDomain[domainId] = data;
-        notifyListeners();
-        return data;
-      }
-    } catch (e) {
-      debugPrint('Error fetching categories for $domainId: $e');
-    }
-    return [];
-  }
-
-  Future<List<dynamic>> getResourcesForDomain(String domainId) async {
-    try {
-      final response = await http.get(
-          Uri.parse('${ApiConstants.domainsEndpoint}/$domainId/resources'));
-      if (response.statusCode == 200) {
-        final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
-        return data;
-      }
-    } catch (e) {
-      debugPrint('Error fetching resources for domain $domainId: $e');
-    }
-    return [];
-  }
-
-  Future<List<dynamic>> getResourcesForCategory(String categoryId) async {
-    if (_resourcesByCategory.containsKey(categoryId)) {
-      return _resourcesByCategory[categoryId]!;
-    }
-    try {
-      final response = await http.get(Uri.parse(
-          '${ApiConstants.categoriesEndpoint}/$categoryId/resources'));
-      if (response.statusCode == 200) {
-        final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
-        _resourcesByCategory[categoryId] = data;
-        notifyListeners();
-        return data;
-      }
-    } catch (e) {
-      debugPrint('Error fetching resources for $categoryId: $e');
-    }
-    return [];
   }
 }

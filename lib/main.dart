@@ -5,7 +5,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 import 'contexts/auth_provider.dart';
-import 'contexts/cart_provider.dart';
+import 'contexts/subscription_provider.dart';
 import 'contexts/box_provider.dart';
 import 'contexts/notifications_provider.dart';
 import 'contexts/resource_provider.dart';
@@ -36,7 +36,7 @@ class SocialegApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthStateProvider()),
-        ChangeNotifierProvider(create: (_) => CartStateProvider()),
+        ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
         ChangeNotifierProvider(create: (_) => BoxStateProvider()),
         ChangeNotifierProvider(create: (_) => NotificationsStateProvider()),
         ChangeNotifierProvider(create: (_) => ResourceProvider()),

@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tools",
+  "info": {
+    "singularName": "tool",
+    "pluralName": "tools",
+    "displayName": "Outil Pratique"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "category": {
+      "type": "string"
+    },
+    "fileUrl": {
+      "type": "string"
+    },
+    "fileFormat": {
+      "type": "string"
+    },
+    "fileSize": {
+      "type": "string"
+    },
+    "downloadCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "isPremium": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

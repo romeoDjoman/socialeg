@@ -1,0 +1,76 @@
+{
+  "kind": "collectionType",
+  "collectionName": "resources",
+  "info": {
+    "singularName": "resource",
+    "pluralName": "resources",
+    "displayName": "Ressource Juridique",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "code",
+        "textes",
+        "decrets",
+        "modeles",
+        "publications",
+        "mediatheque"
+      ]
+    },
+    "accessType": {
+      "type": "enumeration",
+      "enum": [
+        "free",
+        "subscription",
+        "one-time"
+      ]
+    },
+    "price": {
+      "type": "decimal"
+    },
+    "pages": {
+      "type": "integer"
+    },
+    "author": {
+      "type": "string"
+    },
+    "downloads": {
+      "type": "integer",
+      "default": 0
+    },
+    "rating": {
+      "type": "decimal",
+      "default": 0
+    },
+    "content": {
+      "type": "richtext"
+    },
+    "publishDate": {
+      "type": "datetime"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "resources"
+    },
+    "reader_document": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::legal-document.legal-document"
+    }
+  }
+}

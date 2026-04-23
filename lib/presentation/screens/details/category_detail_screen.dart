@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:provider/provider.dart';
+import '../../../contexts/auth_provider.dart';
+import '../../components/premium_paywall.dart';
 import '../readers/article_reader.dart';
-import '../modals/paywall_modal.dart';
-import '../modals/checkout_modal.dart';
 
 class CategoryInfo {
   final String id;
@@ -37,15 +38,15 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
   String _searchQuery = '';
   String _accessFilter = 'all'; // 'all', 'free', 'premium'
 
-  // Mock Data
+  // Mock Data (Updated for Subscription Model)
   List<Map<String, dynamic>> _getArticles() {
     return [
       {
         'id': '1', 'title': 'Article de la catégorie ${widget.category.title}',
         'description': 'Description détaillée de l\'article ou du document',
         'date': '2025-01-28',
-        'accessType': 'subscription', // free, subscription, one-time-purchase
-        'price': '2.500 FCFA',
+        'accessType': 'subscription', // free, subscription
+        'isPremium': true,
       },
       {
         'id': '2',
@@ -53,14 +54,15 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
         'description': 'Nouvelles dispositions relatives aux congés',
         'date': '2024-12-15',
         'accessType': 'free',
+        'isPremium': false,
       },
       {
         'id': '3',
         'title': 'Décret sur le salaire minimum',
         'description': 'Modalités de calcul et d\'application du SMIG',
         'date': '2024-11-20',
-        'accessType': 'one-time-purchase',
-        'price': '2.500 FCFA',
+        'accessType': 'subscription',
+        'isPremium': true,
       },
       {
         'id': '4',
@@ -68,13 +70,31 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
         'description': 'Étude des décisions récentes de la Cour Suprême',
         'date': '2025-01-25',
         'accessType': 'subscription',
+        'isPremium': true,
       }
     ];
   }
 
   void _handleArticleClick(Map<String, dynamic> article) {
-    if (article['accessType'] == 'free') {
-      // Free article read
+    final auth = context.read<AuthStateProvider>();
+    final isPremium = article['accessType'] != 'free';
+    final isLocked = isPremium && !auth.isSubscribed;
+
+    if (isLocked) {
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) => Container(
+          height: MediaQuery.of(context).size.height * 0.7,
+          decoration: BoxDecoration(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+          ),
+          child: const PremiumPaywall(),
+        ),
+      );
+    } else {
       Navigator.of(context).push(MaterialPageRoute(
           builder: (ctx) => ArticleReaderScreen(
                 article: ArticleReaderProps(
@@ -83,39 +103,13 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
                   author: 'Auteur Inconnu',
                   date: article['date'],
                   category: widget.category.title,
-                  isPremium: false,
-                  content: 'Contenu intégral de l\'article gratuit ici.',
+                  isPremium: isPremium,
+                  content: 'Contenu intégral de l\'article ici.',
                 ),
-                isSubscribed: false,
+                isSubscribed: auth.isSubscribed,
                 onClose: () => Navigator.pop(ctx),
                 onPremiumRequired: () {},
               )));
-    } else {
-      // Premium / Purchase required
-      PaywallModal.show(context,
-          item: PaywallItem(
-            id: article['id'],
-            title: article['title'],
-            accessType: article['accessType'] == 'subscription'
-                ? AccessType.subscription
-                : AccessType.oneTimePurchase,
-            price: article['price'],
-          ), onSubscribe: () {
-        CheckoutModal.show(context,
-            items: [
-              CheckoutItem(id: 'sub', title: 'Abonnement Mensuel', price: 9900)
-            ],
-            total: 9900,
-            onClose: () {});
-      }, onPurchase: () {
-        CheckoutModal.show(context,
-            items: [
-              CheckoutItem(
-                  id: article['id'], title: article['title'], price: 2500)
-            ],
-            total: 2500,
-            onClose: () {});
-      });
     }
   }
 
@@ -289,34 +283,13 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
                                               BorderRadius.circular(4)),
                                       child: Row(
                                         children: [
-                                          Icon(LucideIcons.lock,
+                                          Icon(LucideIcons.crown,
                                               size: 12,
                                               color: theme.primaryColor),
                                           const SizedBox(width: 4),
                                           Text("Premium",
                                               style: TextStyle(
                                                   color: theme.primaryColor,
-                                                  fontSize: 10,
-                                                  fontWeight: FontWeight.bold)),
-                                        ],
-                                      ),
-                                    )
-                                  else
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 8, vertical: 2),
-                                      decoration: BoxDecoration(
-                                          color: Colors.orange.withOpacity(0.1),
-                                          borderRadius:
-                                              BorderRadius.circular(4)),
-                                      child: const Row(
-                                        children: [
-                                          Icon(LucideIcons.lock,
-                                              size: 12, color: Colors.orange),
-                                          SizedBox(width: 4),
-                                          Text("Achat",
-                                              style: TextStyle(
-                                                  color: Colors.orange,
                                                   fontSize: 10,
                                                   fontWeight: FontWeight.bold)),
                                         ],

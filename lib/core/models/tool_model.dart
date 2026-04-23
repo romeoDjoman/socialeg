@@ -8,6 +8,7 @@ class Tool {
   final String? fileSize;
   final DateTime? publishedAt;
   final int downloadCount;
+  final bool isPremium;
 
   Tool({
     this.id,
@@ -19,6 +20,7 @@ class Tool {
     this.fileSize,
     this.publishedAt,
     this.downloadCount = 0,
+    this.isPremium = false,
   });
 
   factory Tool.fromJson(Map<String, dynamic> json) {
@@ -32,6 +34,7 @@ class Tool {
       fileSize: json['fileSize'],
       publishedAt: json['publishedAt'] != null ? DateTime.parse(json['publishedAt']) : null,
       downloadCount: json['downloadCount'] ?? 0,
+      isPremium: json['isPremium'] ?? false,
     );
   }
 }

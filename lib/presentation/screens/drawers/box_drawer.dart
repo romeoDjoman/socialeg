@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../contexts/box_provider.dart';
-import '../../../contexts/cart_provider.dart';
 import '../details/resource_detail_screen.dart';
-import '../modals/paywall_modal.dart';
 
 class BoxDrawer extends StatefulWidget {
   final VoidCallback onClose;
@@ -49,8 +48,10 @@ class _BoxDrawerState extends State<BoxDrawer>
     widget.onClose();
   }
 
-  Widget _getPricingBadge(ThemeData theme, String? pricing, num? price) {
-    if (pricing == null || pricing == 'free') {
+  Widget _getPricingBadge(ThemeData theme, dynamic item) {
+    final isPremium = item['isPremium'] ?? (item['pricing'] == 'subscription');
+    
+    if (!isPremium) {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
@@ -66,30 +67,6 @@ class _BoxDrawerState extends State<BoxDrawer>
               'Gratuit',
               style: TextStyle(
                   color: Colors.green,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold),
-            ),
-          ],
-        ),
-      );
-    }
-
-    if (pricing == 'one-time') {
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: Colors.orange.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(LucideIcons.lock, size: 14, color: Colors.orange),
-            const SizedBox(width: 6),
-            Text(
-              price != null ? '${price.toStringAsFixed(0)} FCFA' : 'Payant',
-              style: const TextStyle(
-                  color: Colors.orange,
                   fontSize: 12,
                   fontWeight: FontWeight.bold),
             ),
@@ -121,13 +98,10 @@ class _BoxDrawerState extends State<BoxDrawer>
     );
   }
 
-  Widget _getActionButton(
-      ThemeData theme, Map<String, dynamic> item, CartStateProvider cart) {
-    final pricing = item['pricing'];
-    final price = item['price'];
-    final isInCart = cart.items.any((i) => i['id'] == item['id']);
-
-    if (pricing == null || pricing == 'free') {
+  Widget _getActionButton(ThemeData theme, Map<String, dynamic> item) {
+    final isPremium = item['isPremium'] ?? (item['pricing'] == 'subscription');
+    
+    if (!isPremium) {
       return ElevatedButton(
         onPressed: () {
           _closeDrawer();
@@ -154,62 +128,10 @@ class _BoxDrawerState extends State<BoxDrawer>
       );
     }
 
-    if (pricing == 'one-time') {
-      return ElevatedButton(
-        onPressed: isInCart
-            ? null
-            : () {
-                cart.addItem(item);
-                ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Ajouté au panier')));
-              },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: isInCart
-              ? theme.colorScheme.onSurface.withOpacity(0.1)
-              : Colors.orange.withOpacity(0.1),
-          foregroundColor: isInCart
-              ? theme.colorScheme.onSurface.withOpacity(0.5)
-              : Colors.orange,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          elevation: 0,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(isInCart ? LucideIcons.checkCircle : LucideIcons.shoppingCart,
-                size: 16),
-            const SizedBox(width: 8),
-            Text(isInCart ? 'Dans le panier' : 'Ajouter au panier',
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-          ],
-        ),
-      );
-    }
-
     return ElevatedButton(
       onPressed: () {
         _closeDrawer();
-        PaywallModal.show(
-          context,
-          item: PaywallItem(
-            id: item['id'].toString(),
-            title: item['title'] ?? 'Document Premium',
-            accessType: item['pricing'] == 'one-time'
-                ? AccessType.oneTimePurchase
-                : AccessType.subscription,
-            price: item['price']?.toString(),
-          ),
-          onSubscribe: () {
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (ctx) => ResourceDetailScreen(id: item['id'])));
-          },
-          onPurchase: () {
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (ctx) => ResourceDetailScreen(id: item['id'])));
-          },
-        );
+        context.push('/subscription');
       },
       style: ElevatedButton.styleFrom(
         backgroundColor: theme.colorScheme.primary,
@@ -233,7 +155,6 @@ class _BoxDrawerState extends State<BoxDrawer>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cart = context.watch<CartStateProvider>();
 
     return Stack(
       children: [
@@ -331,7 +252,7 @@ class _BoxDrawerState extends State<BoxDrawer>
                                     const SizedBox(height: 12),
                                 itemBuilder: (context, index) {
                                   final item = box.items[index];
-                                  return _buildBoxItem(item, box, cart, theme);
+                                  return _buildBoxItem(item, box, theme);
                                 },
                               ),
                       ),
@@ -389,7 +310,7 @@ class _BoxDrawerState extends State<BoxDrawer>
   }
 
   Widget _buildBoxItem(Map<String, dynamic> item, BoxStateProvider box,
-      CartStateProvider cart, ThemeData theme) {
+      ThemeData theme) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -504,12 +425,12 @@ class _BoxDrawerState extends State<BoxDrawer>
                   ],
                 ),
                 const SizedBox(height: 12),
-                _getPricingBadge(theme, item['pricing'], item['price']),
+                _getPricingBadge(theme, item),
                 const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
-                      child: _getActionButton(theme, item, cart),
+                      child: _getActionButton(theme, item),
                     ),
                     const SizedBox(width: 8),
                     IconButton(

@@ -1,17 +1,60 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:provider/provider.dart';
+import '../../../contexts/tools_provider.dart';
 import '../tools/tools_category_screen.dart';
 
-class ToolsTab extends StatelessWidget {
+class ToolsTab extends StatefulWidget {
   const ToolsTab({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+  State<ToolsTab> createState() => _ToolsTabState();
+}
 
-    final List<Map<String, dynamic>> toolsCategories = [
+class _ToolsTabState extends State<ToolsTab> {
+  @override
+  void initState() {
+    super.initState();
+    // Listen for cross-tab navigation requests
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkRequestedCategory();
+    });
+  }
+
+  void _checkRequestedCategory() {
+    final provider = context.read<ToolsProvider>();
+    final requestedName = provider.requestedCategoryName;
+
+    if (requestedName != null) {
+      // Find the corresponding category data
+      final categories = _getToolsCategories();
+      final category = categories.firstWhere(
+        (c) => c['title'] == requestedName,
+        orElse: () => {},
+      );
+
+      if (category.isNotEmpty) {
+        // Clear the request to avoid re-triggering on pop
+        provider.clearRequestedCategory();
+
+        // Push the category screen
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ToolsCategoryScreen(
+              categoryName: category['title'] as String,
+              categoryIcon: category['icon'] as IconData,
+              categoryColor: category['color'] as Color,
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  List<Map<String, dynamic>> _getToolsCategories() {
+    return [
       {
         'title': 'Contrats',
         'description': 'Modèles de contrats de travail (CDI, CDD, Intérim, Apprentissage...)',
@@ -31,9 +74,16 @@ class ToolsTab extends StatelessWidget {
         'color': const Color(0xFFF59E0B), // Amber
       },
     ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final List<Map<String, dynamic>> toolsCategories = _getToolsCategories();
 
     return Scaffold(
-      backgroundColor: Colors.transparent, // Uses MainTabScreen's background automatically
+      backgroundColor: Colors.transparent,
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12).copyWith(bottom: 48),
         child: Column(
@@ -53,7 +103,6 @@ class ToolsTab extends StatelessWidget {
             ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
             const SizedBox(height: 32),
 
-            // Grid or List
             ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),

@@ -3,26 +3,27 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   // Light Theme Colors
-  static const Color lightBackground = Color(0xFFFFFFFF);
-  static const Color lightForeground = Color(0xFF24252C);
+  static const Color lightBackground = Color(0xFFF8F9FA);
+  static const Color lightForeground = Color(0xFF1A2B24);
   static const Color lightCard = Color(0xFFFFFFFF);
-  static const Color lightPrimary = Color(0xFF5F33E1);
-  static const Color lightSecondary = Color(0xFF6E6A7C);
-  static const Color lightMuted = Color(0xFFEFF0F6);
-  static const Color lightMutedForeground = Color(0xFF6E6A7C);
+  static const Color lightPrimary = Color(0xFF0F3D2E); // Brand Dark Green
+  static const Color lightSecondary = Color(0xFF4A6B5D);
+  static const Color lightAccent = Color(0xFFB9D8C2); // Brand Mint Green
+  static const Color lightMuted = Color(0xFFEDF2F0);
+  static const Color lightMutedForeground = Color(0xFF6E7E77);
   static const Color lightDestructive = Color(0xFFF70A8D);
-  static const Color lightBorder = Color(0xFFD2D4DC);
+  static const Color lightBorder = Color(0xFFE2E8E5);
 
   // Dark Theme Colors
-  static const Color darkBackground = Color(0xFF24252C);
-  static const Color darkForeground = Color(0xFFFFFFFF);
-  static const Color darkCard = Color(0xFF2D2E37);
-  static const Color darkPrimary = Color(0xFF5F33E1);
-  static const Color darkSecondary = Color(0xFF464352);
-  static const Color darkMuted = Color(0xFF3C3D46);
-  static const Color darkMutedForeground = Color(0xFFB4B4BE);
-  static const Color darkDestructive = Color(0xFFF70A8D);
-  static const Color darkBorder = Color(0xFF3C3D46);
+  static const Color darkBackground = Color(0xFF0A2E23); // Deep Forest Green
+  static const Color darkForeground = Color(0xFFF8F9FA);
+  static const Color darkCard = Color(0xFF133D30);
+  static const Color darkPrimary = Color(0xFFB9D8C2); // Mint Green as primary in dark mode for better contrast
+  static const Color darkSecondary = Color(0xFF4A6B5D);
+  static const Color darkMuted = Color(0xFF1B4332);
+  static const Color darkMutedForeground = Color(0xFFA6BCB2);
+  static const Color darkDestructive = Color(0xFFFF4D8D);
+  static const Color darkBorder = Color(0xFF1B4332);
 
   static ThemeData get lightTheme {
     return ThemeData(

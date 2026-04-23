@@ -61,13 +61,16 @@ class GlobalSearchProvider extends ChangeNotifier {
 
     // 1. Search News
     final newsProv = context.read<NewsProvider>();
-    final newsList = newsProv.news.where((n) {
-      return (n.title.toLowerCase().contains(q) || (n.excerpt?.toLowerCase().contains(q) ?? false));
+    final newsList = newsProv.newsList.where((n) {
+      final title = n['title'] ?? n['titre'] ?? '';
+      final excerpt = n['excerpt'] ?? n['resume'] ?? '';
+      return (title.toString().toLowerCase().contains(q) || excerpt.toString().toLowerCase().contains(q));
     }).toList();
 
     for (var n in newsList) {
+      final title = n['title'] ?? n['titre'] ?? 'Sans titre';
       newResults.add(SearchResultItem(
-        title: n.title,
+        title: title.toString(),
         subtitle: 'Actualités',
         type: SearchResultType.news,
         originalObject: n,
@@ -93,13 +96,13 @@ class GlobalSearchProvider extends ChangeNotifier {
     // 3. Search Legal Resources
     final legalProv = context.read<LegalResourceProvider>();
     final docsList = legalProv.documents.where((d) {
-      return (d.shortTitle.toLowerCase().contains(q) || d.fullTitle.toLowerCase().contains(q));
+      return (d.title.toLowerCase().contains(q));
     }).toList();
 
     for (var d in docsList) {
       newResults.add(SearchResultItem(
-        title: d.shortTitle,
-        subtitle: 'Législation / ${d.domain}',
+        title: d.title,
+        subtitle: 'Législation / ${d.type}',
         type: SearchResultType.legalDocument,
         originalObject: d,
       ));
@@ -108,7 +111,7 @@ class GlobalSearchProvider extends ChangeNotifier {
     // 4. Search Analyses
     final anProv = context.read<AnalysisProvider>();
     final anList = anProv.analyses.where((a) {
-      return (a.title.toLowerCase().contains(q) || (a.content?.toLowerCase().contains(q) ?? false));
+      return (a.title.toLowerCase().contains(q) || (a.content.toLowerCase().contains(q) ?? false));
     }).toList();
 
     for (var a in anList) {

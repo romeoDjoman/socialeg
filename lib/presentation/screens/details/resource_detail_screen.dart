@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
+import '../../../contexts/auth_provider.dart';
+import '../../components/premium_paywall.dart';
 import '../readers/immersive_reader.dart';
-import '../modals/paywall_modal.dart';
-import '../modals/checkout_modal.dart';
 
 class ResourceDetailScreen extends StatefulWidget {
   final String id;
@@ -14,7 +16,7 @@ class ResourceDetailScreen extends StatefulWidget {
 }
 
 class _ResourceDetailScreenState extends State<ResourceDetailScreen> {
-  // Mock Data
+  // Mock Data (Updated for Subscription Model)
   final Map<String, dynamic> _document = {
     'id': 'd1',
     'title': 'Le Guide Pratique du Droit Ivoirien',
@@ -32,53 +34,41 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen> {
       'Le droit du travail au quotidien'
     ],
     'tags': ['Guide', 'Général', 'Droit Ivoirien', '2025'],
-    'pricing': 'subscription', // 'free', 'subscription', 'one-time'
-    'price': null,
-    'isPurchased': false,
+    'isPremium': true,
   };
 
   void _handleAction() {
-    if (_document['pricing'] == 'free' ||
-        _document['pricing'] == 'subscription' ||
-        _document['isPurchased'] == true) {
-      if (_document['pricing'] == 'subscription' && !_document['isPurchased']) {
-        PaywallModal.show(context,
-            item: PaywallItem(
-                id: _document['id'],
-                title: _document['title'],
-                accessType: AccessType.subscription), onSubscribe: () {
-          CheckoutModal.show(context,
-              items: [
-                CheckoutItem(
-                    id: 'sub', title: 'Abonnement Mensuel', price: 9900)
-              ],
-              total: 9900,
-              onClose: () {});
-        }, onPurchase: () {});
-      } else {
-        Navigator.of(context).push(MaterialPageRoute(
-            builder: (ctx) => ImmersiveReaderScreen(
-                  document: ImmersiveReaderProps(
-                    id: _document['id'],
-                    title: _document['title'],
-                    type: _document['type'],
-                    pages: _document['pages'],
-                    content: [
-                      'Extrait du contenu pour ${_document['title']}...'
-                    ],
-                  ),
-                  onClose: () => Navigator.pop(ctx),
-                )));
-      }
-    } else if (_document['pricing'] == 'one-time' &&
-        !_document['isPurchased']) {
-      CheckoutModal.show(context,
-          items: [
-            CheckoutItem(
-                id: _document['id'], title: _document['title'], price: 5000)
-          ],
-          total: 5000,
-          onClose: () {});
+    final auth = context.read<AuthStateProvider>();
+    final isLocked = _document['isPremium'] == true && !auth.isSubscribed;
+
+    if (isLocked) {
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) => Container(
+          height: MediaQuery.of(context).size.height * 0.7,
+          decoration: BoxDecoration(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+          ),
+          child: const PremiumPaywall(),
+        ),
+      );
+    } else {
+      Navigator.of(context).push(MaterialPageRoute(
+          builder: (ctx) => ImmersiveReaderScreen(
+                document: ImmersiveReaderProps(
+                  id: _document['id'],
+                  title: _document['title'],
+                  type: _document['type'],
+                  pages: _document['pages'],
+                  content: [
+                    'Extrait du contenu pour ${_document['title']}...'
+                  ],
+                ),
+                onClose: () => Navigator.pop(ctx),
+              )));
     }
   }
 
@@ -277,70 +267,57 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen> {
                 blurRadius: 20,
                 offset: const Offset(0, -5))
           ]),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              if (isPremium && !_document['isPurchased']) ...[
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("Document Premium",
-                          style: theme.textTheme.labelMedium?.copyWith(
-                              color: theme.primaryColor,
-                              fontWeight: FontWeight.bold)),
-                      if (_document['pricing'] == 'subscription')
-                        Text("Compris dans l'abonnement",
-                            style: theme.textTheme.titleMedium
-                                ?.copyWith(fontWeight: FontWeight.bold))
-                      else if (_document['price'] != null)
-                        Text("${_document['price']} FCFA",
-                            style: theme.textTheme.titleMedium
-                                ?.copyWith(fontWeight: FontWeight.bold))
-                      else
-                        Text("Prix à définir",
-                            style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: theme.colorScheme.onSurfaceVariant)),
-                    ],
+          child: Consumer<AuthStateProvider>(
+            builder: (context, auth, _) {
+              final isLocked = _document['isPremium'] == true && !auth.isSubscribed;
+              
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  if (isLocked) ...[
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("Contenu Premium",
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                  color: theme.primaryColor,
+                                  fontWeight: FontWeight.bold)),
+                          Text("Compris dans Socialeg+",
+                              style: theme.textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold))
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: _handleAction,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: theme.primaryColor,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16)),
+                        elevation: 0,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(isLocked ? LucideIcons.lock : LucideIcons.bookOpen, size: 18),
+                          const SizedBox(width: 8),
+                          Text(isLocked ? "S'abonner" : "Lire",
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 16)),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-              ],
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: _handleAction,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: theme.primaryColor,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16)),
-                    elevation: 0,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                          (!isPremium || _document['isPurchased'] == true)
-                              ? LucideIcons.bookOpen
-                              : LucideIcons.lock,
-                          size: 18),
-                      const SizedBox(width: 8),
-                      Text(
-                          (!isPremium || _document['isPurchased'] == true)
-                              ? "Lire"
-                              : (_document['pricing'] == 'subscription'
-                                  ? "S'abonner"
-                                  : "Acheter"),
-                          style: const TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 16)),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+                ],
+              );
+            },
           ),
         ),
       ),

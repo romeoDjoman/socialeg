@@ -4,10 +4,12 @@ import 'package:go_router/go_router.dart';
 import '../../presentation/app.dart';
 import '../../presentation/screens/analyses/analysis_reader_screen.dart';
 import '../../core/models/analysis_model.dart';
+import '../../presentation/screens/premium/subscription_screen.dart';
 import '../../admin/presentation/layouts/admin_layout.dart';
 import '../../admin/presentation/screens/dashboard/admin_dashboard_screen.dart';
 import '../../admin/presentation/screens/news/admin_news_list_screen.dart';
 import '../../admin/presentation/screens/news/admin_news_editor_screen.dart';
+import '../../presentation/screens/notifications_screen.dart';
 
 class AppRouter {
   static final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -20,6 +22,14 @@ class AppRouter {
       GoRoute(
         path: '/',
         builder: (context, state) => const MainAppContent(),
+      ),
+      GoRoute(
+        path: '/subscription',
+        builder: (context, state) => const SubscriptionScreen(),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (context, state) => const NotificationsScreen(),
       ),
       GoRoute(
         path: '/analyses/:id',

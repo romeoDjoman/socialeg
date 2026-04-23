@@ -91,13 +91,13 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   void _navigateToDetail(SearchResultItem item) {
     switch (item.type) {
       case SearchResultType.news:
-        Navigator.push(context, MaterialPageRoute(builder: (_) => NewsDetailScreen(newsItem: item.originalObject)));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => NewsDetailScreen(news: item.originalObject)));
         break;
       case SearchResultType.tool:
         Navigator.push(context, MaterialPageRoute(builder: (_) => ToolDetailScreen(tool: item.originalObject, color: Theme.of(context).primaryColor)));
         break;
       case SearchResultType.legalDocument:
-        Navigator.push(context, MaterialPageRoute(builder: (_) => LegalDocumentDetailsScreen(document: item.originalObject, categoryColor: Theme.of(context).primaryColor)));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => LegalDocumentDetailsScreen(document: item.originalObject)));
         break;
       case SearchResultType.analysis:
         Navigator.push(context, MaterialPageRoute(builder: (_) => AnalysisReaderScreen(analysis: item.originalObject)));
@@ -268,7 +268,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                   _searchController.text = tag;
                   _onSearchChanged(tag);
                 },
-                backgroundColor: colors.surfaceVariant.withOpacity(0.5),
+                backgroundColor: colors.surfaceContainerHighest.withOpacity(0.5),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide.none),
               );
             }).toList(),

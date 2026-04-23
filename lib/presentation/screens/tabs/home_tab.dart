@@ -7,6 +7,7 @@ import '../../../contexts/news_provider.dart';
 import '../main_tab_screen.dart';
 import '../details/news_detail_screen.dart';
 import '../search/global_search_screen.dart';
+import '../../../contexts/tools_provider.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
@@ -452,10 +453,12 @@ class _HomeTabState extends State<HomeTab> {
             separatorBuilder: (_, __) => const SizedBox(width: 12),
             itemBuilder: (context, index) {
               final tool = tools[index];
-              final color = tool['color'] as Color;
+              final color = _getColor(tool['color']?.toString());
               return GestureDetector(
                 onTap: () {
-                  // Ouvre l'onglet Tools global
+                  // Signal to ToolsProvider that we want a specific category
+                  context.read<ToolsProvider>().requestedCategoryName = tool['title'] as String;
+                  // Switch to Tools tab
                   MainTabScreen.setTabIndex(4);
                 },
                 child: Container(
@@ -476,7 +479,7 @@ class _HomeTabState extends State<HomeTab> {
                           color: color.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Icon(tool['icon'] as IconData, size: 20, color: color),
+                        child: Icon(_getIconData(tool['icon']?.toString()), size: 20, color: color),
                       ),
                       Text(
                         tool['title'] as String,
