@@ -3,8 +3,12 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../../../core/models/tool_model.dart';
 import '../../../contexts/tools_provider.dart';
+import '../../../contexts/auth_provider.dart';
+import '../../../contexts/box_provider.dart';
+import '../../components/premium_paywall.dart';
 
 class ToolDetailScreen extends StatelessWidget {
   final Tool tool;
@@ -28,195 +32,425 @@ class ToolDetailScreen extends StatelessWidget {
     }
   }
 
+  String _formatDate(DateTime? date) {
+    if (date == null) return '-';
+    return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
+    final auth = context.watch<AuthStateProvider>();
+    final isSubscribed = auth.isSubscribed;
+    final isLocked = tool.isPremium && !isSubscribed;
+
     final hasContent = tool.description != null && tool.description!.isNotEmpty && tool.description != '<p><br></p>';
+
+    if (isLocked) {
+      return Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: const BackButton(),
+          actions: [
+            Consumer<BoxStateProvider>(
+              builder: (context, box, _) {
+                final isInBox = box.isInBox(tool.id, 'tools');
+                return IconButton(
+                  icon: Icon(
+                    isInBox ? LucideIcons.archive : LucideIcons.archive, 
+                    color: isInBox ? colors.primary : colors.onSurface, 
+                  ),
+                  onPressed: () {
+                    final msg = box.addItem(tool.toJson(), 'tools');
+                    if (msg == "Déjà dans la boîte") {
+                      box.removeItem(tool.id, 'tools');
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Retiré de la boîte')));
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                    }
+                  },
+                );
+              },
+            ),
+          ],
+        ),
+        body: const PremiumPaywall(
+          title: 'Outil Premium',
+          message: 'Cet outil est réservé à nos abonnés. Abonnez-vous pour le télécharger et accéder à tous nos modèles exclusifs.',
+        ),
+      );
+    }
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        title: Text(tool.category, style: textTheme.titleMedium),
-        backgroundColor: Theme.of(context).cardColor,
-        elevation: 0,
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Header
-            Container(
-              padding: const EdgeInsets.all(24),
-              color: Theme.of(context).cardColor,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: color.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(20),
+      bottomNavigationBar: tool.fileUrl != null && tool.fileUrl!.isNotEmpty
+          ? SafeArea(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).scaffoldBackgroundColor,
+                  boxShadow: [
+                    BoxShadow(
+                      color: colors.shadow.withOpacity(0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, -5),
                     ),
-                    child: Text(
-                      tool.category.toUpperCase(),
-                      style: textTheme.labelSmall?.copyWith(color: color, fontWeight: FontWeight.bold),
+                  ],
+                ),
+                child: ElevatedButton.icon(
+                  onPressed: () => _handleDownload(context),
+                  icon: const Icon(LucideIcons.downloadCloud, size: 24),
+                  label: Text(
+                    'Télécharger (${tool.fileSize ?? ""})',
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  Text(tool.title, style: textTheme.displaySmall?.copyWith(fontWeight: FontWeight.bold, fontSize: 24)),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Icon(LucideIcons.calendar, size: 16, color: colors.onSurface.withOpacity(0.5)),
-                      const SizedBox(width: 6),
-                      Text(
-                        tool.publishedAt != null ? '${tool.publishedAt!.day}/${tool.publishedAt!.month}/${tool.publishedAt!.year}' : '-',
-                        style: textTheme.bodyMedium?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: color,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 18),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    elevation: 0,
+                  ),
+                ),
+              ),
+            )
+          : null,
+      body: CustomScrollView(
+        physics: const BouncingScrollPhysics(),
+        slivers: [
+          SliverAppBar(
+            expandedHeight: 300,
+            pinned: true,
+            stretch: true,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            elevation: 0,
+            leading: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: CircleAvatar(
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
+                child: IconButton(
+                  icon: Icon(LucideIcons.arrowLeft, color: colors.onSurface, size: 20),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ),
+            ),
+            actions: [
+              Consumer<BoxStateProvider>(
+                builder: (context, box, _) {
+                  final isInBox = box.isInBox(tool.id, 'tools');
+                  return Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: CircleAvatar(
+                      backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
+                      child: IconButton(
+                        icon: Icon(
+                          isInBox ? LucideIcons.archive : LucideIcons.archive, 
+                          color: isInBox ? colors.primary : colors.onSurface, 
+                          size: 20
+                        ),
+                        onPressed: () {
+                          final msg = box.addItem(tool.toJson(), 'tools');
+                          if (msg == "Déjà dans la boîte") {
+                            box.removeItem(tool.id, 'tools');
+                            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Retiré de la boîte')));
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                          }
+                        },
                       ),
-                      const SizedBox(width: 16),
-                      Icon(LucideIcons.download, size: 16, color: colors.onSurface.withOpacity(0.5)),
-                      const SizedBox(width: 6),
-                      Text('${tool.downloadCount} téléchargements', style: textTheme.bodyMedium?.copyWith(color: colors.onSurface.withOpacity(0.5))),
-                    ],
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(width: 8),
+            ],
+            flexibleSpace: FlexibleSpaceBar(
+              stretchModes: const [StretchMode.zoomBackground],
+              background: Stack(
+                fit: StackFit.expand,
+                children: [
+                  // Subtle patterned background
+                  Container(
+                    color: color.withOpacity(0.05),
+                    child: CustomPaint(
+                      painter: _BackgroundDotsPainter(color: color.withOpacity(0.1)),
+                    ),
+                  ),
+                  // Visual Thumbnail Document Mockup
+                  Center(
+                    child: _buildDocumentMockup(context).animate().scale(delay: 100.ms, duration: 400.ms, curve: Curves.easeOutBack),
+                  ),
+                  // Gradient for elegant bottom fading
+                  Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    height: 100,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
+                            Theme.of(context).scaffoldBackgroundColor,
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),
             ),
-            
-            // Download Action with Visual Thumbnail
-            if (tool.fileUrl != null && tool.fileUrl!.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    // Visual Thumbnail
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                        color: colors.surface,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: colors.outlineVariant.withOpacity(0.5)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: colors.shadow.withOpacity(0.05),
-                            blurRadius: 15,
-                            offset: const Offset(0, 5),
-                          )
-                        ]
-                      ),
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 120,
-                            height: 160,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: colors.outlineVariant.withOpacity(0.3)),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: colors.shadow.withOpacity(0.08),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                )
-                              ]
-                            ),
-                            child: Stack(
-                              children: [
-                                // Mock text lines
-                                Positioned(
-                                  top: 24, left: 16, right: 16,
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Container(height: 6, width: 80, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.1), borderRadius: BorderRadius.circular(3))),
-                                      const SizedBox(height: 12),
-                                      Container(height: 4, width: double.infinity, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.05), borderRadius: BorderRadius.circular(2))),
-                                      const SizedBox(height: 6),
-                                      Container(height: 4, width: double.infinity, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.05), borderRadius: BorderRadius.circular(2))),
-                                      const SizedBox(height: 6),
-                                      Container(height: 4, width: 60, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.05), borderRadius: BorderRadius.circular(2))),
-                                    ],
-                                  )
-                                ),
-                                // Format Icon Bubble
-                                Align(
-                                  alignment: Alignment.center,
-                                  child: Container(
-                                    width: 48, height: 48,
-                                    decoration: BoxDecoration(
-                                      color: color.withOpacity(0.1),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Icon(
-                                      tool.fileFormat?.toLowerCase() == 'pdf' ? LucideIcons.fileText : 
-                                      tool.fileFormat?.toLowerCase() == 'excel' ? LucideIcons.sheet : LucideIcons.fileEdit,
-                                      color: color,
-                                      size: 24,
-                                    ),
-                                  ),
-                                ),
-                                // Format text
-                                Positioned(
-                                  bottom: 12, right: 12,
-                                  child: Text(
-                                    (tool.fileFormat ?? 'FILE').toUpperCase(),
-                                    style: textTheme.labelSmall?.copyWith(color: colors.onSurface.withOpacity(0.4), fontWeight: FontWeight.bold)
-                                  ),
-                                )
-                              ],
-                            ),
+          ),
+          
+          SliverToBoxAdapter(
+            child: Container(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Category Tag and Format
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: color.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          tool.category.toUpperCase(),
+                          style: textTheme.labelSmall?.copyWith(
+                            color: color,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.5,
                           ),
-                          const SizedBox(height: 24),
-                          
-                          // The actual download button
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton.icon(
-                              onPressed: () => _handleDownload(context),
-                              icon: const Icon(LucideIcons.downloadCloud),
-                              label: Text('Télécharger le document (${tool.fileSize ?? ""})'),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: color,
-                                foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(vertical: 16),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                textStyle: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                      ).animate().slideX(begin: -0.2, end: 0, duration: 400.ms).fadeIn(),
+                      
+                      if (tool.fileFormat != null)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: colors.onSurface.withOpacity(0.05),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                tool.fileFormat?.toLowerCase() == 'pdf' ? LucideIcons.fileText : 
+                                tool.fileFormat?.toLowerCase() == 'excel' ? LucideIcons.sheet : LucideIcons.fileEdit,
+                                size: 14,
+                                color: colors.onSurface.withOpacity(0.6),
                               ),
-                            ),
+                              const SizedBox(width: 6),
+                              Text(
+                                tool.fileFormat!.toUpperCase(),
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: colors.onSurface.withOpacity(0.6),
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ).animate().fadeIn(delay: 200.ms),
+                    ],
+                  ),
+                  
+                  const SizedBox(height: 24),
+                  
+                  // Title
+                  Text(
+                    tool.title,
+                    style: textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w900,
+                      height: 1.2,
+                      letterSpacing: -0.5,
+                      color: colors.onSurface,
+                    ),
+                  ).animate().slideY(begin: 0.1, end: 0, duration: 400.ms).fadeIn(delay: 100.ms),
+                  
+                  const SizedBox(height: 24),
+                  
+                  // Metadata Row
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    decoration: BoxDecoration(
+                      border: Border.symmetric(
+                        horizontal: BorderSide(color: colors.onSurface.withOpacity(0.1)),
                       ),
                     ),
-                  ],
-                ),
-              ),
-
-            // Html Content
-            if (hasContent)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: Html(
-                  data: tool.description,
-                  style: {
-                    "body": Style(
-                      margin: Margins.zero,
-                      padding: HtmlPaddings.zero,
-                      fontSize: FontSize(16),
-                      lineHeight: const LineHeight(1.6),
-                      color: colors.onSurface.withOpacity(0.8),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        _buildMetaItem(
+                          context,
+                          LucideIcons.calendar,
+                          'Date',
+                          _formatDate(tool.publishedAt),
+                        ),
+                        Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
+                        _buildMetaItem(
+                          context,
+                          LucideIcons.hardDrive,
+                          'Taille',
+                          tool.fileSize ?? '-',
+                        ),
+                        Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
+                        _buildMetaItem(
+                          context,
+                          LucideIcons.download,
+                          'Téléchargements',
+                          '${tool.downloadCount}',
+                        ),
+                      ],
                     ),
-                  },
-                ),
+                  ).animate().fadeIn(delay: 300.ms),
+                  
+                  const SizedBox(height: 32),
+                  
+                  // Description
+                  if (hasContent) ...[
+                    Text(
+                      'Détails de l\'outil',
+                      style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                    ).animate().fadeIn(delay: 400.ms),
+                    const SizedBox(height: 16),
+                    Html(
+                      data: tool.description,
+                      style: {
+                        "body": Style(
+                          margin: Margins.zero,
+                          padding: HtmlPaddings.zero,
+                          fontSize: FontSize(16),
+                          lineHeight: const LineHeight(1.6),
+                          color: colors.onSurface.withOpacity(0.85),
+                        ),
+                      },
+                    ).animate().slideY(begin: 0.1, end: 0, duration: 500.ms).fadeIn(delay: 450.ms),
+                  ],
+                  
+                  const SizedBox(height: 48),
+                ],
               ),
-              
-            const SizedBox(height: 48),
-          ],
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }
+
+  Widget _buildMetaItem(BuildContext context, IconData icon, String label, String value) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      children: [
+        Icon(icon, size: 20, color: colors.onSurface.withOpacity(0.4)),
+        const SizedBox(height: 8),
+        Text(
+          value,
+          style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: textTheme.labelSmall?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDocumentMockup(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    
+    return Container(
+      width: 140,
+      height: 190,
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.outlineVariant.withOpacity(0.5)),
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withOpacity(0.08),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          )
+        ]
+      ),
+      child: Stack(
+        children: [
+          // Mock text lines
+          Positioned(
+            top: 30, left: 20, right: 20,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(height: 8, width: 90, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.1), borderRadius: BorderRadius.circular(4))),
+                const SizedBox(height: 16),
+                Container(height: 5, width: double.infinity, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.05), borderRadius: BorderRadius.circular(2))),
+                const SizedBox(height: 8),
+                Container(height: 5, width: double.infinity, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.05), borderRadius: BorderRadius.circular(2))),
+                const SizedBox(height: 8),
+                Container(height: 5, width: 70, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.05), borderRadius: BorderRadius.circular(2))),
+              ],
+            )
+          ),
+          // Format Icon Bubble
+          Align(
+            alignment: Alignment.center,
+            child: Container(
+              width: 56, height: 56,
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                tool.fileFormat?.toLowerCase() == 'pdf' ? LucideIcons.fileText : 
+                tool.fileFormat?.toLowerCase() == 'excel' ? LucideIcons.sheet : LucideIcons.fileEdit,
+                color: color,
+                size: 28,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BackgroundDotsPainter extends CustomPainter {
+  final Color color;
+
+  _BackgroundDotsPainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
+
+    const spacing = 20.0;
+    const radius = 1.5;
+
+    for (double i = 0; i < size.width; i += spacing) {
+      for (double j = 0; j < size.height; j += spacing) {
+        canvas.drawCircle(Offset(i, j), radius, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

@@ -14,4 +14,5 @@ class ApiConstants {
   static const String categoriesEndpoint = '$baseUrl/categories';
   static const String expertsEndpoint = '$baseUrl/experts';
   static const String notificationsEndpoint = '$baseUrl/notifications';
+  static const String updateMeEndpoint = '$baseUrl/user-profile/me';
 }

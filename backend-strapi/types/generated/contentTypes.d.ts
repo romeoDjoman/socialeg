@@ -691,6 +691,7 @@ export interface ApiLegalDocumentLegalDocument
       'api::document-node.document-node'
     >;
     domain: Schema.Attribute.Relation<'manyToOne', 'api::domain.domain'>;
+    isPremium: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     lastRevisionDate: Schema.Attribute.DateTime;
     legal_articles: Schema.Attribute.Relation<
       'oneToMany',
@@ -1329,7 +1330,11 @@ export interface PluginUsersPermissionsUser
     timestamps: true;
   };
   attributes: {
+    address: Schema.Attribute.Text;
+    barAssociation: Schema.Attribute.String;
+    barNumber: Schema.Attribute.String;
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    companyName: Schema.Attribute.String;
     confirmationToken: Schema.Attribute.String & Schema.Attribute.Private;
     confirmed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     createdAt: Schema.Attribute.DateTime;
@@ -1340,6 +1345,10 @@ export interface PluginUsersPermissionsUser
       Schema.Attribute.SetMinMaxLength<{
         minLength: 3;
       }>;
+    firmName: Schema.Attribute.String;
+    firstName: Schema.Attribute.String;
+    graduationYear: Schema.Attribute.String;
+    lastName: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1355,6 +1364,12 @@ export interface PluginUsersPermissionsUser
       Schema.Attribute.SetMinMaxLength<{
         minLength: 6;
       }>;
+    phone: Schema.Attribute.String;
+    position: Schema.Attribute.String;
+    profileType: Schema.Attribute.Enumeration<
+      ['STUDENT', 'INDIVIDUAL', 'LAWYER', 'NOTARY', 'BUSINESS']
+    > &
+      Schema.Attribute.DefaultTo<'INDIVIDUAL'>;
     provider: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     resetPasswordToken: Schema.Attribute.String & Schema.Attribute.Private;
@@ -1362,13 +1377,18 @@ export interface PluginUsersPermissionsUser
       'manyToOne',
       'plugin::users-permissions.role'
     >;
+    sector: Schema.Attribute.String;
+    siret: Schema.Attribute.String;
+    specialization: Schema.Attribute.String;
     stripeCustomerId: Schema.Attribute.String & Schema.Attribute.Private;
+    studentId: Schema.Attribute.String;
     subscriptionExpiresAt: Schema.Attribute.DateTime;
     subscriptionId: Schema.Attribute.String & Schema.Attribute.Private;
     subscriptionStatus: Schema.Attribute.Enumeration<
       ['active', 'trialing', 'past_due', 'canceled', 'unpaid', 'inactive']
     > &
       Schema.Attribute.DefaultTo<'inactive'>;
+    university: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

@@ -3,7 +3,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../contexts/tools_provider.dart';
+import '../../../core/models/tool_model.dart';
 import '../tools/tools_category_screen.dart';
+import '../tools/tool_detail_screen.dart';
+import '../../../contexts/auth_provider.dart';
+import '../../components/premium_paywall.dart';
 
 class ToolsTab extends StatefulWidget {
   const ToolsTab({super.key});
@@ -16,7 +20,6 @@ class _ToolsTabState extends State<ToolsTab> {
   @override
   void initState() {
     super.initState();
-    // Listen for cross-tab navigation requests
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkRequestedCategory();
     });
@@ -27,7 +30,6 @@ class _ToolsTabState extends State<ToolsTab> {
     final requestedName = provider.requestedCategoryName;
 
     if (requestedName != null) {
-      // Find the corresponding category data
       final categories = _getToolsCategories();
       final category = categories.firstWhere(
         (c) => c['title'] == requestedName,
@@ -35,10 +37,7 @@ class _ToolsTabState extends State<ToolsTab> {
       );
 
       if (category.isNotEmpty) {
-        // Clear the request to avoid re-triggering on pop
         provider.clearRequestedCategory();
-
-        // Push the category screen
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -57,135 +56,361 @@ class _ToolsTabState extends State<ToolsTab> {
     return [
       {
         'title': 'Contrats',
-        'description': 'Modèles de contrats de travail (CDI, CDD, Intérim, Apprentissage...)',
+        'description': 'Modèles de contrats de travail (CDI, CDD, Intérim...)',
         'icon': LucideIcons.fileSignature,
         'color': const Color(0xFF6366F1), // Indigo
       },
       {
         'title': 'Modèles',
-        'description': 'Lettres de licenciement, convocations, attestations, mises en demeure',
+        'description': 'Lettres de licenciement, convocations, attestations...',
         'icon': LucideIcons.fileOutput,
         'color': const Color(0xFF10B981), // Emerald
       },
       {
         'title': 'Guides pratiques',
-        'description': 'Procédures CNPS, fiches de calcul, contentieux, inspection du travail',
+        'description': 'Procédures CNPS, fiches de calcul, inspection du travail...',
         'icon': LucideIcons.library,
         'color': const Color(0xFFF59E0B), // Amber
       },
     ];
   }
 
+  List<Tool> _getRecentTools() {
+    final provider = context.watch<ToolsProvider>();
+    if (provider.tools.isEmpty) return [];
+    
+    final sortedTools = List<Tool>.from(provider.tools)
+      ..sort((a, b) {
+        if (a.publishedAt != null && b.publishedAt != null) {
+          return b.publishedAt!.compareTo(a.publishedAt!);
+        }
+        return (b.id ?? 0).compareTo(a.id ?? 0);
+      });
+      
+    return sortedTools.take(5).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final List<Map<String, dynamic>> toolsCategories = _getToolsCategories();
+    final toolsCategories = _getToolsCategories();
+    final recentTools = _getRecentTools();
+    final provider = context.watch<ToolsProvider>();
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12).copyWith(bottom: 48),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Outils',
-              style: textTheme.displayMedium,
-            ).animate().fadeIn(duration: 400.ms).slideX(begin: -0.1, end: 0),
-            const SizedBox(height: 8),
-            Text(
-              'Accédez à nos modèles de documents, contrats et guides pratiques',
-              style: textTheme.bodyLarge?.copyWith(
-                color: colors.onSurface.withOpacity(0.6),
-                height: 1.4,
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
+          // Header Modern
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Outils',
+                    style: textTheme.displayMedium?.copyWith(
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -0.5,
+                    ),
+                  )
+                      .animate()
+                      .fadeIn(duration: 400.ms)
+                      .slideX(begin: -0.1, end: 0),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Votre bibliothèque de documents, contrats et ressources RH.',
+                    style: textTheme.bodyLarge?.copyWith(
+                      color: colors.onSurface.withOpacity(0.6),
+                      height: 1.4,
+                    ),
+                  ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
+                ],
               ),
-            ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
-            const SizedBox(height: 32),
+            ),
+          ),
 
-            ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: toolsCategories.length,
-              separatorBuilder: (context, index) => const SizedBox(height: 16),
-              itemBuilder: (context, index) {
-                final tool = toolsCategories[index];
-                return GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ToolsCategoryScreen(
-                          categoryName: tool['title'] as String,
-                          categoryIcon: tool['icon'] as IconData,
-                          categoryColor: tool['color'] as Color,
-                        ),
-                      ),
+          // Categories Section
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Parcourir par catégorie',
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ).animate().fadeIn(delay: 150.ms),
+                  const SizedBox(height: 16),
+                  ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: toolsCategories.length,
+                    separatorBuilder: (context, index) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final tool = toolsCategories[index];
+                      return _buildCategoryCard(context, tool, index);
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // Recent Tools Section
+          if (provider.isLoading)
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.all(48.0),
+                child: Center(child: CircularProgressIndicator()),
+              ),
+            )
+          else if (recentTools.isNotEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 16.0),
+                child: Text(
+                  'Récemment ajoutés',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ).animate().fadeIn(delay: 200.ms),
+              ),
+            ),
+
+          if (recentTools.isNotEmpty)
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    final tool = recentTools[index];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12.0),
+                      child: _buildRecentToolCard(context, tool, index),
                     );
                   },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Theme.of(context).dividerColor),
-                      boxShadow: [
-                        BoxShadow(
-                          color: colors.shadow.withOpacity(0.04),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    padding: const EdgeInsets.all(20),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: (tool['color'] as Color).withOpacity(0.12),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          alignment: Alignment.center,
-                          child: Icon(tool['icon'] as IconData, size: 28, color: tool['color'] as Color),
-                        ),
-                        const SizedBox(width: 20),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                tool['title'] as String,
-                                style: textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                tool['description'] as String,
-                                style: textTheme.bodyMedium?.copyWith(
-                                  color: colors.onSurface.withOpacity(0.6),
-                                  height: 1.3,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Center(
-                          child: Icon(LucideIcons.chevronRight, color: colors.onSurface.withOpacity(0.3)),
-                        ),
-                      ],
+                  childCount: recentTools.length,
+                ),
+              ),
+            ),
+
+          const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
+        ],
+      );
+  }
+
+  Widget _buildCategoryCard(BuildContext context, Map<String, dynamic> tool, int index) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ToolsCategoryScreen(
+              categoryName: tool['title'] as String,
+              categoryIcon: tool['icon'] as IconData,
+              categoryColor: tool['color'] as Color,
+            ),
+          ),
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.06),
+              blurRadius: 20,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.all(20),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                color: (tool['color'] as Color).withOpacity(0.1),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              alignment: Alignment.center,
+              child: Icon(tool['icon'] as IconData, size: 26, color: tool['color'] as Color),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tool['title'] as String,
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                ).animate()
-                 .fadeIn(delay: Duration(milliseconds: 150 + (index * 50)))
-                 .slideY(begin: 0.1, end: 0);
-              },
+                  const SizedBox(height: 4),
+                  Text(
+                    tool['description'] as String,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.onSurface.withOpacity(0.6),
+                      height: 1.3,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(LucideIcons.chevronRight, color: colors.onSurface.withOpacity(0.2)),
+          ],
+        ),
+      ),
+    ).animate()
+     .fadeIn(delay: Duration(milliseconds: 150 + (index * 50)))
+     .slideY(begin: 0.1, end: 0);
+  }
+
+  Widget _buildRecentToolCard(BuildContext context, Tool tool, int index) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final auth = context.read<AuthStateProvider>();
+    final isLocked = tool.isPremium && !auth.isSubscribed;
+
+    // Resolve category color
+    final categories = _getToolsCategories();
+    final categoryMap = categories.firstWhere(
+      (c) => c['title'] == tool.category,
+      orElse: () => {'color': colors.primary},
+    );
+    final categoryColor = categoryMap['color'] as Color;
+
+    return GestureDetector(
+      onTap: () {
+        if (isLocked) {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (context) => Container(
+              height: MediaQuery.of(context).size.height * 0.7,
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+              ),
+              child: const PremiumPaywall(),
+            ),
+          );
+        } else {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool, color: categoryColor)),
+          );
+        }
+      },
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 15,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: isLocked ? colors.onSurface.withOpacity(0.05) : categoryColor.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(
+                isLocked ? LucideIcons.lock : LucideIcons.fileText, 
+                color: isLocked ? colors.onSurface.withOpacity(0.3) : categoryColor,
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: colors.onSurface.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          tool.category.toUpperCase(),
+                          style: textTheme.labelSmall?.copyWith(
+                            color: colors.onSurface.withOpacity(0.6),
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.5,
+                            fontSize: 9,
+                          ),
+                        ),
+                      ),
+                      if (tool.isPremium)
+                        Icon(LucideIcons.crown, size: 14, color: colors.primary),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    tool.title,
+                    style: textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      height: 1.2,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      if (tool.fileFormat != null) ...[
+                        Text(
+                          tool.fileFormat!.toUpperCase(),
+                          style: textTheme.labelSmall?.copyWith(
+                            color: colors.onSurface.withOpacity(0.5),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          ' • ${tool.fileSize ?? ""}',
+                          style: textTheme.labelSmall?.copyWith(
+                            color: colors.onSurface.withOpacity(0.4),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
-    );
+    ).animate().fadeIn(delay: Duration(milliseconds: 200 + (index * 50))).slideY(begin: 0.1, end: 0);
   }
 }

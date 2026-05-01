@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:provider/provider.dart';
+import '../../../contexts/box_provider.dart';
 
 class NewsDetailScreen extends StatelessWidget {
   final Map<String, dynamic> news;
@@ -54,19 +56,32 @@ class NewsDetailScreen extends StatelessWidget {
               ),
             ),
             actions: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: CircleAvatar(
-                  backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
-                  child: IconButton(
-                    icon: Icon(LucideIcons.share2, color: colors.onSurface, size: 20),
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Partage en cours de développement')),
-                      );
-                    },
-                  ),
-                ),
+              Consumer<BoxStateProvider>(
+                builder: (context, box, _) {
+                  final isInBox = box.isInBox(news['id'], 'news');
+                  return Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: CircleAvatar(
+                      backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
+                      child: IconButton(
+                        icon: Icon(
+                          isInBox ? LucideIcons.archive : LucideIcons.archive, 
+                          color: isInBox ? colors.primary : colors.onSurface, 
+                          size: 20
+                        ),
+                        onPressed: () {
+                          final msg = box.addItem(news, 'news');
+                          if (msg == "Déjà dans la boîte") {
+                            box.removeItem(news['id'], 'news');
+                            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Retiré de la boîte')));
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                          }
+                        },
+                      ),
+                    ),
+                  );
+                },
               ),
               const SizedBox(width: 8),
             ],

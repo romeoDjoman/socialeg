@@ -76,18 +76,27 @@ class AuthStateProvider extends ChangeNotifier {
     return false;
   }
 
-  Future<bool> register(String firstName, String lastName, String email, String password, String profileType) async {
+  Future<bool> register(String firstName, String lastName, String email, String password, String profileType, [Map<String, dynamic>? extraData]) async {
     _isLoading = true;
     notifyListeners();
     try {
+      final Map<String, dynamic> body = {
+        'username': email,
+        'email': email,
+        'password': password,
+        'firstName': firstName,
+        'lastName': lastName,
+        'profileType': profileType,
+      };
+
+      if (extraData != null) {
+        body.addAll(extraData);
+      }
+
       final response = await http.post(
         Uri.parse(ApiConstants.registerEndpoint),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'username': '$firstName $lastName',
-          'email': email,
-          'password': password,
-        }),
+        body: jsonEncode(body),
       );
       
       if (response.statusCode == 200) {
@@ -112,14 +121,39 @@ class AuthStateProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> updateProfile({required String displayName}) async {
-    if (_currentUser != null) {
-      _currentUser!['displayName'] = displayName;
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('current_user', jsonEncode(_currentUser));
-      notifyListeners();
-      return true;
+  Future<bool> updateProfile(Map<String, dynamic> data) async {
+    if (_token == null) return false;
+    
+    _isLoading = true;
+    notifyListeners();
+    
+    try {
+      final response = await http.put(
+        Uri.parse(ApiConstants.updateMeEndpoint),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_token',
+        },
+        body: jsonEncode(data),
+      );
+      
+      if (response.statusCode == 200) {
+        final updatedUser = jsonDecode(response.body);
+        _currentUser = updatedUser;
+        
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('current_user', jsonEncode(_currentUser));
+        
+        _isLoading = false;
+        notifyListeners();
+        return true;
+      }
+    } catch (e) {
+      debugPrint('Update profile error: $e');
     }
+    
+    _isLoading = false;
+    notifyListeners();
     return false;
   }
 }

@@ -71,91 +71,140 @@ class _MainTabScreenState extends State<MainTabScreen> {
     final resourceProvider = context.watch<ResourceProvider>();
 
     final user = auth.currentUser;
-    final String fullName = user?['displayName']?.toString().split('|')[0] ?? 'Utilisateur';
-    final String firstName = user?['firstName']?.toString() ?? fullName.split(' ')[0];
-    final String userType = user?['displayName']?.toString().split('|').length == 2 
-      ? user!['displayName'].toString().split('|')[1] 
-      : 'Particulier';
+    final String firstName = user?['firstName']?.toString() ?? 
+        (user?['displayName']?.toString().split('|')[0].split(' ')[0] ?? 'Utilisateur');
+    final String userType = user?['profileType']?.toString() ?? 
+      (user?['displayName']?.toString().split('|').length == 2 
+        ? user!['displayName'].toString().split('|')[1] 
+        : 'Particulier');
 
     bool hideHeader = (_currentIndex == 1 && resourceProvider.selectedLegalDomainId != null);
 
     final scaffold = Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: hideHeader ? null : AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.95),
-        elevation: 0,
-        toolbarHeight: 70,
-        titleSpacing: 24,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            // Left: Profile
-            GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const SettingsTab()),
-                );
-              },
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: colors.primary.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  firstName.isNotEmpty ? firstName[0].toUpperCase() : 'U',
-                  style: TextStyle(
-                    color: colors.primary,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+      body: hideHeader 
+        ? _tabs[_currentIndex]
+        : NestedScrollView(
+            headerSliverBuilder: (context, innerBoxIsScrolled) {
+              return [
+                SliverAppBar(
+                  floating: true,
+                  snap: true,
+                  pinned: false,
+                  expandedHeight: 80,
+                  toolbarHeight: 64,
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.95),
+                  elevation: 0,
+                  automaticallyImplyLeading: false,
+                  flexibleSpace: FlexibleSpaceBar(
+                    background: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final double statusBarHeight = MediaQuery.of(context).padding.top;
+                        final double maxExtent = 80 + statusBarHeight;
+                        final double minExtent = 64 + statusBarHeight;
+                        final double currentExtent = constraints.biggest.height;
+                        
+                        final double delta = (currentExtent - minExtent) / (maxExtent - minExtent);
+                        final double t = delta.clamp(0.0, 1.0);
+                        
+                        return Container(
+                          padding: EdgeInsets.fromLTRB(24, statusBarHeight, 24, 0),
+                          alignment: Alignment.center,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              // Left: Profile
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => const SettingsTab()),
+                                  );
+                                },
+                                child: Transform.scale(
+                                  scale: 0.9 + (0.1 * t),
+                                  child: Container(
+                                    width: 36,
+                                    height: 36,
+                                    decoration: BoxDecoration(
+                                      color: colors.primary.withValues(alpha: 0.1),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      firstName.isNotEmpty ? firstName[0].toUpperCase() : 'U',
+                                      style: TextStyle(
+                                        color: colors.primary,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              
+                              // Center: Logo
+                              Opacity(
+                                opacity: 0.8 + (0.2 * t),
+                                child: Transform.scale(
+                                  scale: 0.85 + (0.15 * t),
+                                  child: const SocialegLogo(size: 18),
+                                ),
+                              ),
+                              
+                              // Right: Actions
+                              Row(
+                                children: [
+                                  _buildActionButton(
+                                    icon: LucideIcons.search,
+                                    scale: 0.9 + (0.1 * t),
+                                    onTap: () {
+                                      Navigator.push(context, MaterialPageRoute(builder: (_) => const GlobalSearchScreen()));
+                                    },
+                                  ),
+                                  const SizedBox(width: 8),
+                                  _buildActionButton(
+                                    icon: LucideIcons.archive,
+                                    scale: 0.9 + (0.1 * t),
+                                    count: box.totalItems,
+                                    onTap: () {
+                                      setState(() => _isBoxOpen = true);
+                                    },
+                                  ),
+                                  const SizedBox(width: 8),
+                                  if (t > 0.6) ...[
+                                    _buildActionButton(
+                                      icon: LucideIcons.star,
+                                      scale: 0.9 + (0.1 * t),
+                                      onTap: () {
+                                        // TODO: Open Subscription Screen
+                                      },
+                                    ),
+                                    const SizedBox(width: 8),
+                                  ],
+                                  _buildActionButton(
+                                    icon: LucideIcons.bell,
+                                    scale: 0.9 + (0.1 * t),
+                                    count: notifications.unreadCount,
+                                    isDot: true,
+                                    onTap: () {
+                                      context.push('/notifications');
+                                    },
+                                  ),
+                                ],
+                              )
+                            ],
+                          ),
+                        );
+                      }
+                    ),
                   ),
                 ),
-              ),
-            ),
-            // Center: Logo
-            const SocialegLogo(size: 20),
-            // Right: Actions
-            Row(
-              children: [
-                _buildActionButton(
-                  icon: LucideIcons.search,
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const GlobalSearchScreen()));
-                  },
-                ),
-                const SizedBox(width: 8),
-                _buildActionButton(
-                  icon: LucideIcons.archive,
-                  count: box.totalItems,
-                  onTap: () {
-                    setState(() => _isBoxOpen = true);
-                  },
-                ),
-                const SizedBox(width: 8),
-                _buildActionButton(
-                  icon: LucideIcons.star,
-                  onTap: () {
-                    // TODO: Open Subscription Screen
-                  },
-                ),
-                const SizedBox(width: 8),
-                _buildActionButton(
-                  icon: LucideIcons.bell,
-                  count: notifications.unreadCount,
-                  isDot: true,
-                  onTap: () {
-                    context.push('/notifications');
-                  },
-                ),
-              ],
-            )
-          ],
-        ),
-      ),
-      body: _tabs[_currentIndex],
+              ];
+            },
+            body: _tabs[_currentIndex],
+          ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
@@ -199,12 +248,15 @@ class _MainTabScreenState extends State<MainTabScreen> {
     required IconData icon,
     int count = 0,
     bool isDot = false,
+    double scale = 1.0,
     required VoidCallback onTap,
   }) {
     final colors = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: onTap,
-      child: Stack(
+      child: Transform.scale(
+        scale: scale,
+        child: Stack(
         clipBehavior: Clip.none,
         children: [
           Container(
@@ -255,6 +307,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
             ),
         ],
       ),
+    ),
     );
   }
 

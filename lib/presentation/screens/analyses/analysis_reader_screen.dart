@@ -8,6 +8,9 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../core/models/analysis_model.dart';
 import '../../../core/services/user_preferences_service.dart';
+import '../../../contexts/auth_provider.dart';
+import '../../../contexts/box_provider.dart';
+import '../../components/premium_paywall.dart';
 
 class AnalysisReaderScreen extends StatefulWidget {
   final Analysis analysis;
@@ -23,6 +26,10 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthStateProvider>();
+    final isSubscribed = auth.isSubscribed;
+    final isLocked = widget.analysis.isPremium && !isSubscribed;
+
     final prefs = context.watch<UserPreferencesService>();
     final theme = Theme.of(context);
     
@@ -55,6 +62,26 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
              icon: Icon(LucideIcons.settings, color: textColor),
              tooltip: "Confort de lecture",
              onPressed: () => _showSettingsSheet(context, prefs),
+          ),
+          Consumer<BoxStateProvider>(
+            builder: (context, box, _) {
+              final isInBox = box.isInBox(widget.analysis.id, 'analyses');
+              return IconButton(
+                icon: Icon(
+                  isInBox ? LucideIcons.archive : LucideIcons.archive, 
+                  color: isInBox ? theme.primaryColor : textColor, 
+                ),
+                onPressed: () {
+                  final msg = box.addItem(widget.analysis.toJson(), 'analyses');
+                  if (msg == "Déjà dans la boîte") {
+                    box.removeItem(widget.analysis.id, 'analyses');
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Retiré de la boîte')));
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                  }
+                },
+              );
+            },
           ),
           PopupMenuButton<String>(
             icon: Icon(LucideIcons.moreHorizontal, color: textColor.withOpacity(0.8), size: 20),
@@ -120,10 +147,10 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
                    children: [
                      CircleAvatar(
                        radius: 24,
-                       backgroundImage: widget.analysis.expert?.avatarUrl != null 
+                       backgroundImage: widget.analysis.expert?.avatarUrl?.isNotEmpty == true 
                          ? NetworkImage(widget.analysis.expert!.avatarUrl)
                          : null,
-                       child: widget.analysis.expert?.avatarUrl == null 
+                       child: widget.analysis.expert?.avatarUrl?.isNotEmpty != true 
                          ? Icon(LucideIcons.user, color: textColor.withOpacity(0.5)) 
                          : null,
                      ),
@@ -171,45 +198,82 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
              Divider(color: textColor.withOpacity(0.1)),
              const SizedBox(height: 16),
              
-             // HTML Content Reading directly mapped to UserPreferencesService properties
-             Html(
-               data: widget.analysis.content,
-               style: {
-                 "body": Style(
-                   fontFamily: 'Georgia',
-                   fontSize: FontSize(prefs.fontSize), // Responsive typography from settings
-                   lineHeight: LineHeight(1.8),
-                   color: textColor,
-                   margin: Margins.zero,
-                   padding: HtmlPaddings.zero,
+             // HTML Content OR Premium Block
+             if (isLocked)
+               Container(
+                 padding: const EdgeInsets.all(24),
+                 decoration: BoxDecoration(
+                   color: colorCode.withOpacity(0.05),
+                   borderRadius: BorderRadius.circular(24),
+                   border: Border.all(color: colorCode.withOpacity(0.1)),
                  ),
-                 "h2": Style(
-                   fontFamily: 'sans-serif',
-                   fontSize: FontSize(prefs.fontSize * 1.25),
-                   fontWeight: FontWeight.bold,
-                   margin: Margins.only(top: 24, bottom: 16),
-                   color: textColor,
+                 child: Column(
+                   children: [
+                     Icon(LucideIcons.lock, color: colorCode, size: 48),
+                     const SizedBox(height: 16),
+                     Text(
+                       "Analyse Premium",
+                       style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: textColor),
+                     ),
+                     const SizedBox(height: 8),
+                     Text(
+                       "L'intégralité de cette analyse experte est réservée aux abonnés Socialeg. Abonnez-vous pour accéder à nos conseils juridiques stratégiques.",
+                       textAlign: TextAlign.center,
+                       style: TextStyle(color: textColor.withOpacity(0.7), height: 1.5),
+                     ),
+                     const SizedBox(height: 24),
+                     ElevatedButton(
+                       onPressed: () => context.push('/subscription'),
+                       style: ElevatedButton.styleFrom(
+                         backgroundColor: colorCode,
+                         foregroundColor: Colors.white,
+                         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                       ),
+                       child: const Text("S'abonner maintenant"),
+                     ),
+                   ],
                  ),
-                 "p": Style(
-                   margin: Margins.only(bottom: 16),
-                   color: textColor,
-                 ),
-                 "strong": Style(
-                   fontWeight: FontWeight.bold,
-                   color: textColor,
-                 ),
-                 "em": Style(
-                   fontStyle: FontStyle.italic,
-                 ),
-                 "blockquote": Style(
-                   margin: Margins.only(left: 16, top: 16, bottom: 16),
-                   padding: HtmlPaddings.only(left: 16),
-                   border: Border(left: BorderSide(color: textColor.withOpacity(0.2), width: 4)),
-                   fontStyle: FontStyle.italic,
-                   color: textColor.withOpacity(0.8),
-                 )
-               },
-             ),
+               )
+             else
+               Html(
+                 data: widget.analysis.content,
+                 style: {
+                   "body": Style(
+                     fontFamily: 'Georgia',
+                     fontSize: FontSize(prefs.fontSize), // Responsive typography from settings
+                     lineHeight: LineHeight(1.8),
+                     color: textColor,
+                     margin: Margins.zero,
+                     padding: HtmlPaddings.zero,
+                   ),
+                   "h2": Style(
+                     fontFamily: 'sans-serif',
+                     fontSize: FontSize(prefs.fontSize * 1.25),
+                     fontWeight: FontWeight.bold,
+                     margin: Margins.only(top: 24, bottom: 16),
+                     color: textColor,
+                   ),
+                   "p": Style(
+                     margin: Margins.only(bottom: 16),
+                     color: textColor,
+                   ),
+                   "strong": Style(
+                     fontWeight: FontWeight.bold,
+                     color: textColor,
+                   ),
+                   "em": Style(
+                     fontStyle: FontStyle.italic,
+                   ),
+                   "blockquote": Style(
+                     margin: Margins.only(left: 16, top: 16, bottom: 16),
+                     padding: HtmlPaddings.only(left: 16),
+                     border: Border(left: BorderSide(color: textColor.withOpacity(0.2), width: 4)),
+                     fontStyle: FontStyle.italic,
+                     color: textColor.withOpacity(0.8),
+                   )
+                 },
+               ),
              
              const SizedBox(height: 64),
              Center(

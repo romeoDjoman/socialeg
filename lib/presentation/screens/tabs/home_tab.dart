@@ -50,12 +50,13 @@ class _HomeTabState extends State<HomeTab> {
     final resourceProvider = context.watch<ResourceProvider>();
     final domains = resourceProvider.domains;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return ListView(
+      padding: const EdgeInsets.symmetric(horizontal: 24.0).copyWith(bottom: 24.0),
+      physics: const BouncingScrollPhysics(),
       children: [
-        // Search Header
+        // Search Header (Moved inside ListView)
         Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.only(top: 24.0, bottom: 24.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -98,12 +99,6 @@ class _HomeTabState extends State<HomeTab> {
             ],
           ),
         ),
-
-        // Grid Content
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0).copyWith(bottom: 24.0),
-            children: [
               // ── ACTUALITÉS ──────────────────────────────────────────────
               _buildActualitesSection(context),
               const SizedBox(height: 28),
@@ -210,9 +205,6 @@ class _HomeTabState extends State<HomeTab> {
               const SizedBox(height: 32),
               // ── OUTILS ──────────────────────────────────────────────────
               _buildOutilsSection(context),
-            ],
-          ),
-        ),
       ],
     );
   }

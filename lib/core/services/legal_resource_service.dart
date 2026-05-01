@@ -62,6 +62,24 @@ class LegalResourceService {
     throw Exception('Failed to load TOC from Strapi');
   }
 
+  Future<List<DocumentNode>> getInteractiveDocumentTree(int documentId) async {
+    final response = await http.get(Uri.parse('$baseUrl/document-nodes?filters[legal_document][id][\$eq]=$documentId&sort=orderIndex:asc&populate=*'));
+    if (response.statusCode == 200) {
+      final Map<String, dynamic> body = jsonDecode(utf8.decode(response.bodyBytes));
+      final List<dynamic> data = body['data'] ?? [];
+      
+      return data.map((json) {
+        final Map<String, dynamic> mapped = Map.from(json);
+        mapped['documentId'] = documentId;
+        if (json['parent'] != null) {
+          mapped['parentNodeId'] = json['parent']['id'];
+        }
+        return DocumentNode.fromJson(mapped);
+      }).toList();
+    }
+    throw Exception('Failed to load interactive tree from Strapi');
+  }
+
   Future<List<LegalArticle>> getArticlesInNode(int nodeId) async {
     // Strapi 5 Filter: find articles where document_node.id == nodeId
     final response = await http.get(Uri.parse('$baseUrl/legal-articles?filters[document_node][id][\$eq]=$nodeId&populate=*'));

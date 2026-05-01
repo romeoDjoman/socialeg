@@ -1,9 +1,9 @@
-module.exports = {
+export default {
   routes: [
     {
       method: 'POST',
-      path: '/subscriptions/create-session',
-      handler: 'subscription.createSession',
+      path: '/subscriptions/subscribe',
+      handler: 'subscription.createSubscription',
       config: {
         policies: [],
         middlewares: [],

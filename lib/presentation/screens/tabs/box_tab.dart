@@ -48,10 +48,9 @@ class _BoxTabState extends State<BoxTab> {
     final provider = context.watch<AnalysisProvider>();
     final analyses = provider.analyses;
 
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      body: CustomScrollView(
-        slivers: [
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
           // Header Modern
           SliverToBoxAdapter(
             child: Padding(
@@ -141,8 +140,7 @@ class _BoxTabState extends State<BoxTab> {
 
           const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
         ],
-      ),
-    );
+      );
   }
 
   // Carte principale "A la une"
@@ -287,10 +285,10 @@ class _BoxTabState extends State<BoxTab> {
                        CircleAvatar(
                          radius: 12,
                          backgroundColor: colors.surfaceContainerHighest,
-                         backgroundImage: analysis.expert?.avatarUrl != null 
+                         backgroundImage: analysis.expert?.avatarUrl?.isNotEmpty == true 
                            ? NetworkImage(analysis.expert!.avatarUrl)
                            : null,
-                         child: analysis.expert?.avatarUrl == null 
+                         child: analysis.expert?.avatarUrl?.isNotEmpty != true 
                            ? Icon(LucideIcons.user, size: 14, color: colors.onSurfaceVariant) 
                            : null,
                        ),

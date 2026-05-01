@@ -37,4 +37,18 @@ class Tool {
       isPremium: json['isPremium'] ?? false,
     );
   }
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'category': category,
+      'fileUrl': fileUrl,
+      'fileFormat': fileFormat,
+      'fileSize': fileSize,
+      'publishedAt': publishedAt?.toIso8601String(),
+      'downloadCount': downloadCount,
+      'isPremium': isPremium,
+    };
+  }
 }

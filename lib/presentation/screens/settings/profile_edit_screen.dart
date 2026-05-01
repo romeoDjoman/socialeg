@@ -13,44 +13,73 @@ class ProfileEditScreen extends StatefulWidget {
 
 class _ProfileEditScreenState extends State<ProfileEditScreen> {
   final _formKey = GlobalKey<FormState>();
-  late TextEditingController _nameController;
+  
+  late TextEditingController _firstNameController;
+  late TextEditingController _lastNameController;
   late TextEditingController _emailController;
   late TextEditingController _phoneController;
   late TextEditingController _addressController;
 
+  // Profile specific fields
+  late TextEditingController _universityController;
+  late TextEditingController _studentIdController;
+  late TextEditingController _graduationYearController;
+  late TextEditingController _barNumberController;
+  late TextEditingController _barAssociationController;
+  late TextEditingController _specializationController;
+  late TextEditingController _firmNameController;
+  late TextEditingController _companyNameController;
+  late TextEditingController _siretController;
+  late TextEditingController _sectorController;
+  late TextEditingController _positionController;
+
   bool _isLoading = false;
+  String? _profileType;
 
   @override
   void initState() {
     super.initState();
     final user = context.read<AuthStateProvider>().currentUser;
     
-    // Parse user data (simulating React split by '|')
-    String displayName = user?['displayName'] ?? '';
-    String name = '';
-    
-    if (displayName.contains('|')) {
-      name = displayName.split('|')[0];
-    } else {
-      name = displayName;
-    }
-    
-    if (name.isEmpty && user?['email'] != null) {
-      name = user!['email'].split('@')[0];
-    }
+    _profileType = user?['profileType'] ?? 'INDIVIDUAL';
 
-    _nameController = TextEditingController(text: name);
+    _firstNameController = TextEditingController(text: user?['firstName'] ?? '');
+    _lastNameController = TextEditingController(text: user?['lastName'] ?? '');
     _emailController = TextEditingController(text: user?['email'] ?? '');
-    _phoneController = TextEditingController();
-    _addressController = TextEditingController();
+    _phoneController = TextEditingController(text: user?['phone'] ?? '');
+    _addressController = TextEditingController(text: user?['address'] ?? '');
+
+    _universityController = TextEditingController(text: user?['university'] ?? '');
+    _studentIdController = TextEditingController(text: user?['studentId'] ?? '');
+    _graduationYearController = TextEditingController(text: user?['graduationYear'] ?? '');
+    _barNumberController = TextEditingController(text: user?['barNumber'] ?? '');
+    _barAssociationController = TextEditingController(text: user?['barAssociation'] ?? '');
+    _specializationController = TextEditingController(text: user?['specialization'] ?? '');
+    _firmNameController = TextEditingController(text: user?['firmName'] ?? '');
+    _companyNameController = TextEditingController(text: user?['companyName'] ?? '');
+    _siretController = TextEditingController(text: user?['siret'] ?? '');
+    _sectorController = TextEditingController(text: user?['sector'] ?? '');
+    _positionController = TextEditingController(text: user?['position'] ?? '');
   }
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _firstNameController.dispose();
+    _lastNameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
     _addressController.dispose();
+    _universityController.dispose();
+    _studentIdController.dispose();
+    _graduationYearController.dispose();
+    _barNumberController.dispose();
+    _barAssociationController.dispose();
+    _specializationController.dispose();
+    _firmNameController.dispose();
+    _companyNameController.dispose();
+    _siretController.dispose();
+    _sectorController.dispose();
+    _positionController.dispose();
     super.dispose();
   }
 
@@ -61,29 +90,54 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
 
     try {
       final auth = context.read<AuthStateProvider>();
-      final currentUser = auth.currentUser;
       
-      // Keep existing userType
-      String userType = 'individual';
-      if (currentUser?['displayName']?.contains('|') ?? false) {
-        userType = currentUser!['displayName'].split('|')[1];
-      }
-      
-      final newDisplayName = '${_nameController.text}|$userType';
+      final Map<String, dynamic> updateData = {
+        'firstName': _firstNameController.text,
+        'lastName': _lastNameController.text,
+        'phone': _phoneController.text,
+        'address': _addressController.text,
+      };
 
-      // Update in Provider
-      await auth.updateProfile(displayName: newDisplayName);
+      if (_profileType == 'STUDENT') {
+        updateData.addAll({
+          'university': _universityController.text,
+          'studentId': _studentIdController.text,
+          'graduationYear': _graduationYearController.text,
+        });
+      } else if (_profileType == 'LAWYER' || _profileType == 'NOTARY') {
+        updateData.addAll({
+          'barNumber': _barNumberController.text,
+          'barAssociation': _barAssociationController.text,
+          'specialization': _specializationController.text,
+          'firmName': _firmNameController.text,
+        });
+      } else if (_profileType == 'BUSINESS') {
+        updateData.addAll({
+          'companyName': _companyNameController.text,
+          'siret': _siretController.text,
+          'sector': _sectorController.text,
+          'position': _positionController.text,
+        });
+      }
+
+      final success = await auth.updateProfile(updateData);
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Profil mis à jour avec succès'), backgroundColor: Colors.green),
-        );
-        Navigator.pop(context);
+        if (success) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Profil mis à jour avec succès'), backgroundColor: Colors.green),
+          );
+          Navigator.pop(context);
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Erreur lors de la mise à jour'), backgroundColor: Colors.red),
+          );
+        }
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Erreur lors de la mise à jour du profil'), backgroundColor: Colors.red),
+          SnackBar(content: Text('Erreur: $e'), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -91,162 +145,226 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     }
   }
 
+  Widget _buildTextField({
+    required String label,
+    required TextEditingController controller,
+    String? hint,
+    TextInputType? keyboardType,
+    bool enabled = true,
+    int maxLines = 1,
+    String? Function(String?)? validator,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+        const SizedBox(height: 8),
+        TextFormField(
+          controller: controller,
+          enabled: enabled,
+          maxLines: maxLines,
+          keyboardType: keyboardType,
+          style: TextStyle(color: enabled ? colors.onSurface : colors.onSurface.withOpacity(0.5)),
+          decoration: InputDecoration(
+            hintText: hint,
+            filled: true,
+            fillColor: enabled ? colors.onSurface.withOpacity(0.05) : colors.onSurface.withOpacity(0.02),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide.none,
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide.none,
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: colors.primary, width: 1.5),
+            ),
+          ),
+          validator: validator,
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Modifier le profil', style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
+        elevation: 0,
+        backgroundColor: Colors.transparent,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
         child: Form(
           key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Avatar
+              // Avatar Section
               Center(
-                child: Column(
+                child: Stack(
                   children: [
-                    Stack(
-                      children: [
-                        Container(
-                          width: 100,
-                          height: 100,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                          ),
-                          child: Icon(
-                            LucideIcons.user,
-                            size: 40,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: Container(
-                            width: 36,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.primary,
-                              shape: BoxShape.circle,
-                              border: Border.all(color: Theme.of(context).scaffoldBackgroundColor, width: 3),
-                            ),
-                            child: Icon(
-                              LucideIcons.camera,
-                              size: 16,
-                              color: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                          ),
-                        ),
-                      ],
+                    Container(
+                      width: 90,
+                      height: 90,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: colors.primary.withOpacity(0.1),
+                        border: Border.all(color: colors.primary.withOpacity(0.2), width: 2),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        _firstNameController.text.isNotEmpty ? _firstNameController.text[0].toUpperCase() : 'U',
+                        style: TextStyle(color: colors.primary, fontSize: 32, fontWeight: FontWeight.bold),
+                      ),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      'Photo de profil',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-                    ),
-                    Text(
-                      'Appuyez pour changer',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: colors.primary,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Theme.of(context).scaffoldBackgroundColor, width: 2),
+                        ),
+                        child: Icon(LucideIcons.camera, size: 14, color: colors.onPrimary),
+                      ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 32),
 
-              // Form fields
-              const Text('Nom complet', style: TextStyle(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 8),
-              TextFormField(
-                controller: _nameController,
-                decoration: InputDecoration(
-                  hintText: 'Entrez votre nom',
-                  filled: true,
-                  fillColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
+              // Basic Info
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildTextField(
+                      label: 'Prénom',
+                      controller: _firstNameController,
+                      hint: 'Jean',
+                      validator: (value) => value?.isEmpty ?? true ? 'Requis' : null,
+                    ),
                   ),
-                ),
-                validator: (value) => value == null || value.isEmpty ? 'Champ requis' : null,
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: _buildTextField(
+                      label: 'Nom',
+                      controller: _lastNameController,
+                      hint: 'Dupont',
+                      validator: (value) => value?.isEmpty ?? true ? 'Requis' : null,
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
-
-              const Text('Email', style: TextStyle(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 8),
-              TextFormField(
+              
+              _buildTextField(
+                label: 'Email',
                 controller: _emailController,
                 enabled: false,
-                decoration: InputDecoration(
-                  filled: true,
-                  fillColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.02),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
+                hint: 'votre@email.com',
               ),
               const Padding(
                 padding: EdgeInsets.only(top: 4, left: 4),
-                child: Text('L\'email ne peut pas être modifié', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                child: Text('L\'email ne peut pas être modifié pour des raisons de sécurité', style: TextStyle(fontSize: 11, color: Colors.grey)),
               ),
               const SizedBox(height: 16),
 
-              const Text('Téléphone (optionnel)', style: TextStyle(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 8),
-              TextFormField(
+              _buildTextField(
+                label: 'Téléphone',
                 controller: _phoneController,
+                hint: '+225 XX XX XX XX XX',
                 keyboardType: TextInputType.phone,
-                decoration: InputDecoration(
-                  hintText: '+225 XX XX XX XX XX',
-                  filled: true,
-                  fillColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
               ),
               const SizedBox(height: 16),
 
-              const Text('Adresse (optionnel)', style: TextStyle(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 8),
-              TextFormField(
+              _buildTextField(
+                label: 'Adresse',
                 controller: _addressController,
-                maxLines: 3,
-                decoration: InputDecoration(
-                  hintText: 'Adresse complète',
-                  filled: true,
-                  fillColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
+                hint: 'Votre adresse complète',
+                maxLines: 2,
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 24),
 
-              // Submit
-              ElevatedButton.icon(
+              // Profile Specific Section
+              if (_profileType != null && _profileType != 'INDIVIDUAL') ...[
+                const Divider(),
+                const SizedBox(height: 16),
+                Text(
+                  'Informations ${_profileType!.toLowerCase()}',
+                  style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: colors.primary),
+                ),
+                const SizedBox(height: 16),
+                
+                if (_profileType == 'STUDENT') ...[
+                  _buildTextField(label: 'Université', controller: _universityController, hint: 'UFHB'),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(child: _buildTextField(label: 'N° Étudiant', controller: _studentIdController)),
+                      const SizedBox(width: 16),
+                      Expanded(child: _buildTextField(label: 'Année diplôme', controller: _graduationYearController, keyboardType: TextInputType.number)),
+                    ],
+                  ),
+                ],
+
+                if (_profileType == 'LAWYER' || _profileType == 'NOTARY') ...[
+                  Row(
+                    children: [
+                      Expanded(child: _buildTextField(label: 'N° Professionnel', controller: _barNumberController)),
+                      const SizedBox(width: 16),
+                      Expanded(child: _buildTextField(label: 'Barreau / Chambre', controller: _barAssociationController)),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  _buildTextField(label: 'Spécialisation', controller: _specializationController),
+                  const SizedBox(height: 16),
+                  _buildTextField(label: 'Cabinet / Étude', controller: _firmNameController),
+                ],
+
+                if (_profileType == 'BUSINESS') ...[
+                  _buildTextField(label: 'Entreprise', controller: _companyNameController),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(child: _buildTextField(label: 'SIRET / RC', controller: _siretController)),
+                      const SizedBox(width: 16),
+                      Expanded(child: _buildTextField(label: 'Secteur', controller: _sectorController)),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  _buildTextField(label: 'Poste occupé', controller: _positionController),
+                ],
+                const SizedBox(height: 24),
+              ],
+
+              // Submit Button
+              const SizedBox(height: 16),
+              ElevatedButton(
                 onPressed: _isLoading ? null : _handleSubmit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                  foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  backgroundColor: colors.primary,
+                  foregroundColor: colors.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  elevation: 0,
                 ),
-                icon: _isLoading 
+                child: _isLoading 
                     ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                    : const Icon(LucideIcons.save),
-                label: Text(
-                  _isLoading ? 'Enregistrement...' : 'Enregistrer les modifications',
-                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-                ),
+                    : const Text('Mettre à jour mon profil', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               ),
+              const SizedBox(height: 40),
             ],
           ),
         ),

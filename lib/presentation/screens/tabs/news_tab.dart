@@ -38,10 +38,9 @@ class NewsTab extends StatelessWidget {
     final newsProvider = context.watch<NewsProvider>();
     final actualites = newsProvider.newsList;
 
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      body: CustomScrollView(
-        slivers: [
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
           // Header Modern
           SliverToBoxAdapter(
             child: Padding(
@@ -126,8 +125,7 @@ class NewsTab extends StatelessWidget {
 
           const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
         ],
-      ),
-    );
+      );
   }
 
   // Carte principale "A la une"

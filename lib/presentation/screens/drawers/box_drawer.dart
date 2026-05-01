@@ -4,7 +4,13 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../contexts/box_provider.dart';
-import '../details/resource_detail_screen.dart';
+import '../details/news_detail_screen.dart';
+import '../legal/legal_document_details_screen.dart';
+import '../tools/tool_detail_screen.dart';
+import '../analyses/analysis_reader_screen.dart';
+import '../../../core/models/legal_models.dart';
+import '../../../core/models/tool_model.dart';
+import '../../../core/models/analysis_model.dart';
 
 class BoxDrawer extends StatefulWidget {
   final VoidCallback onClose;
@@ -16,9 +22,10 @@ class BoxDrawer extends StatefulWidget {
 }
 
 class _BoxDrawerState extends State<BoxDrawer>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Offset> _offsetAnimation;
+  late TabController _tabController;
 
   @override
   void initState() {
@@ -34,12 +41,14 @@ class _BoxDrawerState extends State<BoxDrawer>
       parent: _controller,
       curve: Curves.easeOut,
     ));
+    _tabController = TabController(length: 4, vsync: this);
     _controller.forward();
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _tabController.dispose();
     super.dispose();
   }
 
@@ -48,217 +57,115 @@ class _BoxDrawerState extends State<BoxDrawer>
     widget.onClose();
   }
 
-  Widget _getPricingBadge(ThemeData theme, dynamic item) {
-    final isPremium = item['isPremium'] ?? (item['pricing'] == 'subscription');
-    
-    if (!isPremium) {
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: Colors.green.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: const Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(LucideIcons.unlock, size: 14, color: Colors.green),
-            SizedBox(width: 6),
-            Text(
-              'Gratuit',
-              style: TextStyle(
-                  color: Colors.green,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold),
-            ),
-          ],
-        ),
-      );
+  void _navigateToItem(Map<String, dynamic> item, String category) {
+    _closeDrawer();
+    switch (category) {
+      case 'news':
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (ctx) => NewsDetailScreen(news: item)));
+        break;
+      case 'resources':
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (ctx) => LegalDocumentDetailsScreen(document: LegalDocument.fromJson(item), color: Colors.blue)));
+        break;
+      case 'tools':
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (ctx) => ToolDetailScreen(tool: Tool.fromJson(item), color: Colors.blue)));
+        break;
+      case 'analyses':
+        context.push('/analyses/${item['id']}', extra: Analysis.fromJson(item));
+        break;
     }
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(LucideIcons.crown, size: 14, color: theme.colorScheme.primary),
-          const SizedBox(width: 6),
-          Text(
-            'Premium',
-            style: TextStyle(
-                color: theme.colorScheme.primary,
-                fontSize: 12,
-                fontWeight: FontWeight.bold),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _getActionButton(ThemeData theme, Map<String, dynamic> item) {
-    final isPremium = item['isPremium'] ?? (item['pricing'] == 'subscription');
-    
-    if (!isPremium) {
-      return ElevatedButton(
-        onPressed: () {
-          _closeDrawer();
-          Navigator.of(context).push(MaterialPageRoute(
-              builder: (ctx) => ResourceDetailScreen(id: item['id'])));
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: theme.colorScheme.primary,
-          foregroundColor: theme.colorScheme.onPrimary,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          elevation: 0,
-        ),
-        child: const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(LucideIcons.bookOpen, size: 16),
-            SizedBox(width: 8),
-            Text('Lire gratuitement',
-                style: TextStyle(fontWeight: FontWeight.bold)),
-          ],
-        ),
-      );
-    }
-
-    return ElevatedButton(
-      onPressed: () {
-        _closeDrawer();
-        context.push('/subscription');
-      },
-      style: ElevatedButton.styleFrom(
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        elevation: 0,
-      ),
-      child: const Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(LucideIcons.crown, size: 16),
-          SizedBox(width: 8),
-          Text('S\'abonner Premium',
-              style: TextStyle(fontWeight: FontWeight.bold)),
-        ],
-      ),
-    );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
     return Stack(
       children: [
-        // Backdrop
         GestureDetector(
           onTap: _closeDrawer,
-          child: Container(
-            color: Colors.black54,
-          ),
+          child: Container(color: Colors.black54),
         ),
-        // Drawer
         Align(
           alignment: Alignment.centerRight,
           child: SlideTransition(
             position: _offsetAnimation,
             child: Container(
-              width: MediaQuery.of(context).size.width * 0.85,
+              width: MediaQuery.of(context).size.width * 0.9,
               constraints: const BoxConstraints(maxWidth: 400),
               decoration: BoxDecoration(
                 color: theme.scaffoldBackgroundColor,
                 boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 24,
-                    offset: Offset(-4, 0),
-                  ),
+                  BoxShadow(color: Colors.black12, blurRadius: 24, offset: Offset(-4, 0)),
                 ],
               ),
-              child: Consumer<BoxStateProvider>(
-                builder: (context, box, child) {
-                  return Column(
-                    children: [
-                      // Header
-                      Padding(
-                        padding: const EdgeInsets.all(24.0),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color:
-                                    theme.colorScheme.primary.withOpacity(0.1),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                LucideIcons.archive,
-                                size: 20,
-                                color: theme.colorScheme.primary,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Ma Boîte',
-                                    style:
-                                        theme.textTheme.headlineSmall?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                    ),
+              child: SafeArea(
+                child: Column(
+                  children: [
+                    // Header
+                    Padding(
+                      padding: const EdgeInsets.all(24.0),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 40, height: 40,
+                            decoration: BoxDecoration(color: colors.primary.withOpacity(0.1), shape: BoxShape.circle),
+                            child: Icon(LucideIcons.archive, size: 20, color: colors.primary),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Ma Boîte', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600)),
+                                Consumer<BoxStateProvider>(
+                                  builder: (context, box, _) => Text(
+                                    '${box.totalItems} éléments sauvegardés',
+                                    style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurface.withOpacity(0.6)),
                                   ),
-                                  Text(
-                                    '${box.items.length} document(s)',
-                                    style: theme.textTheme.bodyMedium?.copyWith(
-                                      color: theme.colorScheme.onSurface
-                                          .withOpacity(0.6),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            IconButton(
-                              onPressed: _closeDrawer,
-                              icon: const Icon(LucideIcons.x),
-                              style: IconButton.styleFrom(
-                                backgroundColor: theme.colorScheme.onSurface
-                                    .withOpacity(0.05),
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                          IconButton(
+                            onPressed: _closeDrawer,
+                            icon: const Icon(LucideIcons.x),
+                            style: IconButton.styleFrom(backgroundColor: colors.onSurface.withOpacity(0.05)),
+                          ),
+                        ],
                       ),
-                      const Divider(height: 1),
-
-                      // Content
-                      Expanded(
-                        child: box.items.isEmpty
-                            ? _buildEmptyState()
-                            : ListView.separated(
-                                padding: const EdgeInsets.all(24),
-                                itemCount: box.items.length,
-                                separatorBuilder: (context, index) =>
-                                    const SizedBox(height: 12),
-                                itemBuilder: (context, index) {
-                                  final item = box.items[index];
-                                  return _buildBoxItem(item, box, theme);
-                                },
-                              ),
+                    ),
+                    
+                    TabBar(
+                      controller: _tabController,
+                      isScrollable: true,
+                      labelColor: colors.primary,
+                      unselectedLabelColor: colors.onSurface.withOpacity(0.5),
+                      indicatorColor: colors.primary,
+                      tabs: const [
+                        Tab(text: 'Actualités'),
+                        Tab(text: 'Ressources'),
+                        Tab(text: 'Analyses'),
+                        Tab(text: 'Outils'),
+                      ],
+                    ),
+                    
+                    Expanded(
+                      child: TabBarView(
+                        controller: _tabController,
+                        children: [
+                          _buildCategoryList('news', LucideIcons.newspaper),
+                          _buildCategoryList('resources', LucideIcons.scale),
+                          _buildCategoryList('analyses', LucideIcons.feather),
+                          _buildCategoryList('tools', LucideIcons.briefcase),
+                        ],
                       ),
-                    ],
-                  );
-                },
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -267,194 +174,112 @@ class _BoxDrawerState extends State<BoxDrawer>
     );
   }
 
-  Widget _buildEmptyState() {
-    final theme = Theme.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.onSurface.withOpacity(0.05),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                LucideIcons.archive,
-                size: 40,
-                color: theme.colorScheme.onSurface.withOpacity(0.5),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Votre boîte est vide',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Les documents que vous ajouterez apparaîtront ici',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurface.withOpacity(0.6),
-              ),
-            ),
-          ],
-        ),
-      ),
+  Widget _buildCategoryList(String category, IconData icon) {
+    return Consumer<BoxStateProvider>(
+      builder: (context, box, _) {
+        final items = box.categories[category] ?? [];
+        
+        if (items.isEmpty) {
+          return _buildEmptyState(category, icon);
+        }
+
+        return ListView.separated(
+          padding: const EdgeInsets.all(24),
+          itemCount: items.length,
+          separatorBuilder: (context, index) => const SizedBox(height: 12),
+          itemBuilder: (context, index) {
+            final item = items[index];
+            return _buildItemCard(item, category, box);
+          },
+        );
+      },
     );
   }
 
-  Widget _buildBoxItem(Map<String, dynamic> item, BoxStateProvider box,
-      ThemeData theme) {
+  Widget _buildItemCard(Map<String, dynamic> item, String category, BoxStateProvider box) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.dividerColor),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: colors.onSurface.withOpacity(0.05)),
       ),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              LucideIcons.bookOpen,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            item['title'],
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          if (item['subtitle'] != null) ...[
-                            const SizedBox(height: 2),
-                            Text(
-                              item['subtitle'],
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurface
-                                    .withOpacity(0.6),
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    if (item['rating'] != null)
-                      Row(
-                        children: [
-                          const Icon(LucideIcons.star,
-                              size: 14, color: Colors.amber),
-                          const SizedBox(width: 4),
-                          Text(item['rating'].toString(),
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold, fontSize: 12)),
-                        ],
-                      ),
-                  ],
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  item['title'] ?? 'Sans titre',
+                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    if (item['type'] != null)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          item['type'],
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.primary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    if (item['pages'] != null)
-                      Text(
-                        '${item['pages']} pages',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: theme.colorScheme.onSurface.withOpacity(0.6),
-                        ),
-                      ),
-                    if (item['year'] != null) ...[
-                      Text('•',
-                          style: TextStyle(
-                              color: theme.colorScheme.onSurface
-                                  .withOpacity(0.6))),
-                      Text(
-                        item['year'],
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: theme.colorScheme.onSurface.withOpacity(0.6),
-                        ),
-                      ),
+              ),
+              IconButton(
+                onPressed: () => box.removeItem(item['id'], category),
+                icon: const Icon(LucideIcons.trash2, size: 18),
+                color: colors.error,
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if (item['isPremium'] == true)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(color: colors.primary.withOpacity(0.1), borderRadius: BorderRadius.circular(4)),
+                  child: Row(
+                    children: [
+                      Icon(LucideIcons.crown, size: 10, color: colors.primary),
+                      const SizedBox(width: 4),
+                      Text('PREMIUM', style: theme.textTheme.labelSmall?.copyWith(color: colors.primary, fontWeight: FontWeight.bold)),
                     ],
-                  ],
-                ),
-                const SizedBox(height: 12),
-                _getPricingBadge(theme, item),
-                const SizedBox(height: 12),
-                Row(
+                  ),
+                )
+              else
+                Text('Gratuit', style: theme.textTheme.labelSmall?.copyWith(color: Colors.green, fontWeight: FontWeight.bold)),
+              
+              TextButton(
+                onPressed: () => _navigateToItem(item, category),
+                child: const Row(
                   children: [
-                    Expanded(
-                      child: _getActionButton(theme, item),
-                    ),
-                    const SizedBox(width: 8),
-                    IconButton(
-                      onPressed: () {
-                        box.removeItem(item['id']);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text('Retiré de la Boîte')));
-                      },
-                      icon: const Icon(LucideIcons.trash2, size: 20),
-                      color: theme.colorScheme.error,
-                      style: IconButton.styleFrom(
-                        backgroundColor:
-                            theme.colorScheme.error.withOpacity(0.1),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                        padding: const EdgeInsets.all(12),
-                      ),
-                    ),
+                    Text('Consulter'),
+                    SizedBox(width: 4),
+                    Icon(LucideIcons.arrowRight, size: 14),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptyState(String category, IconData icon) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    
+    String label = "Aucun élément";
+    if (category == 'news') label = "Aucune actualité";
+    if (category == 'resources') label = "Aucune ressource";
+    if (category == 'analyses') label = "Aucune analyse";
+    if (category == 'tools') label = "Aucun outil";
+
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 48, color: colors.onSurface.withOpacity(0.1)),
+          const SizedBox(height: 16),
+          Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurface.withOpacity(0.4))),
         ],
       ),
     );

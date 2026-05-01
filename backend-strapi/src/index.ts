@@ -56,7 +56,8 @@ export default {
       if (authRole) {
         const authPermissions = [
           { action: 'api::notification.notification.find' },
-          { action: 'api::notification.notification.update' }
+          { action: 'api::notification.notification.update' },
+          { action: 'api::user-profile.user-profile.updateMe' }
         ];
 
         for (const perm of authPermissions) {
@@ -73,6 +74,125 @@ export default {
       }
     } catch (err) {
       console.error('❌ Failed to set permissions:', err);
+    }
+
+    // ── NEWS SEEDING ──────────────────────────────────────────────────
+    try {
+      let newsCount = await strapi.documents('api::news.news').count({});
+      if (newsCount === 0) {
+        console.log('📰 Seeding News data...');
+        const newsData = [
+          {
+            title: "Nouvelle réforme du Code du Travail en Côte d'Ivoire",
+            excerpt: "Découvrez les principaux changements concernant les contrats à durée déterminée.",
+            content: "Le gouvernement a récemment adopté une série de mesures visant à flexibiliser le marché de l'emploi tout en renforçant la protection des travailleurs. Les nouvelles dispositions clarifient notamment les conditions de renouvellement des CDD.",
+            category: "Législation",
+            colorHex: "#1E3A8A",
+            imageUrl: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=800",
+            author: "Rédaction Socialeg",
+            publishDate: new Date().toISOString(),
+            publishedAt: new Date()
+          },
+          {
+            title: "Obligations fiscales des PME pour 2026",
+            excerpt: "Un rappel des échéances clés et des nouvelles déductions possibles.",
+            content: "L'année 2026 apporte son lot de nouveautés fiscales pour les petites et moyennes entreprises. De l'immatriculation à la déclaration de l'impôt sur les bénéfices, il est crucial de s'informer des nouveaux abattements.",
+            category: "Fiscalité",
+            colorHex: "#B91C1C",
+            imageUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800",
+            author: "Expertise Fiscale",
+            publishDate: new Date(Date.now() - 86400000).toISOString(),
+            publishedAt: new Date()
+          },
+          {
+            title: "Les droits aux congés maternité renforcés",
+            excerpt: "Une avancée majeure pour les droits des femmes dans le milieu professionnel.",
+            content: "La récente jurisprudence a consolidé les droits relatifs aux congés maternité, assurant une protection renforcée contre le licenciement abusif durant cette période et garantissant le maintien intégral des revenus.",
+            category: "Social",
+            colorHex: "#DB2777",
+            imageUrl: "https://images.unsplash.com/photo-1531983412531-1f49a365ffed?auto=format&fit=crop&q=80&w=800",
+            author: "Cellule Droit Social",
+            publishDate: new Date(Date.now() - 172800000).toISOString(),
+            publishedAt: new Date()
+          }
+        ];
+        
+        for (const n of newsData) {
+          await strapi.documents('api::news.news').create({ data: n, status: 'published' });
+        }
+        console.log('✅ NEWS Seeding completed successfully!');
+      }
+    } catch (err) {
+      console.error('❌ Failed to seed news:', err);
+    }
+
+    
+    // ── STRUCTURE DOCUMENT SEEDING ────────────────────────────────────
+    try {
+      let nodeCount = await strapi.documents('api::document-node.document-node').count({});
+      if (nodeCount < 15) {
+        console.log('📚 Seeding Document Structure and Articles...');
+        
+        // Find "Code du Travail"
+        const codes = await strapi.documents('api::legal-document.legal-document').findMany({
+           filters: { title: { $contains: 'Travail' } }
+        });
+        
+        // Find "Prévoyance Sociale"
+        const prevoyances = await strapi.documents('api::legal-document.legal-document').findMany({
+           filters: { title: { $contains: 'Prévoyance' } }
+        });
+        
+        const allCodes = [...codes, ...prevoyances];
+        
+        for (const doc of allCodes) {
+          
+          // Livre 1
+          const livre1 = await strapi.documents('api::document-node.document-node').create({
+            data: { title: "Livre I : Dispositions Générales", levelType: "LIVRE", orderIndex: 1, legal_document: doc.documentId, publishedAt: new Date() },
+            status: 'published'
+          });
+          
+          const titre1 = await strapi.documents('api::document-node.document-node').create({
+            data: { title: "Titre I : Champ d'application", levelType: "TITRE", orderIndex: 1, parent: livre1.documentId, legal_document: doc.documentId, publishedAt: new Date() },
+            status: 'published'
+          });
+          
+          const chap1 = await strapi.documents('api::document-node.document-node').create({
+            data: { title: "Chapitre 1 : Définitions", levelType: "CHAPITRE", orderIndex: 1, parent: titre1.documentId, legal_document: doc.documentId, publishedAt: new Date() },
+            status: 'published'
+          });
+          
+          await strapi.documents('api::legal-article.legal-article').create({
+            data: { number: "Article 1", title: "Objet du Code", content: "<p>Le présent code est applicable sur tout le territoire de la République de Côte d'Ivoire. Il régit les relations entre employeurs et travailleurs.</p>", document_node: chap1.documentId, legal_document: doc.documentId, publishedAt: new Date() },
+            status: 'published'
+          });
+          
+          await strapi.documents('api::legal-article.legal-article').create({
+            data: { number: "Article 2", title: "Définition du travailleur", content: "<p>Est considéré comme travailleur, quels que soient son sexe, sa nationalité et son âge, toute personne qui s'est engagée à mettre son activité professionnelle, moyennant rémunération, sous la direction et l'autorité d'une autre personne, physique ou morale, publique ou privée, appelée employeur.</p>", document_node: chap1.documentId, legal_document: doc.documentId, publishedAt: new Date() },
+            status: 'published'
+          });
+
+          // Livre 2
+          const livre2 = await strapi.documents('api::document-node.document-node').create({
+            data: { title: "Livre II : Du Contrat de Travail", levelType: "LIVRE", orderIndex: 2, legal_document: doc.documentId, publishedAt: new Date() },
+            status: 'published'
+          });
+
+          const chap2 = await strapi.documents('api::document-node.document-node').create({
+            data: { title: "Chapitre 1 : Formation du contrat", levelType: "CHAPITRE", orderIndex: 1, parent: livre2.documentId, legal_document: doc.documentId, publishedAt: new Date() },
+            status: 'published'
+          });
+
+          await strapi.documents('api::legal-article.legal-article').create({
+            data: { number: "Article 14", title: "Liberté de forme", content: "<p>Les contrats de travail sont passés librement et, sous réserve des dispositions contraires du présent code, ils peuvent être constatés dans les formes qu'il convient aux parties d'adopter.</p>", document_node: chap2.documentId, legal_document: doc.documentId, publishedAt: new Date() },
+            status: 'published'
+          });
+        }
+        console.log('✅ Document Structure Seeding completed successfully!');
+      }
+    } catch (err) {
+      console.error('❌ Failed to seed document structures:', err);
     }
 
     // ── 1. SEED DOMAINS ─────────────────────────────────────────────

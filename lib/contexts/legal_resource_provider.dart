@@ -13,10 +13,84 @@ class LegalResourceProvider extends ChangeNotifier {
   bool _isLoading = false;
   String? _error;
 
+  // New states for interactive reader
+  List<StructureDocumentModel> _interactiveTree = [];
+  List<dynamic> _flattenedDocument = []; // Contains both StructureDocumentModel and ArticleJuridiqueModel
+  int? _selectedNodeId;
+
   List<LegalDocument> get documents => _documents;
   List<ResourceModel> get resources => _resources;
   bool get isLoading => _isLoading;
   String? get error => _error;
+  List<StructureDocumentModel> get interactiveTree => _interactiveTree;
+  List<dynamic> get flattenedDocument => _flattenedDocument;
+  int? get selectedNodeId => _selectedNodeId;
+
+  Future<void> loadInteractiveDocument(int documentId) async {
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final nodes = await _service.getInteractiveDocumentTree(documentId);
+      final allArticles = await _service.getArticlesForDocument(documentId, size: 5000);
+      
+      final nodeMap = {for (var n in nodes) n.id: n};
+      final List<StructureDocumentModel> tree = [];
+      
+      // Group articles by node ID
+      final Map<int, List<LegalArticle>> articlesByNode = {};
+      for (var article in allArticles) {
+        if (article.nodeId != 0) {
+          articlesByNode.putIfAbsent(article.nodeId, () => []).add(article);
+        }
+      }
+      
+      for (var node in nodes) {
+        if (node.parentNodeId != null && nodeMap.containsKey(node.parentNodeId)) {
+          final parent = nodeMap[node.parentNodeId]!;
+          // Remove shallow node parsed from JSON 'children' field if it exists
+          parent.children.removeWhere((c) => c.id == node.id);
+          // Add the rich node from the flat list so we preserve its descendants
+          parent.children.add(node);
+        } else {
+          tree.add(node);
+        }
+      }
+      
+      // Flatten tree and articles via DFS
+      final List<dynamic> flatList = [];
+      void traverse(StructureDocumentModel node) {
+        flatList.add(node);
+        if (articlesByNode.containsKey(node.id)) {
+           // Sort articles if needed (relying on API order for now)
+           flatList.addAll(articlesByNode[node.id]!);
+        }
+        for (var child in node.children) {
+          traverse(child);
+        }
+      }
+      
+      for (var root in tree) {
+        traverse(root);
+      }
+      
+      _interactiveTree = tree;
+      _flattenedDocument = flatList;
+      _selectedNodeId = null;
+    } catch (e) {
+      _error = e.toString();
+      debugPrint("Error loading interactive tree: $e");
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  void selectNode(int nodeId) {
+    _selectedNodeId = nodeId;
+    notifyListeners();
+  }
 
   List<LegalArticle> getArticlesForDocument(int documentId) {
     return _documentArticles[documentId] ?? [];

@@ -25,6 +25,9 @@ class SettingsTab extends StatelessWidget {
 
     final user = auth.currentUser;
     final email = user?['email'] ?? 'utilisateur@exemple.com';
+    final firstName = user?['firstName'] ?? '';
+    final lastName = user?['lastName'] ?? '';
+    final fullName = firstName.isNotEmpty ? '$firstName $lastName' : email;
 
     final settingsGroups = [
       {
@@ -117,7 +120,7 @@ class SettingsTab extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      email,
+                      fullName,
                       style: textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),

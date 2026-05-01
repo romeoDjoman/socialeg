@@ -8,6 +8,8 @@ class LegalDocument {
   final DateTime? promulgationDate;
   final DateTime? lastRevisionDate;
 
+  final bool isPremium;
+
   LegalDocument({
     required this.id,
     required this.type,
@@ -16,6 +18,7 @@ class LegalDocument {
     this.officialSource,
     this.promulgationDate,
     this.lastRevisionDate,
+    this.isPremium = true,
   });
 
   factory LegalDocument.fromJson(Map<String, dynamic> json) {
@@ -31,7 +34,20 @@ class LegalDocument {
       lastRevisionDate: json['lastRevisionDate'] != null 
           ? DateTime.tryParse(json['lastRevisionDate']) 
           : null,
+      isPremium: json['isPremium'] ?? true,
     );
+  }
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'type': type,
+      'title': title,
+      'status': status,
+      'officialSource': officialSource,
+      'promulgationDate': promulgationDate?.toIso8601String(),
+      'lastRevisionDate': lastRevisionDate?.toIso8601String(),
+      'isPremium': isPremium,
+    };
   }
 }
 
@@ -43,6 +59,8 @@ class DocumentNode {
   final String title;
   final String? slug;
   final int orderIndex;
+  final DocumentNode? parent;
+  final List<DocumentNode> children;
 
   DocumentNode({
     required this.id,
@@ -52,20 +70,30 @@ class DocumentNode {
     required this.title,
     this.slug,
     required this.orderIndex,
+    this.parent,
+    this.children = const [],
   });
 
   factory DocumentNode.fromJson(Map<String, dynamic> json) {
     return DocumentNode(
       id: json['id'],
-      documentId: json['documentId'],
-      parentNodeId: json['parentNodeId'],
-      levelType: json['levelType'],
-      title: json['title'],
+      documentId: json['documentId'] is int ? json['documentId'] as int : 0,
+      parentNodeId: json['parentNodeId'] ?? (json['parent'] != null ? json['parent']['id'] : null),
+      levelType: json['levelType'] ?? 'CHAPITRE',
+      title: json['title'] ?? '',
       slug: json['slug'],
-      orderIndex: json['orderIndex'],
+      orderIndex: json['orderIndex'] ?? 0,
+      parent: json['parent'] != null && json['parent']['id'] != null ? DocumentNode.fromJson(json['parent']) : null,
+      children: (json['children'] as List<dynamic>?)
+          ?.map((e) => DocumentNode.fromJson(e as Map<String, dynamic>))
+          .toList() ?? [],
     );
   }
 }
+
+typedef StructureDocumentModel = DocumentNode;
+typedef ArticleJuridiqueModel = LegalArticle;
+
 
 class LegalArticleRevision {
   final int id;
@@ -131,8 +159,8 @@ class LegalArticle {
   factory LegalArticle.fromJson(Map<String, dynamic> json) {
     return LegalArticle(
       id: json['id'],
-      documentId: json['documentId'],
-      nodeId: json['nodeId'],
+      documentId: json['documentId'] is int ? json['documentId'] as int : 0,
+      nodeId: json['nodeId'] is int ? json['nodeId'] as int : 0,
       number: json['number'],
       title: json['title'] ?? '',
       excerpt: json['excerpt'],

@@ -38,9 +38,9 @@ class SubscriptionProvider extends ChangeNotifier {
         return false;
       }
 
-      // 1. Create Checkout Session on backend
+      // 1. Create Subscription on backend and get clientSecret
       final response = await http.post(
-        Uri.parse('${ApiConstants.baseUrl}/subscriptions/create-session'),
+        Uri.parse('${ApiConstants.baseUrl}/subscriptions/subscribe'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -50,30 +50,33 @@ class SubscriptionProvider extends ChangeNotifier {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        final checkoutUrl = data['url'];
+        final clientSecret = data['clientSecret'];
         
-        // In a real mobile app, you might use a webview or Stripe SDK to finish.
-        // For simplicity, we'll assume the URL handles it.
-        // On mobile, flutter_stripe usually handles PaymentSheets better.
-        // But the user requested Stripe integration for subscriptions.
-        
-        // If using PaymentSheet (better for mobile UX):
-        // await Stripe.instance.initPaymentSheet(
-        //   paymentSheetParameters: SetupPaymentSheetParameters(
-        //     paymentIntentClientSecret: data['clientSecret'],
-        //     merchantDisplayName: 'Socialeg',
-        //   ),
-        // );
-        // await Stripe.instance.presentPaymentSheet();
+        // 2. Initialize Payment Sheet
+        await Stripe.instance.initPaymentSheet(
+          paymentSheetParameters: SetupPaymentSheetParameters(
+            paymentIntentClientSecret: clientSecret,
+            merchantDisplayName: 'Socialeg',
+            style: ThemeMode.light, // Or dynamic
+          ),
+        );
+
+        // 3. Present Payment Sheet
+        await Stripe.instance.presentPaymentSheet();
         
         _isLoading = false;
         notifyListeners();
         return true;
       } else {
-        _error = "Erreur lors de la création de la session de paiement.";
+        final errorData = jsonDecode(response.body);
+        _error = errorData['error']?['message'] ?? "Erreur lors de la préparation du paiement.";
       }
     } catch (e) {
-      _error = "Une erreur est survenue : $e";
+      if (e is StripeException) {
+        _error = "Paiement annulé ou échoué : ${e.error.localizedMessage}";
+      } else {
+        _error = "Une erreur est survenue : $e";
+      }
       debugPrint('Subscription error: $e');
     }
 
@@ -81,4 +84,5 @@ class SubscriptionProvider extends ChangeNotifier {
     notifyListeners();
     return false;
   }
+
 }

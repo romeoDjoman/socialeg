@@ -403,14 +403,42 @@ class _RegisterViewState extends State<_RegisterView> {
       await Future.delayed(const Duration(seconds: 1));
 
       if (!mounted) return;
+      
+      // Prepare extra data based on profile
+      final extraData = <String, dynamic>{
+        'phone': _phoneController.text,
+      };
+
+      if (_selectedProfile == 'student') {
+        extraData.addAll({
+          'university': _universityController.text,
+          'studentId': _studentIdController.text,
+          'graduationYear': _graduationYearController.text,
+        });
+      } else if (_selectedProfile == 'lawyer' || _selectedProfile == 'notary') {
+        extraData.addAll({
+          'barNumber': _barNumberController.text,
+          'barAssociation': _barAssociationController.text,
+          'specialization': _specializationController.text,
+          'firmName': _firmNameController.text,
+        });
+      } else if (_selectedProfile == 'business') {
+        extraData.addAll({
+          'companyName': _companyNameController.text,
+          'siret': _siretController.text,
+          'sector': _sectorController.text,
+          'position': _positionController.text,
+        });
+      }
+
       // Attempt registration via provider
       final success = await context.read<AuthStateProvider>().register(
             _firstNameController.text,
             _lastNameController.text,
             _emailController.text,
             _passwordController.text,
-            _selectedProfile?.toUpperCase() ??
-                'INDIVIDUAL', // Assuming basic mapping, you can adjust as needed
+            _selectedProfile?.toUpperCase() ?? 'INDIVIDUAL',
+            extraData,
           );
 
       if (success) {

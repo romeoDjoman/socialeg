@@ -91,6 +91,62 @@
       "relation": "oneToMany",
       "target": "api::notification.notification",
       "mappedBy": "user"
+    },
+    "firstName": {
+      "type": "string"
+    },
+    "lastName": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "address": {
+      "type": "text"
+    },
+    "profileType": {
+      "type": "enumeration",
+      "enum": [
+        "STUDENT",
+        "INDIVIDUAL",
+        "LAWYER",
+        "NOTARY",
+        "BUSINESS"
+      ],
+      "default": "INDIVIDUAL"
+    },
+    "university": {
+      "type": "string"
+    },
+    "studentId": {
+      "type": "string"
+    },
+    "graduationYear": {
+      "type": "string"
+    },
+    "barNumber": {
+      "type": "string"
+    },
+    "barAssociation": {
+      "type": "string"
+    },
+    "specialization": {
+      "type": "string"
+    },
+    "firmName": {
+      "type": "string"
+    },
+    "companyName": {
+      "type": "string"
+    },
+    "siret": {
+      "type": "string"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string"
     }
   }
 }

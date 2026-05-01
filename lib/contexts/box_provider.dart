@@ -2,15 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 
-/// Local-only "Favoris" box provider.
-/// Items are persisted in SharedPreferences until Strapi favorites relation is implemented.
 class BoxStateProvider extends ChangeNotifier {
   bool _isLoading = false;
-  List<dynamic> _items = [];
+  Map<String, List<dynamic>> _categories = {
+    'news': [],
+    'resources': [],
+    'analyses': [],
+    'tools': [],
+  };
+
+  static const int maxItemsPerCategory = 10;
 
   bool get isLoading => _isLoading;
-  List<dynamic> get items => _items;
-  int get totalItems => _items.length;
+  Map<String, List<dynamic>> get categories => _categories;
+  
+  List<dynamic> get newsItems => _categories['news']!;
+  List<dynamic> get resourceItems => _categories['resources']!;
+  List<dynamic> get analysisItems => _categories['analyses']!;
+  List<dynamic> get toolItems => _categories['tools']!;
+
+  int get totalItems => _categories.values.fold(0, (sum, list) => sum + list.length);
 
   BoxStateProvider() {
     _loadFromLocal();
@@ -22,9 +33,19 @@ class BoxStateProvider extends ChangeNotifier {
 
     try {
       final prefs = await SharedPreferences.getInstance();
-      final stored = prefs.getString('box_items');
+      final stored = prefs.getString('box_categories');
       if (stored != null) {
-        _items = List<dynamic>.from(jsonDecode(stored));
+        final decoded = jsonDecode(stored) as Map<String, dynamic>;
+        _categories = decoded.map((key, value) => MapEntry(key, List<dynamic>.from(value)));
+      } else {
+        // Migration from old single list if it exists
+        final oldStored = prefs.getString('box_items');
+        if (oldStored != null) {
+           final oldItems = List<dynamic>.from(jsonDecode(oldStored));
+           // Try to guess categories or just put them in resources
+           _categories['resources'] = oldItems.take(maxItemsPerCategory).toList();
+           _saveToLocal();
+        }
       }
     } catch (e) {
       debugPrint('Error loading box items: $e');
@@ -36,24 +57,47 @@ class BoxStateProvider extends ChangeNotifier {
 
   Future<void> _saveToLocal() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('box_items', jsonEncode(_items));
+    await prefs.setString('box_categories', jsonEncode(_categories));
   }
 
-  Future<void> fetchBoxItems() async {
-    await _loadFromLocal();
+  bool isInBox(dynamic id, String category) {
+    if (!_categories.containsKey(category)) return false;
+    return _categories[category]!.any((item) => item['id'] == id);
   }
 
-  void addItem(Map<String, dynamic> resource) {
-    if (!_items.any((item) => item['id'] == resource['id'])) {
-      _items.add(resource);
-      _saveToLocal();
-      notifyListeners();
+  String addItem(Map<String, dynamic> item, String category) {
+    if (!_categories.containsKey(category)) return "Catégorie invalide";
+    
+    if (_categories[category]!.any((i) => i['id'] == item['id'])) {
+      return "Déjà dans la boîte";
     }
-  }
 
-  void removeItem(dynamic id) {
-    _items.removeWhere((item) => item['id'] == id);
+    if (_categories[category]!.length >= maxItemsPerCategory) {
+      return "Limite de 10 éléments atteinte pour cette catégorie";
+    }
+
+    _categories[category]!.add({
+      ...item,
+      'addedAt': DateTime.now().toIso8601String(),
+    });
+    
     _saveToLocal();
     notifyListeners();
+    return "Ajouté à la boîte";
+  }
+
+  void removeItem(dynamic id, String category) {
+    if (!_categories.containsKey(category)) return;
+    _categories[category]!.removeWhere((item) => item['id'] == id);
+    _saveToLocal();
+    notifyListeners();
+  }
+
+  void toggleItem(Map<String, dynamic> item, String category) {
+    if (isInBox(item['id'], category)) {
+      removeItem(item['id'], category);
+    } else {
+      addItem(item, category);
+    }
   }
 }

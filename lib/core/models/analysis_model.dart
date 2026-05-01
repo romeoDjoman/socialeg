@@ -19,6 +19,15 @@ class AnalysisCategory {
       colorCode: json['colorCode'] ?? '#000000',
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'slug': slug,
+      'colorCode': colorCode,
+    };
+  }
 }
 
 class Expert {
@@ -44,6 +53,16 @@ class Expert {
       bio: json['bio'] ?? '',
       avatarUrl: json['avatarUrl'] ?? '',
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'fullName': fullName,
+      'titleRole': titleRole,
+      'bio': bio,
+      'avatarUrl': avatarUrl,
+    };
   }
 }
 
@@ -95,5 +114,22 @@ class Analysis {
           : null,
       isPremium: json['isPremium'] ?? false,
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'slug': slug,
+      'excerpt': excerpt,
+      'content': content,
+      'status': status,
+      'publishedAt': publishedAt.toIso8601String(),
+      'viewCount': viewCount,
+      'readingTimeMinutes': readingTimeMinutes,
+      'expert': expert?.toJson(),
+      'category': category?.toJson(),
+      'isPremium': isPremium,
+    };
   }
 }
