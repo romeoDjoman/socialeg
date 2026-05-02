@@ -387,7 +387,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
               height: isSelected ? 48 : 44,
               decoration: BoxDecoration(
                 color: isSelected ? colors.primary : colors.primary.withValues(alpha: 0.8),
-                shape: BoxShape.circle,
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
               if (isSelected)
                 BoxShadow(
@@ -405,8 +405,8 @@ class _MainTabScreenState extends State<MainTabScreen> {
           ),
           alignment: Alignment.center,
           child: const Icon(
-            LucideIcons.home,
-            size: 24,
+            Icons.home_rounded,
+            size: 26,
             color: Colors.white,
           ),
         ),

@@ -11,13 +11,15 @@ class AuthStateProvider extends ChangeNotifier {
 
   bool _isInitialized = false;
   bool _hasSeenOnboarding = false;
+  bool _isTestMode = true; // Temporary test mode for premium access
 
   bool get isLoading => _isLoading;
   bool get isInitialized => _isInitialized;
   bool get hasSeenOnboarding => _hasSeenOnboarding;
+  bool get isTestMode => _isTestMode;
   Map<String, dynamic>? get currentUser => _currentUser;
   String? get token => _token;
-  bool get isSubscribed => _currentUser != null && _currentUser!['subscriptionStatus'] == 'active';
+  bool get isSubscribed => _isTestMode || (_currentUser != null && _currentUser!['subscriptionStatus'] == 'active');
 
   AuthStateProvider() {
     checkAuth();

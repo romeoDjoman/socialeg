@@ -40,9 +40,13 @@ class LegalResourceProvider extends ChangeNotifier {
       
       // Group articles by node ID
       final Map<int, List<LegalArticle>> articlesByNode = {};
+      final List<LegalArticle> unattachedArticles = [];
+      
       for (var article in allArticles) {
         if (article.nodeId != 0) {
           articlesByNode.putIfAbsent(article.nodeId, () => []).add(article);
+        } else {
+          unattachedArticles.add(article);
         }
       }
       
@@ -60,10 +64,14 @@ class LegalResourceProvider extends ChangeNotifier {
       
       // Flatten tree and articles via DFS
       final List<dynamic> flatList = [];
+      
+      // 1. Add unattached articles at the very beginning
+      flatList.addAll(unattachedArticles);
+      
+      // 2. Add tree nodes and their attached articles
       void traverse(StructureDocumentModel node) {
         flatList.add(node);
         if (articlesByNode.containsKey(node.id)) {
-           // Sort articles if needed (relying on API order for now)
            flatList.addAll(articlesByNode[node.id]!);
         }
         for (var child in node.children) {

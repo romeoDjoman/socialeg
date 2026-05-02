@@ -9,9 +9,9 @@
     "displayName": "User"
   },
   "options": {
-    "draftAndPublish": false,
-    "timestamps": true
+    "draftAndPublish": false
   },
+  "pluginOptions": {},
   "attributes": {
     "username": {
       "type": "string",
@@ -69,6 +69,7 @@
     },
     "subscriptionStatus": {
       "type": "enumeration",
+      "default": "inactive",
       "enum": [
         "active",
         "trialing",
@@ -76,8 +77,7 @@
         "canceled",
         "unpaid",
         "inactive"
-      ],
-      "default": "inactive"
+      ]
     },
     "subscriptionId": {
       "type": "string",
@@ -85,12 +85,6 @@
     },
     "subscriptionExpiresAt": {
       "type": "datetime"
-    },
-    "notifications": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::notification.notification",
-      "mappedBy": "user"
     },
     "firstName": {
       "type": "string"
@@ -106,14 +100,14 @@
     },
     "profileType": {
       "type": "enumeration",
+      "default": "INDIVIDUAL",
       "enum": [
         "STUDENT",
         "INDIVIDUAL",
         "LAWYER",
         "NOTARY",
         "BUSINESS"
-      ],
-      "default": "INDIVIDUAL"
+      ]
     },
     "university": {
       "type": "string"
