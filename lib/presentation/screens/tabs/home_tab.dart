@@ -169,6 +169,7 @@ class _HomeTabState extends State<HomeTab> {
               const SizedBox(height: 12),
               GridView.builder(
                 shrinkWrap: true,
+                padding: EdgeInsets.zero,
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
@@ -505,19 +506,16 @@ class _HomeTabState extends State<HomeTab> {
       {
         'title': 'Contrats',
         'icon': LucideIcons.fileSignature,
-        'color': const Color(0xFF6366F1),
         'desc': 'Modèles de contrats de travail et prestations.'
       },
       {
         'title': 'Modèles',
         'icon': LucideIcons.fileOutput,
-        'color': const Color(0xFF10B981),
         'desc': 'Lettres types et documents administratifs.'
       },
       {
         'title': 'Guides',
         'icon': LucideIcons.library,
-        'color': const Color(0xFFF59E0B),
         'desc': 'Fiches pratiques sur vos droits au quotidien.'
       },
     ];
@@ -556,12 +554,13 @@ class _HomeTabState extends State<HomeTab> {
           height: 120,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.zero,
             clipBehavior: Clip.none,
             itemCount: tools.length,
             separatorBuilder: (_, __) => const SizedBox(width: 14),
             itemBuilder: (context, index) {
               final tool = tools[index];
-              final color = tool['color'] as Color;
+              final color = colors.primary;
               return GestureDetector(
                 onTap: () {
                   context.read<ToolsProvider>().requestedCategoryName = tool['title'] as String;
@@ -659,9 +658,9 @@ class _HomeTabState extends State<HomeTab> {
     return Container(
       height: 38,
       decoration: BoxDecoration(
-        color: colors.primary.withOpacity(0.05),
+        color: colors.secondary.withOpacity(0.05),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: colors.primary.withOpacity(0.1)),
+        border: Border.all(color: colors.secondary.withOpacity(0.1)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Row(
@@ -670,7 +669,7 @@ class _HomeTabState extends State<HomeTab> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
-              color: colors.primary,
+              color: colors.secondary,
               borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(8),
                 bottomRight: Radius.circular(8),
@@ -726,114 +725,83 @@ class _HomeTabState extends State<HomeTab> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            const Color(0xFF1E293B), // Deep Slate
-            colors.primary.withOpacity(0.8),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: colors.primary.withOpacity(0.2),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        color: colors.primary.withOpacity(0.05),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.primary.withOpacity(0.1)),
       ),
       child: Stack(
         children: [
-          // Background Decoration
           Positioned(
-            right: -20,
-            top: -20,
+            right: -10,
+            bottom: -10,
             child: Icon(
               LucideIcons.crown,
-              size: 120,
-              color: Colors.white.withOpacity(0.05),
+              size: 80,
+              color: colors.primary.withOpacity(0.03),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            padding: const EdgeInsets.all(20.0),
+            child: Row(
               children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFACC15), // Gold
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Row(
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         children: [
-                          const Icon(LucideIcons.sparkles, size: 12, color: Color(0xFF854D0E)),
-                          const SizedBox(width: 4),
+                          Icon(LucideIcons.sparkles, size: 14, color: colors.secondary),
+                          const SizedBox(width: 6),
                           Text(
-                            "PREMIUM",
+                            "SOCIALEG PREMIUM",
                             style: textTheme.labelSmall?.copyWith(
-                              color: const Color(0xFF854D0E),
+                              color: colors.secondary,
                               fontWeight: FontWeight.w900,
+                              letterSpacing: 1.0,
                             ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  "Passez à Socialeg Premium",
-                  style: textTheme.headlineSmall?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -0.5,
+                      const SizedBox(height: 8),
+                      Text(
+                        "Accédez à l'expertise complète",
+                        style: textTheme.titleMedium?.copyWith(
+                          color: colors.onSurface,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        "Codes, analyses et modèles illimités.",
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.onSurface.withOpacity(0.6),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  "Accédez à l'expertise juridique complète en quelques clics.",
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: Colors.white.withOpacity(0.8),
-                    height: 1.4,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                // Benefits List
-                _buildPremiumBenefit(LucideIcons.bookOpen, "Accès illimité aux 20+ Codes ivoiriens"),
-                const SizedBox(height: 12),
-                _buildPremiumBenefit(LucideIcons.zap, "Analyses d'experts et conseils pratiques"),
-                const SizedBox(height: 12),
-                _buildPremiumBenefit(LucideIcons.fileCheck, "Bibliothèque de modèles de contrats"),
-                const SizedBox(height: 28),
-                // CTA Button
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                       // Navigate to subscription screen or show modal
-                       ScaffoldMessenger.of(context).showSnackBar(
-                         const SnackBar(content: Text("Redirection vers les offres d'abonnement..."))
-                       );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: colors.primary,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      elevation: 0,
+                const SizedBox(width: 12),
+                ElevatedButton(
+                  onPressed: () {
+                     ScaffoldMessenger.of(context).showSnackBar(
+                       const SnackBar(content: Text("Redirection vers les offres..."))
+                     );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: colors.primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Text(
-                      "DÉCOUVRIR LES OFFRES",
-                      style: textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.5,
-                      ),
+                    elevation: 0,
+                  ),
+                  child: Text(
+                    "S'ABONNER",
+                    style: textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
                     ),
                   ),
                 ),
@@ -842,7 +810,7 @@ class _HomeTabState extends State<HomeTab> {
           ),
         ],
       ),
-    ).animate().fadeIn(delay: 400.ms).scale(begin: const Offset(0.95, 0.95), duration: 500.ms, curve: Curves.easeOutBack);
+    ).animate().fadeIn(delay: 400.ms);
   }
 
   Widget _buildPremiumBenefit(IconData icon, String text) {

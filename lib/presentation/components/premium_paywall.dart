@@ -5,17 +5,20 @@ import 'package:go_router/go_router.dart';
 class PremiumPaywall extends StatelessWidget {
   final String title;
   final String message;
+  final Color? color;
 
   const PremiumPaywall({
     super.key,
     this.title = 'Contenu Premium',
     this.message = 'Abonnez-vous pour accéder à l\'intégralité de nos ressources juridiques et outils exclusifs.',
+    this.color,
   });
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final accentColor = color ?? colors.primary;
 
     return Center(
       child: Padding(
@@ -27,13 +30,13 @@ class PremiumPaywall extends StatelessWidget {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: colors.primary.withOpacity(0.1),
+                color: accentColor.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 LucideIcons.lock,
                 size: 40,
-                color: colors.primary,
+                color: accentColor,
               ),
             ),
             const SizedBox(height: 24),
@@ -60,7 +63,7 @@ class PremiumPaywall extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: () => context.push('/subscription'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: colors.primary,
+                  backgroundColor: accentColor,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),

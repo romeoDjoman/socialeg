@@ -20,10 +20,9 @@
     "type": {
       "type": "enumeration",
       "enum": [
-        "code",
-        "textes",
-        "decrets",
-        "guides"
+        "Contrats",
+        "Modèles",
+        "Guides pratiques"
       ]
     },
     "accessType": {

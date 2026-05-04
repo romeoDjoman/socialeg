@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -6,31 +7,61 @@ class UserPreferencesService extends ChangeNotifier {
 
   // Reading Options
   double _fontSize = 16.0;
+  double _lineHeight = 1.6;
+  String _fontFamily = 'Lora';
   bool _isDarkMode = false;
+  double _columnWidthFactor = 0.95; // 1.0 = full width
   
   // Bookmarks (Set of article IDs)
   Set<int> _bookmarkedArticleIds = {};
   
+  // Highlights: articleId -> List of { text, colorIndex }
+  Map<int, List<Map<String, dynamic>>> _highlights = {};
+  
+  // Notes: articleId -> NoteContent
+  Map<int, String> _notes = {};
+  
   // Reading Positions: documentId -> articleIndex
   Map<int, int> _readingPositions = {};
-
+ 
+  // Reading History: List of Map { documentId, title, timestamp }
+  List<Map<String, dynamic>> _history = [];
+ 
   double get fontSize => _fontSize;
+  double get lineHeight => _lineHeight;
+  String get fontFamily => _fontFamily;
   bool get isDarkMode => _isDarkMode;
+  double get columnWidthFactor => _columnWidthFactor;
   Set<int> get bookmarkedArticleIds => _bookmarkedArticleIds;
-
+  List<Map<String, dynamic>> get history => _history;
+ 
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
     _loadPreferences();
   }
-
+ 
   void _loadPreferences() {
     if (_prefs == null) return;
     
     _fontSize = _prefs!.getDouble('reader_font_size') ?? 16.0;
+    _lineHeight = _prefs!.getDouble('reader_line_height') ?? 1.6;
+    _fontFamily = _prefs!.getString('reader_font_family') ?? 'Lora';
     _isDarkMode = _prefs!.getBool('reader_dark_mode') ?? false;
+    _columnWidthFactor = _prefs!.getDouble('reader_column_width') ?? 0.95;
     
     final bookmarksList = _prefs!.getStringList('bookmarked_articles') ?? [];
     _bookmarkedArticleIds = bookmarksList.map((e) => int.tryParse(e) ?? 0).where((e) => e != 0).toSet();
+    
+    final historyStr = _prefs!.getString('reading_history') ?? '[]';
+    _history = List<Map<String, dynamic>>.from(jsonDecode(historyStr));
+
+    final notesStr = _prefs!.getString('reader_notes') ?? '{}';
+    _notes = Map<int, String>.from(jsonDecode(notesStr).map((k, v) => MapEntry(int.parse(k), v)));
+
+    final highlightsStr = _prefs!.getString('reader_highlights') ?? '{}';
+    _highlights = Map<int, List<Map<String, dynamic>>>.from(
+      jsonDecode(highlightsStr).map((k, v) => MapEntry(int.parse(k), List<Map<String, dynamic>>.from(v)))
+    );
     
     notifyListeners();
   }
@@ -39,6 +70,24 @@ class UserPreferencesService extends ChangeNotifier {
   void setFontSize(double size) {
     _fontSize = size.clamp(12.0, 32.0);
     _prefs?.setDouble('reader_font_size', _fontSize);
+    notifyListeners();
+  }
+
+  void setLineHeight(double val) {
+    _lineHeight = val.clamp(1.0, 2.5);
+    _prefs?.setDouble('reader_line_height', _lineHeight);
+    notifyListeners();
+  }
+
+  void setFontFamily(String font) {
+    _fontFamily = font;
+    _prefs?.setString('reader_font_family', font);
+    notifyListeners();
+  }
+
+  void setColumnWidth(double val) {
+    _columnWidthFactor = val.clamp(0.6, 1.0);
+    _prefs?.setDouble('reader_column_width', _columnWidthFactor);
     notifyListeners();
   }
 
@@ -61,7 +110,37 @@ class UserPreferencesService extends ChangeNotifier {
     notifyListeners();
   }
 
-  // --- Reading Position ---
+  // --- Notes & Highlights ---
+  String getNote(int articleId) => _notes[articleId] ?? '';
+  
+  void setNote(int articleId, String text) {
+    if (text.isEmpty) _notes.remove(articleId);
+    else _notes[articleId] = text;
+    _prefs?.setString('reader_notes', jsonEncode(_notes.map((k, v) => MapEntry(k.toString(), v))));
+    notifyListeners();
+  }
+
+  List<Map<String, dynamic>> getHighlights(int articleId) => _highlights[articleId] ?? [];
+  
+  void addHighlight(int articleId, String text, int colorIndex) {
+    _highlights.putIfAbsent(articleId, () => []).add({'text': text, 'colorIndex': colorIndex});
+    _prefs?.setString('reader_highlights', jsonEncode(_highlights.map((k, v) => MapEntry(k.toString(), v))));
+    notifyListeners();
+  }
+
+  // --- History & Position ---
+  void addToHistory(int documentId, String title) {
+    _history.removeWhere((item) => item['documentId'] == documentId);
+    _history.insert(0, {
+      'documentId': documentId,
+      'title': title,
+      'timestamp': DateTime.now().toIso8601String(),
+    });
+    if (_history.length > 50) _history = _history.sublist(0, 50);
+    _prefs?.setString('reading_history', jsonEncode(_history));
+    notifyListeners();
+  }
+
   Future<void> saveReadingPosition(int documentId, int articleIndex) async {
     _readingPositions[documentId] = articleIndex;
     await _prefs?.setInt('reading_pos_$documentId', articleIndex);
@@ -76,6 +155,6 @@ class UserPreferencesService extends ChangeNotifier {
       _readingPositions[documentId] = saved;
       return saved;
     }
-    return 0; // Default to top
+    return 0;
   }
 }

@@ -10,10 +10,8 @@ import 'interactive_document_reader_screen.dart';
 
 class LegalDocumentDetailsScreen extends StatelessWidget {
   final LegalDocument document;
-  final Color color;
 
-  const LegalDocumentDetailsScreen(
-      {super.key, required this.document, required this.color});
+  const LegalDocumentDetailsScreen({super.key, required this.document});
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +72,7 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
               ),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: color,
+              backgroundColor: Theme.of(context).primaryColor,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 18),
               shape: RoundedRectangleBorder(
@@ -160,10 +158,10 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                 children: [
                   // Subtle patterned background
                   Container(
-                    color: color.withOpacity(0.05),
+                    color: Theme.of(context).primaryColor.withOpacity(0.05),
                     child: CustomPaint(
                       painter:
-                          _BackgroundDotsPainter(color: color.withOpacity(0.1)),
+                          _BackgroundDotsPainter(color: Theme.of(context).primaryColor.withOpacity(0.1)),
                     ),
                   ),
                   // Visual Thumbnail Document Mockup
@@ -212,13 +210,13 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.1),
+                      color: Theme.of(context).primaryColor.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       document.type.toUpperCase(),
                       style: textTheme.labelSmall?.copyWith(
-                        color: color,
+                        color: Theme.of(context).primaryColor,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.5,
                       ),
@@ -418,14 +416,14 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
+                color: Theme.of(context).primaryColor.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 document.type == 'CODE'
                     ? LucideIcons.bookOpen
                     : LucideIcons.scale,
-                color: color,
+                color: Theme.of(context).primaryColor,
                 size: 28,
               ),
             ),

@@ -81,15 +81,37 @@ class _LoginViewState extends State<_LoginView> {
 
   Future<void> _handleSubmit() async {
     final auth = context.read<AuthStateProvider>();
-    final success =
-        await auth.login(_emailController.text, _passwordController.text);
-    if (!mounted) return;
-    if (success) {
-      widget.onSuccess();
-    } else {
+    try {
+      final success =
+          await auth.login(_emailController.text, _passwordController.text);
+      if (!mounted) return;
+      if (success) {
+        widget.onSuccess();
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+              content: Text('Erreur de connexion. Vérifiez vos identifiants.')),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Erreur de connexion. Vérifiez vos identifiants.')),
+        SnackBar(
+          content: Text(e.toString()),
+          backgroundColor: Theme.of(context).colorScheme.error,
+          action: e.toString().contains('confirmer')
+              ? SnackBarAction(
+                  label: 'Renvoyer',
+                  textColor: Colors.white,
+                  onPressed: () {
+                    auth.resendConfirmationEmail(_emailController.text);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Email de confirmation renvoyé !')),
+                    );
+                  },
+                )
+              : null,
+        ),
       );
     }
   }
@@ -442,9 +464,19 @@ class _RegisterViewState extends State<_RegisterView> {
           );
 
       if (success) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Compte créé avec succès !')));
-        widget.onSuccess();
+        final auth = context.read<AuthStateProvider>();
+        if (auth.currentUser == null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Compte créé ! Veuillez confirmer votre email pour vous connecter.'),
+                duration: Duration(seconds: 5),
+              ));
+          widget.onLogin();
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Compte créé avec succès !')));
+          widget.onSuccess();
+        }
       } else {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('Erreur lors de la création du compte.')));

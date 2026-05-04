@@ -5,6 +5,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/models/analysis_model.dart';
 import '../../../core/services/user_preferences_service.dart';
@@ -32,19 +33,10 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
 
     final prefs = context.watch<UserPreferencesService>();
     final theme = Theme.of(context);
+    final bgColor = prefs.isDarkMode ? const Color(0xFF0F172A) : Colors.white;
+    final textColor = prefs.isDarkMode ? const Color(0xFFF1F5F9) : const Color(0xFF1E293B);
 
-    // Homogeneous reading UI colors from LegalDocumentReaderScreen
-    final bgColor =
-        prefs.isDarkMode ? const Color(0xFF111827) : const Color(0xFFFAFAFA);
-    final textColor = prefs.isDarkMode ? Colors.white : const Color(0xFF111827);
-
-    final colorCode = widget.analysis.category != null
-        ? Color(int.parse(
-            widget.analysis.category!.colorCode.replaceFirst('#', '0xff')))
-        : theme.primaryColor;
-
-    final isBookmarked = prefs.isBookmarked(
-        widget.analysis.id * 1000); // Unique offset if needed vs logic
+    final isBookmarked = prefs.isBookmarked(widget.analysis.id * 1000);
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -55,353 +47,184 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.bookmark,
-                color: isBookmarked ? theme.primaryColor : textColor),
-            onPressed: () {
-              prefs.toggleBookmark(
-                  widget.analysis.id * 1000); // Placeholder id schema
-            },
+            icon: Icon(isBookmarked ? LucideIcons.bookmark : LucideIcons.bookmarkPlus,
+                color: isBookmarked ? theme.primaryColor : textColor.withOpacity(0.5)),
+            onPressed: () => prefs.toggleBookmark(widget.analysis.id * 1000),
           ),
           IconButton(
-            icon: Icon(LucideIcons.settings, color: textColor),
-            tooltip: "Confort de lecture",
-            onPressed: () => _showSettingsSheet(context, prefs),
+            icon: Icon(LucideIcons.settings2, color: textColor.withOpacity(0.5)),
+            onPressed: () => _showAdvancedSettings(context, prefs),
           ),
-          Consumer<BoxStateProvider>(
-            builder: (context, box, _) {
-              final isInBox = box.isInBox(widget.analysis.id, 'analyses');
-              return IconButton(
-                icon: Icon(
-                  isInBox ? LucideIcons.archive : LucideIcons.archive,
-                  color: isInBox ? theme.primaryColor : textColor,
-                ),
-                onPressed: () {
-                  final msg = box.addItem(widget.analysis.toJson(), 'analyses');
-                  if (msg == "Déjà dans la boîte") {
-                    box.removeItem(widget.analysis.id, 'analyses');
-                    ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Retiré de la boîte')));
-                  } else {
-                    ScaffoldMessenger.of(context)
-                        .showSnackBar(SnackBar(content: Text(msg)));
-                  }
-                },
-              );
-            },
-          ),
-          PopupMenuButton<String>(
-            icon: Icon(LucideIcons.moreHorizontal,
-                color: textColor.withOpacity(0.8), size: 20),
-            onSelected: (value) async {
-              if (value == 'copy') {
-                final textToCopy =
-                    "${widget.analysis.title}\n\n${widget.analysis.excerpt}\n\nAuteur: ${widget.analysis.expert?.fullName ?? 'Anonyme'}";
-                await Clipboard.setData(ClipboardData(text: textToCopy));
-                if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                      content:
-                          Text("Référence copiée dans le presse-papier.")));
-                }
-              } else if (value == 'share') {
-                Share.share(
-                    "${widget.analysis.title}\nRetrouvez cette analyse experte sur Socialeg : https://socialeg.com/analyses/${widget.analysis.slug}");
-              }
-            },
-            itemBuilder: (context) => [
-              const PopupMenuItem(
-                  value: 'copy', child: Text('Copier la référence')),
-              const PopupMenuItem(
-                  value: 'share', child: Text('Partager l\'analyse')),
-            ],
-          ),
+          _buildMoreMenu(textColor),
         ],
         elevation: 0,
         backgroundColor: bgColor,
       ),
       body: SingleChildScrollView(
         controller: _scrollController,
-        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
-        child: Column(
+        child: Center(
+          child: Container(
+            constraints: BoxConstraints(maxWidth: 800 * prefs.columnWidthFactor),
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (widget.analysis.category != null) ...[
+                  Text(
+                    widget.analysis.category!.name.toUpperCase(),
+                    style: TextStyle(color: theme.primaryColor, fontWeight: FontWeight.bold, letterSpacing: 1.5, fontSize: 12),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                Text(
+                  widget.analysis.title,
+                  style: GoogleFonts.getFont(prefs.fontFamily,
+                    fontWeight: FontWeight.bold,
+                    fontSize: prefs.fontSize * 1.5,
+                    height: 1.2,
+                    color: textColor,
+                  ),
+                ),
+                const SizedBox(height: 32),
+                _buildExpertInfo(textColor),
+                const SizedBox(height: 40),
+                if (widget.analysis.excerpt.isNotEmpty) ...[
+                  _buildExcerpt(theme.primaryColor, textColor, prefs),
+                  const SizedBox(height: 40),
+                ],
+                Divider(color: textColor.withOpacity(0.05)),
+                const SizedBox(height: 32),
+                if (isLocked)
+                  PremiumPaywall(color: theme.primaryColor)
+                else
+                  Html(
+                    data: widget.analysis.content,
+                    style: {
+                      "body": Style(
+                        fontFamily: prefs.fontFamily,
+                        fontSize: FontSize(prefs.fontSize),
+                        lineHeight: LineHeight(prefs.lineHeight),
+                        color: textColor,
+                        margin: Margins.zero,
+                      ),
+                      "h2": Style(fontSize: FontSize(prefs.fontSize * 1.3), fontWeight: FontWeight.bold, margin: Margins.only(top: 32, bottom: 16)),
+                      "p": Style(margin: Margins.only(bottom: 20)),
+                    },
+                  ),
+                const SizedBox(height: 80),
+                Center(child: Text("— Fin de l'analyse —", style: TextStyle(color: textColor.withOpacity(0.2), fontStyle: FontStyle.italic))),
+                const SizedBox(height: 60),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExpertInfo(Color textColor) {
+    if (widget.analysis.expert == null) return const SizedBox.shrink();
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 24,
+          backgroundColor: textColor.withOpacity(0.1),
+          backgroundImage: widget.analysis.expert!.avatarUrl.isNotEmpty ? NetworkImage(widget.analysis.expert!.avatarUrl) : null,
+          child: widget.analysis.expert!.avatarUrl.isEmpty ? Icon(LucideIcons.user, color: textColor.withOpacity(0.5)) : null,
+        ),
+        const SizedBox(width: 16),
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (widget.analysis.category != null) ...[
-              Text(
-                widget.analysis.category!.name.toUpperCase(),
-                style: TextStyle(
-                  color: colorCode,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
-                  fontSize: 12,
-                ),
-              ),
-              const SizedBox(height: 16),
-            ],
-            Text(
-              widget.analysis.title,
-              style: TextStyle(
-                fontFamily: 'serif',
-                fontWeight: FontWeight.bold,
-                fontSize: prefs.fontSize * 1.4,
-                height: 1.2,
-                color: textColor,
+            Text(widget.analysis.expert!.fullName, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: textColor)),
+            Text(widget.analysis.expert!.titleRole, style: TextStyle(color: textColor.withOpacity(0.5), fontSize: 13)),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildExcerpt(Color accentColor, Color textColor, UserPreferencesService prefs) {
+    return Container(
+      decoration: BoxDecoration(border: Border(left: BorderSide(color: accentColor, width: 4))),
+      padding: const EdgeInsets.only(left: 20),
+      child: Text(
+        widget.analysis.excerpt,
+        style: TextStyle(fontStyle: FontStyle.italic, color: textColor.withOpacity(0.8), fontSize: prefs.fontSize * 1.1, height: 1.6),
+      ),
+    );
+  }
+
+  Widget _buildMoreMenu(Color textColor) {
+    return PopupMenuButton<String>(
+      icon: Icon(LucideIcons.moreVertical, color: textColor.withOpacity(0.5)),
+      onSelected: (val) {
+        if (val == 'copy') {
+          Clipboard.setData(ClipboardData(text: "${widget.analysis.title}\nSource: Socialeg"));
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Référence copiée !")));
+        } else if (val == 'share') {
+          Share.share("${widget.analysis.title}\nConsultez cette analyse sur Socialeg.");
+        }
+      },
+      itemBuilder: (context) => [
+        const PopupMenuItem(value: 'copy', child: Text("Copier la référence")),
+        const PopupMenuItem(value: 'share', child: Text("Partager")),
+      ],
+    );
+  }
+
+  void _showAdvancedSettings(BuildContext context, UserPreferencesService prefs) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) => Container(
+        padding: const EdgeInsets.all(32),
+        decoration: BoxDecoration(
+          color: prefs.isDarkMode ? const Color(0xFF1E293B) : Colors.white,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text("Réglages de lecture", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 24),
+            _buildSettingRow("Taille de police", Slider(value: prefs.fontSize, min: 12, max: 28, onChanged: prefs.setFontSize)),
+            _buildSettingRow("Interligne", Slider(value: prefs.lineHeight, min: 1.0, max: 2.2, onChanged: prefs.setLineHeight)),
+            const SizedBox(height: 16),
+            const Text("Police de caractère", style: TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 12),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: ['Lora', 'Roboto', 'Merriweather', 'Open Sans'].map((font) => 
+                  Padding(
+                    padding: const EdgeInsets.only(right: 12.0),
+                    child: ChoiceChip(
+                      label: Text(font, style: GoogleFonts.getFont(font)),
+                      selected: prefs.fontFamily == font,
+                      onSelected: (_) => prefs.setFontFamily(font),
+                    ),
+                  )
+                ).toList(),
               ),
             ),
             const SizedBox(height: 24),
-
-            // Expert block
-            if (widget.analysis.expert != null)
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: textColor.withOpacity(0.05),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 24,
-                      backgroundImage:
-                          widget.analysis.expert?.avatarUrl.isNotEmpty == true
-                              ? NetworkImage(widget.analysis.expert!.avatarUrl)
-                              : null,
-                      child:
-                          widget.analysis.expert?.avatarUrl.isNotEmpty != true
-                              ? Icon(LucideIcons.user,
-                                  color: textColor.withOpacity(0.5))
-                              : null,
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            widget.analysis.expert!.fullName,
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                                color: textColor),
-                          ),
-                          Text(
-                            widget.analysis.expert!.titleRole,
-                            style: TextStyle(
-                                color: textColor.withOpacity(0.6),
-                                fontSize: 13),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-            const SizedBox(height: 32),
-
-            if (widget.analysis.excerpt.isNotEmpty) ...[
-              Container(
-                decoration: BoxDecoration(
-                  border: Border(left: BorderSide(color: colorCode, width: 4)),
-                ),
-                padding: const EdgeInsets.only(left: 16),
-                child: Text(
-                  widget.analysis.excerpt,
-                  style: TextStyle(
-                    fontStyle: FontStyle.italic,
-                    color: textColor.withOpacity(0.8),
-                    fontSize: prefs.fontSize * 1.1,
-                    height: 1.5,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 32),
-            ],
-
-            Divider(color: textColor.withOpacity(0.1)),
-            const SizedBox(height: 16),
-
-            // HTML Content OR Premium Block
-            if (isLocked)
-              Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: colorCode.withOpacity(0.05),
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: colorCode.withOpacity(0.1)),
-                ),
-                child: Column(
-                  children: [
-                    Icon(LucideIcons.lock, color: colorCode, size: 48),
-                    const SizedBox(height: 16),
-                    Text(
-                      "Analyse Premium",
-                      style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: textColor),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      "L'intégralité de cette analyse experte est réservée aux abonnés Socialeg. Abonnez-vous pour accéder à nos conseils juridiques stratégiques.",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: textColor.withOpacity(0.7), height: 1.5),
-                    ),
-                    const SizedBox(height: 24),
-                    ElevatedButton(
-                      onPressed: () => context.push('/subscription'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: colorCode,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 32, vertical: 16),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16)),
-                      ),
-                      child: const Text("S'abonner maintenant"),
-                    ),
-                  ],
-                ),
-              )
-            else
-              Html(
-                data: widget.analysis.content,
-                style: {
-                  "body": Style(
-                    fontFamily: 'Georgia',
-                    fontSize: FontSize(
-                        prefs.fontSize), // Responsive typography from settings
-                    lineHeight: LineHeight(1.8),
-                    color: textColor,
-                    margin: Margins.zero,
-                    padding: HtmlPaddings.zero,
-                  ),
-                  "h2": Style(
-                    fontFamily: 'sans-serif',
-                    fontSize: FontSize(prefs.fontSize * 1.25),
-                    fontWeight: FontWeight.bold,
-                    margin: Margins.only(top: 24, bottom: 16),
-                    color: textColor,
-                  ),
-                  "p": Style(
-                    margin: Margins.only(bottom: 16),
-                    color: textColor,
-                  ),
-                  "strong": Style(
-                    fontWeight: FontWeight.bold,
-                    color: textColor,
-                  ),
-                  "em": Style(
-                    fontStyle: FontStyle.italic,
-                  ),
-                  "blockquote": Style(
-                    margin: Margins.only(left: 16, top: 16, bottom: 16),
-                    padding: HtmlPaddings.only(left: 16),
-                    border: Border(
-                        left: BorderSide(
-                            color: textColor.withOpacity(0.2), width: 4)),
-                    fontStyle: FontStyle.italic,
-                    color: textColor.withOpacity(0.8),
-                  )
-                },
-              ),
-
-            const SizedBox(height: 64),
-            Center(
-              child: Text(
-                "Fin de l'analyse",
-                style: TextStyle(
-                  color: textColor.withOpacity(0.3),
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
+            ListTile(
+              leading: Icon(prefs.isDarkMode ? LucideIcons.moon : LucideIcons.sun),
+              title: const Text("Mode Sombre"),
+              trailing: Switch(value: prefs.isDarkMode, onChanged: (_) => prefs.toggleDarkMode()),
             ),
-            const SizedBox(height: 48),
           ],
         ),
       ),
     );
   }
 
-  void _showSettingsSheet(BuildContext context, UserPreferencesService prefs) {
-    // Exactly replicating the smooth UX element from Legal resources
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
-      ),
-      builder: (context) {
-        return StatefulBuilder(builder: (context, setModalState) {
-          return Container(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text("Confort de lecture",
-                    style:
-                        TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 24),
-                const Text("Taille du texte",
-                    style: TextStyle(fontWeight: FontWeight.w500)),
-                Slider(
-                  value: prefs.fontSize,
-                  min: 14,
-                  max: 30,
-                  onChanged: (val) {
-                    prefs.setFontSize(val);
-                    setModalState(() {});
-                  },
-                ),
-                const SizedBox(height: 16),
-                const Text("Thème",
-                    style: TextStyle(fontWeight: FontWeight.w500)),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    _buildThemeChoice(Colors.white, const Color(0xFF111827),
-                        "Clair", !prefs.isDarkMode, () {
-                      if (prefs.isDarkMode) prefs.toggleDarkMode();
-                      setModalState(() {});
-                    }),
-                    const SizedBox(width: 16),
-                    _buildThemeChoice(const Color(0xFF111827), Colors.white,
-                        "Sombre", prefs.isDarkMode, () {
-                      if (!prefs.isDarkMode) prefs.toggleDarkMode();
-                      setModalState(() {});
-                    }),
-                  ],
-                ),
-              ],
-            ),
-          );
-        });
-      },
-    );
-  }
-
-  Widget _buildThemeChoice(
-      Color bg, Color text, String label, bool isSelected, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: bg,
-              shape: BoxShape.circle,
-              border: Border.all(
-                  color: isSelected
-                      ? Theme.of(context).primaryColor
-                      : Colors.grey.withOpacity(0.3),
-                  width: isSelected ? 3 : 1),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(label, style: const TextStyle(fontSize: 12)),
-        ],
-      ),
+  Widget _buildSettingRow(String label, Widget widget) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16.0),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(label, style: const TextStyle(fontWeight: FontWeight.w500)), widget]),
     );
   }
 }

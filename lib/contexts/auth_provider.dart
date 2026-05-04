@@ -56,8 +56,9 @@ class AuthStateProvider extends ChangeNotifier {
         body: jsonEncode({'identifier': email, 'password': password}),
       );
       
+      final data = jsonDecode(response.body);
+
       if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
         _token = data['jwt'];
         _currentUser = data['user'];
         
@@ -68,9 +69,19 @@ class AuthStateProvider extends ChangeNotifier {
         _isLoading = false;
         notifyListeners();
         return true;
+      } else if (response.statusCode == 400) {
+        final message = data['error']['message'];
+        if (message == 'Your account email is not confirmed') {
+          _isLoading = false;
+          notifyListeners();
+          throw 'Veuillez confirmer votre compte par email avant de vous connecter.';
+        }
       }
     } catch (e) {
       debugPrint('Login error: $e');
+      _isLoading = false;
+      notifyListeners();
+      rethrow;
     }
     
     _isLoading = false;
@@ -102,13 +113,44 @@ class AuthStateProvider extends ChangeNotifier {
       );
       
       if (response.statusCode == 200) {
-        // Automatic login right after registration
-        return await login(email, password);
+        // With email confirmation, auto-login will fail.
+        // We catch the specific error to tell the UI registration worked but confirmation is needed.
+        try {
+          return await login(email, password);
+        } catch (e) {
+          if (e.toString().contains('confirmer')) {
+            _isLoading = false;
+            notifyListeners();
+            return true; // Consider registration success even if login fails due to confirmation
+          }
+          rethrow;
+        }
       }
     } catch (e) {
       debugPrint('Register error: $e');
     }
     
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<bool> resendConfirmationEmail(String email) async {
+    _isLoading = true;
+    notifyListeners();
+    try {
+      final response = await http.post(
+        Uri.parse('${ApiConstants.baseUrl}/auth/send-email-confirmation'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'email': email}),
+      );
+      
+      _isLoading = false;
+      notifyListeners();
+      return response.statusCode == 200;
+    } catch (e) {
+      debugPrint('Resend email error: $e');
+    }
     _isLoading = false;
     notifyListeners();
     return false;

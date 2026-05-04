@@ -48,6 +48,8 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
         return LucideIcons.briefcase;
       case 'scale':
         return LucideIcons.scale;
+      case 'shield-check':
+        return LucideIcons.shieldCheck;
       default:
         return LucideIcons.folder;
     }
@@ -72,7 +74,7 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
             expandedHeight: 200,
             pinned: true,
             stretch: true,
-            backgroundColor: domainColor,
+            backgroundColor: colors.primary,
             elevation: 0,
             leading: Padding(
               padding: const EdgeInsets.all(8.0),
@@ -92,7 +94,7 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                 fit: StackFit.expand,
                 children: [
                   Container(
-                    color: domainColor,
+                    color: colors.primary,
                     child: CustomPaint(
                       painter: _BackgroundPatternPainter(
                           color: Colors.white.withOpacity(0.05)),
@@ -173,7 +175,7 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => LegalDocumentDetailsScreen(
-                                  document: doc, color: domainColor),
+                                  document: doc),
                             ),
                           );
                         },
@@ -198,7 +200,7 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                                 width: 56,
                                 height: 56,
                                 decoration: BoxDecoration(
-                                  color: domainColor.withOpacity(0.1),
+                                  color: colors.primary.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 alignment: Alignment.center,
@@ -211,7 +213,7 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                                     size: 28,
                                     color: isLocked
                                         ? colors.onSurface.withOpacity(0.3)
-                                        : domainColor),
+                                        : colors.primary),
                               ),
                               const SizedBox(width: 16),
                               Expanded(
@@ -263,12 +265,12 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                                     Row(
                                       children: [
                                         Icon(LucideIcons.fileSearch,
-                                            size: 14, color: domainColor),
+                                            size: 14, color: colors.primary),
                                         const SizedBox(width: 6),
                                         Text(
                                           'Consulter le document',
                                           style: textTheme.labelSmall?.copyWith(
-                                            color: domainColor,
+                                            color: colors.primary,
                                             fontWeight: FontWeight.w700,
                                           ),
                                         ),

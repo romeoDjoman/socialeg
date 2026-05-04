@@ -21,7 +21,7 @@ class _ToolsTabState extends State<ToolsTab> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkRequestedCategory();
+      if (mounted) _checkRequestedCategory();
     });
   }
 
@@ -30,7 +30,7 @@ class _ToolsTabState extends State<ToolsTab> {
     final requestedName = provider.requestedCategoryName;
 
     if (requestedName != null) {
-      final categories = _getToolsCategories();
+      final categories = _getToolsCategories(context);
       final category = categories.firstWhere(
         (c) => c['title'] == requestedName,
         orElse: () => {},
@@ -44,7 +44,6 @@ class _ToolsTabState extends State<ToolsTab> {
             builder: (context) => ToolsCategoryScreen(
               categoryName: category['title'] as String,
               categoryIcon: category['icon'] as IconData,
-              categoryColor: category['color'] as Color,
             ),
           ),
         );
@@ -52,25 +51,26 @@ class _ToolsTabState extends State<ToolsTab> {
     }
   }
 
-  List<Map<String, dynamic>> _getToolsCategories() {
+  List<Map<String, dynamic>> _getToolsCategories(BuildContext context) {
+    final primary = Theme.of(context).primaryColor;
     return [
       {
         'title': 'Contrats',
         'description': 'Modèles de contrats de travail (CDI, CDD, Intérim...)',
         'icon': LucideIcons.fileSignature,
-        'color': const Color(0xFF6366F1), // Indigo
+        'color': primary,
       },
       {
         'title': 'Modèles',
         'description': 'Lettres de licenciement, convocations, attestations...',
         'icon': LucideIcons.fileOutput,
-        'color': const Color(0xFF10B981), // Emerald
+        'color': primary,
       },
       {
         'title': 'Guides pratiques',
         'description': 'Procédures CNPS, fiches de calcul, inspection du travail...',
         'icon': LucideIcons.library,
-        'color': const Color(0xFFF59E0B), // Amber
+        'color': primary,
       },
     ];
   }
@@ -94,7 +94,7 @@ class _ToolsTabState extends State<ToolsTab> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final toolsCategories = _getToolsCategories();
+    final toolsCategories = _getToolsCategories(context);
     final recentTools = _getRecentTools();
     final provider = context.watch<ToolsProvider>();
 
@@ -147,6 +147,7 @@ class _ToolsTabState extends State<ToolsTab> {
                   const SizedBox(height: 16),
                   ListView.separated(
                     shrinkWrap: true,
+                    padding: EdgeInsets.zero,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: toolsCategories.length,
                     separatorBuilder: (context, index) => const SizedBox(height: 12),
@@ -215,7 +216,6 @@ class _ToolsTabState extends State<ToolsTab> {
             builder: (context) => ToolsCategoryScreen(
               categoryName: tool['title'] as String,
               categoryIcon: tool['icon'] as IconData,
-              categoryColor: tool['color'] as Color,
             ),
           ),
         );
@@ -286,13 +286,7 @@ class _ToolsTabState extends State<ToolsTab> {
     final auth = context.read<AuthStateProvider>();
     final isLocked = tool.isPremium && !auth.isSubscribed;
 
-    // Resolve category color
-    final categories = _getToolsCategories();
-    final categoryMap = categories.firstWhere(
-      (c) => c['title'] == tool.category,
-      orElse: () => {'color': colors.primary},
-    );
-    final categoryColor = categoryMap['color'] as Color;
+    final categoryColor = colors.primary;
 
     return GestureDetector(
       onTap: () {
@@ -313,7 +307,7 @@ class _ToolsTabState extends State<ToolsTab> {
         } else {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool, color: categoryColor)),
+            MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool)),
           );
         }
       },

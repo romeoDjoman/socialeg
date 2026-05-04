@@ -358,7 +358,7 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
               fontSize: prefs.fontSize,
               height: 1.8,
               color: textColor,
-              fontFamily: 'Georgia',
+              fontFamily: 'Lora',
             ),
           ),
           const SizedBox(height: 16),

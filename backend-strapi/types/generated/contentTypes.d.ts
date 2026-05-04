@@ -789,7 +789,9 @@ export interface ApiResourceResource extends Struct.CollectionTypeSchema {
       'api::legal-document.legal-document'
     >;
     title: Schema.Attribute.String;
-    type: Schema.Attribute.Enumeration<['code', 'textes', 'decrets', 'guides']>;
+    type: Schema.Attribute.Enumeration<
+      ['Contrats', 'Mod\u00E8les', 'Guides pratiques']
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

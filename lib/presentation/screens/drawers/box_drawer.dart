@@ -65,12 +65,12 @@ class _BoxDrawerState extends State<BoxDrawer> with TickerProviderStateMixin {
       case 'resources':
         Navigator.of(context).push(MaterialPageRoute(
             builder: (ctx) => LegalDocumentDetailsScreen(
-                document: LegalDocument.fromJson(item), color: Colors.blue)));
+                document: LegalDocument.fromJson(item))));
         break;
       case 'tools':
         Navigator.of(context).push(MaterialPageRoute(
             builder: (ctx) => ToolDetailScreen(
-                tool: Tool.fromJson(item), color: Colors.blue)));
+                tool: Tool.fromJson(item))));
         break;
       case 'analyses':
         context.push('/analyses/${item['id']}', extra: Analysis.fromJson(item));

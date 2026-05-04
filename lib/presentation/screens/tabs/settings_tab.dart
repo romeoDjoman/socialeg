@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../contexts/auth_provider.dart';
 import '../../screens/settings/profile_edit_screen.dart';
@@ -84,8 +85,31 @@ class SettingsTab extends StatelessWidget {
     ];
 
     void handleLogout() {
-      // In a real app show confirmation dialog, then logout
-      context.read<AuthStateProvider>().logout();
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Déconnexion'),
+          content: const Text('Êtes-vous sûr de vouloir vous déconnecter de Socialeg ?'),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text('ANNULER', style: TextStyle(color: colors.onSurface.withOpacity(0.5))),
+            ),
+            TextButton(
+              onPressed: () {
+                // Clear all routes and go back to root before logging out
+                // This ensures the Navigator stack is clean so MainAppContent can show AuthScreen
+                Navigator.of(context).popUntil((route) => route.isFirst);
+                context.read<AuthStateProvider>().logout();
+                // Extra safety to ensure GoRouter resets to root
+                context.go('/');
+              },
+              child: Text('SE DÉCONNECTER', style: TextStyle(color: colors.error, fontWeight: FontWeight.bold)),
+            ),
+          ],
+        ),
+      );
     }
 
     return Scaffold(

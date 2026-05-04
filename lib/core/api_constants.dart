@@ -1,6 +1,6 @@
 class ApiConstants {
-  static const String baseUrl = 'http://localhost:1338/api';
-  
+  static const String baseUrl = 'http://192.168.1.36:1338/api';
+
   // Auth endpoints (Strapi Users & Permissions)
   static const String loginEndpoint = '$baseUrl/auth/local';
   static const String registerEndpoint = '$baseUrl/auth/local/register';

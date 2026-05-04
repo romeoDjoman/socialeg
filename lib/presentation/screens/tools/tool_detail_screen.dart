@@ -12,9 +12,8 @@ import '../../components/premium_paywall.dart';
 
 class ToolDetailScreen extends StatelessWidget {
   final Tool tool;
-  final Color color;
 
-  const ToolDetailScreen({super.key, required this.tool, required this.color});
+  const ToolDetailScreen({super.key, required this.tool});
 
   Future<void> _handleDownload(BuildContext context) async {
     if (tool.fileUrl != null && tool.fileUrl!.isNotEmpty) {
@@ -111,7 +110,7 @@ class ToolDetailScreen extends StatelessWidget {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: color,
+                    backgroundColor: Theme.of(context).primaryColor,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -177,9 +176,9 @@ class ToolDetailScreen extends StatelessWidget {
                 children: [
                   // Subtle patterned background
                   Container(
-                    color: color.withOpacity(0.05),
+                    color: Theme.of(context).primaryColor.withOpacity(0.05),
                     child: CustomPaint(
-                      painter: _BackgroundDotsPainter(color: color.withOpacity(0.1)),
+                      painter: _BackgroundDotsPainter(color: Theme.of(context).primaryColor.withOpacity(0.1)),
                     ),
                   ),
                   // Visual Thumbnail Document Mockup
@@ -225,13 +224,13 @@ class ToolDetailScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
-                          color: color.withOpacity(0.1),
+                          color: Theme.of(context).primaryColor.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           tool.category.toUpperCase(),
                           style: textTheme.labelSmall?.copyWith(
-                            color: color,
+                            color: Theme.of(context).primaryColor,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.5,
                           ),
@@ -413,13 +412,13 @@ class ToolDetailScreen extends StatelessWidget {
             child: Container(
               width: 56, height: 56,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
+                color: Theme.of(context).primaryColor.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 tool.fileFormat?.toLowerCase() == 'pdf' ? LucideIcons.fileText : 
                 tool.fileFormat?.toLowerCase() == 'excel' ? LucideIcons.sheet : LucideIcons.fileEdit,
-                color: color,
+                color: Theme.of(context).primaryColor,
                 size: 28,
               ),
             ),

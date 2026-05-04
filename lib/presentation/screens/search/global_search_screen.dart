@@ -94,10 +94,10 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         Navigator.push(context, MaterialPageRoute(builder: (_) => NewsDetailScreen(news: item.originalObject)));
         break;
       case SearchResultType.tool:
-        Navigator.push(context, MaterialPageRoute(builder: (_) => ToolDetailScreen(tool: item.originalObject, color: Theme.of(context).primaryColor)));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ToolDetailScreen(tool: item.originalObject)));
         break;
       case SearchResultType.legalDocument:
-        Navigator.push(context, MaterialPageRoute(builder: (_) => LegalDocumentDetailsScreen(document: item.originalObject, color: Theme.of(context).primaryColor)));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => LegalDocumentDetailsScreen(document: item.originalObject)));
         break;
       case SearchResultType.analysis:
         Navigator.push(context, MaterialPageRoute(builder: (_) => AnalysisReaderScreen(analysis: item.originalObject)));

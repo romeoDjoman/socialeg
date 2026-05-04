@@ -13,7 +13,7 @@ export default {
       });
 
       if (publicRole) {
-        console.log('🛡️  Ensuring Public API Permissions...');
+        console.log('🛡️  Ensuring Public API Permissions for Socialeg...');
         const permissions = [
           { action: 'api::domain.domain.find' }, { action: 'api::domain.domain.findOne' },
           { action: 'api::category.category.find' }, { action: 'api::category.category.findOne' },
@@ -43,12 +43,29 @@ export default {
       console.error('❌ Failed to set permissions:', err);
     }
 
-    // ── 1. COMPREHENSIVE SEEDING (SEED=true) ─────────────────────────
+    // ── 0.5 ENABLE EMAIL CONFIRMATION ───────────────────────────
+    try {
+      const pluginStore = s.store({ type: 'plugin', name: 'users-permissions' });
+      const advancedSettings = await pluginStore.get({ key: 'advanced' });
+      
+      await pluginStore.set({
+        key: 'advanced',
+        value: {
+          ...advancedSettings,
+          email_confirmation: true,
+          email_confirmation_redirection: 'http://localhost:1338/api/auth/email-confirmation', // Fallback
+        },
+      });
+      console.log('📧 Email Confirmation system active in Strapi settings.');
+    } catch (err) {
+      console.error('❌ Failed to enable email confirmation:', err);
+    }
+
+    // ── 1. SPECIALIZED AUTHENTIC SEEDING (SEED=true) ─────────────────────────
     if (process.env.SEED === 'true') {
       try {
-        console.log('🚀 Starting MASSIVE SEEDING process with authentic Ivorian data...');
+        console.log('🚀 REPOPULATING STRAPI: Specialized focus on Labor Law & Social Security (Côte d\'Ivoire)');
         
-        // Clean up
         const collectionsToClean = [
           'api::domain.domain', 'api::category.category', 'api::legal-document.legal-document',
           'api::resource.resource', 'api::analysis.analysis', 'api::notification.notification',
@@ -62,162 +79,174 @@ export default {
           }
         }
 
-        // --- SEED DOMAINS ---
-        if (s.contentType('api::domain.domain')) {
-          const domains = [
-            { name: "Droit du Travail", slugId: "travail", icon: "bookOpen", color: "#D4AF37" },
-            { name: "Droit Civil", slugId: "civil", icon: "users", color: "#059669" },
-            { name: "Droit Pénal", slugId: "penal", icon: "scale", color: "#B91C1C" },
-            { name: "Droit Foncier et Urbanisme", slugId: "foncier", icon: "home", color: "#8B572A" },
-            { name: "Droit Fiscal", slugId: "fiscal", icon: "calculator", color: "#B91C1C" },
-            { name: "Droit des Affaires (OHADA)", slugId: "ohada", icon: "briefcase", color: "#1E3A8A" },
-            { name: "Droit de la Famille", slugId: "famille", icon: "heart", color: "#DB2777" }
-          ];
-          const domainMap: any = {};
-          for (const d of domains) {
-            const created = await s.documents('api::domain.domain').create({
-              data: { ...d, description: `Expertise complète en ${d.name} en Côte d'Ivoire.`, publishedAt: new Date() },
-              status: 'published'
-            });
-            domainMap[d.slugId] = created.documentId;
-          }
+        // --- 1.1 DOMAINS (Strictly 2) ---
+        const domains = [
+          { name: "Droit du Travail", slugId: "travail", icon: "briefcase", color: "#0F3D2E", description: "Cadre légal des relations individuelles et collectives de travail (Code du Travail 2015)." },
+          { name: "Prévoyance Sociale", slugId: "prevoyance", icon: "shield-check", color: "#0F3D2E", description: "Régime de sécurité sociale, retraites et accidents du travail (Loi n° 99-477)." }
+        ];
 
-          // --- SEED LEGAL DOCUMENTS ---
-          if (s.contentType('api::legal-document.legal-document')) {
-            const docs = [
-              { title: "Code du Travail 2015", type: "CODE", officialSource: "Loi n° 2015-532", domain: "travail" },
-              { title: "Loi de Finances 2025", type: "LAW", officialSource: "Loi n° 2024-1109", domain: "fiscal" },
-              { title: "Code de l'Urbanisme", type: "CODE", officialSource: "Loi n° 2020-624", domain: "foncier" },
-              { title: "Code Civil (Famille)", type: "CODE", officialSource: "Loi n° 2019-570", domain: "famille" }
-            ];
-            
-            for (const d of docs) {
-              const doc = await s.documents('api::legal-document.legal-document').create({
-                data: { title: d.title, type: d.type, officialSource: d.officialSource, domain: domainMap[d.domain], publishedAt: new Date() },
-                status: 'published'
-              });
-
-              // --- SEED STRUCTURE (Sommaire) ---
-              if (s.contentType('api::document-node.document-node')) {
-                const node = await s.documents('api::document-node.document-node').create({
-                  data: { title: "LIVRE PREMIER : Dispositions Générales", levelType: "LIVRE", orderIndex: 1, legal_document: doc.documentId, publishedAt: new Date() },
-                  status: 'published'
-                });
-
-                // --- SEED ARTICLES ---
-                if (s.contentType('api::legal-article.legal-article')) {
-                  await s.documents('api::legal-article.legal-article').create({
-                    data: { 
-                      number: "Article 1", 
-                      content: "<p>Le présent code est applicable sur tout le territoire de la République de Côte d'Ivoire...</p>", 
-                      document_node: node.documentId, 
-                      legal_document: doc.documentId, 
-                      publishedAt: new Date() 
-                    },
-                    status: 'published'
-                  });
-                }
-              }
-
-              // --- SEED RESOURCES ---
-              if (s.contentType('api::resource.resource')) {
-                await s.documents('api::resource.resource').create({
-                  data: { title: `Guide: ${d.title}`, type: "guides", accessType: "free", author: "Socialeg", reader_document: doc.documentId, publishedAt: new Date() },
-                  status: 'published'
-                });
-              }
-            }
-          }
+        const domainMap: any = {};
+        for (const d of domains) {
+          const created = await s.documents('api::domain.domain').create({
+            data: { ...d, publishedAt: new Date() },
+            status: 'published'
+          });
+          domainMap[d.slugId] = created.documentId;
         }
 
-        // --- SEED CATEGORIES (Type de Contenu) ---
-        const categoryMap: any = {};
-        if (s.contentType('api::category.category')) {
-          const categories = [
-            { name: "Note de Doctrine" },
-            { name: "Analyse de Jurisprudence" },
-            { name: "Guide Pratique" },
-            { name: "Flash Info Juridique" }
-          ];
-          for (const cat of categories) {
-            const created = await s.documents('api::category.category').create({
-              data: { ...cat, publishedAt: new Date() },
-              status: 'published'
-            });
-            categoryMap[cat.name] = created.documentId;
-          }
-        }
+        // --- 1.2 EXPERTS ---
+        const experts = [
+          { fullName: "Me Konan Kouamé", profession: "Consultant Expert en Droit Social", bio: "Ancien inspecteur du travail, spécialiste des contentieux liés aux licenciements." },
+          { fullName: "Dr. Alassane Diallo", profession: "Spécialiste Sécurité Sociale", bio: "Expert en systèmes de prévoyance sociale et régimes de retraite CNPS." }
+        ];
 
-        // --- SEED EXPERTS (Auteurs) ---
         const expertMap: any = {};
-        if (s.contentType('api::expert.expert')) {
-          const experts = [
-            { fullName: "Maître Mamadou Koné", profession: "Avocat à la Cour", bio: "Expert en droit du travail et contentieux social." },
-            { fullName: "Pr. Alice Ouattara", profession: "Professeur de Droit", bio: "Spécialiste du droit civil et de la famille." },
-            { fullName: "Dr. Jean-Pierre Kouassi", profession: "Juriste Conseil", bio: "Expert en droit des affaires et OHADA." }
-          ];
-          for (const exp of experts) {
-            const created = await s.documents('api::expert.expert').create({
-              data: { ...exp, publishedAt: new Date() },
-              status: 'published'
-            });
-            expertMap[exp.fullName] = created.documentId;
-          }
+        for (const e of experts) {
+          const created = await s.documents('api::expert.expert').create({
+            data: { ...e, publishedAt: new Date() },
+            status: 'published'
+          });
+          expertMap[e.fullName] = created.documentId;
         }
 
-        // --- SEED ANALYSES ---
-        if (s.contentType('api::analysis.analysis')) {
-          const analyses = [
-            { 
-              title: "Impact de la réforme du Code du Travail", 
-              excerpt: "Une analyse détaillée des changements majeurs pour les employeurs.",
-              category: categoryMap["Note de Doctrine"],
-              expert: expertMap["Maître Mamadou Koné"]
-            },
-            { 
-              title: "Jurisprudence : Le divorce par consentement mutuel", 
-              excerpt: "Décryptage des dernières décisions de la Cour de Cassation.",
-              category: categoryMap["Analyse de Jurisprudence"],
-              expert: expertMap["Pr. Alice Ouattara"]
-            }
-          ];
-          for (const ana of analyses) {
-            await s.documents('api::analysis.analysis').create({
-              data: { ...ana, content: [{ type: 'paragraph', children: [{ type: 'text', text: "Contenu détaillé de l'analyse juridique..." }] }], publishedAt: new Date() },
-              status: 'published'
-            });
-          }
+        // --- 1.3 CATEGORIES ---
+        const categories = [
+          { name: "Fiche Pratique" }, { name: "Analyse Juridique" }, { name: "Modèle de Document" }, { name: "Guide Simplifié" }
+        ];
+        const categoryMap: any = {};
+        for (const cat of categories) {
+          const created = await s.documents('api::category.category').create({
+            data: { ...cat, publishedAt: new Date() },
+            status: 'published'
+          });
+          categoryMap[cat.name] = created.documentId;
         }
 
-        // --- SEED NEWS ---
-        if (s.contentType('api::new.new')) {
-          const news = [
-            "Réforme du Code du Travail : ce qu'il faut retenir", "Loi de Finances 2025 : les nouvelles taxes", 
-            "ACD : la procédure simplifiée par le Gouvernement", "Droits des femmes : focus sur le nouveau Code Civil"
-          ];
-          for (const title of news) {
-            await s.documents('api::new.new').create({
-              data: { title, excerpt: "Résumé de l'actualité juridique importante en Côte d'Ivoire.", category: "Législation", publishedAt: new Date() },
-              status: 'published'
-            });
+        // --- 1.4 LEGAL DOCUMENTS ---
+        
+        // 1.4.1 CODE DU TRAVAIL
+        const laborCode = await s.documents('api::legal-document.legal-document').create({
+          data: { 
+            title: "Code du Travail (2015)", type: "CODE", officialSource: "Loi n° 2015-532 du 20 juillet 2015", 
+            domain: domainMap["travail"], isPremium: true, publishedAt: new Date() 
+          },
+          status: 'published'
+        });
+
+        const livreLabor1 = await s.documents('api::document-node.document-node').create({
+          data: { title: "LIVRE I : DES DISPOSITIONS GÉNÉRALES", levelType: "LIVRE", orderIndex: 1, legal_document: laborCode.documentId, publishedAt: new Date() },
+          status: 'published'
+        });
+
+        const titreLabor1 = await s.documents('api::document-node.document-node').create({
+          data: { title: "TITRE I : CHAMP D'APPLICATION ET DÉFINITIONS", levelType: "TITRE", orderIndex: 1, parentNodeId: livreLabor1.documentId, legal_document: laborCode.documentId, publishedAt: new Date() },
+          status: 'published'
+        });
+
+        const articlesLabor = [
+          { 
+            number: "Article 1", 
+            content: [{ type: 'paragraph', children: [{ type: 'text', text: "Le présent code est applicable sur tout le territoire de la République de Côte d'Ivoire. Il régit les rapports entre les employeurs et les travailleurs." }] }], 
+            node: titreLabor1.documentId 
+          },
+          { 
+            number: "Article 14.1", 
+            content: [{ type: 'paragraph', children: [{ type: 'text', text: "Le contrat de travail est la convention par laquelle une personne physique s'engage à mettre son activité professionnelle, moyennant rémunération, sous la direction et l'autorité d'une autre personne physique ou morale." }] }], 
+            node: titreLabor1.documentId 
           }
+        ];
+
+        for (const art of articlesLabor) {
+          await s.documents('api::legal-article.legal-article').create({
+            data: { ...art, document_node: art.node, legal_document: laborCode.documentId, status: "PUBLISHED", publishedAt: new Date() },
+            status: 'published'
+          });
         }
 
-        // --- SEED NOTIFICATIONS ---
-        if (s.contentType('api::notification.notification')) {
-          const notifs = ["FLASH INFO : Loi de Finances 2025 publiée", "ALERTE : Modification du Code Électoral"];
-          for (const title of notifs) {
-            await s.documents('api::notification.notification').create({
-              data: { title, message: "Actualité officielle de Côte d'Ivoire.", type: "info", publishedAt: new Date() },
-              status: 'published'
-            });
+        // 1.4.2 CODE DE PRÉVOYANCE SOCIALE
+        const socialCode = await s.documents('api::legal-document.legal-document').create({
+          data: { 
+            title: "Code de Prévoyance Sociale", type: "CODE", officialSource: "Loi n° 99-477 du 2 août 1999", 
+            domain: domainMap["prevoyance"], isPremium: true, publishedAt: new Date() 
+          },
+          status: 'published'
+        });
+
+        const livreSocial1 = await s.documents('api::document-node.document-node').create({
+          data: { title: "LIVRE I : ORGANISATION ET GESTION", levelType: "LIVRE", orderIndex: 1, legal_document: socialCode.documentId, publishedAt: new Date() },
+          status: 'published'
+        });
+
+        const articlesSocial = [
+          { 
+            number: "Article 1", 
+            content: [{ type: 'paragraph', children: [{ type: 'text', text: "L'institution de prévoyance sociale dénommée Caisse Nationale de Prévoyance Sociale (CNPS) est gérée par un conseil d'administration composé paritairement." }] }], 
+            node: livreSocial1.documentId 
           }
+        ];
+
+        for (const art of articlesSocial) {
+          await s.documents('api::legal-article.legal-article').create({
+            data: { ...art, document_node: art.node, legal_document: socialCode.documentId, status: "PUBLISHED", publishedAt: new Date() },
+            status: 'published'
+          });
         }
 
-        console.log('✅ MASSIVE SEEDING completed successfully!');
+        // --- 1.5 NEWS (Flexible subject) ---
+        const news = [
+          { title: "Nouveau SMIG : Application 2024", excerpt: "Le salaire minimum interprofessionnel garanti passe à 75.000 FCFA.", category: "Alerte Sociale" },
+          { title: "Déclaration CNPS en ligne", excerpt: "La plateforme e-cnps devient obligatoire pour toutes les entreprises.", category: "Digital" }
+        ];
+        for (const n of news) {
+          await s.documents('api::new.new').create({
+            data: { ...n, content: [{ type: 'paragraph', children: [{ type: 'text', text: n.excerpt }] }], publishedAt: new Date() },
+            status: 'published'
+          });
+        }
+
+        // --- 1.6 ANALYSES ---
+        const analyses = [
+          { 
+            title: "Comprendre le licenciement économique", excerpt: "Guide détaillé sur la procédure de licenciement pour motif économique en Côte d'Ivoire.", category: categoryMap["Analyse Juridique"], expert: expertMap["Me Konan Kouamé"],
+            content: [
+              { type: 'paragraph', children: [{ type: 'text', text: "Le licenciement économique est régi par l'article 18.9 du Code du Travail..." }] }
+            ]
+          }
+        ];
+        for (const ana of analyses) {
+          await s.documents('api::analysis.analysis').create({
+            data: { ...ana, status: 'PUBLISHED', publishedAt: new Date() },
+            status: 'published'
+          });
+        }
+
+        // --- 1.7 RESOURCES & TOOLS ---
+        const resources = [
+          // Contrats
+          { title: "Modèle de Contrat de Travail (CDI)", description: "Modèle conforme aux exigences de l'article 14.1 du Code du Travail.", type: "Contrats", accessType: "premium", author: "Socialeg Team", publishedAt: new Date() },
+          { title: "Contrat de Travail à Durée Déterminée (CDD)", description: "Modèle de CDD incluant les clauses de renouvellement légal.", type: "Contrats", accessType: "free", author: "Socialeg Team", publishedAt: new Date() },
+          
+          // Modèles
+          { title: "Lettre de Licenciement (Procédure)", description: "Modèle de notification de licenciement avec énoncé des motifs.", type: "Modèles", accessType: "premium", author: "Me Konan Kouamé", publishedAt: new Date() },
+          
+          // Guides pratiques (Outils)
+          { title: "Calculateur d'indemnités de licenciement", description: "Outil interactif basé sur le calcul légal (ancienneté, salaire de base, prime d'ancienneté).", type: "Guides pratiques", accessType: "free", author: "Socialeg Team", publishedAt: new Date() },
+          { title: "Estimation de pension de retraite", description: "Simulez votre pension CNPS en fonction de vos 10 meilleures années.", type: "Guides pratiques", accessType: "premium", author: "Dr. Alassane Diallo", publishedAt: new Date() },
+          { title: "Guide des Congés Payés", description: "Tout savoir sur le calcul des 2.2 jours par mois et la prime de congé.", type: "Guides pratiques", accessType: "free", author: "Me Konan Kouamé", publishedAt: new Date() }
+        ];
+        for (const res of resources) {
+          await s.documents('api::resource.resource').create({
+            data: res,
+            status: 'published'
+          });
+        }
+
+        console.log('✅ STRAPI REPOPULATED WITH AUTHENTIC SOCIAL LAW DATA!');
       } catch (err) {
-        console.error('❌ Massive seeding failed:', err);
+        console.error('❌ Specialized seeding failed:', err);
       }
     }
   },
 };
+
+

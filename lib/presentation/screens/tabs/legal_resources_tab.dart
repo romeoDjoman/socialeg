@@ -282,7 +282,7 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
           context,
           MaterialPageRoute(
             builder: (context) =>
-                LegalDocumentDetailsScreen(document: doc, color: docColor),
+                LegalDocumentDetailsScreen(document: doc),
           ),
         );
       },
