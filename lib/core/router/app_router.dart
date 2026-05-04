@@ -34,7 +34,17 @@ class AppRouter {
       GoRoute(
         path: '/analyses/:id',
         builder: (context, state) {
-          final analysis = state.extra as Analysis;
+          final extra = state.extra;
+          // Robust conversion: if we get a Map (JsonMap), convert it back to Analysis
+          final analysis = extra is Analysis 
+              ? extra 
+              : (extra is Map<String, dynamic> 
+                  ? Analysis.fromJson(extra) 
+                  : null);
+          
+          if (analysis == null) {
+             return const Scaffold(body: Center(child: Text("Erreur de navigation")));
+          }
           return AnalysisReaderScreen(analysis: analysis);
         },
       ),

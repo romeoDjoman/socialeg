@@ -4,7 +4,6 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../core/models/legal_models.dart';
 import '../../../contexts/auth_provider.dart';
-import 'package:provider/provider.dart';
 import '../../../contexts/box_provider.dart';
 import '../../components/premium_paywall.dart';
 import 'interactive_document_reader_screen.dart';
@@ -13,7 +12,8 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
   final LegalDocument document;
   final Color color;
 
-  const LegalDocumentDetailsScreen({super.key, required this.document, required this.color});
+  const LegalDocumentDetailsScreen(
+      {super.key, required this.document, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +33,8 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
         ),
         body: const PremiumPaywall(
           title: 'Document Premium',
-          message: 'L\'accès complet à ce document juridique est réservé à nos abonnés. Rejoignez Socialeg pour consulter toute la bibliothèque.',
+          message:
+              'L\'accès complet à ce document juridique est réservé à nos abonnés. Rejoignez Socialeg pour consulter toute la bibliothèque.',
         ),
       );
     }
@@ -58,7 +59,8 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => InteractiveDocumentReaderScreen(document: document),
+                  builder: (context) =>
+                      InteractiveDocumentReaderScreen(document: document),
                 ),
               );
             },
@@ -75,7 +77,8 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
               backgroundColor: color,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 18),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               elevation: 0,
             ),
           ),
@@ -93,9 +96,11 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
             leading: Padding(
               padding: const EdgeInsets.all(8.0),
               child: CircleAvatar(
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
+                backgroundColor:
+                    Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
                 child: IconButton(
-                  icon: Icon(LucideIcons.arrowLeft, color: colors.onSurface, size: 20),
+                  icon: Icon(LucideIcons.arrowLeft,
+                      color: colors.onSurface, size: 20),
                   onPressed: () => Navigator.pop(context),
                 ),
               ),
@@ -104,9 +109,12 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: CircleAvatar(
-                  backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
+                  backgroundColor: Theme.of(context)
+                      .scaffoldBackgroundColor
+                      .withOpacity(0.85),
                   child: IconButton(
-                    icon: Icon(LucideIcons.share2, color: colors.onSurface, size: 20),
+                    icon: Icon(LucideIcons.share2,
+                        color: colors.onSurface, size: 20),
                     onPressed: () {},
                   ),
                 ),
@@ -117,20 +125,25 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                   return Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: CircleAvatar(
-                      backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
+                      backgroundColor: Theme.of(context)
+                          .scaffoldBackgroundColor
+                          .withOpacity(0.85),
                       child: IconButton(
                         icon: Icon(
-                          isInBox ? LucideIcons.archive : LucideIcons.archive, 
-                          color: isInBox ? colors.primary : colors.onSurface, 
-                          size: 20
-                        ),
+                            isInBox ? LucideIcons.archive : LucideIcons.archive,
+                            color: isInBox ? colors.primary : colors.onSurface,
+                            size: 20),
                         onPressed: () {
-                          final msg = box.addItem(document.toJson(), 'resources');
+                          final msg =
+                              box.addItem(document.toJson(), 'resources');
                           if (msg == "Déjà dans la boîte") {
                             box.removeItem(document.id, 'resources');
-                            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Retiré de la boîte')));
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text('Retiré de la boîte')));
                           } else {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(content: Text(msg)));
                           }
                         },
                       ),
@@ -149,12 +162,16 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                   Container(
                     color: color.withOpacity(0.05),
                     child: CustomPaint(
-                      painter: _BackgroundDotsPainter(color: color.withOpacity(0.1)),
+                      painter:
+                          _BackgroundDotsPainter(color: color.withOpacity(0.1)),
                     ),
                   ),
                   // Visual Thumbnail Document Mockup
                   Center(
-                    child: _buildDocumentMockup(context).animate().scale(delay: 100.ms, duration: 400.ms, curve: Curves.easeOutBack),
+                    child: _buildDocumentMockup(context).animate().scale(
+                        delay: 100.ms,
+                        duration: 400.ms,
+                        curve: Curves.easeOutBack),
                   ),
                   // Gradient for elegant bottom fading
                   Positioned(
@@ -169,7 +186,9 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                           end: Alignment.bottomCenter,
                           colors: [
                             Colors.transparent,
-                            Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
+                            Theme.of(context)
+                                .scaffoldBackgroundColor
+                                .withOpacity(0.8),
                             Theme.of(context).scaffoldBackgroundColor,
                           ],
                         ),
@@ -180,17 +199,18 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
               ),
             ),
           ),
-          
           SliverToBoxAdapter(
             child: Container(
               color: Theme.of(context).scaffoldBackgroundColor,
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Type Tag
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
                       color: color.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(8),
@@ -203,10 +223,13 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                         letterSpacing: 0.5,
                       ),
                     ),
-                  ).animate().slideX(begin: -0.2, end: 0, duration: 400.ms).fadeIn(),
-                  
+                  )
+                      .animate()
+                      .slideX(begin: -0.2, end: 0, duration: 400.ms)
+                      .fadeIn(),
+
                   const SizedBox(height: 24),
-                  
+
                   // Title
                   Text(
                     document.title,
@@ -216,8 +239,11 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                       letterSpacing: -0.5,
                       color: colors.onSurface,
                     ),
-                  ).animate().slideY(begin: 0.1, end: 0, duration: 400.ms).fadeIn(delay: 100.ms),
-                  
+                  )
+                      .animate()
+                      .slideY(begin: 0.1, end: 0, duration: 400.ms)
+                      .fadeIn(delay: 100.ms),
+
                   if (document.officialSource != null) ...[
                     const SizedBox(height: 12),
                     Text(
@@ -227,15 +253,16 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                       ),
                     ).animate().fadeIn(delay: 200.ms),
                   ],
-                  
+
                   const SizedBox(height: 32),
-                  
+
                   // Metadata Row
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     decoration: BoxDecoration(
                       border: Border.symmetric(
-                        horizontal: BorderSide(color: colors.onSurface.withOpacity(0.1)),
+                        horizontal: BorderSide(
+                            color: colors.onSurface.withOpacity(0.1)),
                       ),
                     ),
                     child: Row(
@@ -245,16 +272,26 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                           context,
                           LucideIcons.calendar,
                           'Promulgué',
-                          document.promulgationDate != null ? "${document.promulgationDate!.year}" : "-",
+                          document.promulgationDate != null
+                              ? "${document.promulgationDate!.year}"
+                              : "-",
                         ),
-                        Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
+                        Container(
+                            width: 1,
+                            height: 40,
+                            color: colors.onSurface.withOpacity(0.1)),
                         _buildMetaItem(
                           context,
                           LucideIcons.refreshCw,
                           'Mise à jour',
-                          document.lastRevisionDate != null ? "${document.lastRevisionDate!.year}" : "-",
+                          document.lastRevisionDate != null
+                              ? "${document.lastRevisionDate!.year}"
+                              : "-",
                         ),
-                        Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
+                        Container(
+                            width: 1,
+                            height: 40,
+                            color: colors.onSurface.withOpacity(0.1)),
                         _buildMetaItem(
                           context,
                           LucideIcons.checkCircle,
@@ -264,13 +301,14 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                       ],
                     ),
                   ).animate().fadeIn(delay: 300.ms),
-                  
+
                   const SizedBox(height: 32),
-                  
+
                   // Description
                   Text(
                     'À propos du texte',
-                    style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                    style: textTheme.titleLarge
+                        ?.copyWith(fontWeight: FontWeight.w800),
                   ).animate().fadeIn(delay: 400.ms),
                   const SizedBox(height: 16),
                   Text(
@@ -279,8 +317,11 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                       height: 1.6,
                       color: colors.onSurface.withOpacity(0.85),
                     ),
-                  ).animate().slideY(begin: 0.1, end: 0, duration: 500.ms).fadeIn(delay: 450.ms),
-                  
+                  )
+                      .animate()
+                      .slideY(begin: 0.1, end: 0, duration: 500.ms)
+                      .fadeIn(delay: 450.ms),
+
                   const SizedBox(height: 48),
                 ],
               ),
@@ -291,7 +332,8 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMetaItem(BuildContext context, IconData icon, String label, String value) {
+  Widget _buildMetaItem(
+      BuildContext context, IconData icon, String label, String value) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -306,7 +348,8 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label,
-          style: textTheme.labelSmall?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+          style: textTheme.labelSmall
+              ?.copyWith(color: colors.onSurface.withOpacity(0.5)),
         ),
       ],
     );
@@ -314,51 +357,74 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
 
   Widget _buildDocumentMockup(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    
+
     return Container(
       width: 140,
       height: 190,
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colors.outlineVariant.withOpacity(0.5)),
-        boxShadow: [
-          BoxShadow(
-            color: colors.shadow.withOpacity(0.08),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          )
-        ]
-      ),
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: colors.outlineVariant.withOpacity(0.5)),
+          boxShadow: [
+            BoxShadow(
+              color: colors.shadow.withOpacity(0.08),
+              blurRadius: 20,
+              offset: const Offset(0, 10),
+            )
+          ]),
       child: Stack(
         children: [
           // Mock text lines
           Positioned(
-            top: 30, left: 20, right: 20,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(height: 8, width: 90, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.1), borderRadius: BorderRadius.circular(4))),
-                const SizedBox(height: 16),
-                Container(height: 5, width: double.infinity, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.05), borderRadius: BorderRadius.circular(2))),
-                const SizedBox(height: 8),
-                Container(height: 5, width: double.infinity, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.05), borderRadius: BorderRadius.circular(2))),
-                const SizedBox(height: 8),
-                Container(height: 5, width: 70, decoration: BoxDecoration(color: colors.onSurface.withOpacity(0.05), borderRadius: BorderRadius.circular(2))),
-              ],
-            )
-          ),
+              top: 30,
+              left: 20,
+              right: 20,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                      height: 8,
+                      width: 90,
+                      decoration: BoxDecoration(
+                          color: colors.onSurface.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(4))),
+                  const SizedBox(height: 16),
+                  Container(
+                      height: 5,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          color: colors.onSurface.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(2))),
+                  const SizedBox(height: 8),
+                  Container(
+                      height: 5,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          color: colors.onSurface.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(2))),
+                  const SizedBox(height: 8),
+                  Container(
+                      height: 5,
+                      width: 70,
+                      decoration: BoxDecoration(
+                          color: colors.onSurface.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(2))),
+                ],
+              )),
           // Format Icon Bubble
           Align(
             alignment: Alignment.center,
             child: Container(
-              width: 56, height: 56,
+              width: 56,
+              height: 56,
               decoration: BoxDecoration(
                 color: color.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                document.type == 'CODE' ? LucideIcons.bookOpen : LucideIcons.scale,
+                document.type == 'CODE'
+                    ? LucideIcons.bookOpen
+                    : LucideIcons.scale,
                 color: color,
                 size: 28,
               ),

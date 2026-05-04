@@ -7,8 +7,8 @@ class ApiConstants {
 
   // Strapi Content API endpoints
   static const String domainsEndpoint = '$baseUrl/domains';
-  static const String newsEndpoint = '$baseUrl/news-items';
-  static const String toolsEndpoint = '$baseUrl/tools';
+  static const String newsEndpoint = '$baseUrl/news';
+  static const String toolsEndpoint = '$baseUrl/resources';
   static const String analysesEndpoint = '$baseUrl/analyses';
   static const String legalDocumentsEndpoint = '$baseUrl/legal-documents';
   static const String categoriesEndpoint = '$baseUrl/categories';

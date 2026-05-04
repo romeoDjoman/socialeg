@@ -32,15 +32,14 @@ class NotificationsStateProvider extends ChangeNotifier {
         final List<dynamic> fetchedItems = data['data'];
 
         _items = fetchedItems.map((item) {
-          final attrs = item['attributes'];
           return {
             'id': item['id'].toString(),
-            'documentId': item['documentId'], // Strapi 5
-            'title': attrs['title'],
-            'message': attrs['message'],
-            'type': attrs['type'],
-            'isRead': attrs['isRead'],
-            'link': attrs['link'],
+            'documentId': item['documentId'],
+            'title': item['title'],
+            'message': item['message'],
+            'type': item['type'],
+            'isRead': item['isRead'] ?? false,
+            'link': item['link'],
             'timestamp': item['createdAt'],
           };
         }).toList();

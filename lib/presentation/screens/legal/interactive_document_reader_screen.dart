@@ -198,7 +198,7 @@ class _InteractiveDocumentReaderScreenState extends State<InteractiveDocumentRea
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Text(
-            "Erreur: \${provider.error}",
+            "Erreur: ${provider.error}",
             style: const TextStyle(color: Colors.red, fontSize: 16),
             textAlign: TextAlign.center,
           ),

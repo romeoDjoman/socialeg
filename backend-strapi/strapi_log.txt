@@ -1,0 +1,92 @@
+
+> backend-strapi@0.1.0 develop
+> strapi develop
+
+- Cleaning dist dir /Users/romy/Documents/work/projects/socialeg-flutter/backend-strapi/dist
+✔ Cleaning dist dir (3ms)
+- Loading Strapi
+[2026-05-02 21:45:51.965] [33mwarn[39m: admin.auth.options.expiresIn is deprecated and will be removed in Strapi 6. Please configure admin.auth.sessions.maxRefreshTokenLifespan and admin.auth.sessions.maxSessionLifespan.
+🛡️  Ensuring Public API Permissions...
+🚀 Starting MASSIVE SEEDING process with authentic Ivorian data...
+(node:38345) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✅ MASSIVE AUTHENTIC SEEDING completed successfully!
+- Building build context
+
+[INFO] Including the following ENV variables as part of the JS bundle:
+    - ADMIN_PATH
+    - STRAPI_ADMIN_BACKEND_URL
+    - STRAPI_TELEMETRY_DISABLED
+    - STRAPI_AI_URL
+    - STRAPI_ANALYTICS_URL
+✔ Building build context (36ms)
+- Creating admin
+✔ Creating admin (204ms)
+✔ Loading Strapi (2489ms)
+- Generating types
+✔ Generating types (102ms)
+- Compiling TS
+- Cleaning dist dir /Users/romy/Documents/work/projects/socialeg-flutter/backend-strapi/dist
+✔ Cleaning dist dir (9ms)
+✔ Compiling TS (1398ms)
+
+ Project information
+
+┌────────────────────┬──────────────────────────────────────────────────┐
+│ Time               │ Sat May 02 2026 21:45:55 GMT+0200 (Central Euro… │
+│ Launched in        │ 4005 ms                                          │
+│ Environment        │ development                                      │
+│ Process PID        │ 38345                                            │
+│ Version            │ 5.42.1 (node v25.9.0)                            │
+│ Edition            │ Community                                        │
+│ Database           │ postgres                                         │
+│ Database name      │ strapi                                           │
+│ Database schema    │ public                                           │
+└────────────────────┴──────────────────────────────────────────────────┘
+
+ Actions available
+
+Welcome back!
+To access the server ⚡️, go to:
+http://localhost:1338
+
+[2026-05-02 21:45:55.186] [32minfo[39m: Strapi started successfully
+[2026-05-02 21:45:56.182] [32mhttp[39m: GET /admin/content-manager/collection-types/api::domain.domain (91 ms) 200
+[2026-05-02 21:45:56.678] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-05-02 21:45:56.744] [32mhttp[39m: GET /admin/init (12 ms) 200
+[2026-05-02 21:45:56.765] [32mhttp[39m: GET /admin/users/me (28 ms) 200
+[2026-05-02 21:45:56.788] [32mhttp[39m: GET /admin/users/me/permissions (51 ms) 200
+[2026-05-02 21:45:56.788] [32mhttp[39m: GET /admin/information (39 ms) 200
+[2026-05-02 21:45:56.790] [32mhttp[39m: GET /admin/telemetry-properties (40 ms) 200
+[2026-05-02 21:45:56.831] [32mhttp[39m: GET /admin/license-limit-information (11 ms) 200
+[2026-05-02 21:45:56.865] [32mhttp[39m: GET /content-manager/init (44 ms) 200
+[2026-05-02 21:45:56.878] [32mhttp[39m: GET /content-manager/content-types-settings (54 ms) 200
+[2026-05-02 21:45:56.881] [32mhttp[39m: GET /admin/guided-tour-meta (70 ms) 200
+[2026-05-02 21:45:56.940] [32mhttp[39m: GET /content-manager/init (20 ms) 200
+[2026-05-02 21:45:56.963] [32mhttp[39m: GET /content-manager/content-types/api::domain.domain/configuration (21 ms) 200
+[2026-05-02 21:45:56.992] [32mhttp[39m: GET /content-manager/collection-types/api::domain.domain?page=1&pageSize=10&sort= (50 ms) 200
+[2026-05-02 21:45:57.011] [32mhttp[39m: GET /content-manager/collection-types/api::domain.domain?page=1&pageSize=10&sort=name%3AASC (42 ms) 200
+[2026-05-02 21:45:57.091] [32mhttp[39m: GET /admin/ai-feature-config (6 ms) 200
+[2026-05-02 21:45:57.111] [32mhttp[39m: GET /i18n/locales (23 ms) 200
+[2026-05-02 21:46:11.135] [32mhttp[39m: GET /api/notifications (17 ms) 200
+9:47:16 PM [vite] page reload .strapi/client/index.html
+9:47:16 PM [vite] page reload .strapi/client/app.js
+[2026-05-02 21:47:16.282] [32mhttp[39m: GET /admin/content-manager/collection-types/api::domain.domain (36 ms) 200
+[2026-05-02 21:47:16.610] [32mhttp[39m: GET /admin/project-type (4 ms) 200
+[2026-05-02 21:47:16.717] [32mhttp[39m: GET /admin/init (18 ms) 200
+[2026-05-02 21:47:16.745] [32mhttp[39m: GET /admin/users/me (41 ms) 200
+[2026-05-02 21:47:16.769] [32mhttp[39m: GET /admin/users/me/permissions (63 ms) 200
+[2026-05-02 21:47:16.770] [32mhttp[39m: GET /admin/information (48 ms) 200
+[2026-05-02 21:47:16.783] [32mhttp[39m: GET /admin/telemetry-properties (59 ms) 200
+[2026-05-02 21:47:16.827] [32mhttp[39m: GET /admin/license-limit-information (17 ms) 200
+[2026-05-02 21:47:16.864] [32mhttp[39m: GET /content-manager/init (51 ms) 200
+[2026-05-02 21:47:16.883] [32mhttp[39m: GET /content-manager/content-types-settings (67 ms) 200
+[2026-05-02 21:47:16.888] [32mhttp[39m: GET /admin/guided-tour-meta (91 ms) 200
+[2026-05-02 21:47:16.959] [32mhttp[39m: GET /content-manager/init (31 ms) 200
+[2026-05-02 21:47:16.986] [32mhttp[39m: GET /content-manager/content-types/api::domain.domain/configuration (45 ms) 200
+[2026-05-02 21:47:16.997] [32mhttp[39m: GET /content-manager/collection-types/api::domain.domain?page=1&pageSize=10&sort= (54 ms) 200
+[2026-05-02 21:47:17.015] [32mhttp[39m: GET /content-manager/collection-types/api::domain.domain?page=1&pageSize=10&sort=name%3AASC (24 ms) 200
+[2026-05-02 21:47:17.093] [32mhttp[39m: GET /admin/ai-feature-config (6 ms) 200
+[2026-05-02 21:47:17.119] [32mhttp[39m: GET /i18n/locales (31 ms) 200
+9:47:52 PM [vite] page reload .strapi/client/index.html
+9:47:52 PM [vite] page reload .strapi/client/app.js

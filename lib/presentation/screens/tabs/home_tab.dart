@@ -46,7 +46,9 @@ class _HomeTabState extends State<HomeTab> {
             duration: Duration(milliseconds: (maxScroll * 30).toInt()), // Adjust speed here
             curve: Curves.linear,
           );
-          if (mounted) _tickerController.jumpTo(0);
+          if (mounted && _tickerController.hasClients) {
+            _tickerController.jumpTo(0);
+          }
         }
       }
       await Future.delayed(const Duration(milliseconds: 50));

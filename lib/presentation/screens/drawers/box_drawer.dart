@@ -7,7 +7,6 @@ import '../../../contexts/box_provider.dart';
 import '../details/news_detail_screen.dart';
 import '../legal/legal_document_details_screen.dart';
 import '../tools/tool_detail_screen.dart';
-import '../analyses/analysis_reader_screen.dart';
 import '../../../core/models/legal_models.dart';
 import '../../../core/models/tool_model.dart';
 import '../../../core/models/analysis_model.dart';
@@ -21,8 +20,7 @@ class BoxDrawer extends StatefulWidget {
   State<BoxDrawer> createState() => _BoxDrawerState();
 }
 
-class _BoxDrawerState extends State<BoxDrawer>
-    with TickerProviderStateMixin {
+class _BoxDrawerState extends State<BoxDrawer> with TickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Offset> _offsetAnimation;
   late TabController _tabController;
@@ -61,16 +59,18 @@ class _BoxDrawerState extends State<BoxDrawer>
     _closeDrawer();
     switch (category) {
       case 'news':
-        Navigator.of(context).push(MaterialPageRoute(
-            builder: (ctx) => NewsDetailScreen(news: item)));
+        Navigator.of(context).push(
+            MaterialPageRoute(builder: (ctx) => NewsDetailScreen(news: item)));
         break;
       case 'resources':
         Navigator.of(context).push(MaterialPageRoute(
-            builder: (ctx) => LegalDocumentDetailsScreen(document: LegalDocument.fromJson(item), color: Colors.blue)));
+            builder: (ctx) => LegalDocumentDetailsScreen(
+                document: LegalDocument.fromJson(item), color: Colors.blue)));
         break;
       case 'tools':
         Navigator.of(context).push(MaterialPageRoute(
-            builder: (ctx) => ToolDetailScreen(tool: Tool.fromJson(item), color: Colors.blue)));
+            builder: (ctx) => ToolDetailScreen(
+                tool: Tool.fromJson(item), color: Colors.blue)));
         break;
       case 'analyses':
         context.push('/analyses/${item['id']}', extra: Analysis.fromJson(item));
@@ -99,7 +99,10 @@ class _BoxDrawerState extends State<BoxDrawer>
               decoration: BoxDecoration(
                 color: theme.scaffoldBackgroundColor,
                 boxShadow: const [
-                  BoxShadow(color: Colors.black12, blurRadius: 24, offset: Offset(-4, 0)),
+                  BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 24,
+                      offset: Offset(-4, 0)),
                 ],
               ),
               child: SafeArea(
@@ -111,20 +114,29 @@ class _BoxDrawerState extends State<BoxDrawer>
                       child: Row(
                         children: [
                           Container(
-                            width: 40, height: 40,
-                            decoration: BoxDecoration(color: colors.primary.withOpacity(0.1), shape: BoxShape.circle),
-                            child: Icon(LucideIcons.archive, size: 20, color: colors.primary),
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                                color: colors.primary.withOpacity(0.1),
+                                shape: BoxShape.circle),
+                            child: Icon(LucideIcons.archive,
+                                size: 20, color: colors.primary),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Ma Boîte', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600)),
+                                Text('Ma Boîte',
+                                    style: theme.textTheme.headlineSmall
+                                        ?.copyWith(
+                                            fontWeight: FontWeight.w600)),
                                 Consumer<BoxStateProvider>(
                                   builder: (context, box, _) => Text(
                                     '${box.totalItems} éléments sauvegardés',
-                                    style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurface.withOpacity(0.6)),
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                        color:
+                                            colors.onSurface.withOpacity(0.6)),
                                   ),
                                 ),
                               ],
@@ -133,12 +145,14 @@ class _BoxDrawerState extends State<BoxDrawer>
                           IconButton(
                             onPressed: _closeDrawer,
                             icon: const Icon(LucideIcons.x),
-                            style: IconButton.styleFrom(backgroundColor: colors.onSurface.withOpacity(0.05)),
+                            style: IconButton.styleFrom(
+                                backgroundColor:
+                                    colors.onSurface.withOpacity(0.05)),
                           ),
                         ],
                       ),
                     ),
-                    
+
                     TabBar(
                       controller: _tabController,
                       isScrollable: true,
@@ -152,7 +166,7 @@ class _BoxDrawerState extends State<BoxDrawer>
                         Tab(text: 'Outils'),
                       ],
                     ),
-                    
+
                     Expanded(
                       child: TabBarView(
                         controller: _tabController,
@@ -178,7 +192,7 @@ class _BoxDrawerState extends State<BoxDrawer>
     return Consumer<BoxStateProvider>(
       builder: (context, box, _) {
         final items = box.categories[category] ?? [];
-        
+
         if (items.isEmpty) {
           return _buildEmptyState(category, icon);
         }
@@ -196,7 +210,8 @@ class _BoxDrawerState extends State<BoxDrawer>
     );
   }
 
-  Widget _buildItemCard(Map<String, dynamic> item, String category, BoxStateProvider box) {
+  Widget _buildItemCard(
+      Map<String, dynamic> item, String category, BoxStateProvider box) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
@@ -215,7 +230,8 @@ class _BoxDrawerState extends State<BoxDrawer>
               Expanded(
                 child: Text(
                   item['title'] ?? 'Sans titre',
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w700),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -233,19 +249,26 @@ class _BoxDrawerState extends State<BoxDrawer>
             children: [
               if (item['isPremium'] == true)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(color: colors.primary.withOpacity(0.1), borderRadius: BorderRadius.circular(4)),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                      color: colors.primary.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(4)),
                   child: Row(
                     children: [
                       Icon(LucideIcons.crown, size: 10, color: colors.primary),
                       const SizedBox(width: 4),
-                      Text('PREMIUM', style: theme.textTheme.labelSmall?.copyWith(color: colors.primary, fontWeight: FontWeight.bold)),
+                      Text('PREMIUM',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                              color: colors.primary,
+                              fontWeight: FontWeight.bold)),
                     ],
                   ),
                 )
               else
-                Text('Gratuit', style: theme.textTheme.labelSmall?.copyWith(color: Colors.green, fontWeight: FontWeight.bold)),
-              
+                Text('Gratuit',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                        color: Colors.green, fontWeight: FontWeight.bold)),
               TextButton(
                 onPressed: () => _navigateToItem(item, category),
                 child: const Row(
@@ -266,7 +289,7 @@ class _BoxDrawerState extends State<BoxDrawer>
   Widget _buildEmptyState(String category, IconData icon) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    
+
     String label = "Aucun élément";
     if (category == 'news') label = "Aucune actualité";
     if (category == 'resources') label = "Aucune ressource";
@@ -279,7 +302,9 @@ class _BoxDrawerState extends State<BoxDrawer>
         children: [
           Icon(icon, size: 48, color: colors.onSurface.withOpacity(0.1)),
           const SizedBox(height: 16),
-          Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurface.withOpacity(0.4))),
+          Text(label,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: colors.onSurface.withOpacity(0.4))),
         ],
       ),
     );

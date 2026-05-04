@@ -4,7 +4,7 @@ import '../models/tool_model.dart';
 import '../api_constants.dart';
 
 class ToolApiService {
-  final String _baseUrl = '${ApiConstants.baseUrl}/tools';
+  final String _baseUrl = ApiConstants.toolsEndpoint;
 
   Future<List<Tool>> getTools({String? category}) async {
     try {

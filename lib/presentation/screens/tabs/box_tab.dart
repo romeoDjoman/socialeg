@@ -51,101 +51,124 @@ class _BoxTabState extends State<BoxTab> {
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
       slivers: [
-          // Header Modern
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
+        // Header Modern
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Analyses & Revues',
+                  style: textTheme.displayMedium?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.5,
+                    fontFamily: 'serif',
+                  ),
+                )
+                    .animate()
+                    .fadeIn(duration: 400.ms)
+                    .slideX(begin: -0.1, end: 0),
+                const SizedBox(height: 8),
+                Text(
+                  'Décryptages, doctrine et analyses d\'experts juridiques.',
+                  style: textTheme.bodyLarge?.copyWith(
+                    color: colors.onSurface.withOpacity(0.6),
+                    height: 1.4,
+                  ),
+                ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
+              ],
+            ),
+          ),
+        ),
+
+        // Categories / Type de Contenu
+        SliverToBoxAdapter(
+          child: SizedBox(
+            height: 48,
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              scrollDirection: Axis.horizontal,
+              children: [
+                _buildCategoryTag(context, 'TOUT', isSelected: true),
+                _buildCategoryTag(context, 'DOCTRINE'),
+                _buildCategoryTag(context, 'JURISPRUDENCE'),
+                _buildCategoryTag(context, 'CONSEILS'),
+              ],
+            ),
+          ),
+        ),
+
+        const SliverToBoxAdapter(child: SizedBox(height: 24)),
+
+        if (provider.isLoading && analyses.isEmpty)
+          const SliverFillRemaining(
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (provider.error != null && analyses.isEmpty)
+          SliverFillRemaining(
+            child: Center(child: Text("Erreur: ${provider.error}")),
+          )
+        else if (analyses.isEmpty)
+          SliverFillRemaining(
+            child: Center(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  Icon(LucideIcons.feather,
+                      size: 64, color: colors.onSurface.withOpacity(0.2)),
+                  const SizedBox(height: 16),
                   Text(
-                    'Analyses & Revues',
-                    style: textTheme.displayMedium?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.5,
-                      fontFamily: 'serif',
-                    ),
-                  )
-                      .animate()
-                      .fadeIn(duration: 400.ms)
-                      .slideX(begin: -0.1, end: 0),
+                    'Aucune analyse pour le moment',
+                    style: textTheme.titleMedium
+                        ?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+                  ),
                   const SizedBox(height: 8),
                   Text(
-                    'Décryptages, doctrine et analyses d\'experts juridiques.',
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
-                      height: 1.4,
-                    ),
-                  ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
+                    'Les experts préparent de nouveaux contenus.',
+                    style: textTheme.bodySmall?.copyWith(color: colors.onSurface.withOpacity(0.4)),
+                  ),
                 ],
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding:
+                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final analysis = analyses[index];
+                  final isFirst = index == 0;
+
+                  if (isFirst) {
+                    return _buildFeaturedAnalysisCard(context, analysis)
+                        .animate()
+                        .fadeIn(delay: const Duration(milliseconds: 150))
+                        .slideY(begin: 0.1, end: 0);
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 24.0),
+                    child: _buildStandardAnalysisCard(context, analysis)
+                        .animate()
+                        .fadeIn(
+                            delay: Duration(milliseconds: 150 + (index * 50)))
+                        .slideY(begin: 0.1, end: 0),
+                  );
+                },
+                childCount: analyses.length,
               ),
             ),
           ),
 
-          if (provider.isLoading)
-            const SliverFillRemaining(
-              child: Center(child: CircularProgressIndicator()),
-            )
-          else if (provider.error != null)
-             SliverFillRemaining(
-              child: Center(child: Text("Erreur: ${provider.error}")),
-            )
-          else if (analyses.isEmpty)
-            SliverFillRemaining(
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(LucideIcons.feather,
-                        size: 64, color: colors.onSurface.withOpacity(0.2)),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Aucune analyse pour le moment',
-                      style: textTheme.titleMedium
-                          ?.copyWith(color: colors.onSurface.withOpacity(0.5)),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          else
-            SliverPadding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final analysis = analyses[index];
-                    final isFirst = index == 0;
-
-                    if (isFirst) {
-                      return _buildFeaturedAnalysisCard(context, analysis)
-                          .animate()
-                          .fadeIn(delay: const Duration(milliseconds: 150))
-                          .slideY(begin: 0.1, end: 0);
-                    }
-                    return Padding(
-                      padding: const EdgeInsets.only(top: 24.0),
-                      child: _buildStandardAnalysisCard(context, analysis)
-                          .animate()
-                          .fadeIn(
-                              delay: Duration(milliseconds: 150 + (index * 50)))
-                          .slideY(begin: 0.1, end: 0),
-                    );
-                  },
-                  childCount: analyses.length,
-                ),
-              ),
-            ),
-
-          const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
-        ],
-      );
+        const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
+      ],
+    );
   }
 
   // Carte principale "A la une"
-  Widget _buildFeaturedAnalysisCard(
-      BuildContext context, Analysis analysis) {
+  Widget _buildFeaturedAnalysisCard(BuildContext context, Analysis analysis) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final auth = context.read<AuthStateProvider>();
@@ -162,7 +185,8 @@ class _BoxTabState extends State<BoxTab> {
               height: MediaQuery.of(context).size.height * 0.7,
               decoration: BoxDecoration(
                 color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(32)),
               ),
               child: const PremiumPaywall(),
             ),
@@ -188,34 +212,38 @@ class _BoxTabState extends State<BoxTab> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AspectRatio(
-               aspectRatio: 16 / 10,
-               child: Stack(
-                 children: [
-                   Container(
-                      color: colors.primaryContainer.withOpacity(0.3),
+              aspectRatio: 16 / 10,
+              child: Stack(
+                children: [
+                  Container(
+                    color: colors.primaryContainer.withOpacity(0.3),
+                    child: Center(
+                      child: Icon(LucideIcons.bookOpen,
+                          size: 64, color: colors.primary.withOpacity(0.5)),
+                    ),
+                  ),
+                  if (isLocked)
+                    Container(
+                      color: Colors.black.withOpacity(0.4),
                       child: Center(
-                        child: Icon(LucideIcons.bookOpen, size: 64, color: colors.primary.withOpacity(0.5)),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(LucideIcons.lock,
+                                color: Colors.white, size: 40),
+                            const SizedBox(height: 8),
+                            Text(
+                              'CONTENU PREMIUM',
+                              style: textTheme.labelLarge?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ],
+                        ),
                       ),
-                   ),
-                   if (isLocked)
-                     Container(
-                       color: Colors.black.withOpacity(0.4),
-                       child: Center(
-                         child: Column(
-                           mainAxisAlignment: MainAxisAlignment.center,
-                           children: [
-                             const Icon(LucideIcons.lock, color: Colors.white, size: 40),
-                             const SizedBox(height: 8),
-                             Text(
-                               'CONTENU PREMIUM',
-                               style: textTheme.labelLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
-                             ),
-                           ],
-                         ),
-                       ),
-                     ),
-                 ],
-               ),
+                    ),
+                ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.all(20.0),
@@ -235,7 +263,8 @@ class _BoxTabState extends State<BoxTab> {
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              (analysis.category?.name ?? 'ÉDITORIAL').toUpperCase(),
+                              (analysis.category?.name ?? 'ÉDITORIAL')
+                                  .toUpperCase(),
                               style: textTheme.labelSmall?.copyWith(
                                 color: colors.primary,
                                 fontWeight: FontWeight.w800,
@@ -245,7 +274,8 @@ class _BoxTabState extends State<BoxTab> {
                           ),
                           if (analysis.isPremium) ...[
                             const SizedBox(width: 8),
-                            Icon(LucideIcons.crown, size: 16, color: colors.primary),
+                            Icon(LucideIcons.crown,
+                                size: 16, color: colors.primary),
                           ],
                         ],
                       ),
@@ -282,26 +312,28 @@ class _BoxTabState extends State<BoxTab> {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                       CircleAvatar(
-                         radius: 12,
-                         backgroundColor: colors.surfaceContainerHighest,
-                         backgroundImage: analysis.expert?.avatarUrl?.isNotEmpty == true 
-                           ? NetworkImage(analysis.expert!.avatarUrl)
-                           : null,
-                         child: analysis.expert?.avatarUrl?.isNotEmpty != true 
-                           ? Icon(LucideIcons.user, size: 14, color: colors.onSurfaceVariant) 
-                           : null,
-                       ),
-                       const SizedBox(width: 8),
-                       Expanded(
-                         child: Text(
-                           analysis.expert?.fullName ?? "Auteur Anonyme",
-                           style: textTheme.labelMedium?.copyWith(
-                             fontWeight: FontWeight.w600,
-                             color: colors.onSurface,
-                           ),
-                         ),
-                       ),
+                      CircleAvatar(
+                        radius: 12,
+                        backgroundColor: colors.surfaceContainerHighest,
+                        backgroundImage:
+                            analysis.expert?.avatarUrl.isNotEmpty == true
+                                ? NetworkImage(analysis.expert!.avatarUrl)
+                                : null,
+                        child: analysis.expert?.avatarUrl.isNotEmpty != true
+                            ? Icon(LucideIcons.user,
+                                size: 14, color: colors.onSurfaceVariant)
+                            : null,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          analysis.expert?.fullName ?? "Auteur Anonyme",
+                          style: textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: colors.onSurface,
+                          ),
+                        ),
+                      ),
                     ],
                   )
                 ],
@@ -314,8 +346,7 @@ class _BoxTabState extends State<BoxTab> {
   }
 
   // Cartes standards
-  Widget _buildStandardAnalysisCard(
-      BuildContext context, Analysis analysis) {
+  Widget _buildStandardAnalysisCard(BuildContext context, Analysis analysis) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final auth = context.read<AuthStateProvider>();
@@ -332,7 +363,8 @@ class _BoxTabState extends State<BoxTab> {
               height: MediaQuery.of(context).size.height * 0.7,
               decoration: BoxDecoration(
                 color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(32)),
               ),
               child: const PremiumPaywall(),
             ),
@@ -346,20 +378,20 @@ class _BoxTabState extends State<BoxTab> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-             width: 100,
-             height: 100,
-             decoration: BoxDecoration(
-               borderRadius: BorderRadius.circular(16),
-               color: colors.secondaryContainer.withOpacity(0.3),
-             ),
-             clipBehavior: Clip.antiAlias,
-             child: Center(
-               child: Icon(
-                 isLocked ? LucideIcons.lock : LucideIcons.fileText, 
-                 size: 32, 
-                 color: isLocked ? colors.onSurface.withOpacity(0.3) : colors.primary.withOpacity(0.6)
-               ),
-             ),
+            width: 100,
+            height: 100,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: colors.secondaryContainer.withOpacity(0.3),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Center(
+              child: Icon(isLocked ? LucideIcons.lock : LucideIcons.fileText,
+                  size: 32,
+                  color: isLocked
+                      ? colors.onSurface.withOpacity(0.3)
+                      : colors.primary.withOpacity(0.6)),
+            ),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -381,7 +413,8 @@ class _BoxTabState extends State<BoxTab> {
                         ),
                         if (analysis.isPremium) ...[
                           const SizedBox(width: 8),
-                          Icon(LucideIcons.crown, size: 14, color: colors.primary),
+                          Icon(LucideIcons.crown,
+                              size: 14, color: colors.primary),
                         ],
                       ],
                     ),
@@ -394,7 +427,9 @@ class _BoxTabState extends State<BoxTab> {
                     fontWeight: FontWeight.w700,
                     fontFamily: 'serif',
                     height: 1.2,
-                    color: isLocked ? colors.onSurface.withOpacity(0.5) : colors.onSurface,
+                    color: isLocked
+                        ? colors.onSurface.withOpacity(0.5)
+                        : colors.onSurface,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -404,21 +439,21 @@ class _BoxTabState extends State<BoxTab> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                       child: Text(
-                         analysis.expert?.fullName ?? "Auteur Anonyme",
-                         style: textTheme.labelSmall?.copyWith(
-                           color: colors.onSurface.withOpacity(0.7),
-                           fontWeight: FontWeight.w600,
-                         ),
-                         maxLines: 1,
-                         overflow: TextOverflow.ellipsis,
-                       ),
+                      child: Text(
+                        analysis.expert?.fullName ?? "Auteur Anonyme",
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colors.onSurface.withOpacity(0.7),
+                          fontWeight: FontWeight.w600,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                     Text(
                       _formatDate(analysis.publishedAt),
                       style: textTheme.labelSmall?.copyWith(
-                         color: colors.onSurface.withOpacity(0.5),
-                         fontWeight: FontWeight.w500,
+                        color: colors.onSurface.withOpacity(0.5),
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
@@ -427,6 +462,30 @@ class _BoxTabState extends State<BoxTab> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildCategoryTag(BuildContext context, String label, {bool isSelected = false}) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: isSelected ? colors.primary : colors.surfaceContainerHighest.withOpacity(0.5),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isSelected ? colors.primary : colors.outlineVariant,
+        ),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        label,
+        style: TextStyle(
+          color: isSelected ? colors.onPrimary : colors.onSurfaceVariant,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+          fontSize: 12,
+        ),
       ),
     );
   }

@@ -72,9 +72,11 @@ class _MainTabScreenState extends State<MainTabScreen> {
 
     final user = auth.currentUser;
     final String firstName = user?['firstName']?.toString() ?? 
-        (user?['displayName']?.toString().split('|')[0].split(' ')[0] ?? 'Utilisateur');
+        user?['username']?.toString() ?? 
+        (user?['displayName']?.toString() ?? 'Utilisateur').split('|')[0].split(' ')[0];
+        
     final String userType = user?['profileType']?.toString() ?? 
-      (user?['displayName']?.toString().split('|').length == 2 
+      ((user?['displayName']?.toString() ?? '').split('|').length == 2 
         ? user!['displayName'].toString().split('|')[1] 
         : 'Particulier');
 
@@ -111,8 +113,6 @@ class _MainTabScreenState extends State<MainTabScreen> {
                           padding: EdgeInsets.fromLTRB(24, statusBarHeight, 24, 0),
                           alignment: Alignment.center,
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               // Left: Profile
                               GestureDetector(
@@ -145,16 +145,21 @@ class _MainTabScreenState extends State<MainTabScreen> {
                               ),
                               
                               // Center: Logo
-                              Opacity(
-                                opacity: 0.8 + (0.2 * t),
-                                child: Transform.scale(
-                                  scale: 0.85 + (0.15 * t),
-                                  child: const SocialegLogo(size: 18),
+                              Expanded(
+                                child: Center(
+                                  child: Opacity(
+                                    opacity: 0.8 + (0.2 * t),
+                                    child: Transform.scale(
+                                      scale: 0.85 + (0.15 * t),
+                                      child: const SocialegLogo(size: 18),
+                                    ),
+                                  ),
                                 ),
                               ),
                               
                               // Right: Actions
                               Row(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
                                   _buildActionButton(
                                     icon: LucideIcons.search,
@@ -163,7 +168,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
                                       Navigator.push(context, MaterialPageRoute(builder: (_) => const GlobalSearchScreen()));
                                     },
                                   ),
-                                  const SizedBox(width: 8),
+                                  const SizedBox(width: 6),
                                   _buildActionButton(
                                     icon: LucideIcons.archive,
                                     scale: 0.9 + (0.1 * t),
@@ -172,8 +177,8 @@ class _MainTabScreenState extends State<MainTabScreen> {
                                       setState(() => _isBoxOpen = true);
                                     },
                                   ),
-                                  const SizedBox(width: 8),
-                                  if (t > 0.6) ...[
+                                  const SizedBox(width: 6),
+                                  if (t > 0.8) ...[
                                     _buildActionButton(
                                       icon: LucideIcons.star,
                                       scale: 0.9 + (0.1 * t),
@@ -181,7 +186,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
                                         // TODO: Open Subscription Screen
                                       },
                                     ),
-                                    const SizedBox(width: 8),
+                                    const SizedBox(width: 6),
                                   ],
                                   _buildActionButton(
                                     icon: LucideIcons.bell,

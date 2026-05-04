@@ -13,6 +13,7 @@ import 'contexts/news_provider.dart';
 import 'contexts/article_provider.dart';
 import 'contexts/legal_resource_provider.dart';
 import 'contexts/analysis_provider.dart';
+import 'contexts/expert_provider.dart';
 import 'contexts/tools_provider.dart';
 import 'contexts/global_search_provider.dart';
 import 'core/services/user_preferences_service.dart';
@@ -44,6 +45,7 @@ class SocialegApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ArticleProvider()),
         ChangeNotifierProvider(create: (_) => LegalResourceProvider()),
         ChangeNotifierProvider(create: (_) => AnalysisProvider()),
+        ChangeNotifierProvider(create: (_) => ExpertProvider()),
         ChangeNotifierProvider(create: (_) => ToolsProvider()),
         ChangeNotifierProvider(create: (_) => GlobalSearchProvider()),
         ChangeNotifierProvider.value(value: prefsService),
