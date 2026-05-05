@@ -4,6 +4,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../contexts/auth_provider.dart';
+import '../../../core/api_constants.dart';
 import '../../screens/settings/profile_edit_screen.dart';
 import '../../screens/settings/security_settings_screen.dart';
 import '../../screens/settings/language_settings_screen.dart';
@@ -97,13 +98,18 @@ class SettingsTab extends StatelessWidget {
               child: Text('ANNULER', style: TextStyle(color: colors.onSurface.withOpacity(0.5))),
             ),
             TextButton(
-              onPressed: () {
-                // Clear all routes and go back to root before logging out
-                // This ensures the Navigator stack is clean so MainAppContent can show AuthScreen
-                Navigator.of(context).popUntil((route) => route.isFirst);
-                context.read<AuthStateProvider>().logout();
-                // Extra safety to ensure GoRouter resets to root
-                context.go('/');
+              onPressed: () async {
+                // Close dialog first
+                Navigator.pop(context);
+                
+                // Perform logout
+                final auth = context.read<AuthStateProvider>();
+                await auth.logout();
+                
+                // Go to root
+                if (context.mounted) {
+                  context.go('/');
+                }
               },
               child: Text('SE DÉCONNECTER', style: TextStyle(color: colors.error, fontWeight: FontWeight.bold)),
             ),
@@ -136,8 +142,17 @@ class SettingsTab extends StatelessWidget {
                     color: colors.primary.withOpacity(0.1),
                     shape: BoxShape.circle,
                   ),
-                  alignment: Alignment.center,
-                  child: Icon(LucideIcons.user, size: 24, color: colors.primary),
+                  child: ClipOval(
+                    child: auth.currentUser?['avatar'] != null
+                        ? Image.network(
+                            '${ApiConstants.baseUrl}${auth.currentUser!['avatar']['url']}',
+                            fit: BoxFit.cover,
+                            width: 50,
+                            height: 50,
+                            errorBuilder: (context, error, stackTrace) => Icon(LucideIcons.user, size: 24, color: colors.primary),
+                          )
+                        : Icon(LucideIcons.user, size: 24, color: colors.primary),
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Column(

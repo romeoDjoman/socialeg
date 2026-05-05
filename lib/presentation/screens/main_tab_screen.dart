@@ -80,13 +80,11 @@ class _MainTabScreenState extends State<MainTabScreen> {
         ? user!['displayName'].toString().split('|')[1] 
         : 'Particulier');
 
-    bool hideHeader = (_currentIndex == 1 && resourceProvider.selectedLegalDomainId != null);
-
-    final scaffold = Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      body: hideHeader 
-        ? _tabs[_currentIndex]
-        : NestedScrollView(
+    return Stack(
+      children: [
+        Scaffold(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          body: NestedScrollView(
             headerSliverBuilder: (context, innerBoxIsScrolled) {
               return [
                 SliverAppBar(
@@ -234,12 +232,6 @@ class _MainTabScreenState extends State<MainTabScreen> {
       ),
       // Overlays for drawers inside Scaffold body to overlap UI correctly
       floatingActionButton: null,
-    );
-    
-    // Use Stack to put drawers above the Scaffold
-    return Stack(
-      children: [
-        scaffold,
         if (_isBoxOpen)
           BoxDrawer(onClose: () => setState(() => _isBoxOpen = false)),
 

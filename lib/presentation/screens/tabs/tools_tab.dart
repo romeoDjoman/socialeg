@@ -104,7 +104,7 @@ class _ToolsTabState extends State<ToolsTab> {
           // Header Modern
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
+              padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 0.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -120,7 +120,7 @@ class _ToolsTabState extends State<ToolsTab> {
                       .slideX(begin: -0.1, end: 0),
                   const SizedBox(height: 8),
                   Text(
-                    'Votre bibliothèque de documents, contrats et ressources RH.',
+                    'Votre bibliothèque de documents, RH et procédures.',
                     style: textTheme.bodyLarge?.copyWith(
                       color: colors.onSurface.withOpacity(0.6),
                       height: 1.4,
@@ -131,37 +131,37 @@ class _ToolsTabState extends State<ToolsTab> {
             ),
           ),
 
-          // Categories Section
+          // Categories Section Header
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Parcourir par catégorie',
-                    style: textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ).animate().fadeIn(delay: 150.ms),
-                  const SizedBox(height: 16),
-                  ListView.separated(
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: toolsCategories.length,
-                    separatorBuilder: (context, index) => const SizedBox(height: 12),
-                    itemBuilder: (context, index) {
-                      final tool = toolsCategories[index];
-                      return _buildCategoryCard(context, tool, index);
-                    },
-                  ),
-                ],
+              padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 12.0),
+              child: Text(
+                'Parcourir par catégorie',
+                style: textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ).animate().fadeIn(delay: 150.ms),
+            ),
+          ),
+
+          // Categories Grid/List
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final tool = toolsCategories[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12.0),
+                    child: _buildCategoryCard(context, tool, index),
+                  );
+                },
+                childCount: toolsCategories.length,
               ),
             ),
           ),
 
-          // Recent Tools Section
+          // Recent Tools Section Header
           if (provider.isLoading)
             const SliverToBoxAdapter(
               child: Padding(
@@ -172,7 +172,7 @@ class _ToolsTabState extends State<ToolsTab> {
           else if (recentTools.isNotEmpty)
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 16.0),
+                padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 12.0),
                 child: Text(
                   'Récemment ajoutés',
                   style: textTheme.titleMedium?.copyWith(

@@ -108,13 +108,22 @@ class AdminSidebar extends StatelessWidget {
             child: const Icon(Icons.flash_on_rounded, color: Colors.white, size: 24),
           ),
           const SizedBox(width: 16),
-          const Text(
-            'Socialeg',
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              letterSpacing: 0.5,
+          RichText(
+            text: const TextSpan(
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                letterSpacing: 0.5,
+              ),
+              children: [
+                TextSpan(text: 'Socia'),
+                TextSpan(
+                  text: 'l',
+                  style: TextStyle(color: Color(0xFF6A3805)), // Marron foncé & bright
+                ),
+                TextSpan(text: 'eg'),
+              ],
             ),
           ),
         ],

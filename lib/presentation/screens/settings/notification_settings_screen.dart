@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import '../../../core/services/user_preferences_service.dart';
 
 class NotificationSettingsScreen extends StatefulWidget {
   const NotificationSettingsScreen({super.key});
@@ -44,6 +46,7 @@ class _NotificationSettingsScreenState
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final prefs = context.watch<UserPreferencesService>();
 
     return Scaffold(
       appBar: AppBar(
@@ -67,9 +70,9 @@ class _NotificationSettingsScreenState
               iconColor: theme.colorScheme.primary,
               title: 'Notifications push',
               subtitle: 'Recevoir les notifications',
-              value: _pushEnabled,
+              value: prefs.pushNotificationsEnabled,
               onChanged: (val) {
-                setState(() => _pushEnabled = val);
+                prefs.setPushNotifications(val);
                 _showSavedMessage();
               },
             ),
@@ -79,9 +82,9 @@ class _NotificationSettingsScreenState
               iconColor: Colors.amber,
               title: 'Notifications par email',
               subtitle: 'Recevoir des emails',
-              value: _emailEnabled,
+              value: prefs.emailNotificationsEnabled,
               onChanged: (val) {
-                setState(() => _emailEnabled = val);
+                prefs.setEmailNotifications(val);
                 _showSavedMessage();
               },
             ),

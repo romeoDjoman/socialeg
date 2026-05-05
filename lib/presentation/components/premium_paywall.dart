@@ -10,7 +10,8 @@ class PremiumPaywall extends StatelessWidget {
   const PremiumPaywall({
     super.key,
     this.title = 'Contenu Premium',
-    this.message = 'Abonnez-vous pour accéder à l\'intégralité de nos ressources juridiques et outils exclusifs.',
+    this.message =
+        'Abonnez-vous pour accéder à l\'intégralité de nos ressources juridiques et outils exclusifs.',
     this.color,
   });
 
@@ -19,7 +20,6 @@ class PremiumPaywall extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final accentColor = color ?? colors.primary;
-
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32.0),

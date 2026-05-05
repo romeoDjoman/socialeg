@@ -26,17 +26,63 @@ class AuthStateProvider extends ChangeNotifier {
   }
 
   Future<void> checkAuth() async {
-    final prefs = await SharedPreferences.getInstance();
-    final tokenStr = prefs.getString('jwt_token');
-    final userStr = prefs.getString('current_user');
-    _hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
-    
-    if (tokenStr != null && userStr != null) {
-      _token = tokenStr;
-      _currentUser = jsonDecode(userStr);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final tokenStr = prefs.getString('jwt_token');
+      final userStr = prefs.getString('current_user');
+      _hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
+      
+      debugPrint('--- Auth Check ---');
+      debugPrint('Token found: ${tokenStr != null}');
+      debugPrint('User found: ${userStr != null}');
+      debugPrint('Has seen onboarding: $_hasSeenOnboarding');
+      
+      if (tokenStr != null) {
+        _token = tokenStr;
+        if (userStr != null) {
+          try {
+            _currentUser = jsonDecode(userStr);
+          } catch (e) {
+            debugPrint('Error decoding user data: $e');
+          }
+        }
+        
+        // Refresh profile in background to ensure token is valid and data is fresh
+        _refreshProfile();
+      }
+    } catch (e) {
+      debugPrint('Critical error during checkAuth: $e');
+    } finally {
+      _isInitialized = true;
+      notifyListeners();
     }
-    _isInitialized = true;
-    notifyListeners();
+  }
+
+  Future<void> _refreshProfile() async {
+    if (_token == null) return;
+    
+    try {
+      final response = await http.get(
+        Uri.parse(ApiConstants.updateMeEndpoint),
+        headers: {
+          'Authorization': 'Bearer $_token',
+          'Content-Type': 'application/json',
+        },
+      ).timeout(const Duration(seconds: 5));
+
+      if (response.statusCode == 200) {
+        _currentUser = jsonDecode(response.body);
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('current_user', jsonEncode(_currentUser));
+        debugPrint('Profile refreshed successfully');
+        notifyListeners();
+      } else if (response.statusCode == 401) {
+        debugPrint('Token expired or invalid, logging out...');
+        logout();
+      }
+    } catch (e) {
+      debugPrint('Background profile refresh failed (normal if offline): $e');
+    }
   }
 
   Future<void> completeOnboarding() async {
@@ -194,6 +240,98 @@ class AuthStateProvider extends ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Update profile error: $e');
+    }
+    
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<bool> uploadAvatar(String filePath, {required bool isWeb, List<int>? bytes}) async {
+    if (_token == null || _currentUser == null) return false;
+    
+    _isLoading = true;
+    notifyListeners();
+    
+    try {
+      final request = http.MultipartRequest(
+        'POST',
+        Uri.parse('${ApiConstants.baseUrl}/upload'),
+      );
+      
+      request.headers['Authorization'] = 'Bearer $_token';
+      
+      if (isWeb && bytes != null) {
+        request.files.add(http.MultipartFile.fromBytes(
+          'files',
+          bytes,
+          filename: 'avatar.jpg',
+        ));
+      } else {
+        request.files.add(await http.MultipartFile.fromPath(
+          'files',
+          filePath,
+        ));
+      }
+      
+      request.fields['refId'] = _currentUser!['id'].toString();
+      request.fields['ref'] = 'plugin::users-permissions.user';
+      request.fields['field'] = 'avatar';
+
+      final streamedResponse = await request.send();
+      final response = await http.Response.fromStream(streamedResponse);
+      
+      if (response.statusCode == 200) {
+        // Refresh profile to get updated avatar URL
+        final refreshResponse = await http.get(
+          Uri.parse(ApiConstants.updateMeEndpoint),
+          headers: {'Authorization': 'Bearer $_token'},
+        );
+        
+        if (refreshResponse.statusCode == 200) {
+          _currentUser = jsonDecode(refreshResponse.body);
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString('current_user', jsonEncode(_currentUser));
+          
+          _isLoading = false;
+          notifyListeners();
+          return true;
+        }
+      }
+    } catch (e) {
+      debugPrint('Upload avatar error: $e');
+    }
+    
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<bool> changePassword(String currentPassword, String newPassword) async {
+    if (_token == null) return false;
+    
+    _isLoading = true;
+    notifyListeners();
+    
+    try {
+      final response = await http.post(
+        Uri.parse('${ApiConstants.baseUrl}/auth/change-password'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $_token',
+        },
+        body: jsonEncode({
+          'currentPassword': currentPassword,
+          'password': newPassword,
+          'passwordConfirmation': newPassword,
+        }),
+      );
+      
+      _isLoading = false;
+      notifyListeners();
+      return response.statusCode == 200;
+    } catch (e) {
+      debugPrint('Change password error: $e');
     }
     
     _isLoading = false;

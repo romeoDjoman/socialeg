@@ -10,6 +10,9 @@ class UserPreferencesService extends ChangeNotifier {
   double _lineHeight = 1.6;
   String _fontFamily = 'Lora';
   bool _isDarkMode = false;
+  String _language = 'fr';
+  bool _pushNotificationsEnabled = true;
+  bool _emailNotificationsEnabled = true;
   double _columnWidthFactor = 0.95; // 1.0 = full width
   
   // Bookmarks (Set of article IDs)
@@ -31,6 +34,9 @@ class UserPreferencesService extends ChangeNotifier {
   double get lineHeight => _lineHeight;
   String get fontFamily => _fontFamily;
   bool get isDarkMode => _isDarkMode;
+  String get language => _language;
+  bool get pushNotificationsEnabled => _pushNotificationsEnabled;
+  bool get emailNotificationsEnabled => _emailNotificationsEnabled;
   double get columnWidthFactor => _columnWidthFactor;
   Set<int> get bookmarkedArticleIds => _bookmarkedArticleIds;
   List<Map<String, dynamic>> get history => _history;
@@ -47,6 +53,9 @@ class UserPreferencesService extends ChangeNotifier {
     _lineHeight = _prefs!.getDouble('reader_line_height') ?? 1.6;
     _fontFamily = _prefs!.getString('reader_font_family') ?? 'Lora';
     _isDarkMode = _prefs!.getBool('reader_dark_mode') ?? false;
+    _language = _prefs!.getString('app_language') ?? 'fr';
+    _pushNotificationsEnabled = _prefs!.getBool('push_notifications') ?? true;
+    _emailNotificationsEnabled = _prefs!.getBool('email_notifications') ?? true;
     _columnWidthFactor = _prefs!.getDouble('reader_column_width') ?? 0.95;
     
     final bookmarksList = _prefs!.getStringList('bookmarked_articles') ?? [];
@@ -94,6 +103,24 @@ class UserPreferencesService extends ChangeNotifier {
   void toggleDarkMode() {
     _isDarkMode = !_isDarkMode;
     _prefs?.setBool('reader_dark_mode', _isDarkMode);
+    notifyListeners();
+  }
+
+  void setLanguage(String lang) {
+    _language = lang;
+    _prefs?.setString('app_language', lang);
+    notifyListeners();
+  }
+
+  void setPushNotifications(bool val) {
+    _pushNotificationsEnabled = val;
+    _prefs?.setBool('push_notifications', val);
+    notifyListeners();
+  }
+
+  void setEmailNotifications(bool val) {
+    _emailNotificationsEnabled = val;
+    _prefs?.setBool('email_notifications', val);
     notifyListeners();
   }
 

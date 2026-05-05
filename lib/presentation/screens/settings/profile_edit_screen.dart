@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:image_picker/image_picker.dart';
+import 'dart:io';
 
 import '../../../contexts/auth_provider.dart';
+import '../../../core/api_constants.dart';
 
 class ProfileEditScreen extends StatefulWidget {
   const ProfileEditScreen({super.key});
@@ -81,6 +85,40 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     _sectorController.dispose();
     _positionController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickAndUploadImage() async {
+    final picker = ImagePicker();
+    final image = await picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 512,
+      maxHeight: 512,
+      imageQuality: 75,
+    );
+
+    if (image != null) {
+      final auth = context.read<AuthStateProvider>();
+      bool success;
+      
+      if (kIsWeb) {
+        final bytes = await image.readAsBytes();
+        success = await auth.uploadAvatar(image.path, isWeb: true, bytes: bytes);
+      } else {
+        success = await auth.uploadAvatar(image.path, isWeb: false);
+      }
+
+      if (mounted) {
+        if (success) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Photo de profil mise à jour'), backgroundColor: Colors.green),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Erreur lors du téléchargement'), backgroundColor: Colors.red),
+          );
+        }
+      }
+    }
   }
 
   Future<void> _handleSubmit() async {
@@ -213,31 +251,54 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
               Center(
                 child: Stack(
                   children: [
-                    Container(
-                      width: 90,
-                      height: 90,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: colors.primary.withOpacity(0.1),
-                        border: Border.all(color: colors.primary.withOpacity(0.2), width: 2),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        _firstNameController.text.isNotEmpty ? _firstNameController.text[0].toUpperCase() : 'U',
-                        style: TextStyle(color: colors.primary, fontSize: 32, fontWeight: FontWeight.bold),
+                    InkWell(
+                      onTap: _pickAndUploadImage,
+                      borderRadius: BorderRadius.circular(45),
+                      child: Container(
+                        width: 90,
+                        height: 90,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: colors.primary.withOpacity(0.1),
+                          border: Border.all(color: colors.primary.withOpacity(0.2), width: 2),
+                        ),
+                        child: ClipOval(
+                          child: context.watch<AuthStateProvider>().currentUser?['avatar'] != null
+                              ? Image.network(
+                                  '${ApiConstants.baseUrl}${context.watch<AuthStateProvider>().currentUser!['avatar']['url']}',
+                                  fit: BoxFit.cover,
+                                  width: 90,
+                                  height: 90,
+                                  errorBuilder: (context, error, stackTrace) => Center(
+                                    child: Text(
+                                      _firstNameController.text.isNotEmpty ? _firstNameController.text[0].toUpperCase() : 'U',
+                                      style: TextStyle(color: colors.primary, fontSize: 32, fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                )
+                              : Center(
+                                  child: Text(
+                                    _firstNameController.text.isNotEmpty ? _firstNameController.text[0].toUpperCase() : 'U',
+                                    style: TextStyle(color: colors.primary, fontSize: 32, fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                        ),
                       ),
                     ),
                     Positioned(
                       bottom: 0,
                       right: 0,
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: colors.primary,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Theme.of(context).scaffoldBackgroundColor, width: 2),
+                      child: GestureDetector(
+                        onTap: _pickAndUploadImage,
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colors.primary,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Theme.of(context).scaffoldBackgroundColor, width: 2),
+                          ),
+                          child: Icon(LucideIcons.camera, size: 14, color: colors.onPrimary),
                         ),
-                        child: Icon(LucideIcons.camera, size: 14, color: colors.onPrimary),
                       ),
                     ),
                   ],

@@ -49,7 +49,7 @@ class SocialegLogo extends StatelessWidget {
               style: GoogleFonts.lexendDeca(
                 fontSize: size * 1.15,
                 fontWeight: FontWeight.w700,
-                color: sageGreen,
+                color: Theme.of(context).colorScheme.secondary,
                 height: 0.9,
               ),
             ),

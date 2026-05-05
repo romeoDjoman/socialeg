@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import '../../../core/services/user_preferences_service.dart';
 
 class LanguageSettingsScreen extends StatefulWidget {
   const LanguageSettingsScreen({super.key});
@@ -27,11 +29,8 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
       return;
     }
 
-    setState(() {
-      _selectedLanguage = code;
-    });
+    context.read<UserPreferencesService>().setLanguage(code);
 
-    // TODO: Save to shared_preferences or a Provider, then rebuild app
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
           content: Text('Langue modifiée avec succès'),
@@ -42,6 +41,8 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final prefs = context.watch<UserPreferencesService>();
+    final selectedLanguage = prefs.language;
 
     return Scaffold(
       appBar: AppBar(
@@ -65,7 +66,7 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
 
             // Language List
             ..._languages.map((language) {
-              final isSelected = _selectedLanguage == language['code'];
+              final isSelected = selectedLanguage == language['code'];
               final isAvailable = language['available'] as bool;
 
               return Padding(
