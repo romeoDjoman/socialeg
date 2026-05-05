@@ -65,7 +65,7 @@ class GlobalSearchProvider extends ChangeNotifier {
       for (var a in articles) {
         newResults.add(SearchResultItem(
           title: a.title,
-          subtitle: 'Article / ${a.reference ?? ""}',
+          subtitle: 'Article / ${a.number}',
           type: SearchResultType.legalDocument,
           originalObject: a,
         ));

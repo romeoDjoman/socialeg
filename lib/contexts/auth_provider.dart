@@ -165,9 +165,10 @@ class AuthStateProvider extends ChangeNotifier {
         body: body,
       );
       
+      final data = jsonDecode(response.body);
+
       if (response.statusCode == 200) {
         // With email confirmation, auto-login will fail.
-        // We catch the specific error to tell the UI registration worked but confirmation is needed.
         try {
           return await login(email, password);
         } catch (e) {
@@ -178,14 +179,23 @@ class AuthStateProvider extends ChangeNotifier {
           }
           rethrow;
         }
+      } else {
+        // Specific error parsing for Strapi
+        if (data['error'] != null && data['error']['message'] != null) {
+          final String msg = data['error']['message'];
+          if (msg.contains('Email or Username are already taken')) {
+            throw 'Cet email est déjà utilisé par un autre compte.';
+          }
+          throw msg;
+        }
+        throw 'Erreur lors de la création du compte.';
       }
     } catch (e) {
       debugPrint('Register error: $e');
+      _isLoading = false;
+      notifyListeners();
+      rethrow;
     }
-    
-    _isLoading = false;
-    notifyListeners();
-    return false;
   }
 
   Future<bool> resendConfirmationEmail(String email) async {

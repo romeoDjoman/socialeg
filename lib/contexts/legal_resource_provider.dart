@@ -207,4 +207,8 @@ class LegalResourceProvider extends ChangeNotifier {
   Future<List<LegalArticle>> getArticles(int nodeId) async {
     return await _service.getArticlesInNode(nodeId);
   }
+
+  Future<List<LegalArticle>> searchArticles(String query) async {
+    return await _service.searchArticles(query);
+  }
 }

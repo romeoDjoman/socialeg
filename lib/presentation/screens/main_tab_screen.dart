@@ -200,7 +200,11 @@ class _MainTabScreenState extends State<MainTabScreen> {
                                     opacity: 0.8 + (0.2 * t),
                                     child: Transform.scale(
                                       scale: 0.85 + (0.15 * t),
-                                      child: const SocialegLogo(size: 18),
+                                    child: const SocialegLogo(
+                                      size: 19,
+                                      showText: false,
+                                      hasBorder: true,
+                                    ),
                                     ),
                                   ),
                                 ),

@@ -20,6 +20,38 @@ export default ({ env }: { env: any }) => ({
           'position'
         ],
       },
+      emailConfirmation: {
+        options: {
+          from: env('EMAIL_FROM', 'no-reply@socialeg.com'),
+          replyTo: env('EMAIL_REPLY_TO', 'contact@socialeg.com'),
+          subject: 'Confirmation de votre compte Socialeg',
+        },
+        template: {
+          html: `
+            <html>
+              <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                <div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
+                  <h2 style="color: #4A342E;">Bienvenue sur Socialeg !</h2>
+                  <p>Merci de vous être inscrit. Pour activer votre compte, veuillez cliquer sur le bouton ci-dessous :</p>
+                  <div style="text-align: center; margin: 30px 0;">
+                    <a href="<%= URL %>/api/auth/email-confirmation?confirmation=<%= USER_CONFIRMATION_TOKEN %>" 
+                       style="background-color: #4A342E; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
+                      Confirmer mon compte
+                    </a>
+                  </div>
+                  <p>Si le bouton ne fonctionne pas, copiez et collez le lien suivant dans votre navigateur :</p>
+                  <p style="word-break: break-all; color: #666; background: #f9f9f9; padding: 10px; border-radius: 5px;">
+                    <%= URL %>/api/auth/email-confirmation?confirmation=<%= USER_CONFIRMATION_TOKEN %>
+                  </p>
+                  <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                  <p style="font-size: 12px; color: #999;">Cet email a été envoyé automatiquement pour sécuriser votre accès à Socialeg.</p>
+                </div>
+              </body>
+            </html>
+          `,
+          text: `Bienvenue sur Socialeg ! Merci de vous être inscrit. Pour activer votre compte, veuillez copier et coller le lien suivant dans votre navigateur : <%= URL %>/api/auth/email-confirmation?confirmation=<%= USER_CONFIRMATION_TOKEN %>`,
+        },
+      },
     },
   },
   email: {

@@ -33,12 +33,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       'title': 'Partenaire des Pros',
       'description': 'Entrepreneurs, PME ou indépendants : sécurisez vos contrats et démarches administratives pour faire grandir votre business.',
     },
-    {
-      'icon': LucideIcons.userPlus,
-      'title': 'Qui êtes-vous ?',
-      'description': 'Personnalisez votre expérience en choisissant votre profil principal.',
-      'isRoleSelection': true,
-    }
   ];
 
   void _handleNext() {
@@ -70,34 +64,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 itemCount: _slides.length,
                 itemBuilder: (context, index) {
                   final slide = _slides[index];
-                  final isRoleSelection = slide['isRoleSelection'] == true;
 
                   return Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32.0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        if (!isRoleSelection) ...[
-                          Container(
-                            width: 128,
-                            height: 128,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(24),
+                        Container(
+                          width: 128,
+                          height: 128,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            slide['icon'] as IconData,
+                            size: 64,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ).animate(key: ValueKey(index)).scale(
+                              duration: 400.ms,
+                              curve: Curves.easeOutBack,
                             ),
-                            alignment: Alignment.center,
-                            child: Icon(
-                              slide['icon'] as IconData,
-                              size: 64,
-                              color: Theme.of(context).colorScheme.primary,
-                            ),
-                          ).animate(key: ValueKey(index)).scale(
-                                duration: 400.ms,
-                                curve: Curves.easeOutBack,
-                              ),
-                        ] else ...[
-                          _buildRoleGrid(context),
-                        ],
                         const SizedBox(height: 32),
                         Text(
                           slide['title'] as String,
@@ -176,63 +165,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildRoleGrid(BuildContext context) {
-    final prefs = context.watch<UserPreferencesService>();
-    final roles = [
-      {'label': 'Juriste', 'icon': LucideIcons.scale},
-      {'label': 'Étudiant', 'icon': LucideIcons.graduationCap},
-      {'label': 'Entrepreneur', 'icon': LucideIcons.building},
-      {'label': 'Particulier', 'icon': LucideIcons.user},
-    ];
-
-    return Wrap(
-      spacing: 12,
-      runSpacing: 12,
-      alignment: WrapAlignment.center,
-      children: roles.map((role) {
-        final isSelected = prefs.userRole == role['label'];
-        return InkWell(
-          onTap: () => prefs.setUserRole(role['label'] as String),
-          borderRadius: BorderRadius.circular(16),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            width: 140,
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
-            decoration: BoxDecoration(
-              color: isSelected
-                  ? Theme.of(context).colorScheme.primary
-                  : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: isSelected
-                    ? Theme.of(context).colorScheme.primary
-                    : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
-              ),
-            ),
-            child: Column(
-              children: [
-                Icon(
-                  role['icon'] as IconData,
-                  color: isSelected ? Colors.white : Theme.of(context).colorScheme.primary,
-                  size: 32,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  role['label'] as String,
-                  style: TextStyle(
-                    color: isSelected ? Colors.white : Theme.of(context).colorScheme.onSurface,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }).toList(),
     );
   }
 }

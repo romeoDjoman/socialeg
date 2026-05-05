@@ -466,31 +466,85 @@ class _RegisterViewState extends State<_RegisterView> {
       if (success) {
         final auth = context.read<AuthStateProvider>();
         if (auth.currentUser == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Compte créé ! Veuillez confirmer votre email pour vous connecter.'),
-                duration: Duration(seconds: 5),
-              ));
-          widget.onLogin();
+          // If no user object, it means we need confirmation (Success but not logged in)
+          _showSuccessDialog();
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Compte créé avec succès !')));
+              const SnackBar(content: Text('Bienvenue sur Socialeg !')));
           widget.onSuccess();
         }
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Erreur lors de la création du compte.')));
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Erreur: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(e.toString()),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ));
       }
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
       }
     }
+  }
+
+  void _showSuccessDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.green.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(LucideIcons.checkCircle2, color: Colors.green, size: 48),
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              "Bienvenue sur Socialeg !",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              "Votre inscription est une réussite. Nous venons de vous envoyer un email de confirmation.",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, height: 1.5, color: Colors.grey),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              "Veuillez cliquer sur le lien dans l'email pour activer votre accès.",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 32),
+            SizedBox(
+              width: double.infinity,
+              height: 54,
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  widget.onLogin();
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                ),
+                child: const Text("J'ai compris", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildProfileSelection() {
