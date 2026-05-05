@@ -263,9 +263,40 @@ class ArticleReaderScreen extends StatelessWidget {
               ).animate().fadeIn().scale(begin: const Offset(0.95, 0.95), duration: 400.ms, curve: Curves.easeOutBack),
             ],
             
+            _buildLegalFooter(theme),
             const SizedBox(height: 48), // Bottom padding
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildLegalFooter(ThemeData theme) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 32),
+      child: Column(
+        children: [
+          const Divider(),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.onSurface.withOpacity(0.03),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: theme.colorScheme.onSurface.withOpacity(0.05)),
+            ),
+            child: Text(
+              "AVERTISSEMENT : Les informations contenues dans cet article sont fournies à titre indicatif. Socialeg ne remplace pas le conseil d'un avocat.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11,
+                fontStyle: FontStyle.italic,
+                height: 1.5,
+                color: theme.colorScheme.onSurface.withOpacity(0.5),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

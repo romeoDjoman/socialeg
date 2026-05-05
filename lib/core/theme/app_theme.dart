@@ -15,15 +15,15 @@ class AppTheme {
   static const Color lightBorder = Color(0xFFCED4DA);
 
   // Dark Theme Colors
-  static const Color darkBackground = Color(0xFF0A2E23); // Deep Forest Green
-  static const Color darkForeground = Color(0xFFF8F9FA);
-  static const Color darkCard = Color(0xFF133D30);
-  static const Color darkPrimary = Color(0xFFB9D8C2); // Mint Green as primary in dark mode for better contrast
-  static const Color darkSecondary = Color(0xFF8B5A2B); // Vibrant brown for dark mode
-  static const Color darkMuted = Color(0xFF1B4332);
-  static const Color darkMutedForeground = Color(0xFFA6BCB2);
-  static const Color darkDestructive = Color(0xFFE53935); // Professional Red for dark mode
-  static const Color darkBorder = Color(0xFF1B4332);
+  static const Color darkBackground = Color(0xFF09090B); // Zinc 950 (Neutral Black)
+  static const Color darkForeground = Color(0xFFFAFAFA);
+  static const Color darkCard = Color(0xFF18181B); // Zinc 900
+  static const Color darkPrimary = Color(0xFFB9D8C2); // Brand Mint Green
+  static const Color darkSecondary = Color(0xFF8B5A2B); 
+  static const Color darkMuted = Color(0xFF27272A); // Zinc 800
+  static const Color darkMutedForeground = Color(0xFF71717A); // Zinc 500
+  static const Color darkDestructive = Color(0xFFEF4444); 
+  static const Color darkBorder = Color(0xFF27272A); // Zinc 800
 
   static ThemeData get lightTheme {
     return ThemeData(

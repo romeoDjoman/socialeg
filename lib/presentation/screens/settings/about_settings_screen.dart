@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'legal_info_screen.dart';
 
 class AboutSettingsScreen extends StatefulWidget {
   const AboutSettingsScreen({super.key});
@@ -202,39 +203,11 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
-                children: _links.asMap().entries.map((entry) {
-                  final index = entry.key;
-                  final link = entry.value;
-                  final isLast = index == _links.length - 1;
-
-                  return InkWell(
-                    onTap: () => _openLink(link['url']!),
-                    borderRadius: BorderRadius.circular(16),
-                    child: Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        border: isLast
-                            ? null
-                            : Border(
-                                bottom: BorderSide(
-                                    color:
-                                        theme.dividerColor.withOpacity(0.5))),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(link['label']!,
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w500)),
-                          Icon(LucideIcons.externalLink,
-                              size: 16,
-                              color:
-                                  theme.colorScheme.onSurface.withOpacity(0.5)),
-                        ],
-                      ),
-                    ),
-                  );
-                }).toList(),
+                children: [
+                  _buildLegalLink('Conditions d\'utilisation', 'Les présentes CGU régissent l\'accès et l\'utilisation des services Socialeg en Côte d\'Ivoire... [Texte complet à intégrer]'),
+                  _buildLegalLink('Politique de confidentialité', 'Socialeg s\'engage à protéger vos données personnelles conformément aux dispositions de l\'ARTCI... [Texte complet à intégrer]'),
+                  _buildLegalLink('Mentions Légales', 'Socialeg est une plateforme éditée par la société... Siège social : Abidjan, Côte d\'Ivoire... [Texte complet à intégrer]'),
+                ],
               ),
             ),
             const SizedBox(height: 32),
@@ -259,6 +232,31 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
               style: theme.textTheme.bodySmall
                   ?.copyWith(color: Colors.grey, fontSize: 10),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLegalLink(String title, String content) {
+    final theme = Theme.of(context);
+    return InkWell(
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => LegalInfoScreen(title: title, content: content),
+        ),
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: theme.dividerColor.withOpacity(0.5))),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
+            Icon(LucideIcons.chevronRight, size: 16, color: theme.colorScheme.onSurface.withOpacity(0.3)),
           ],
         ),
       ),

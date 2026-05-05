@@ -11,6 +11,7 @@ import '../search/global_search_screen.dart';
 import '../../../contexts/tools_provider.dart';
 import '../../../contexts/auth_provider.dart';
 import '../../../core/api_constants.dart';
+import '../lexicon/lexicon_screen.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
@@ -523,6 +524,11 @@ class _HomeTabState extends State<HomeTab> {
 
     final List<Map<String, dynamic>> tools = [
       {
+        'title': 'Lexique',
+        'icon': LucideIcons.book,
+        'desc': 'Dictionnaire des termes juridiques ivoiriens.'
+      },
+      {
         'title': 'Contrats',
         'icon': LucideIcons.fileSignature,
         'desc': 'Modèles de contrats de travail et prestations.'
@@ -531,11 +537,6 @@ class _HomeTabState extends State<HomeTab> {
         'title': 'Modèles',
         'icon': LucideIcons.fileOutput,
         'desc': 'Lettres types et documents administratifs.'
-      },
-      {
-        'title': 'Guides',
-        'icon': LucideIcons.library,
-        'desc': 'Fiches pratiques sur vos droits au quotidien.'
       },
     ];
 
@@ -582,8 +583,12 @@ class _HomeTabState extends State<HomeTab> {
               final color = colors.primary;
               return GestureDetector(
                 onTap: () {
-                  context.read<ToolsProvider>().requestedCategoryName = tool['title'] as String;
-                  MainTabScreen.setTabIndex(4);
+                  if (tool['title'] == 'Lexique') {
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const LexiconScreen()));
+                  } else {
+                    context.read<ToolsProvider>().requestedCategoryName = tool['title'] as String;
+                    MainTabScreen.setTabIndex(4);
+                  }
                 },
                 child: Container(
                   width: 260,

@@ -30,7 +30,7 @@ class _ToolsTabState extends State<ToolsTab> {
     final requestedName = provider.requestedCategoryName;
 
     if (requestedName != null) {
-      final categories = _getToolsCategories(context);
+      final categories = provider.categories.map((c) => _getCategoryData(context, c)).toList();
       final category = categories.firstWhere(
         (c) => c['title'] == requestedName,
         orElse: () => {},
@@ -51,28 +51,39 @@ class _ToolsTabState extends State<ToolsTab> {
     }
   }
 
-  List<Map<String, dynamic>> _getToolsCategories(BuildContext context) {
+  Map<String, dynamic> _getCategoryData(BuildContext context, String category) {
     final primary = Theme.of(context).primaryColor;
-    return [
-      {
+    final normalized = category.toLowerCase().trim();
+    
+    if (normalized == 'contrats') {
+      return {
         'title': 'Contrats',
         'description': 'Modèles de contrats de travail (CDI, CDD, Intérim...)',
         'icon': LucideIcons.fileSignature,
         'color': primary,
-      },
-      {
+      };
+    } else if (normalized == 'modèles' || normalized == 'modeles') {
+      return {
         'title': 'Modèles',
         'description': 'Lettres de licenciement, convocations, attestations...',
         'icon': LucideIcons.fileOutput,
         'color': primary,
-      },
-      {
-        'title': 'Guides pratiques',
+      };
+    } else if (normalized.contains('guide')) {
+      return {
+        'title': category,
         'description': 'Procédures CNPS, fiches de calcul, inspection du travail...',
         'icon': LucideIcons.library,
         'color': primary,
-      },
-    ];
+      };
+    }
+    
+    return {
+      'title': category,
+      'description': 'Ressources et documents de type $category.',
+      'icon': LucideIcons.fileStack,
+      'color': primary,
+    };
   }
 
   List<Tool> _getRecentTools() {
@@ -94,9 +105,9 @@ class _ToolsTabState extends State<ToolsTab> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final toolsCategories = _getToolsCategories(context);
-    final recentTools = _getRecentTools();
     final provider = context.watch<ToolsProvider>();
+    final toolsCategories = provider.categories.map((c) => _getCategoryData(context, c)).toList();
+    final recentTools = _getRecentTools();
 
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),

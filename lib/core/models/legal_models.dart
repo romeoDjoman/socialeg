@@ -90,6 +90,19 @@ class DocumentNode {
           .toList() ?? [],
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'documentId': documentId,
+      'parentNodeId': parentNodeId,
+      'levelType': levelType,
+      'title': title,
+      'slug': slug,
+      'orderIndex': orderIndex,
+      'children': children.map((e) => e.toJson()).toList(),
+    };
+  }
 }
 
 typedef StructureDocumentModel = DocumentNode;
@@ -176,5 +189,21 @@ class LegalArticle {
           .toList(),
       isPremium: json['isPremium'] ?? false,
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'documentId': documentId,
+      'nodeId': nodeId,
+      'number': number,
+      'title': title,
+      'excerpt': excerpt,
+      'content': content,
+      'effectiveDate': effectiveDate?.toIso8601String(),
+      'tags': tags,
+      'status': status,
+      'isPremium': isPremium,
+    };
   }
 }

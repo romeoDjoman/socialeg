@@ -33,8 +33,8 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
 
     final prefs = context.watch<UserPreferencesService>();
     final theme = Theme.of(context);
-    final bgColor = prefs.isDarkMode ? const Color(0xFF0F172A) : Colors.white;
-    final textColor = prefs.isDarkMode ? const Color(0xFFF1F5F9) : const Color(0xFF1E293B);
+    final bgColor = theme.scaffoldBackgroundColor;
+    final textColor = theme.colorScheme.onSurface;
 
     final isBookmarked = prefs.isBookmarked(widget.analysis.id * 1000);
 
@@ -113,11 +113,42 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
                   ),
                 const SizedBox(height: 80),
                 Center(child: Text("— Fin de l'analyse —", style: TextStyle(color: textColor.withOpacity(0.2), fontStyle: FontStyle.italic))),
+                _buildLegalFooter(textColor),
                 const SizedBox(height: 60),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildLegalFooter(Color textColor) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 40),
+      child: Column(
+        children: [
+          const Divider(),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: textColor.withOpacity(0.03),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: textColor.withOpacity(0.05)),
+            ),
+            child: Text(
+              "AVERTISSEMENT : Les analyses publiées sur Socialeg sont des opinions d'experts et ne constituent pas un conseil juridique engageant la responsabilité de la plateforme.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11,
+                fontStyle: FontStyle.italic,
+                height: 1.5,
+                color: textColor.withOpacity(0.5),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -177,12 +208,14 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        padding: const EdgeInsets.all(32),
-        decoration: BoxDecoration(
-          color: prefs.isDarkMode ? const Color(0xFF1E293B) : Colors.white,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-        ),
+      builder: (context) {
+        final theme = Theme.of(context);
+        return Container(
+          padding: const EdgeInsets.all(32),
+          decoration: BoxDecoration(
+            color: theme.cardColor,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+          ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,9 +250,10 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
             ),
           ],
         ),
-      ),
-    );
-  }
+      );
+    },
+  );
+}
 
   Widget _buildSettingRow(String label, Widget widget) {
     return Padding(

@@ -18,8 +18,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final token = context.read<AuthStateProvider>().token;
-      context.read<NotificationsStateProvider>().fetchNotifications(token);
+      context.read<NotificationsStateProvider>().fetchNotifications();
     });
   }
 
@@ -27,7 +26,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final notifications = context.watch<NotificationsStateProvider>();
-    final token = context.watch<AuthStateProvider>().token;
 
     return Scaffold(
       backgroundColor: colors.surface,
@@ -38,7 +36,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         actions: [
           if (notifications.unreadCount > 0)
             TextButton(
-              onPressed: () => notifications.markAllAsRead(token),
+              onPressed: () => notifications.markAllAsRead(),
               child: const Text('Tout marquer comme lu'),
             ),
         ],
@@ -48,14 +46,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           : notifications.items.isEmpty
               ? _buildEmptyState(colors)
               : RefreshIndicator(
-                  onRefresh: () => notifications.fetchNotifications(token),
+                onRefresh: () => notifications.fetchNotifications(),
                   child: ListView.separated(
                     padding: const EdgeInsets.all(16),
                     itemCount: notifications.items.length,
                     separatorBuilder: (context, index) => const SizedBox(height: 12),
                     itemBuilder: (context, index) {
                       final item = notifications.items[index];
-                      return _buildNotificationCard(context, item, notifications, token, colors);
+                      return _buildNotificationCard(context, item, notifications, colors);
                     },
                   ),
                 ),
@@ -91,7 +89,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     BuildContext context,
     Map<String, dynamic> item,
     NotificationsStateProvider provider,
-    String? token,
     ColorScheme colors,
   ) {
     final bool isRead = item['isRead'];
@@ -121,7 +118,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return GestureDetector(
       onTap: () {
         if (!isRead) {
-          provider.markAsRead(token, item['id'], item['documentId']);
+          provider.markAsRead(item['id'], item['documentId']);
         }
         if (item['link'] != null) {
           context.push(item['link']);

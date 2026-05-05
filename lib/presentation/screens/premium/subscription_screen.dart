@@ -53,7 +53,7 @@ class SubscriptionScreen extends StatelessWidget {
                 'Support basique',
               ],
               isPopular: false,
-              onSubscribe: () => subscription.subscribe('starter_plan'),
+              onSubscribe: () => _showPaymentSelection(context, 'starter_plan'),
             ),
             const SizedBox(height: 24),
             _buildPlanCard(
@@ -69,7 +69,7 @@ class SubscriptionScreen extends StatelessWidget {
                 'Support prioritaire',
               ],
               isPopular: true,
-              onSubscribe: () => subscription.subscribe('pro_plan'),
+              onSubscribe: () => _showPaymentSelection(context, 'pro_plan'),
             ),
             const SizedBox(height: 24),
             _buildPlanCard(
@@ -85,17 +85,35 @@ class SubscriptionScreen extends StatelessWidget {
                 'Support dédié 24/7',
               ],
               isPopular: false,
-              onSubscribe: () => subscription.subscribe('business_plan'),
+              onSubscribe: () => _showPaymentSelection(context, 'business_plan'),
             ),
             
             const SizedBox(height: 48),
             Center(
-              child: Text(
-                'Paiement sécurisé via Stripe\nBientôt disponible via Mobile Money',
-                textAlign: TextAlign.center,
-                style: textTheme.labelLarge?.copyWith(
-                  color: colors.onSurface.withOpacity(0.4),
-                ),
+              child: Column(
+                children: [
+                  Text(
+                    'Paiement 100% sécurisé via agrégateurs locaux',
+                    textAlign: TextAlign.center,
+                    style: textTheme.labelLarge?.copyWith(
+                      color: colors.onSurface.withOpacity(0.5),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _buildPaymentLogo('OM', Colors.orange),
+                      const SizedBox(width: 12),
+                      _buildPaymentLogo('MTN', Colors.yellow.shade700),
+                      const SizedBox(width: 12),
+                      _buildPaymentLogo('WAVE', Colors.blue),
+                      const SizedBox(width: 12),
+                      _buildPaymentLogo('VISA', Colors.indigo),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],
@@ -246,5 +264,178 @@ class SubscriptionScreen extends StatelessWidget {
         ],
       ),
     ).animate().fadeIn(duration: 400.ms).slideY(begin: 0.1, end: 0);
+  }
+
+  Widget _buildPaymentLogo(String label, Color color) {
+    return Container(
+      width: 40,
+      height: 25,
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: color.withOpacity(0.3)),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontSize: 8,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
+    );
+  }
+
+  void _showPaymentSelection(BuildContext context, String planId) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) => Container(
+        padding: const EdgeInsets.all(32),
+        decoration: BoxDecoration(
+          color: Theme.of(context).scaffoldBackgroundColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: colors.onSurface.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              'Choisir le mode de paiement',
+              style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Sélectionnez votre moyen de paiement local préféré',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: colors.onSurface.withOpacity(0.6)),
+            ),
+            const SizedBox(height: 32),
+            _buildPaymentOption(
+              context,
+              name: 'Orange Money',
+              icon: Icons.smartphone,
+              color: Colors.orange,
+              onTap: () => _processPayment(context, planId, 'OM'),
+            ),
+            const SizedBox(height: 12),
+            _buildPaymentOption(
+              context,
+              name: 'MTN MoMo',
+              icon: Icons.smartphone,
+              color: Colors.yellow.shade700,
+              onTap: () => _processPayment(context, planId, 'MTN'),
+            ),
+            const SizedBox(height: 12),
+            _buildPaymentOption(
+              context,
+              name: 'Wave',
+              icon: Icons.waves,
+              color: Colors.blue,
+              onTap: () => _processPayment(context, planId, 'WAVE'),
+            ),
+            const SizedBox(height: 12),
+            _buildPaymentOption(
+              context,
+              name: 'Carte Bancaire (CinetPay)',
+              icon: Icons.credit_card,
+              color: colors.primary,
+              onTap: () => _processPayment(context, planId, 'CARD'),
+            ),
+            const SizedBox(height: 32),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPaymentOption(
+    BuildContext context, {
+    required String name,
+    required IconData icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          border: Border.all(color: colors.outlineVariant),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, color: color, size: 20),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                name,
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+              ),
+            ),
+            const Icon(LucideIcons.chevronRight, size: 18),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _processPayment(BuildContext context, String planId, String method) {
+    Navigator.pop(context); // Close sheet
+    final subscription = context.read<SubscriptionProvider>();
+    
+    // Simulate payment flow
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(color: Colors.white),
+            SizedBox(height: 16),
+            Text(
+              'Initialisation du paiement...',
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    Future.delayed(const Duration(seconds: 2), () {
+      Navigator.pop(context); // Close loading
+      subscription.subscribe(planId);
+      
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Paiement via $method réussi ! Vous êtes maintenant Premium.'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    });
   }
 }

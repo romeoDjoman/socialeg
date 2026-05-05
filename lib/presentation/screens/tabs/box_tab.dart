@@ -7,6 +7,7 @@ import '../../../contexts/analysis_provider.dart';
 import '../../../contexts/auth_provider.dart';
 import '../../../core/models/analysis_model.dart';
 import '../../components/premium_paywall.dart';
+import '../../components/ui_states.dart';
 
 class BoxTab extends StatefulWidget {
   const BoxTab({super.key});
@@ -103,7 +104,7 @@ class _BoxTabState extends State<BoxTab> {
 
         if (provider.isLoading && analyses.isEmpty)
           const SliverFillRemaining(
-            child: Center(child: CircularProgressIndicator()),
+            child: SocialegLoading(message: "Chargement des analyses..."),
           )
         else if (provider.error != null && analyses.isEmpty)
           SliverFillRemaining(
@@ -111,25 +112,12 @@ class _BoxTabState extends State<BoxTab> {
           )
         else if (analyses.isEmpty)
           SliverFillRemaining(
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(LucideIcons.feather,
-                      size: 64, color: colors.onSurface.withOpacity(0.2)),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Aucune analyse pour le moment',
-                    style: textTheme.titleMedium
-                        ?.copyWith(color: colors.onSurface.withOpacity(0.5)),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Les experts préparent de nouveaux contenus.',
-                    style: textTheme.bodySmall?.copyWith(color: colors.onSurface.withOpacity(0.4)),
-                  ),
-                ],
-              ),
+            child: SocialegEmptyState(
+              title: "Aucune analyse",
+              message: "Nos experts préparent de nouveaux décryptages juridiques pour vous.",
+              icon: LucideIcons.feather,
+              actionLabel: "Actualiser",
+              onAction: () => provider.loadAnalyses(),
             ),
           )
         else

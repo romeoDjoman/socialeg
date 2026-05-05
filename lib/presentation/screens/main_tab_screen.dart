@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../components/socialeg_logo.dart';
@@ -19,6 +20,8 @@ import 'drawers/box_drawer.dart';
 
 import 'drawers/notifications_drawer.dart';
 import 'search/global_search_screen.dart';
+import '../components/privacy_consent_banner.dart';
+import '../../core/services/user_preferences_service.dart';
 
 class MainTabScreen extends StatefulWidget {
   const MainTabScreen({super.key});
@@ -54,9 +57,57 @@ class _MainTabScreenState extends State<MainTabScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final token = context.read<AuthStateProvider>().token;
-      context.read<NotificationsStateProvider>().fetchNotifications(token);
+      context.read<NotificationsStateProvider>().fetchNotifications();
+      _checkReviewPrompt();
     });
+  }
+
+  void _checkReviewPrompt() {
+    final prefs = context.read<UserPreferencesService>();
+    // Audit 4.4: Show review prompt after 3 successful consultations
+    if (prefs.successfulConsultations >= 3 && !(_prefs?.getBool('review_prompt_shown') ?? false)) {
+       _showReviewDialog();
+    }
+  }
+
+  // Temporary storage for review prompt flag until unified in prefs
+  SharedPreferences? _prefs;
+  Future<void> _showReviewDialog() async {
+    _prefs = await SharedPreferences.getInstance();
+    if (_prefs!.getBool('review_prompt_shown') ?? false) return;
+
+    if (!mounted) return;
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text("Vous aimez Socialeg ?"),
+        content: const Text("Votre avis nous aide à améliorer l'accès au droit en Côte d'Ivoire. Souhaitez-vous nous laisser une note sur le Store ?"),
+        actions: [
+          TextButton(
+            onPressed: () {
+              _prefs?.setBool('review_prompt_shown', true);
+              Navigator.pop(context);
+            },
+            child: const Text("Plus tard"),
+          ),
+          ElevatedButton(
+            onPressed: () {
+               _prefs?.setBool('review_prompt_shown', true);
+               Navigator.pop(context);
+               // In a real app, trigger in_app_review or open store link
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              foregroundColor: Theme.of(context).colorScheme.onPrimary,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            child: const Text("Noter l'application"),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -230,13 +281,15 @@ class _MainTabScreenState extends State<MainTabScreen> {
           ),
         ),
       ),
+    ),
       // Overlays for drawers inside Scaffold body to overlap UI correctly
-      floatingActionButton: null,
         if (_isBoxOpen)
           BoxDrawer(onClose: () => setState(() => _isBoxOpen = false)),
 
         if (_isNotificationsOpen)
           NotificationsDrawer(onClose: () => setState(() => _isNotificationsOpen = false)),
+          
+        PrivacyConsentBanner(),
       ],
     );
   }

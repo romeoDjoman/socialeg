@@ -10,6 +10,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../contexts/legal_resource_provider.dart';
 import '../../../core/models/legal_models.dart';
 import '../../../core/services/user_preferences_service.dart';
+import '../../../core/services/pdf_service.dart';
+import '../../../core/services/analytics_service.dart';
 
 class InteractiveDocumentReaderScreen extends StatefulWidget {
   final LegalDocument document;
@@ -34,6 +36,11 @@ class _InteractiveDocumentReaderScreenState extends State<InteractiveDocumentRea
   bool _isSearching = false;
   List<int> _searchResults = [];
   int _currentSearchIndex = -1;
+  
+  // Search Filters
+  bool _filterArticles = true;
+  bool _filterTitles = true;
+  bool _filterSections = true;
 
   StructureDocumentModel? _currentNode;
 
@@ -48,6 +55,10 @@ class _InteractiveDocumentReaderScreenState extends State<InteractiveDocumentRea
       if (widget.initialArticleNumber != null) {
         _jumpToArticle(widget.initialArticleNumber!);
       }
+
+      // Audit 4.4 & 4.5: Analytics and Review Prompt logic
+      context.read<UserPreferencesService>().incrementConsultations();
+      AnalyticsService().logDocumentConsultation(widget.document.id, widget.document.title);
     });
     
     _itemPositionsListener.itemPositions.addListener(_onScroll);
@@ -117,17 +128,21 @@ class _InteractiveDocumentReaderScreenState extends State<InteractiveDocumentRea
     
     for (int i = 0; i < provider.flattenedDocument.length; i++) {
       final item = provider.flattenedDocument[i];
-      if (item is ArticleJuridiqueModel) {
+      bool matches = false;
+      
+      if (item is ArticleJuridiqueModel && _filterArticles) {
         if (item.number.toLowerCase().contains(query.toLowerCase()) || 
             item.content.toLowerCase().contains(query.toLowerCase()) ||
-            item.title.toLowerCase().contains(query.toLowerCase())) {
-          results.add(i);
+            (_filterTitles && item.title.toLowerCase().contains(query.toLowerCase()))) {
+          matches = true;
         }
-      } else if (item is StructureDocumentModel) {
+      } else if (item is StructureDocumentModel && _filterSections) {
         if (item.title.toLowerCase().contains(query.toLowerCase())) {
-          results.add(i);
+          matches = true;
         }
       }
+      
+      if (matches) results.add(i);
     }
 
     setState(() {
@@ -180,7 +195,7 @@ class _InteractiveDocumentReaderScreenState extends State<InteractiveDocumentRea
     return Scaffold(
       key: _scaffoldKey,
       backgroundColor: bgColor,
-      appBar: _buildAppBar(context, prefs, textColor, bgColor, accentColor),
+      appBar: _buildAppBar(context, provider, prefs, textColor, bgColor, accentColor),
       drawer: isLargeScreen ? null : Drawer(child: _buildSidebar(provider, prefs, textColor, bgColor, accentColor)),
       body: Stack(
         children: [
@@ -224,7 +239,7 @@ class _InteractiveDocumentReaderScreenState extends State<InteractiveDocumentRea
     );
   }
 
-  PreferredSizeWidget _buildAppBar(BuildContext context, UserPreferencesService prefs, Color textColor, Color bgColor, Color accentColor) {
+  PreferredSizeWidget _buildAppBar(BuildContext context, LegalResourceProvider provider, UserPreferencesService prefs, Color textColor, Color bgColor, Color accentColor) {
     return AppBar(
       backgroundColor: bgColor,
       elevation: 0,
@@ -247,12 +262,48 @@ class _InteractiveDocumentReaderScreenState extends State<InteractiveDocumentRea
             ),
       actions: [
         if (!_isSearching) IconButton(icon: const Icon(LucideIcons.search), onPressed: () => setState(() => _isSearching = true)),
+        IconButton(
+          icon: const Icon(LucideIcons.fileOutput), 
+          tooltip: "Exporter en PDF",
+          onPressed: () => PdfService.generateAndShareDocument(widget.document.title, provider.flattenedDocument),
+        ),
         IconButton(icon: const Icon(LucideIcons.settings2), onPressed: () => _showAdvancedSettings(context, prefs)),
         IconButton(icon: const Icon(LucideIcons.share2), onPressed: () => Share.share("Consultez ${widget.document.title} sur Socialeg.")),
       ],
       bottom: PreferredSize(
-        preferredSize: const Size.fromHeight(1),
-        child: Divider(height: 1, color: textColor.withOpacity(0.05)),
+        preferredSize: Size.fromHeight(_isSearching ? 50 : 1),
+        child: Column(
+          children: [
+            if (_isSearching)
+              Container(
+                height: 48,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    FilterChip(
+                      label: const Text("Articles", style: TextStyle(fontSize: 12)),
+                      selected: _filterArticles,
+                      onSelected: (val) => setState(() { _filterArticles = val; _handleSearch(_searchController.text); }),
+                    ),
+                    const SizedBox(width: 8),
+                    FilterChip(
+                      label: const Text("Titres", style: TextStyle(fontSize: 12)),
+                      selected: _filterTitles,
+                      onSelected: (val) => setState(() { _filterTitles = val; _handleSearch(_searchController.text); }),
+                    ),
+                    const SizedBox(width: 8),
+                    FilterChip(
+                      label: const Text("Sections", style: TextStyle(fontSize: 12)),
+                      selected: _filterSections,
+                      onSelected: (val) => setState(() { _filterSections = val; _handleSearch(_searchController.text); }),
+                    ),
+                  ],
+                ),
+              ),
+            Divider(height: 1, color: textColor.withOpacity(0.05)),
+          ],
+        ),
       ),
     );
   }
@@ -340,11 +391,12 @@ class _InteractiveDocumentReaderScreenState extends State<InteractiveDocumentRea
 
     final items = provider.flattenedDocument;
     return ScrollablePositionedList.builder(
-      itemCount: items.length,
+      itemCount: items.length + 1,
       itemScrollController: _itemScrollController,
       itemPositionsListener: _itemPositionsListener,
       padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
       itemBuilder: (context, index) {
+        if (index == items.length) return _buildLegalFooter(textColor);
         final item = items[index];
         if (item is StructureDocumentModel) return _buildNodeHeader(item, textColor, accentColor);
         if (item is ArticleJuridiqueModel) return _buildArticle(item, textColor, accentColor, prefs);
@@ -545,6 +597,51 @@ class _InteractiveDocumentReaderScreenState extends State<InteractiveDocumentRea
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildLegalFooter(Color textColor) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(24, 64, 24, 80),
+      child: Column(
+        children: [
+          const Divider(),
+          const SizedBox(height: 32),
+          Text(
+            "Source : Journal Officiel de la République de Côte d'Ivoire",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: textColor.withOpacity(0.6),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: textColor.withOpacity(0.03),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: textColor.withOpacity(0.05)),
+            ),
+            child: Text(
+              "AVERTISSEMENT : Les informations contenues dans cette application sont fournies à titre indicatif et documentaire. Socialeg ne remplace en aucun cas le conseil personnalisé d'un avocat ou d'un professionnel du droit.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11,
+                fontStyle: FontStyle.italic,
+                height: 1.5,
+                color: textColor.withOpacity(0.5),
+              ),
+            ),
+          ),
+          const SizedBox(height: 32),
+          Text(
+            "Dernière mise à jour : Récemment",
+            style: TextStyle(fontSize: 10, color: textColor.withOpacity(0.3)),
+          ),
+        ],
       ),
     );
   }

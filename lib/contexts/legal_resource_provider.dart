@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/models/legal_models.dart';
 import '../core/models/resource_model.dart';
 import '../core/services/legal_resource_service.dart';
+import '../core/services/offline_service.dart';
 
 class LegalResourceProvider extends ChangeNotifier {
   final LegalResourceService _service = LegalResourceService();
@@ -35,64 +36,81 @@ class LegalResourceProvider extends ChangeNotifier {
       final nodes = await _service.getInteractiveDocumentTree(documentId);
       final allArticles = await _service.getArticlesForDocument(documentId, size: 5000);
       
-      final nodeMap = {for (var n in nodes) n.id: n};
-      final List<StructureDocumentModel> tree = [];
-      
-      // Group articles by node ID
-      final Map<int, List<LegalArticle>> articlesByNode = {};
-      final List<LegalArticle> unattachedArticles = [];
-      
-      for (var article in allArticles) {
-        if (article.nodeId != 0) {
-          articlesByNode.putIfAbsent(article.nodeId, () => []).add(article);
-        } else {
-          unattachedArticles.add(article);
-        }
-      }
-      
-      for (var node in nodes) {
-        if (node.parentNodeId != null && nodeMap.containsKey(node.parentNodeId)) {
-          final parent = nodeMap[node.parentNodeId]!;
-          // Remove shallow node parsed from JSON 'children' field if it exists
-          parent.children.removeWhere((c) => c.id == node.id);
-          // Add the rich node from the flat list so we preserve its descendants
-          parent.children.add(node);
-        } else {
-          tree.add(node);
-        }
-      }
-      
-      // Flatten tree and articles via DFS
-      final List<dynamic> flatList = [];
-      
-      // 1. Add unattached articles at the very beginning
-      flatList.addAll(unattachedArticles);
-      
-      // 2. Add tree nodes and their attached articles
-      void traverse(StructureDocumentModel node) {
-        flatList.add(node);
-        if (articlesByNode.containsKey(node.id)) {
-           flatList.addAll(articlesByNode[node.id]!);
-        }
-        for (var child in node.children) {
-          traverse(child);
-        }
-      }
-      
-      for (var root in tree) {
-        traverse(root);
-      }
-      
-      _interactiveTree = tree;
-      _flattenedDocument = flatList;
-      _selectedNodeId = null;
+      // Cache the raw data for offline use
+      final currentDoc = _documents.firstWhere((d) => d.id == documentId);
+      await OfflineService.cacheDocument(currentDoc, {
+        'nodes': nodes.map((n) => n.toJson()).toList(),
+        'articles': allArticles.map((a) => a.toJson()).toList(),
+      });
+
+      _applyInteractiveData(nodes, allArticles);
     } catch (e) {
-      _error = e.toString();
-      debugPrint("Error loading interactive tree: $e");
+      debugPrint("Network error, trying offline cache: $e");
+      final cached = await OfflineService.getCachedDocument(documentId);
+      if (cached != null) {
+        final List<StructureDocumentModel> nodes = (cached['structure']['nodes'] as List)
+            .map((n) => StructureDocumentModel.fromJson(n))
+            .toList();
+        final List<LegalArticle> allArticles = (cached['structure']['articles'] as List)
+            .map((a) => LegalArticle.fromJson(a))
+            .toList();
+        
+        _applyInteractiveData(nodes, allArticles);
+        _error = "Affichage du mode hors-ligne (mise à jour impossible)";
+      } else {
+        _error = e.toString();
+      }
     } finally {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  void _applyInteractiveData(List<StructureDocumentModel> nodes, List<LegalArticle> allArticles) {
+    final nodeMap = {for (var n in nodes) n.id: n};
+    final List<StructureDocumentModel> tree = [];
+    
+    final Map<int, List<LegalArticle>> articlesByNode = {};
+    final List<LegalArticle> unattachedArticles = [];
+    
+    for (var article in allArticles) {
+      if (article.nodeId != 0) {
+        articlesByNode.putIfAbsent(article.nodeId, () => []).add(article);
+      } else {
+        unattachedArticles.add(article);
+      }
+    }
+    
+    for (var node in nodes) {
+      if (node.parentNodeId != null && nodeMap.containsKey(node.parentNodeId)) {
+        final parent = nodeMap[node.parentNodeId]!;
+        parent.children.removeWhere((c) => c.id == node.id);
+        parent.children.add(node);
+      } else {
+        tree.add(node);
+      }
+    }
+    
+    final List<dynamic> flatList = [];
+    flatList.addAll(unattachedArticles);
+    
+    void traverse(StructureDocumentModel node) {
+      flatList.add(node);
+      if (articlesByNode.containsKey(node.id)) {
+         flatList.addAll(articlesByNode[node.id]!);
+      }
+      for (var child in node.children) {
+        traverse(child);
+      }
+    }
+    
+    for (var root in tree) {
+      traverse(root);
+    }
+    
+    _interactiveTree = tree;
+    _flattenedDocument = flatList;
+    _selectedNodeId = null;
   }
 
   void selectNode(int nodeId) {

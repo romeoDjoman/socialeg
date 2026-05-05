@@ -14,5 +14,13 @@ class ApiConstants {
   static const String categoriesEndpoint = '$baseUrl/categories';
   static const String expertsEndpoint = '$baseUrl/experts';
   static const String notificationsEndpoint = '$baseUrl/notifications';
-  static const String updateMeEndpoint = '$baseUrl/user-profile/me';
+  
+  // User Profile & Sync
+  static const String userMeEndpoint = '$baseUrl/users/me';
+  static const String updateMeEndpoint = '$baseUrl/user-profile/me'; // Custom if exists
+  static const String boxSyncEndpoint = '$baseUrl/user-box-items';
+
+  // Subscriptions & Payments
+  static const String subscribeEndpoint = '$baseUrl/subscriptions/subscribe';
+  static const String plansEndpoint = '$baseUrl/subscription-plans';
 }

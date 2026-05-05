@@ -30,6 +30,10 @@ class UserPreferencesService extends ChangeNotifier {
   // Reading History: List of Map { documentId, title, timestamp }
   List<Map<String, dynamic>> _history = [];
  
+  // User Profiling
+  String _userRole = 'Particulier';
+  int _successfulConsultations = 0;
+ 
   double get fontSize => _fontSize;
   double get lineHeight => _lineHeight;
   String get fontFamily => _fontFamily;
@@ -40,6 +44,8 @@ class UserPreferencesService extends ChangeNotifier {
   double get columnWidthFactor => _columnWidthFactor;
   Set<int> get bookmarkedArticleIds => _bookmarkedArticleIds;
   List<Map<String, dynamic>> get history => _history;
+  String get userRole => _userRole;
+  int get successfulConsultations => _successfulConsultations;
  
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
@@ -71,6 +77,9 @@ class UserPreferencesService extends ChangeNotifier {
     _highlights = Map<int, List<Map<String, dynamic>>>.from(
       jsonDecode(highlightsStr).map((k, v) => MapEntry(int.parse(k), List<Map<String, dynamic>>.from(v)))
     );
+
+    _userRole = _prefs!.getString('user_role') ?? 'Particulier';
+    _successfulConsultations = _prefs!.getInt('successful_consultations') ?? 0;
     
     notifyListeners();
   }
@@ -183,5 +192,18 @@ class UserPreferencesService extends ChangeNotifier {
       return saved;
     }
     return 0;
+  }
+
+  // --- User Profiling & Marketing ---
+  void setUserRole(String role) {
+    _userRole = role;
+    _prefs?.setString('user_role', role);
+    notifyListeners();
+  }
+
+  void incrementConsultations() {
+    _successfulConsultations++;
+    _prefs?.setInt('successful_consultations', _successfulConsultations);
+    notifyListeners();
   }
 }

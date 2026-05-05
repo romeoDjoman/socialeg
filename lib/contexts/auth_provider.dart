@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../core/api_constants.dart';
+import '../core/services/api_client.dart';
 
 class AuthStateProvider extends ChangeNotifier {
   bool _isLoading = false;
@@ -12,6 +14,9 @@ class AuthStateProvider extends ChangeNotifier {
   bool _isInitialized = false;
   bool _hasSeenOnboarding = false;
   bool _isTestMode = true; // Temporary test mode for premium access
+  
+  final _secureStorage = const FlutterSecureStorage();
+  final ApiClient _apiClient = ApiClient();
 
   bool get isLoading => _isLoading;
   bool get isInitialized => _isInitialized;
@@ -28,11 +33,12 @@ class AuthStateProvider extends ChangeNotifier {
   Future<void> checkAuth() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final tokenStr = prefs.getString('jwt_token');
-      final userStr = prefs.getString('current_user');
+      final tokenStr = await _secureStorage.read(key: 'jwt_token');
+      final secureUserStr = await _secureStorage.read(key: 'current_user_secure');
+      final userStr = secureUserStr ?? prefs.getString('current_user');
       _hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
       
-      debugPrint('--- Auth Check ---');
+      debugPrint('--- Auth Check (Secure) ---');
       debugPrint('Token found: ${tokenStr != null}');
       debugPrint('User found: ${userStr != null}');
       debugPrint('Has seen onboarding: $_hasSeenOnboarding');
@@ -62,18 +68,16 @@ class AuthStateProvider extends ChangeNotifier {
     if (_token == null) return;
     
     try {
-      final response = await http.get(
+      final response = await _apiClient.get(
         Uri.parse(ApiConstants.updateMeEndpoint),
-        headers: {
-          'Authorization': 'Bearer $_token',
-          'Content-Type': 'application/json',
-        },
       ).timeout(const Duration(seconds: 5));
 
       if (response.statusCode == 200) {
         _currentUser = jsonDecode(response.body);
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('current_user', jsonEncode(_currentUser));
+        final userJson = jsonEncode(_currentUser);
+        await _secureStorage.write(key: 'current_user_secure', value: userJson);
+        await prefs.setString('current_user', userJson);
         debugPrint('Profile refreshed successfully');
         notifyListeners();
       } else if (response.statusCode == 401) {
@@ -96,10 +100,9 @@ class AuthStateProvider extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
     try {
-      final response = await http.post(
+      final response = await _apiClient.post(
         Uri.parse(ApiConstants.loginEndpoint),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'identifier': email, 'password': password}),
+        body: {'identifier': email, 'password': password},
       );
       
       final data = jsonDecode(response.body);
@@ -109,8 +112,13 @@ class AuthStateProvider extends ChangeNotifier {
         _currentUser = data['user'];
         
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('jwt_token', _token!);
-        await prefs.setString('current_user', jsonEncode(_currentUser));
+        final userJson = jsonEncode(_currentUser);
+        await _secureStorage.write(key: 'jwt_token', value: _token!);
+        await _secureStorage.write(key: 'current_user_secure', value: userJson);
+        
+        // Keep a copy in prefs for non-sensitive parts if needed, 
+        // but for Audit 2.5 we prioritize security.
+        await prefs.setString('current_user', userJson); 
         
         _isLoading = false;
         notifyListeners();
@@ -152,10 +160,9 @@ class AuthStateProvider extends ChangeNotifier {
         body.addAll(extraData);
       }
 
-      final response = await http.post(
+      final response = await _apiClient.post(
         Uri.parse(ApiConstants.registerEndpoint),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(body),
+        body: body,
       );
       
       if (response.statusCode == 200) {
@@ -185,10 +192,9 @@ class AuthStateProvider extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
     try {
-      final response = await http.post(
+      final response = await _apiClient.post(
         Uri.parse('${ApiConstants.baseUrl}/auth/send-email-confirmation'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'email': email}),
+        body: {'email': email},
       );
       
       _isLoading = false;
@@ -206,7 +212,8 @@ class AuthStateProvider extends ChangeNotifier {
     _currentUser = null;
     _token = null;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('jwt_token');
+    await _secureStorage.delete(key: 'jwt_token');
+    await _secureStorage.delete(key: 'current_user_secure');
     await prefs.remove('current_user');
     notifyListeners();
   }
@@ -218,13 +225,9 @@ class AuthStateProvider extends ChangeNotifier {
     notifyListeners();
     
     try {
-      final response = await http.put(
+      final response = await _apiClient.put(
         Uri.parse(ApiConstants.updateMeEndpoint),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $_token',
-        },
-        body: jsonEncode(data),
+        body: data,
       );
       
       if (response.statusCode == 200) {
@@ -232,7 +235,9 @@ class AuthStateProvider extends ChangeNotifier {
         _currentUser = updatedUser;
         
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('current_user', jsonEncode(_currentUser));
+        final userJson = jsonEncode(_currentUser);
+        await _secureStorage.write(key: 'current_user_secure', value: userJson);
+        await prefs.setString('current_user', userJson);
         
         _isLoading = false;
         notifyListeners();
@@ -291,7 +296,9 @@ class AuthStateProvider extends ChangeNotifier {
         if (refreshResponse.statusCode == 200) {
           _currentUser = jsonDecode(refreshResponse.body);
           final prefs = await SharedPreferences.getInstance();
-          await prefs.setString('current_user', jsonEncode(_currentUser));
+          final userJson = jsonEncode(_currentUser);
+          await _secureStorage.write(key: 'current_user_secure', value: userJson);
+          await prefs.setString('current_user', userJson);
           
           _isLoading = false;
           notifyListeners();
@@ -314,17 +321,13 @@ class AuthStateProvider extends ChangeNotifier {
     notifyListeners();
     
     try {
-      final response = await http.post(
+      final response = await _apiClient.post(
         Uri.parse('${ApiConstants.baseUrl}/auth/change-password'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $_token',
-        },
-        body: jsonEncode({
+        body: {
           'currentPassword': currentPassword,
           'password': newPassword,
           'passwordConfirmation': newPassword,
-        }),
+        },
       );
       
       _isLoading = false;

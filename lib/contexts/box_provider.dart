@@ -10,11 +10,13 @@ class BoxStateProvider extends ChangeNotifier {
     'analyses': [],
     'tools': [],
   };
+  List<dynamic> _folders = [];
 
   static const int maxItemsPerCategory = 10;
 
   bool get isLoading => _isLoading;
   Map<String, List<dynamic>> get categories => _categories;
+  List<dynamic> get folders => _folders;
   
   List<dynamic> get newsItems => _categories['news']!;
   List<dynamic> get resourceItems => _categories['resources']!;
@@ -37,6 +39,11 @@ class BoxStateProvider extends ChangeNotifier {
       if (stored != null) {
         final decoded = jsonDecode(stored) as Map<String, dynamic>;
         _categories = decoded.map((key, value) => MapEntry(key, List<dynamic>.from(value)));
+      }
+      
+      final storedFolders = prefs.getString('box_folders');
+      if (storedFolders != null) {
+        _folders = jsonDecode(storedFolders) as List<dynamic>;
       } else {
         // Migration from old single list if it exists
         final oldStored = prefs.getString('box_items');
@@ -58,6 +65,7 @@ class BoxStateProvider extends ChangeNotifier {
   Future<void> _saveToLocal() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('box_categories', jsonEncode(_categories));
+    await prefs.setString('box_folders', jsonEncode(_folders));
   }
 
   bool isInBox(dynamic id, String category) {
@@ -98,6 +106,47 @@ class BoxStateProvider extends ChangeNotifier {
       removeItem(item['id'], category);
     } else {
       addItem(item, category);
+    }
+  }
+
+  // Folder Methods
+  void createFolder(String name) {
+    _folders.add({
+      'id': DateTime.now().millisecondsSinceEpoch.toString(),
+      'name': name,
+      'items': [],
+      'createdAt': DateTime.now().toIso8601String(),
+    });
+    _saveToLocal();
+    notifyListeners();
+  }
+
+  void deleteFolder(String folderId) {
+    _folders.removeWhere((f) => f['id'] == folderId);
+    _saveToLocal();
+    notifyListeners();
+  }
+
+  void addItemToFolder(String folderId, Map<String, dynamic> item) {
+    final index = _folders.indexWhere((f) => f['id'] == folderId);
+    if (index != -1) {
+      if (!(_folders[index]['items'] as List).any((i) => i['id'] == item['id'])) {
+        (_folders[index]['items'] as List).add({
+          ...item,
+          'addedAt': DateTime.now().toIso8601String(),
+        });
+        _saveToLocal();
+        notifyListeners();
+      }
+    }
+  }
+
+  void removeItemFromFolder(String folderId, dynamic itemId) {
+    final index = _folders.indexWhere((f) => f['id'] == folderId);
+    if (index != -1) {
+      (_folders[index]['items'] as List).removeWhere((i) => i['id'] == itemId);
+      _saveToLocal();
+      notifyListeners();
     }
   }
 }

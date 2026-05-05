@@ -8,6 +8,7 @@ import '../legal/legal_domain_screen.dart';
 import '../../../core/models/legal_models.dart';
 import '../legal/legal_document_details_screen.dart';
 import '../../../contexts/auth_provider.dart';
+import '../../components/skeletons.dart';
 
 class LegalResourcesTab extends StatefulWidget {
   const LegalResourcesTab({super.key});
@@ -76,116 +77,133 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
     final domains = rProvider.domains;
     final recentDocuments = _getRecentDocuments();
 
-    return CustomScrollView(
-      physics: const BouncingScrollPhysics(),
-      slivers: [
-        // Header Modern
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Ressources',
-                  style: textTheme.displayMedium?.copyWith(
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -0.5,
-                  ),
-                )
-                    .animate()
-                    .fadeIn(duration: 400.ms)
-                    .slideX(begin: -0.1, end: 0),
-                const SizedBox(height: 8),
-                Text(
-                  'Votre bibliothèque exhaustive de textes légaux et codes.',
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: colors.onSurface.withOpacity(0.6),
-                    height: 1.4,
-                  ),
-                ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
-              ],
-            ),
-          ),
-        ),
-
-        // Domains (Categories) Section
-        SliverToBoxAdapter(
-          child: Padding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Parcourir par thématique',
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ).animate().fadeIn(delay: 150.ms),
-                const SizedBox(height: 16),
-                if (rProvider.isLoading)
-                  const Padding(
-                    padding: EdgeInsets.all(24.0),
-                    child: Center(child: CircularProgressIndicator()),
-                  )
-                else
-                  ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: domains.length,
-                    separatorBuilder: (context, index) =>
-                        const SizedBox(height: 12),
-                    itemBuilder: (context, index) {
-                      final domain = domains[index];
-                      return _buildDomainCard(context, domain, index);
-                    },
-                  ),
-              ],
-            ),
-          ),
-        ),
-
-        // Recent Documents Section
-        if (lProvider.isLoading)
-          const SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.all(48.0),
-              child: Center(child: CircularProgressIndicator()),
-            ),
-          )
-        else if (recentDocuments.isNotEmpty)
+    return RefreshIndicator(
+      onRefresh: () async {
+        await rProvider.fetchDomains();
+        await lProvider.loadDocuments(domainSlug: null);
+      },
+      color: colors.primary,
+      backgroundColor: colors.surface,
+      child: CustomScrollView(
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+        slivers: [
+          // Header Modern
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 16.0),
-              child: Text(
-                'Textes récemment mis à jour',
-                style: textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ).animate().fadeIn(delay: 200.ms),
-            ),
-          ),
-
-        if (recentDocuments.isNotEmpty)
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
-            sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  final doc = recentDocuments[index];
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12.0),
-                    child: _buildRecentDocumentCard(context, doc, index),
-                  );
-                },
-                childCount: recentDocuments.length,
+              padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Ressources',
+                    style: textTheme.displayMedium?.copyWith(
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -0.5,
+                    ),
+                  )
+                      .animate()
+                      .fadeIn(duration: 400.ms)
+                      .slideX(begin: -0.1, end: 0),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Votre bibliothèque exhaustive de textes légaux et codes.',
+                    style: textTheme.bodyLarge?.copyWith(
+                      color: colors.onSurface.withOpacity(0.6),
+                      height: 1.4,
+                    ),
+                  ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
+                ],
               ),
             ),
           ),
-
-        const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
-      ],
+  
+          // Domains (Categories) Section
+          SliverToBoxAdapter(
+            child: Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Parcourir par thématique',
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ).animate().fadeIn(delay: 150.ms),
+                  const SizedBox(height: 16),
+                  if (rProvider.isLoading)
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: 4,
+                      separatorBuilder: (context, index) => const SizedBox(height: 12),
+                      itemBuilder: (context, index) => const ResourceCardSkeleton(),
+                    )
+                  else
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: domains.length,
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 12),
+                      itemBuilder: (context, index) {
+                        final domain = domains[index];
+                        return _buildDomainCard(context, domain, index);
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ),
+  
+          // Recent Documents Section
+          if (lProvider.isLoading)
+            SliverPadding(
+              padding: const EdgeInsets.all(24),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => const Padding(
+                    padding: EdgeInsets.only(bottom: 12),
+                    child: ResourceCardSkeleton(),
+                  ),
+                  childCount: 3,
+                ),
+              ),
+            )
+          else if (recentDocuments.isNotEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 16.0),
+                child: Text(
+                  'Textes récemment mis à jour',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ).animate().fadeIn(delay: 200.ms),
+              ),
+            ),
+  
+          if (recentDocuments.isNotEmpty)
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    final doc = recentDocuments[index];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12.0),
+                      child: _buildRecentDocumentCard(context, doc, index),
+                    );
+                  },
+                  childCount: recentDocuments.length,
+                ),
+              ),
+            ),
+  
+          const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
+        ],
+      ),
     );
   }
 

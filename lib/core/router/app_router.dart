@@ -12,6 +12,7 @@ import '../../admin/presentation/screens/news/admin_news_editor_screen.dart';
 import '../../presentation/screens/notifications_screen.dart';
 import '../../presentation/screens/legal/interactive_document_reader_screen.dart';
 import '../../core/models/legal_models.dart';
+import '../../presentation/screens/legal/deep_link_reader_wrapper.dart';
 
 class AppRouter {
   static final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -61,10 +62,10 @@ class AppRouter {
                   : null);
 
           if (document == null) {
-            // If document is missing from extra (direct deep link), 
-            // we should ideally fetch it from provider/service.
-            // For now, return error or a placeholder if fetching is not ready.
-            return const Scaffold(body: Center(child: Text("Document non trouvé")));
+            return DeepLinkReaderWrapper(
+              documentId: id,
+              initialArticleNumber: target,
+            );
           }
 
           return InteractiveDocumentReaderScreen(

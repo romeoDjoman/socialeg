@@ -245,9 +245,10 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                   if (document.officialSource != null) ...[
                     const SizedBox(height: 12),
                     Text(
-                      document.officialSource!,
-                      style: textTheme.bodyLarge?.copyWith(
-                        color: colors.onSurface.withOpacity(0.6),
+                      "Source : ${document.officialSource!}",
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: colors.primary,
+                        fontWeight: FontWeight.w600,
                       ),
                     ).animate().fadeIn(delay: 200.ms),
                   ],
@@ -319,6 +320,38 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                       .animate()
                       .slideY(begin: 0.1, end: 0, duration: 500.ms)
                       .fadeIn(delay: 450.ms),
+
+                  const SizedBox(height: 32),
+
+                  // Legal Disclaimer
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: colors.onSurface.withOpacity(0.03),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: colors.onSurface.withOpacity(0.05)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(LucideIcons.alertTriangle, size: 18, color: colors.primary),
+                            const SizedBox(width: 10),
+                            Text(
+                              "Avertissement Légal",
+                              style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: colors.primary),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          "Les informations fournies par Socialeg sont à titre informatif uniquement et ne constituent pas un conseil juridique professionnel. Bien que nous nous efforcions de maintenir les textes à jour, seule la version publiée au Journal Officiel de la République de Côte d'Ivoire fait foi.",
+                          style: textTheme.bodySmall?.copyWith(height: 1.5, color: colors.onSurface.withOpacity(0.6)),
+                        ),
+                      ],
+                    ),
+                  ).animate().fadeIn(delay: 500.ms),
 
                   const SizedBox(height: 48),
                 ],

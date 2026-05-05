@@ -26,16 +26,16 @@ export default ({ env }: { env: any }) => ({
     config: {
       provider: 'nodemailer',
       providerOptions: {
-        host: env('SMTP_HOST', 'smtp.mailtrap.io'),
-        port: env.int('SMTP_PORT', 2525),
+        host: env('SMTP_HOST'),
+        port: env.int('SMTP_PORT'),
         auth: {
           user: env('SMTP_USER'),
           pass: env('SMTP_PASS'),
         },
       },
       settings: {
-        defaultFrom: 'no-reply@socialeg.com',
-        defaultReplyTo: 'contact@socialeg.com',
+        defaultFrom: env('EMAIL_FROM', 'no-reply@socialeg.com'),
+        defaultReplyTo: env('EMAIL_REPLY_TO', 'contact@socialeg.com'),
       },
     },
   },

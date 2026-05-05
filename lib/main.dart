@@ -16,6 +16,7 @@ import 'contexts/analysis_provider.dart';
 import 'contexts/expert_provider.dart';
 import 'contexts/tools_provider.dart';
 import 'contexts/global_search_provider.dart';
+import 'contexts/lexicon_provider.dart';
 import 'core/services/user_preferences_service.dart';
 
 void main() async {
@@ -48,6 +49,7 @@ class SocialegApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ExpertProvider()),
         ChangeNotifierProvider(create: (_) => ToolsProvider()),
         ChangeNotifierProvider(create: (_) => GlobalSearchProvider()),
+        ChangeNotifierProvider(create: (_) => LexiconProvider()),
         ChangeNotifierProvider.value(value: prefsService),
       ],
       child: Consumer<UserPreferencesService>(

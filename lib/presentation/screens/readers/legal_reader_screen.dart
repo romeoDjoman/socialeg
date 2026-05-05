@@ -3,6 +3,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../core/models/legal_models.dart';
 import '../../../contexts/legal_resource_provider.dart';
+import '../../../core/services/user_preferences_service.dart';
+import '../../../core/services/analytics_service.dart';
 
 class LegalReaderScreen extends StatefulWidget {
   final LegalDocument document;
@@ -58,6 +60,12 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
           SnackBar(content: Text('Erreur de chargement: $e')),
         );
       }
+    }
+
+    // Audit 4.4 & 4.5: Analytics and Review Prompt logic
+    if (mounted) {
+      context.read<UserPreferencesService>().incrementConsultations();
+      AnalyticsService().logDocumentConsultation(widget.document.id, widget.document.title);
     }
   }
 
@@ -177,8 +185,11 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
       return ListView.builder(
         controller: _scrollController,
         padding: const EdgeInsets.all(24),
-        itemCount: _flatArticles.length,
+        itemCount: _flatArticles.length + 1,
         itemBuilder: (context, index) {
+          if (index == _flatArticles.length) {
+            return _buildLegalFooter();
+          }
           final article = _flatArticles[index];
           return Padding(
             padding: const EdgeInsets.only(bottom: 24),
@@ -212,14 +223,64 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
     return ListView.builder(
       controller: _scrollController,
       padding: const EdgeInsets.all(24),
-      itemCount: _toc.length,
+      itemCount: _toc.length + 1,
       itemBuilder: (context, index) {
+        if (index == _toc.length) {
+          return _buildLegalFooter();
+        }
         final node = _toc[index];
         return LegalNodeView(
           node: node,
           fontSize: _fontSize,
         );
       },
+    );
+  }
+
+  Widget _buildLegalFooter() {
+    final theme = Theme.of(context);
+    final textColor = theme.colorScheme.onSurface;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(24, 64, 24, 80),
+      child: Column(
+        children: [
+          const Divider(),
+          const SizedBox(height: 32),
+          Text(
+            "Source : Journal Officiel de la République de Côte d'Ivoire",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: textColor.withOpacity(0.6),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: textColor.withOpacity(0.03),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: textColor.withOpacity(0.05)),
+            ),
+            child: Text(
+              "AVERTISSEMENT : Les informations contenues dans cette application sont fournies à titre indicatif et documentaire. Socialeg ne remplace en aucun cas le conseil personnalisé d'un avocat ou d'un professionnel du droit.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11,
+                fontStyle: FontStyle.italic,
+                height: 1.5,
+                color: textColor.withOpacity(0.5),
+              ),
+            ),
+          ),
+          const SizedBox(height: 32),
+          Text(
+            "Dernière mise à jour : Récemment",
+            style: TextStyle(fontSize: 10, color: textColor.withOpacity(0.3)),
+          ),
+        ],
+      ),
     );
   }
 
