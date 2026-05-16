@@ -14,6 +14,10 @@
     "number": {
       "type": "string"
     },
+    "adminTitle": {
+      "type": "string",
+      "configurable": false
+    },
     "title": {
       "type": "string"
     },
