@@ -314,7 +314,7 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                     "Ce document contient l'intégralité du texte législatif avec ses dernières mises à jour. Notre outil de lecture immersive vous permet de naviguer par section, de rechercher des mots-clés et de mémoriser vos passages favoris.",
                     style: textTheme.bodyLarge?.copyWith(
                       height: 1.6,
-                      color: colors.onSurface.withOpacity(0.85),
+                      color: Colors.grey[800],
                     ),
                   )
                       .animate()
@@ -347,7 +347,7 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
                         const SizedBox(height: 12),
                         Text(
                           "Les informations fournies par Socialeg sont à titre informatif uniquement et ne constituent pas un conseil juridique professionnel. Bien que nous nous efforcions de maintenir les textes à jour, seule la version publiée au Journal Officiel de la République de Côte d'Ivoire fait foi.",
-                          style: textTheme.bodySmall?.copyWith(height: 1.5, color: colors.onSurface.withOpacity(0.6)),
+                          style: textTheme.bodySmall?.copyWith(height: 1.5, color: Colors.grey[800]),
                         ),
                       ],
                     ),
@@ -380,7 +380,7 @@ class LegalDocumentDetailsScreen extends StatelessWidget {
         Text(
           label,
           style: textTheme.labelSmall
-              ?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+              ?.copyWith(color: Colors.grey[800]),
         ),
       ],
     );

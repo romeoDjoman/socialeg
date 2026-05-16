@@ -107,7 +107,7 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                   const SizedBox(height: 8),
                   Text('Votre compagnon juridique en Côte d\'Ivoire',
                       style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: Colors.grey)),
+                          ?.copyWith(color: Colors.grey[800])),
                 ],
               ),
             ),
@@ -140,7 +140,7 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                       children: [
                         Text(info['label']!,
                             style: theme.textTheme.bodyMedium
-                                ?.copyWith(color: Colors.grey)),
+                                ?.copyWith(color: Colors.grey[800])),
                         Text(info['value']!,
                             style:
                                 const TextStyle(fontWeight: FontWeight.w600)),
@@ -187,7 +187,7 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                     Text(
                       section['description'],
                       style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: Colors.grey, height: 1.5),
+                          ?.copyWith(color: Colors.grey[800], height: 1.5),
                     ),
                   ],
                 ),
@@ -218,11 +218,11 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
               children: [
                 Text('Fait avec ',
                     style: theme.textTheme.bodySmall
-                        ?.copyWith(color: Colors.grey)),
+                        ?.copyWith(color: Colors.grey[800])),
                 const Icon(LucideIcons.heart, size: 14, color: Colors.red),
                 Text(' en Côte d\'Ivoire',
                     style: theme.textTheme.bodySmall
-                        ?.copyWith(color: Colors.grey)),
+                        ?.copyWith(color: Colors.grey[800])),
               ],
             ),
             const SizedBox(height: 8),
@@ -230,7 +230,7 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
               '© ${DateTime.now().year} Socialeg. Tous droits réservés.',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall
-                  ?.copyWith(color: Colors.grey, fontSize: 10),
+                  ?.copyWith(color: Colors.grey[800], fontSize: 10),
             ),
           ],
         ),

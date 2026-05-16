@@ -204,7 +204,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
           const SizedBox(height: 8),
           Text(
             'Choisissez votre formule d\'abonnement',
-            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800]),
           ),
           const SizedBox(height: 24),
 
@@ -294,7 +294,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                                           fontSize: 24)),
                                   Text(' CFA${planData['period']}',
                                       style: const TextStyle(
-                                          color: Colors.grey, fontSize: 14)),
+                                          color: Colors.grey[800], fontSize: 14)),
                                 ],
                               ),
                               const SizedBox(height: 12),
@@ -310,7 +310,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                                             Expanded(
                                                 child: Text(feature,
                                                     style: const TextStyle(
-                                                        color: Colors.grey,
+                                                        color: Colors.grey[800],
                                                         fontSize: 14))),
                                           ],
                                         ),
@@ -344,7 +344,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
           const SizedBox(height: 8),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Annuler', style: TextStyle(color: Colors.grey)),
+            child: const Text('Annuler', style: TextStyle(color: Colors.grey[800])),
           ),
         ],
       ),
@@ -368,7 +368,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                   ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Text('Choisissez comment vous souhaitez payer',
-              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800])),
           const SizedBox(height: 24),
 
           // Mobile Money
@@ -412,7 +412,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                                 fontWeight: FontWeight.bold, fontSize: 16)),
                         Text('Orange Money, MTN, Moov',
                             style: TextStyle(
-                                color: Colors.grey.shade600, fontSize: 14)),
+                                color: Colors.grey[800], fontSize: 14)),
                       ],
                     ),
                   ),
@@ -482,7 +482,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                                 fontWeight: FontWeight.bold, fontSize: 16)),
                         Text('Visa, Mastercard',
                             style: TextStyle(
-                                color: Colors.grey.shade600, fontSize: 14)),
+                                color: Colors.grey[800], fontSize: 14)),
                       ],
                     ),
                   ),
@@ -523,7 +523,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text('Total à payer',
-                    style: TextStyle(color: Colors.grey, fontSize: 16)),
+                    style: TextStyle(color: Colors.grey[800], fontSize: 16)),
                 Text('${_plans[_selectedPlan]!['price']} CFA',
                     style: const TextStyle(
                         color: Colors.amber,
@@ -553,7 +553,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
             child: TextButton(
               onPressed: () => Navigator.pop(context),
               child:
-                  const Text('Annuler', style: TextStyle(color: Colors.grey)),
+                  const Text('Annuler', style: TextStyle(color: Colors.grey[800])),
             ),
           ),
         ],
@@ -581,7 +581,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
             _paymentMethod == PaymentMethod.mobileMoney
                 ? 'Entrez votre numéro de téléphone'
                 : 'Entrez vos informations de carte',
-            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800]),
           ),
           const SizedBox(height: 24),
 
@@ -608,7 +608,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
             ),
             const SizedBox(height: 8),
             const Text('Vous recevrez une notification de paiement',
-                style: TextStyle(color: Colors.grey, fontSize: 12)),
+                style: TextStyle(color: Colors.grey[800], fontSize: 12)),
           ] else ...[
             const Text('Numéro de carte',
                 style: TextStyle(fontWeight: FontWeight.bold)),
@@ -724,7 +724,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Formule ${_plans[_selectedPlan]!['name']}',
-                        style: const TextStyle(color: Colors.grey)),
+                        style: const TextStyle(color: Colors.grey[800])),
                     Text('${_plans[_selectedPlan]!['price']} CFA',
                         style: const TextStyle(fontWeight: FontWeight.bold)),
                   ],
@@ -775,7 +775,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
             child: TextButton(
               onPressed: () => Navigator.pop(context),
               child:
-                  const Text('Annuler', style: TextStyle(color: Colors.grey)),
+                  const Text('Annuler', style: TextStyle(color: Colors.grey[800])),
             ),
           ),
         ],
@@ -818,7 +818,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
             Text(
               'Veuillez patienter pendant que nous traitons votre paiement',
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800]),
             ),
             if (_paymentMethod == PaymentMethod.mobileMoney) ...[
               const SizedBox(height: 24),
@@ -871,7 +871,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
             Text(
               'Votre abonnement Premium est maintenant actif',
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800]),
             ),
             const SizedBox(height: 24),
             Container(
@@ -896,7 +896,7 @@ class _PremiumSubscriptionModalState extends State<PremiumSubscriptionModal> {
                   ),
                   SizedBox(height: 4),
                   Text('Accès illimité à tous les textes juridiques',
-                      style: TextStyle(color: Colors.grey, fontSize: 14)),
+                      style: TextStyle(color: Colors.grey[800], fontSize: 14)),
                 ],
               ),
             ),

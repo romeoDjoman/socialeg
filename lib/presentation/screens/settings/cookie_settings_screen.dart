@@ -130,7 +130,7 @@ class _CookieSettingsScreenState extends State<CookieSettingsScreen> {
                         Text(
                           'Nous utilisons des cookies pour améliorer votre expérience. Vous pouvez personnaliser vos préférences ci-dessous.',
                           style: theme.textTheme.bodyMedium
-                              ?.copyWith(color: Colors.grey, height: 1.5),
+                              ?.copyWith(color: Colors.grey[800], height: 1.5),
                         ),
                       ],
                     ),
@@ -204,7 +204,7 @@ class _CookieSettingsScreenState extends State<CookieSettingsScreen> {
                           Text(
                             category['description'],
                             style: theme.textTheme.bodyMedium
-                                ?.copyWith(color: Colors.grey, height: 1.4),
+                                ?.copyWith(color: Colors.grey[800], height: 1.4),
                           ),
                         ],
                       ),
@@ -279,7 +279,7 @@ class _CookieSettingsScreenState extends State<CookieSettingsScreen> {
                         Text(
                           'Vos données sont protégées conformément au Règlement Général sur la Protection des Données. Vous pouvez modifier vos préférences à tout moment.',
                           style: theme.textTheme.bodySmall
-                              ?.copyWith(color: Colors.grey, height: 1.5),
+                              ?.copyWith(color: Colors.grey[800], height: 1.5),
                         ),
                       ],
                     ),

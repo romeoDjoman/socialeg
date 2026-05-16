@@ -53,7 +53,7 @@ class PremiumPaywall extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: textTheme.bodyLarge?.copyWith(
-                color: colors.onSurface.withOpacity(0.6),
+                color: Colors.grey[800],
               ),
             ),
             const SizedBox(height: 32),
@@ -85,7 +85,7 @@ class PremiumPaywall extends StatelessWidget {
               child: Text(
                 'Plus tard',
                 style: TextStyle(
-                  color: colors.onSurface.withOpacity(0.4),
+                  color: Colors.grey[800],
                 ),
               ),
             ),

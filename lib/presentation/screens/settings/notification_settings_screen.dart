@@ -232,7 +232,7 @@ class _NotificationSettingsScreenState
                 const SizedBox(height: 4),
                 Text(subtitle,
                     style: theme.textTheme.bodySmall
-                        ?.copyWith(color: Colors.grey)),
+                        ?.copyWith(color: Colors.grey[800])),
               ],
             ),
           ),
@@ -274,7 +274,7 @@ class _NotificationSettingsScreenState
                 const SizedBox(height: 4),
                 Text(subtitle,
                     style: theme.textTheme.bodySmall
-                        ?.copyWith(color: Colors.grey)),
+                        ?.copyWith(color: Colors.grey[800])),
               ],
             ),
           ),

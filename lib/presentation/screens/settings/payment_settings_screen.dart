@@ -112,7 +112,7 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                       'Fonctionnalité disponible prochainement. Vous pourrez bientôt ajouter vos cartes bancaires et comptes mobile money.',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurface.withOpacity(0.6),
+                        color: Colors.grey[800],
                         height: 1.5,
                       ),
                     ),
@@ -255,7 +255,7 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                           const SizedBox(height: 4),
                           Text(method.details,
                               style: theme.textTheme.bodyMedium
-                                  ?.copyWith(color: Colors.grey)),
+                                  ?.copyWith(color: Colors.grey[800])),
                         ],
                       ),
                     ),
@@ -304,7 +304,7 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                   ],
                 ),
                 style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurface.withOpacity(0.6),
+                  color: Colors.grey[800],
                   height: 1.5,
                 ),
               ),

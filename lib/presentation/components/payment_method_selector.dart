@@ -39,7 +39,7 @@ class PaymentMethodSelector extends StatelessWidget {
           Text(
             'Sélectionnez votre moyen de paiement préféré',
             textAlign: TextAlign.center,
-            style: TextStyle(color: colors.onSurface.withOpacity(0.6)),
+            style: TextStyle(color: Colors.grey[800]),
           ),
           const SizedBox(height: 32),
           
@@ -120,7 +120,7 @@ class PaymentMethodSelector extends StatelessWidget {
                   ),
                   Text(
                     method == PaymentMethod.cardStripe ? 'Visa, Mastercard' : 'Paiement via Mobile Money',
-                    style: TextStyle(color: colors.onSurface.withOpacity(0.5), fontSize: 12),
+                    style: TextStyle(color: Colors.grey[800], fontSize: 12),
                   ),
                 ],
               ),

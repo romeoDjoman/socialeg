@@ -55,7 +55,7 @@ class PaymentSuccessDialog extends StatelessWidget {
               'Votre abonnement Socialeg+ est maintenant actif. Vous avez désormais un accès illimité à toutes nos ressources.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.onSurface.withOpacity(0.7),
+                    color: Colors.grey[800],
                     height: 1.5,
                   ),
             ),

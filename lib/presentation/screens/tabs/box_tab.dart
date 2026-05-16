@@ -74,7 +74,7 @@ class _BoxTabState extends State<BoxTab> {
                 Text(
                   'Décryptages, doctrine et analyses d\'experts juridiques.',
                   style: textTheme.bodyLarge?.copyWith(
-                    color: colors.onSurface.withOpacity(0.6),
+                    color: Colors.grey[800],
                     height: 1.4,
                   ),
                 ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
@@ -270,7 +270,7 @@ class _BoxTabState extends State<BoxTab> {
                       Text(
                         _formatDate(analysis.publishedAt),
                         style: textTheme.labelSmall?.copyWith(
-                          color: colors.onSurface.withOpacity(0.5),
+                          color: Colors.grey[800],
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -291,7 +291,7 @@ class _BoxTabState extends State<BoxTab> {
                   Text(
                     analysis.excerpt,
                     style: textTheme.bodyMedium?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
+                      color: Colors.grey[800],
                       height: 1.5,
                     ),
                     maxLines: 2,
@@ -430,7 +430,7 @@ class _BoxTabState extends State<BoxTab> {
                       child: Text(
                         analysis.expert?.fullName ?? "Auteur Anonyme",
                         style: textTheme.labelSmall?.copyWith(
-                          color: colors.onSurface.withOpacity(0.7),
+                          color: Colors.grey[800],
                           fontWeight: FontWeight.w600,
                         ),
                         maxLines: 1,
@@ -440,7 +440,7 @@ class _BoxTabState extends State<BoxTab> {
                     Text(
                       _formatDate(analysis.publishedAt),
                       style: textTheme.labelSmall?.copyWith(
-                        color: colors.onSurface.withOpacity(0.5),
+                        color: Colors.grey[800],
                         fontWeight: FontWeight.w500,
                       ),
                     ),

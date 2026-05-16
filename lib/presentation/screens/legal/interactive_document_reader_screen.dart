@@ -295,7 +295,7 @@ class _InteractiveDocumentReaderScreenState
                         fontWeight: FontWeight.bold)),
                 Text(widget.document.officialSource ?? "Texte officiel",
                     style: TextStyle(
-                        color: textColor.withOpacity(0.5), fontSize: 11)),
+                        color: Colors.grey[800], fontSize: 11)),
               ],
             ),
       actions: [
@@ -461,7 +461,7 @@ class _InteractiveDocumentReaderScreenState
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-              color: textColor.withOpacity(0.8),
+              color: Colors.grey[800],
               fontSize: 12,
               fontWeight: FontWeight.w500)),
       onTap: () {
@@ -489,7 +489,7 @@ class _InteractiveDocumentReaderScreenState
         contentPadding: EdgeInsets.only(left: 12.0 + (depth * 16)),
         title: Text(node.title,
             style: TextStyle(
-                color: isCurrent ? accentColor : textColor.withOpacity(0.8),
+                color: Colors.grey[800],
                 fontSize: 13,
                 fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal)),
         onTap: () => _onNodeSelected(node),
@@ -648,7 +648,7 @@ class _InteractiveDocumentReaderScreenState
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     fontStyle: FontStyle.italic,
-                    color: textColor.withOpacity(0.7))),
+                    color: Colors.grey[800])),
           ],
           const SizedBox(height: 20),
           SelectionArea(
@@ -873,7 +873,7 @@ class _InteractiveDocumentReaderScreenState
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: textColor.withOpacity(0.6),
+              color: Colors.grey[800],
             ),
           ),
           const SizedBox(height: 16),
@@ -891,14 +891,14 @@ class _InteractiveDocumentReaderScreenState
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 height: 1.5,
-                color: textColor.withOpacity(0.5),
+                color: Colors.grey[800],
               ),
             ),
           ),
           const SizedBox(height: 32),
           Text(
             "Dernière mise à jour : Récemment",
-            style: TextStyle(fontSize: 10, color: textColor.withOpacity(0.3)),
+            style: TextStyle(fontSize: 10, color: Colors.grey[800]),
           ),
         ],
       ),

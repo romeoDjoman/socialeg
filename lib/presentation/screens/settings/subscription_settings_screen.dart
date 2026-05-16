@@ -141,7 +141,7 @@ class _SubscriptionSettingsScreenState extends State<SubscriptionSettingsScreen>
                       children: [
                         Text('Abonnement Premium Actif', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
                         const SizedBox(height: 4),
-                        Text(planName, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.6))),
+                        Text(planName, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800])),
                       ],
                     ),
                   ),
@@ -199,7 +199,7 @@ class _SubscriptionSettingsScreenState extends State<SubscriptionSettingsScreen>
             children: [
               Icon(icon, size: 16, color: theme.colorScheme.onSurface.withOpacity(0.5)),
               const SizedBox(width: 8),
-              Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.6))),
+              Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800])),
             ],
           ),
           Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -255,7 +255,7 @@ class _SubscriptionSettingsScreenState extends State<SubscriptionSettingsScreen>
         Text(
           'Découvrez nos offres Premium pour accéder à tous les contenus exclusifs',
           textAlign: TextAlign.center,
-          style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.6)),
+          style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800]),
         ),
         const SizedBox(height: 32),
 
@@ -268,7 +268,7 @@ class _SubscriptionSettingsScreenState extends State<SubscriptionSettingsScreen>
         Text(
           'Pour souscrire à un abonnement, consultez un article Premium et suivez les instructions',
           textAlign: TextAlign.center,
-          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.5)),
+          style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey[800]),
         ),
       ],
     );
@@ -297,7 +297,7 @@ class _SubscriptionSettingsScreenState extends State<SubscriptionSettingsScreen>
                   children: [
                     Text(price, style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 24)),
                     const SizedBox(width: 4),
-                    Text(duration, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.6))),
+                    Text(duration, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800])),
                   ],
                 ),
               ],

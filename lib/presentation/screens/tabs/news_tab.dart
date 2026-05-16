@@ -69,7 +69,7 @@ class NewsTab extends StatelessWidget {
                     Text(
                       'Retrouvez les dernières informations juridiques du moment.',
                       style: textTheme.bodyLarge?.copyWith(
-                        color: colors.onSurface.withOpacity(0.6),
+                        color: Colors.grey[800],
                         height: 1.4,
                       ),
                     ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
@@ -211,7 +211,7 @@ class NewsTab extends StatelessWidget {
                       Text(
                         _formatDate(news['publishDate']),
                         style: textTheme.labelSmall?.copyWith(
-                          color: colors.onSurface.withOpacity(0.5),
+                          color: Colors.grey[800],
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -231,7 +231,7 @@ class NewsTab extends StatelessWidget {
                   Text(
                     news['excerpt'] ?? news['content'] ?? '',
                     style: textTheme.bodyMedium?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
+                      color: Colors.grey[800],
                       height: 1.5,
                     ),
                     maxLines: 2,
@@ -317,7 +317,7 @@ class NewsTab extends StatelessWidget {
                 Text(
                   _formatDate(news['publishDate']),
                   style: textTheme.labelSmall?.copyWith(
-                    color: colors.onSurface.withOpacity(0.5),
+                    color: Colors.grey[800],
                     fontWeight: FontWeight.w500,
                   ),
                 ),

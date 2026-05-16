@@ -89,7 +89,7 @@ class _ContactFormScreenState extends State<ContactFormScreen> {
                           const SizedBox(height: 8),
                           const Text('Email', style: TextStyle(fontWeight: FontWeight.w600)),
                           const SizedBox(height: 4),
-                          Text('support@socialegci.com', style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
+                          Text('support@socialegci.com', style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey[800])),
                         ],
                       ),
                     ),
@@ -108,7 +108,7 @@ class _ContactFormScreenState extends State<ContactFormScreen> {
                           const SizedBox(height: 8),
                           const Text('Téléphone', style: TextStyle(fontWeight: FontWeight.w600)),
                           const SizedBox(height: 4),
-                          Text('+225 XX XX XX XX', style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
+                          Text('+225 XX XX XX XX', style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey[800])),
                         ],
                       ),
                     ),
@@ -149,7 +149,7 @@ class _ContactFormScreenState extends State<ContactFormScreen> {
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     value: _selectedSubject.isEmpty ? null : _selectedSubject,
-                    hint: Text('Sélectionnez un sujet', style: TextStyle(color: theme.colorScheme.onSurface.withOpacity(0.5))),
+                    hint: Text('Sélectionnez un sujet', style: TextStyle(color: Colors.grey[800])),
                     isExpanded: true,
                     icon: Icon(LucideIcons.chevronDown, color: theme.colorScheme.onSurface.withOpacity(0.5)),
                     items: _subjects.map((subject) {
@@ -229,7 +229,7 @@ class _ContactFormScreenState extends State<ContactFormScreen> {
                           Text(
                             'Nous répondons généralement sous 24 heures (jours ouvrables). Pour une assistance immédiate, utilisez le chat en direct.',
                             style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurface.withOpacity(0.6),
+                              color: Colors.grey[800],
                               height: 1.5,
                             ),
                           ),

@@ -125,7 +125,7 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                     const SizedBox(height: 16),
                     Text("Aucun outil trouvé",
                         style: textTheme.bodyLarge?.copyWith(
-                            color: colors.onSurface.withOpacity(0.5))),
+                            color: Colors.grey[800])),
                   ],
                 ),
               ),
@@ -273,7 +273,7 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                                           Text(
                                             '${tool.fileFormat!.toUpperCase()} • ${tool.fileSize ?? ""}',
                                             style: textTheme.labelSmall?.copyWith(
-                                              color: colors.onSurface.withOpacity(0.4),
+                                              color: Colors.grey[800],
                                               fontSize: 9,
                                             ),
                                           ),

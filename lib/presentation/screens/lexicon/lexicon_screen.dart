@@ -107,7 +107,7 @@ class _LexiconScreenState extends State<LexiconScreen> {
             ? Text(
                 term.category!,
                 style: textTheme.labelSmall?.copyWith(
-                  color: colors.onSurface.withOpacity(0.5),
+                  color: Colors.grey[800],
                 ),
               )
             : null,

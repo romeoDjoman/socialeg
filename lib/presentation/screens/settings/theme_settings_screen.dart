@@ -169,7 +169,7 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
               'APERÇU',
               style: theme.textTheme.labelMedium?.copyWith(
                 fontWeight: FontWeight.w600,
-                color: theme.colorScheme.onSurface.withOpacity(0.5),
+                color: Colors.grey[800],
                 letterSpacing: 1.2,
               ),
             ),
@@ -206,7 +206,7 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
                   Text(
                     'Ceci est un texte d\'exemple pour visualiser le rendu du thème sélectionné dans l\'interface.',
                     style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurface.withOpacity(0.6)),
+                        color: Colors.grey[800]),
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -253,7 +253,7 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
               'Le thème sélectionné s\'applique à toute l\'application et sera mémorisé pour vos prochaines visites',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurface.withOpacity(0.5),
+                color: Colors.grey[800],
               ),
             ),
           ],

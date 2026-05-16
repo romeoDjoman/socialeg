@@ -174,7 +174,7 @@ class _LoginViewState extends State<_LoginView> {
               Text(
                 'Connectez-vous à votre compte',
                 style: textTheme.bodyLarge?.copyWith(
-                  color: colors.onSurface.withValues(alpha: 0.6),
+                  color: Colors.grey[800],
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -308,7 +308,7 @@ class _LoginViewState extends State<_LoginView> {
                   Text(
                     'Pas encore de compte ? ',
                     style: textTheme.bodyMedium?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
+                      color: Colors.grey[800],
                     ),
                   ),
                   GestureDetector(
@@ -565,7 +565,7 @@ class _RegisterViewState extends State<_RegisterView> {
             const Text(
               "Votre inscription est une réussite. Nous venons de vous envoyer un email de confirmation.",
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 16, height: 1.5, color: Colors.grey),
+              style: TextStyle(fontSize: 16, height: 1.5, color: Colors.grey[800]),
             ),
             const SizedBox(height: 8),
             const Text(
@@ -622,7 +622,7 @@ class _RegisterViewState extends State<_RegisterView> {
             Text(
               'Choisissez votre profil pour continuer',
               style: textTheme.bodyLarge
-                  ?.copyWith(color: colors.onSurface.withOpacity(0.6)),
+                  ?.copyWith(color: Colors.grey[800]),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
@@ -680,7 +680,7 @@ class _RegisterViewState extends State<_RegisterView> {
                               Text(
                                 profile['description'] as String,
                                 style: textTheme.bodySmall?.copyWith(
-                                  color: colors.onSurface.withOpacity(0.6),
+                                  color: Colors.grey[800],
                                   height: 1.3,
                                 ),
                                 maxLines: 2,
@@ -708,7 +708,7 @@ class _RegisterViewState extends State<_RegisterView> {
                 Text(
                   'Déjà un compte ? ',
                   style: textTheme.bodyMedium
-                      ?.copyWith(color: colors.onSurface.withOpacity(0.6)),
+                      ?.copyWith(color: Colors.grey[800]),
                 ),
                 GestureDetector(
                   onTap: widget.onLogin,
@@ -748,7 +748,7 @@ class _RegisterViewState extends State<_RegisterView> {
         const SizedBox(height: 8),
         Text(
           subtitle,
-          style: textTheme.bodyLarge?.copyWith(color: colors.onSurface.withOpacity(0.6)),
+          style: textTheme.bodyLarge?.copyWith(color: Colors.grey[800]),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 32),
@@ -927,7 +927,7 @@ class _RegisterViewState extends State<_RegisterView> {
                       const SizedBox(height: 16),
                       Text("C'est tout bon !", style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold), textAlign: TextAlign.center),
                       const SizedBox(height: 8),
-                      Text("Aucune information professionnelle n'est requise pour ce profil.", textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6))),
+                      Text("Aucune information professionnelle n'est requise pour ce profil.", textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[800])),
                     ],
                   ),
                 ),
@@ -991,7 +991,7 @@ class _RegisterViewState extends State<_RegisterView> {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(top: 4.0, bottom: 16.0),
-                  child: Text('Minimum 8 caractères, 1 majuscule, 1 chiffre', style: textTheme.labelSmall?.copyWith(color: colors.onSurface.withOpacity(0.6))),
+                  child: Text('Minimum 8 caractères, 1 majuscule, 1 chiffre', style: textTheme.labelSmall?.copyWith(color: Colors.grey[800])),
                 ),
                 _buildTextField(
                   label: 'Confirmer le mot de passe *',
@@ -1019,7 +1019,7 @@ class _RegisterViewState extends State<_RegisterView> {
                           children: [
                             Text('Confidentialité garantie', style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                             const SizedBox(height: 8),
-                            Text('Vos données sont sécurisées et ne seront jamais partagées sans votre consentement.', style: textTheme.bodyMedium?.copyWith(color: colors.onSurface.withOpacity(0.6))),
+                            Text('Vos données sont sécurisées et ne seront jamais partagées sans votre consentement.', style: textTheme.bodyMedium?.copyWith(color: Colors.grey[800])),
                           ],
                         ),
                       ),
@@ -1064,7 +1064,7 @@ class _RegisterViewState extends State<_RegisterView> {
           validator: validator,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: textTheme.bodyLarge?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+            hintStyle: textTheme.bodyLarge?.copyWith(color: Colors.grey[800]),
             prefixIcon: prefixIcon != null ? Icon(prefixIcon, size: 20, color: colors.onSurface.withOpacity(0.5)) : null,
             suffixIcon: suffixIcon,
             filled: true,
@@ -1234,7 +1234,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
                       ? 'Un lien sécurisé a été envoyé à votre adresse email.'
                       : 'Saisissez votre adresse email pour recevoir un lien de réinitialisation de votre mot de passe.',
                   style: textTheme.bodyLarge?.copyWith(
-                    color: colors.onSurface.withOpacity(0.6),
+                    color: Colors.grey[800],
                     height: 1.5,
                   ),
                   textAlign: TextAlign.center,
@@ -1262,7 +1262,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
                         },
                         decoration: InputDecoration(
                           hintText: 'votre@email.com',
-                          hintStyle: textTheme.bodyLarge?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+                          hintStyle: textTheme.bodyLarge?.copyWith(color: Colors.grey[800]),
                           prefixIcon: Icon(LucideIcons.mail, size: 20, color: colors.onSurface.withOpacity(0.5)),
                           filled: true,
                           fillColor: Theme.of(context).colorScheme.surface,
@@ -1316,7 +1316,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
                         Text(
                           "Veuillez vérifier votre boîte de réception et suivre les instructions.",
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: colors.onSurface.withOpacity(0.6)),
+                          style: TextStyle(color: Colors.grey[800]),
                         ),
                       ],
                     ),
@@ -1442,7 +1442,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
                 const SizedBox(height: 12),
                 Text(
                   'Saisissez le code reçu par e-mail et votre nouveau mot de passe.',
-                  style: textTheme.bodyLarge?.copyWith(color: colors.onSurface.withOpacity(0.6), height: 1.5),
+                  style: textTheme.bodyLarge?.copyWith(color: Colors.grey[800], height: 1.5),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 40),
@@ -1520,7 +1520,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
           validator: validator,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: textTheme.bodyLarge?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+            hintStyle: textTheme.bodyLarge?.copyWith(color: Colors.grey[800]),
             prefixIcon: prefixIcon != null ? Icon(prefixIcon, size: 20, color: colors.onSurface.withOpacity(0.5)) : null,
             suffixIcon: suffixIcon,
             filled: true,

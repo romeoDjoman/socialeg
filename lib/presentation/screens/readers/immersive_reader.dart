@@ -380,7 +380,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                         Text(
                           widget.document.subtitle!,
                           style: TextStyle(
-                              fontSize: 12, color: textColor.withOpacity(0.7)),
+                              fontSize: 12, color: Colors.grey[800]),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -402,7 +402,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                       style: TextStyle(color: textColor),
                       decoration: InputDecoration(
                         hintText: "Rechercher dans le document...",
-                        hintStyle: TextStyle(color: textColor.withValues(alpha: 0.5)),
+                        hintStyle: TextStyle(color: Colors.grey[800]),
                         prefixIcon: Icon(LucideIcons.search,
                             color: textColor.withValues(alpha: 0.5)),
                         filled: true,
@@ -473,7 +473,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                             "${(((_currentPage + 1) / widget.document.content.length) * 100).round()}% complété",
                             style: TextStyle(
                                 fontSize: 12,
-                                color: textColor.withValues(alpha: 0.6)),
+                                color: Colors.grey[800]),
                           )
                         ],
                       ),
@@ -736,7 +736,7 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 height: 1.5,
-                color: textColor.withOpacity(0.5),
+                color: Colors.grey[800],
               ),
             ),
           ),

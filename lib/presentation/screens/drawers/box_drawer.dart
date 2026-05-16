@@ -138,7 +138,7 @@ class _BoxDrawerState extends State<BoxDrawer> with TickerProviderStateMixin {
                                   Consumer<BoxStateProvider>(
                                     builder: (context, box, _) => Text(
                                       '${box.totalItems + prefs.bookmarkedArticleIds.length} éléments sauvegardés',
-                                      style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurface.withOpacity(0.6)),
+                                      style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[800]),
                                     ),
                                   ),
                                 ],
@@ -348,7 +348,7 @@ class _BoxDrawerState extends State<BoxDrawer> with TickerProviderStateMixin {
             const SizedBox(height: 8),
             Text(
               'Consulté le ${date.day}/${date.month} à ${date.hour}:${date.minute.toString().padLeft(2, '0')}',
-              style: TextStyle(fontSize: 11, color: colors.onSurface.withOpacity(0.5)),
+              style: TextStyle(fontSize: 11, color: Colors.grey[800]),
             ),
           ],
         ),
@@ -399,7 +399,7 @@ class _BoxDrawerState extends State<BoxDrawer> with TickerProviderStateMixin {
           const SizedBox(height: 16),
           Text(label,
               style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: colors.onSurface.withOpacity(0.4))),
+                  ?.copyWith(color: Colors.grey[800])),
         ],
       ),
     );

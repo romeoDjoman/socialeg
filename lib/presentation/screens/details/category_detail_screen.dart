@@ -247,7 +247,7 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
                                       Text(article['date'],
                                           style: const TextStyle(
                                               fontSize: 12,
-                                              color: Colors.grey)),
+                                              color: Colors.grey[800])),
                                     ],
                                   ),
                                   if (article['accessType'] == 'free')

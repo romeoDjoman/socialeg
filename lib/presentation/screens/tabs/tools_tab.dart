@@ -133,7 +133,7 @@ class _ToolsTabState extends State<ToolsTab> {
                   Text(
                     'Votre bibliothèque de documents, RH et procédures.',
                     style: textTheme.bodyLarge?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
+                      color: Colors.grey[800],
                       height: 1.4,
                     ),
                   ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
@@ -272,7 +272,7 @@ class _ToolsTabState extends State<ToolsTab> {
                   Text(
                     tool['description'] as String,
                     style: textTheme.bodySmall?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
+                      color: Colors.grey[800],
                       height: 1.3,
                     ),
                     maxLines: 2,
@@ -369,7 +369,7 @@ class _ToolsTabState extends State<ToolsTab> {
                         child: Text(
                           tool.category.toUpperCase(),
                           style: textTheme.labelSmall?.copyWith(
-                            color: colors.onSurface.withOpacity(0.6),
+                            color: Colors.grey[800],
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.5,
                             fontSize: 9,
@@ -397,14 +397,14 @@ class _ToolsTabState extends State<ToolsTab> {
                         Text(
                           tool.fileFormat!.toUpperCase(),
                           style: textTheme.labelSmall?.copyWith(
-                            color: colors.onSurface.withOpacity(0.5),
+                            color: Colors.grey[800],
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         Text(
                           ' • ${tool.fileSize ?? ""}',
                           style: textTheme.labelSmall?.copyWith(
-                            color: colors.onSurface.withOpacity(0.4),
+                            color: Colors.grey[800],
                           ),
                         ),
                       ],
