@@ -603,7 +603,7 @@ export interface ApiExpertExpert extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     profession: Schema.Attribute.String;
-    profilePicture: Schema.Attribute.String;
+    profilePicture: Schema.Attribute.Media<'images'>;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -697,6 +697,36 @@ export interface ApiLegalDocumentLegalDocument
   };
 }
 
+export interface ApiLegalImporterLegalImporter extends Struct.SingleTypeSchema {
+  collectionName: 'legal_importer';
+  info: {
+    description: 'Collez un JSON g\u00E9n\u00E9r\u00E9 par ChatGPT, cliquez sur Sauvegarder \u2014 le document est import\u00E9 automatiquement.';
+    displayName: '\uD83D\uDCE5 Importateur de Document';
+    pluralName: 'legal-importers';
+    singularName: 'legal-importer';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    importPayload: Schema.Attribute.JSON;
+    lastImportStatus: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::legal-importer.legal-importer'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiNewNew extends Struct.CollectionTypeSchema {
   collectionName: 'news';
   info: {
@@ -715,7 +745,7 @@ export interface ApiNewNew extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     excerpt: Schema.Attribute.Text;
-    imageUrl: Schema.Attribute.String;
+    imageUrl: Schema.Attribute.Media<'images'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::new.new'> &
       Schema.Attribute.Private;
@@ -805,6 +835,47 @@ export interface ApiPaymentPayment extends Struct.CollectionTypeSchema {
       'manyToOne',
       'plugin::users-permissions.user'
     >;
+  };
+}
+
+export interface ApiPreviewRendererPreviewRenderer
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'preview_renderers';
+  info: {
+    description: 'API syst\u00E8me pour le rendu HTML des pr\u00E9visualisations.';
+    displayName: 'Preview Renderer (System)';
+    pluralName: 'preview-renderers';
+    singularName: 'preview-renderer';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+    i18n: {
+      localized: false;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::preview-renderer.preview-renderer'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1434,9 +1505,11 @@ declare module '@strapi/strapi' {
       'api::expert.expert': ApiExpertExpert;
       'api::legal-article.legal-article': ApiLegalArticleLegalArticle;
       'api::legal-document.legal-document': ApiLegalDocumentLegalDocument;
+      'api::legal-importer.legal-importer': ApiLegalImporterLegalImporter;
       'api::new.new': ApiNewNew;
       'api::notification.notification': ApiNotificationNotification;
       'api::payment.payment': ApiPaymentPayment;
+      'api::preview-renderer.preview-renderer': ApiPreviewRendererPreviewRenderer;
       'api::resource.resource': ApiResourceResource;
       'api::subscription.subscription': ApiSubscriptionSubscription;
       'plugin::content-releases.release': PluginContentReleasesRelease;

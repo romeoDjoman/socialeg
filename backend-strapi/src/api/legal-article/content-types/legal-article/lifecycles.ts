@@ -11,19 +11,21 @@
  */
 
 /**
- * Extrait un ID numérique depuis n'importe quel format relationnel Strapi.
- * Retourne null si la valeur est absente ou non-résolvable.
+ * Extrait un identifiant (id ou documentId) depuis n'importe quel format relationnel Strapi.
  */
-function extractId(value: any): number | null {
+function extractIdentifier(value: any): { id?: number; documentId?: string } | null {
   if (!value) return null;
-  if (typeof value === 'number') return value;
+  if (typeof value === 'number') return { id: value };
+  if (typeof value === 'string') return { documentId: value };
   if (typeof value === 'object') {
-    // Format { connect: [{ id: 5 }], disconnect: [] }
+    if (value.documentId) return { documentId: value.documentId };
+    if (value.id) return { id: Number(value.id) };
     if (Array.isArray(value.connect) && value.connect.length > 0) {
-      return value.connect[0]?.id ?? null;
+      const first = value.connect[0];
+      if (typeof first === 'string') return { documentId: first };
+      if (first.documentId) return { documentId: first.documentId };
+      if (first.id) return { id: Number(first.id) };
     }
-    // Format { id: 5 }
-    if (value.id) return Number(value.id);
   }
   return null;
 }
@@ -36,24 +38,24 @@ export default {
 
     try {
       // 1. Résoudre le titre du document juridique
-      const docId = extractId(data.legal_document);
+      const docId = extractIdentifier(data.legal_document);
       if (docId) {
-        const doc = (await strapi.entityService.findOne(
-          'api::legal-document.legal-document',
-          docId,
-          { fields: ['title'] }
-        )) as any;
+        const doc = (await (strapi as any).documents('api::legal-document.legal-document').findOne({
+          documentId: docId.documentId,
+          id: docId.id,
+          fields: ['title']
+        })) as any;
         if (doc?.title) docTitle = doc.title;
       }
 
       // 2. Résoudre le titre du nœud de sommaire
-      const nodeId = extractId(data.document_node);
+      const nodeId = extractIdentifier(data.document_node);
       if (nodeId) {
-        const node = (await strapi.entityService.findOne(
-          'api::document-node.document-node',
-          nodeId,
-          { fields: ['title'] }
-        )) as any;
+        const node = (await (strapi as any).documents('api::document-node.document-node').findOne({
+          documentId: nodeId.documentId,
+          id: nodeId.id,
+          fields: ['title']
+        })) as any;
         if (node?.title) nodeTitle = node.title;
       }
 
@@ -72,44 +74,40 @@ export default {
 
     try {
       // Récupérer l'état courant pour fusionner avec le payload partiel
-      // (Strapi n'envoie que les champs modifiés dans le payload)
-      const current = (await strapi.entityService.findOne(
-        'api::legal-article.legal-article',
-        where.id,
-        {
-          fields: ['number'],
-          populate: ['legal_document', 'document_node'],
-        }
-      )) as any;
+      const current = (await (strapi as any).documents('api::legal-article.legal-article').findOne({
+        documentId: where.documentId,
+        id: where.id,
+        fields: ['number'],
+        populate: ['legal_document', 'document_node'],
+      })) as any;
 
       const articleNumber = (data.number ?? current?.number ?? '').trim() || 'Sans Numéro';
 
       // --- Résolution legal_document ---
-      let docId: number | null = extractId(data.legal_document);
-      // Si pas dans le payload, utiliser la relation existante
-      if (docId === null && current?.legal_document) {
-        docId = current.legal_document.id ?? null;
+      let docIdent = extractIdentifier(data.legal_document);
+      if (!docIdent && current?.legal_document) {
+        docIdent = { documentId: current.legal_document.documentId, id: current.legal_document.id };
       }
-      if (docId) {
-        const doc = (await strapi.entityService.findOne(
-          'api::legal-document.legal-document',
-          docId,
-          { fields: ['title'] }
-        )) as any;
+      if (docIdent) {
+        const doc = (await (strapi as any).documents('api::legal-document.legal-document').findOne({
+          documentId: docIdent.documentId,
+          id: docIdent.id,
+          fields: ['title']
+        })) as any;
         if (doc?.title) docTitle = doc.title;
       }
 
       // --- Résolution document_node ---
-      let nodeId: number | null = extractId(data.document_node);
-      if (nodeId === null && current?.document_node) {
-        nodeId = current.document_node.id ?? null;
+      let nodeIdent = extractIdentifier(data.document_node);
+      if (!nodeIdent && current?.document_node) {
+        nodeIdent = { documentId: current.document_node.documentId, id: current.document_node.id };
       }
-      if (nodeId) {
-        const node = (await strapi.entityService.findOne(
-          'api::document-node.document-node',
-          nodeId,
-          { fields: ['title'] }
-        )) as any;
+      if (nodeIdent) {
+        const node = (await (strapi as any).documents('api::document-node.document-node').findOne({
+          documentId: nodeIdent.documentId,
+          id: nodeIdent.id,
+          fields: ['title']
+        })) as any;
         if (node?.title) nodeTitle = node.title;
       }
 

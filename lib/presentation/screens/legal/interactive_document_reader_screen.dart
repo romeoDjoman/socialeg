@@ -401,6 +401,8 @@ class _InteractiveDocumentReaderScreenState
       Color textColor,
       Color bgColor,
       Color accentColor) {
+    final bool isFlat = provider.interactiveTree.isEmpty;
+
     return Column(
       children: [
         Padding(
@@ -423,18 +425,51 @@ class _InteractiveDocumentReaderScreenState
         Expanded(
           child: provider.isLoading
               ? const Center(child: CircularProgressIndicator())
-              : ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  itemCount: provider.interactiveTree.length,
-                  itemBuilder: (context, index) => _buildToCNode(
-                      provider.interactiveTree[index],
-                      provider,
-                      textColor,
-                      accentColor,
-                      0),
-                ),
+              : isFlat
+                  ? ListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: provider.unattachedArticles.length,
+                      itemBuilder: (context, index) => _buildToCArticle(
+                          provider.unattachedArticles[index],
+                          textColor,
+                          accentColor,
+                          0),
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: provider.interactiveTree.length,
+                      itemBuilder: (context, index) => _buildToCNode(
+                          provider.interactiveTree[index],
+                          provider,
+                          textColor,
+                          accentColor,
+                          0),
+                    ),
         ),
       ],
+    );
+  }
+
+  Widget _buildToCArticle(LegalArticle article, Color textColor,
+      Color accentColor, int depth) {
+    return ListTile(
+      dense: true,
+      contentPadding: EdgeInsets.only(left: 12.0 + (depth * 20), right: 12),
+      leading:
+          Icon(LucideIcons.fileText, size: 14, color: textColor.withOpacity(0.3)),
+      title: Text(article.number,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+              color: textColor.withOpacity(0.8),
+              fontSize: 12,
+              fontWeight: FontWeight.w500)),
+      onTap: () {
+        _jumpToArticle(article.number);
+        if (MediaQuery.of(context).size.width < 1000) {
+          Navigator.pop(context);
+        }
+      },
     );
   }
 
@@ -445,9 +480,10 @@ class _InteractiveDocumentReaderScreenState
       Color accentColor,
       int depth) {
     final bool isCurrent = _currentNode?.id == node.id;
-    final bool hasChildren = node.children.isNotEmpty;
+    final bool hasStructureChildren = node.children.isNotEmpty;
+    final bool hasArticles = node.articles.isNotEmpty;
 
-    if (!hasChildren) {
+    if (!hasStructureChildren && !hasArticles) {
       return ListTile(
         dense: true,
         contentPadding: EdgeInsets.only(left: 12.0 + (depth * 16)),
@@ -464,26 +500,37 @@ class _InteractiveDocumentReaderScreenState
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
         tilePadding: EdgeInsets.only(left: 12.0 + (depth * 16), right: 12),
-        initiallyExpanded: depth == 0,
-        title: Text(node.title,
-            style: TextStyle(
-                color: isCurrent ? accentColor : textColor,
-                fontSize: 14,
-                fontWeight: isCurrent ? FontWeight.bold : FontWeight.w600)),
-        children: node.children
-            .map((child) => _buildToCNode(
-                child, provider, textColor, accentColor, depth + 1))
-            .toList(),
+        initiallyExpanded: depth == 0 || isCurrent,
+        iconColor: accentColor,
+        collapsedIconColor: textColor.withOpacity(0.3),
+        title: GestureDetector(
+          onTap: () => _onNodeSelected(node),
+          child: Text(node.title,
+              style: TextStyle(
+                  color: isCurrent ? accentColor : textColor,
+                  fontSize: 13 + (depth > 1 ? 0 : 1),
+                  fontWeight: isCurrent || depth < 2
+                      ? FontWeight.bold
+                      : FontWeight.w600)),
+        ),
+        children: [
+          ...node.children.map((child) => _buildToCNode(
+              child, provider, textColor, accentColor, depth + 1)),
+          ...node.articles.map((article) =>
+              _buildToCArticle(article, textColor, accentColor, depth + 1)),
+        ],
       ),
     );
   }
 
   Widget _buildReadingPane(LegalResourceProvider provider, Color textColor,
       Color bgColor, UserPreferencesService prefs, Color accentColor) {
-    if (provider.error != null)
+    if (provider.error != null) {
       return Center(child: Text("Erreur: ${provider.error}"));
-    if (provider.isLoading && provider.flattenedDocument.isEmpty)
+    }
+    if (provider.isLoading && provider.flattenedDocument.isEmpty) {
       return const Center(child: CircularProgressIndicator());
+    }
 
     final items = provider.flattenedDocument;
     return ScrollablePositionedList.builder(
@@ -494,10 +541,12 @@ class _InteractiveDocumentReaderScreenState
       itemBuilder: (context, index) {
         if (index == items.length) return _buildLegalFooter(textColor);
         final item = items[index];
-        if (item is StructureDocumentModel)
+        if (item is StructureDocumentModel) {
           return _buildNodeHeader(item, textColor, accentColor);
-        if (item is ArticleJuridiqueModel)
+        }
+        if (item is ArticleJuridiqueModel) {
           return _buildArticle(item, textColor, accentColor, prefs);
+        }
         return const SizedBox.shrink();
       },
     );
@@ -689,16 +738,18 @@ class _InteractiveDocumentReaderScreenState
           final plainText = article.content.replaceAll(RegExp(r'<[^>]*>'), '');
           await Clipboard.setData(ClipboardData(
               text: "$articleRef\n\n$plainText\n\nSource: Socialeg"));
-          if (mounted)
+          if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text("Article et référence copiés !")));
+          }
         }
 
         if (val == 'link') {
           await Clipboard.setData(ClipboardData(text: deepLink));
-          if (mounted)
+          if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text("Lien direct copié !")));
+          }
         }
 
         if (val == 'share') {

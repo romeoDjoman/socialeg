@@ -22,7 +22,12 @@
       "type": "text"
     },
     "profilePicture": {
-      "type": "string"
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
     },
     "analyses": {
       "type": "relation",

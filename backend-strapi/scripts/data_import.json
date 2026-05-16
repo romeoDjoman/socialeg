@@ -1,0 +1,34 @@
+{
+    "document": {
+        "title": "Code de Prévoyance Sociale (Test Import)",
+        "type": "CODE",
+        "officialSource": "Loi n° 99-477 du 2 août 1999",
+        "domain_slug": "prevoyance"
+    },
+    "nodes": [
+        {
+            "title": "TITRE PREMIER : DISPOSITIONS GENERALES",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "ARTICLE PREMIER",
+                    "content": "Le service public de la Prévoyance sociale a pour but..."
+                },
+                {
+                    "number": "ARTICLE 2",
+                    "content": "La charge financière de ces prestations est couverte..."
+                }
+            ]
+        },
+        {
+            "title": "TITRE II : DE LA CAISSE NATIONALE",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "ARTICLE 3",
+                    "content": "La gestion du service public est confiée..."
+                }
+            ]
+        }
+    ]
+}

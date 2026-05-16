@@ -53,7 +53,9 @@ class Expert {
       fullName: json['fullName'] ?? json['name'] ?? '',
       titleRole: json['titleRole'] ?? json['profession'] ?? '',
       bio: json['bio'] ?? '',
-      avatarUrl: json['avatarUrl'] ?? json['profilePicture']?.toString() ?? '',
+      avatarUrl: json['avatarUrl'] ?? 
+                 (json['profilePicture'] is Map ? json['profilePicture']['url'] : json['profilePicture']?.toString()) ?? 
+                 '',
     );
   }
 

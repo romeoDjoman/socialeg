@@ -18,6 +18,7 @@ class LegalResourceProvider extends ChangeNotifier {
   List<StructureDocumentModel> _interactiveTree = [];
   List<dynamic> _flattenedDocument =
       []; // Contains both StructureDocumentModel and ArticleJuridiqueModel
+  List<LegalArticle> _unattachedArticles = [];
   int? _selectedNodeId;
 
   List<LegalDocument> get documents => _documents;
@@ -26,6 +27,7 @@ class LegalResourceProvider extends ChangeNotifier {
   String? get error => _error;
   List<StructureDocumentModel> get interactiveTree => _interactiveTree;
   List<dynamic> get flattenedDocument => _flattenedDocument;
+  List<LegalArticle> get unattachedArticles => _unattachedArticles;
   int? get selectedNodeId => _selectedNodeId;
 
   Future<void> loadInteractiveDocument(int documentId) async {
@@ -89,10 +91,18 @@ class LegalResourceProvider extends ChangeNotifier {
     for (var node in nodes) {
       if (node.parentNodeId != null && nodeMap.containsKey(node.parentNodeId)) {
         final parent = nodeMap[node.parentNodeId]!;
-        parent.children.removeWhere((c) => c.id == node.id);
-        parent.children.add(node);
+        // Avoid duplicates if already added (safety)
+        if (!parent.children.any((c) => c.id == node.id)) {
+          parent.children.add(node);
+        }
       } else {
         tree.add(node);
+      }
+      
+      // Assign articles to this node
+      if (articlesByNode.containsKey(node.id)) {
+        node.articles.clear();
+        node.articles.addAll(articlesByNode[node.id]!);
       }
     }
 
@@ -101,9 +111,7 @@ class LegalResourceProvider extends ChangeNotifier {
 
     void traverse(StructureDocumentModel node) {
       flatList.add(node);
-      if (articlesByNode.containsKey(node.id)) {
-        flatList.addAll(articlesByNode[node.id]!);
-      }
+      flatList.addAll(node.articles);
       for (var child in node.children) {
         traverse(child);
       }
@@ -115,6 +123,7 @@ class LegalResourceProvider extends ChangeNotifier {
 
     _interactiveTree = tree;
     _flattenedDocument = flatList;
+    _unattachedArticles = unattachedArticles;
     _selectedNodeId = null;
   }
 
