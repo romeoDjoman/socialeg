@@ -256,7 +256,7 @@ class ToolDetailScreen extends StatelessWidget {
                               Text(
                                 tool.fileFormat!.toUpperCase(),
                                 style: textTheme.labelSmall?.copyWith(
-                                  color: colors.onSurface.withOpacity(0.6),
+                                  color: Colors.grey[800],
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
@@ -364,7 +364,7 @@ class ToolDetailScreen extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label,
-          style: textTheme.labelSmall?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+          style: textTheme.labelSmall?.copyWith(color: Colors.grey[800]),
         ),
       ],
     );

@@ -168,8 +168,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                         hintText: 'Rechercher dans la FAQ...',
                         border: InputBorder.none,
                         hintStyle: TextStyle(
-                            color:
-                                theme.colorScheme.onSurface.withOpacity(0.5)),
+                            color: Colors.grey[800]),
                       ),
                     ),
                   ),
@@ -199,7 +198,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                     Text(
                       'Aucun résultat pour "$_searchQuery"',
                       style: theme.textTheme.bodyLarge?.copyWith(
-                          color: theme.colorScheme.onSurface.withOpacity(0.6)),
+                          color: Colors.grey[800]),
                     ),
                   ],
                 ),
@@ -314,7 +313,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                     Text(
                       q['answer'],
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurface.withOpacity(0.6),
+                        color: Colors.grey[800],
                         height: 1.5,
                       ),
                     ),
@@ -364,7 +363,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                 const SizedBox(height: 4),
                 Text(description,
                     style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface.withOpacity(0.6))),
+                        color: Colors.grey[800])),
               ],
             ),
           ),

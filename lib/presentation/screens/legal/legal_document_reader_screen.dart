@@ -174,7 +174,7 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
       body: articles.isEmpty && provider.isLoading
           ? const Center(child: CircularProgressIndicator())
           : articles.isEmpty
-              ? Center(child: Text("Aucun article trouvé.", style: TextStyle(color: textColor.withOpacity(0.5))))
+              ? Center(child: Text("Aucun article trouvé.", style: TextStyle(color: Colors.grey[800])))
               : ScrollablePositionedList.builder(
                   itemScrollController: _itemScrollController,
                   itemPositionsListener: _itemPositionsListener,
@@ -334,7 +334,7 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
                     style: TextStyle(
                       fontSize: 16,
                       fontStyle: FontStyle.italic,
-                      color: textColor.withOpacity(0.8),
+                      color: Colors.grey[800],
                     ),
                   ),
                 ),
@@ -353,7 +353,7 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
                 TextStyle(
                   fontSize: prefs.fontSize * 0.9,
                   fontStyle: FontStyle.italic,
-                  color: textColor.withOpacity(0.6),
+                  color: Colors.grey[800],
                 )
               ),
             ),
@@ -411,7 +411,7 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: textColor.withOpacity(0.6),
+              color: Colors.grey[800],
             ),
           ),
           const SizedBox(height: 16),
@@ -429,14 +429,14 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 height: 1.5,
-                color: textColor.withOpacity(0.5),
+                color: Colors.grey[800],
               ),
             ),
           ),
           const SizedBox(height: 32),
           Text(
             "Dernière mise à jour : Récemment",
-            style: TextStyle(fontSize: 10, color: textColor.withOpacity(0.3)),
+            style: TextStyle(fontSize: 10, color: Colors.grey[800]),
           ),
         ],
       ),
@@ -665,7 +665,7 @@ class LegalSearchDelegate extends SearchDelegate<Map<String, dynamic>?> {
         child: Center(
           child: Text(
             "Aucun résultat trouvé pour « $query »",
-            style: TextStyle(color: textColor.withOpacity(0.5)),
+            style: TextStyle(color: Colors.grey[800]),
           ),
         ),
       );
@@ -718,7 +718,7 @@ class LegalSearchDelegate extends SearchDelegate<Map<String, dynamic>?> {
             ),
             subtitle: Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: _buildHighlightedSnippet(snippet, TextStyle(fontSize: 12, color: textColor.withOpacity(0.7)), query),
+              child: _buildHighlightedSnippet(snippet, TextStyle(fontSize: 12, color: Colors.grey[800]), query),
             ),
             onTap: () {
               close(context, {'index': actualIndex, 'query': query});

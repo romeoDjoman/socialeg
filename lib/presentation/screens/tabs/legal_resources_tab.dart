@@ -108,7 +108,7 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                   Text(
                     'Votre bibliothèque exhaustive de textes légaux et codes.',
                     style: textTheme.bodyLarge?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
+                      color: Colors.grey[800],
                       height: 1.4,
                     ),
                   ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
@@ -263,7 +263,7 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                   Text(
                     '${domain['resourceCount'] ?? 0} contenus disponibles',
                     style: textTheme.bodySmall?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
+                      color: Colors.grey[800],
                       height: 1.3,
                     ),
                     maxLines: 2,
@@ -356,7 +356,7 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                         Text(
                           (doc.type ?? 'DOCUMENT').toUpperCase(),
                           style: textTheme.labelSmall?.copyWith(
-                            color: colors.onSurface.withOpacity(0.6),
+                            color: Colors.grey[800],
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.5,
                             fontSize: 9,

@@ -151,7 +151,7 @@ class _HomeTabState extends State<HomeTab> {
                 Text(
                   'Le droit à votre portée',
                   style: textTheme.bodyLarge?.copyWith(
-                    color: colors.onSurface.withOpacity(0.6),
+                    color: Colors.grey[800],
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -178,7 +178,7 @@ class _HomeTabState extends State<HomeTab> {
                         Text(
                           'Rechercher un document...',
                           style: textTheme.bodyLarge?.copyWith(
-                            color: colors.onSurface.withOpacity(0.5),
+                            color: Colors.grey[800],
                           ),
                         ),
                       ],
@@ -206,7 +206,7 @@ class _HomeTabState extends State<HomeTab> {
             child: Text(
               'RESSOURCES JURIDIQUES',
               style: textTheme.labelLarge?.copyWith(
-                color: colors.onSurface.withOpacity(0.6),
+                color: Colors.grey[800],
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.5,
               ),
@@ -316,8 +316,7 @@ class _HomeTabState extends State<HomeTab> {
                                     Text(
                                       enrichedDesc,
                                       style: textTheme.bodySmall?.copyWith(
-                                        color:
-                                            colors.onSurface.withOpacity(0.6),
+                                        color: Colors.grey[800],
                                         height: 1.4,
                                         fontSize: 11.5,
                                       ),
@@ -392,7 +391,7 @@ class _HomeTabState extends State<HomeTab> {
             Text(
               'ACTUALITÉS',
               style: textTheme.labelLarge?.copyWith(
-                color: colors.onSurface.withOpacity(0.6),
+                color: Colors.grey[800],
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.5,
               ),
@@ -616,7 +615,7 @@ class _HomeTabState extends State<HomeTab> {
             Text(
               'OUTILS',
               style: textTheme.labelLarge?.copyWith(
-                color: colors.onSurface.withOpacity(0.6),
+                color: Colors.grey[800],
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.5,
               ),
@@ -730,7 +729,7 @@ class _HomeTabState extends State<HomeTab> {
                             Text(
                               tool['desc'] as String,
                               style: textTheme.bodySmall?.copyWith(
-                                color: colors.onSurface.withOpacity(0.5),
+                                color: Colors.grey[800],
                                 height: 1.3,
                               ),
                               maxLines: 2,
@@ -801,7 +800,7 @@ class _HomeTabState extends State<HomeTab> {
                     "🚀 Nouveau Code de l'Urbanisme : Les 5 points clés à retenir pour vos projets immobiliers dès ce mois-ci. • 📄 Nouveau modèle de contrat de travail disponible dans l'onglet Outils. • ⚖️ Analyse : Impact de la nouvelle loi sur le foncier rural.",
                     style: textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: colors.onSurface.withOpacity(0.8),
+                      color: Colors.grey[800],
                     ),
                   ),
                 ),
@@ -858,7 +857,7 @@ class _HomeTabState extends State<HomeTab> {
                           Text(
                             "SOCIALEG PREMIUM",
                             style: textTheme.labelSmall?.copyWith(
-                              color: colors.primary.withOpacity(0.5),
+                              color: Colors.grey[800],
                               fontWeight: FontWeight.w900,
                               letterSpacing: 1.0,
                               fontSize: 9,
@@ -878,7 +877,7 @@ class _HomeTabState extends State<HomeTab> {
                       Text(
                         "Textes intégraux, analyses et modèles.",
                         style: textTheme.bodySmall?.copyWith(
-                          color: colors.onSurface.withOpacity(0.5),
+                          color: Colors.grey[800],
                           fontSize: 11,
                         ),
                       ),

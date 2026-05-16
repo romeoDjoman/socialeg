@@ -74,13 +74,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
-              color: colors.onSurface.withOpacity(0.5),
+              color: Colors.grey[800],
             ),
           ),
           const SizedBox(height: 8),
           Text(
             'Vous êtes à jour !',
-            style: TextStyle(color: colors.onSurface.withOpacity(0.4)),
+            style: TextStyle(color: Colors.grey[800]),
           ),
         ],
       ).animate().fadeIn().scale(),
@@ -182,7 +182,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   Text(
                     item['message'],
                     style: TextStyle(
-                      color: colors.onSurface.withOpacity(0.7),
+                      color: Colors.grey[800],
                       fontSize: 14,
                     ),
                   ),
@@ -190,7 +190,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   Text(
                     _formatTimestamp(item['timestamp']),
                     style: TextStyle(
-                      color: colors.onSurface.withOpacity(0.4),
+                      color: Colors.grey[800],
                       fontSize: 12,
                     ),
                   ),

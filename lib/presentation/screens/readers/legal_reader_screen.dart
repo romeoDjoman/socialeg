@@ -174,7 +174,7 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
                 size: 48, color: Colors.grey.withValues(alpha: 0.5)),
             const SizedBox(height: 16),
             const Text('Aucun article trouvé pour ce document.',
-                style: TextStyle(color: Colors.grey)),
+                style: TextStyle(color: Colors.grey[800])),
           ],
         ),
       );
@@ -201,7 +201,7 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: _fontSize - 2,
-                    color: Colors.grey,
+                    color: Colors.grey[800],
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -252,7 +252,7 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: textColor.withOpacity(0.6),
+              color: Colors.grey[800],
             ),
           ),
           const SizedBox(height: 16),
@@ -270,14 +270,14 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 height: 1.5,
-                color: textColor.withOpacity(0.5),
+                color: Colors.grey[800],
               ),
             ),
           ),
           const SizedBox(height: 32),
           Text(
             "Dernière mise à jour : Récemment",
-            style: TextStyle(fontSize: 10, color: textColor.withOpacity(0.3)),
+            style: TextStyle(fontSize: 10, color: Colors.grey[800]),
           ),
         ],
       ),
@@ -438,7 +438,7 @@ class _LegalNodeViewState extends State<LegalNodeView> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: widget.fontSize - 2,
-                        color: Colors.grey,
+                        color: Colors.grey[800],
                       ),
                     ),
                     const SizedBox(height: 8),

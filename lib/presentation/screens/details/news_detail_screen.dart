@@ -163,7 +163,7 @@ class NewsDetailScreen extends StatelessWidget {
                           Text(
                             _formatDate(news['publishDate']),
                             style: textTheme.labelMedium?.copyWith(
-                              color: colors.onSurface.withOpacity(0.5),
+                              color: Colors.grey[800],
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -209,7 +209,7 @@ class NewsDetailScreen extends StatelessWidget {
                           ),
                           Text(
                             'Temps de lecture: 3 min',
-                            style: textTheme.labelSmall?.copyWith(color: colors.onSurface.withOpacity(0.5)),
+                            style: textTheme.labelSmall?.copyWith(color: Colors.grey[800]),
                           ),
                         ],
                       ),
@@ -225,7 +225,7 @@ class NewsDetailScreen extends StatelessWidget {
                       style: textTheme.titleMedium?.copyWith(
                         fontStyle: FontStyle.italic,
                         height: 1.6,
-                        color: colors.onSurface.withOpacity(0.7),
+                        color: Colors.grey[800],
                       ),
                     ).animate().slideY(begin: 0.1, end: 0, duration: 500.ms).fadeIn(delay: 250.ms),
                     const SizedBox(height: 24),
@@ -255,7 +255,7 @@ class NewsDetailScreen extends StatelessWidget {
                           style: textTheme.bodyLarge?.copyWith(
                             height: 1.8,
                             fontSize: 17,
-                            color: colors.onSurface.withOpacity(0.85),
+                            color: Colors.grey[800],
                           ),
                         ),
                       ),

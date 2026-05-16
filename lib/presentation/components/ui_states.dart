@@ -31,7 +31,7 @@ class SocialegLoading extends StatelessWidget {
             Text(
               message!,
               style: TextStyle(
-                color: colors.onSurface.withOpacity(0.6),
+                color: Colors.grey[800],
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -91,7 +91,7 @@ class SocialegEmptyState extends StatelessWidget {
             message,
             textAlign: TextAlign.center,
             style: textTheme.bodyMedium?.copyWith(
-              color: colors.onSurface.withOpacity(0.5),
+              color: Colors.grey[800],
               height: 1.5,
             ),
           ).animate().fadeIn(delay: 300.ms).slideY(begin: 0.1, end: 0),

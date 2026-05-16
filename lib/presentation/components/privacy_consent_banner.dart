@@ -68,7 +68,7 @@ class _PrivacyConsentBannerState extends State<PrivacyConsentBanner> {
               const SizedBox(height: 12),
               Text(
                 "Conformément à la loi n°2013-450 relative à la protection des données à caractère personnel en Côte d'Ivoire, nous sollicitons votre accord pour traiter vos données afin d'améliorer votre expérience.",
-                style: TextStyle(fontSize: 13, color: colors.onSurface.withOpacity(0.7), height: 1.5),
+                style: TextStyle(fontSize: 13, color: Colors.grey[800], height: 1.5),
               ),
               const SizedBox(height: 24),
               Row(

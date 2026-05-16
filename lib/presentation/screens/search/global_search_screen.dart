@@ -166,7 +166,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
             onChanged: _onSearchChanged,
             decoration: InputDecoration(
               hintText: 'Rechercher dans toute l\'application...',
-              hintStyle: TextStyle(color: colors.onSurface.withOpacity(0.5)),
+              hintStyle: TextStyle(color: Colors.grey[800]),
               border: InputBorder.none,
               suffixIcon: IconButton(
                 icon: const Icon(LucideIcons.x, size: 20),
@@ -202,7 +202,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                   const SizedBox(height: 8),
                   Text("Essayez d'autres mots-clés ou vérifiez l'orthographe",
                       style: textTheme.bodyMedium
-                          ?.copyWith(color: colors.onSurface.withOpacity(0.6))),
+                          ?.copyWith(color: Colors.grey[800])),
                 ],
               ),
             );
@@ -267,7 +267,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                           ),
                           subtitle: Text(item.subtitle,
                               style: textTheme.bodySmall?.copyWith(
-                                  color: colors.onSurface.withOpacity(0.5))),
+                                  color: Colors.grey[800])),
                           onTap: () => _navigateToDetail(item),
                         ),
                       )),
@@ -297,7 +297,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
               const SizedBox(width: 8),
               Text('RECHERCHES POPULAIRES',
                   style: textTheme.labelMedium?.copyWith(
-                      color: colors.onSurface.withOpacity(0.5),
+                      color: Colors.grey[800],
                       fontWeight: FontWeight.bold)),
             ],
           ),

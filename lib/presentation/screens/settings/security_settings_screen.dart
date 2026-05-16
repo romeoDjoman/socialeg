@@ -202,7 +202,7 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                         const SizedBox(height: 4),
                         Text(
                           'Ajoutez une couche de sécurité supplémentaire à votre compte',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey[800]),
                         ),
                         const SizedBox(height: 12),
                         ElevatedButton(
@@ -272,7 +272,7 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                         const SizedBox(height: 4),
                         Text(
                           'Dernière activité : maintenant',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey[800]),
                         ),
                       ],
                     ),

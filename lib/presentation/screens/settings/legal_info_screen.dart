@@ -50,7 +50,7 @@ class LegalInfoScreen extends StatelessWidget {
               content,
               style: theme.textTheme.bodyLarge?.copyWith(
                 height: 1.8,
-                color: theme.colorScheme.onSurface.withOpacity(0.8),
+                color: Colors.grey[800],
               ),
             ),
             const SizedBox(height: 48),
@@ -58,7 +58,7 @@ class LegalInfoScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               "Dernière mise à jour : ${DateTime.now().day} Mai ${DateTime.now().year}",
-              style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
+              style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey[800]),
             ),
             const SizedBox(height: 40),
           ],

@@ -152,7 +152,7 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                     const SizedBox(height: 16),
                     Text("Aucun document trouvé",
                         style: textTheme.bodyLarge?.copyWith(
-                            color: colors.onSurface.withOpacity(0.5))),
+                            color: Colors.grey[800])),
                   ],
                 ),
               ),

@@ -241,7 +241,7 @@ function blocksToText(blocks: any[]): string {
 // ─────────────────────────────────────────────────────────────────────────────
 // Controller
 // ─────────────────────────────────────────────────────────────────────────────
-export default factories.createCoreController('api::preview-renderer.preview-renderer', ({ strapi }) => ({
+export default factories.createCoreController('api::preview-renderer.preview-renderer' as any, ({ strapi }) => ({
   /**
    * GET /preview/legal-document/:documentId
    * Affiche le document juridique complet avec ses nœuds et articles.

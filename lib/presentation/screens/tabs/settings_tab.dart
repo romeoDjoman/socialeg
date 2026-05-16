@@ -153,7 +153,7 @@ class SettingsTab extends StatelessWidget {
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text('ANNULER',
-                  style: TextStyle(color: colors.onSurface.withOpacity(0.5))),
+                  style: TextStyle(color: Colors.grey[800])),
             ),
             TextButton(
               onPressed: () async {
@@ -235,7 +235,7 @@ class SettingsTab extends StatelessWidget {
                       Text(
                         'Mon Compte Socialeg',
                         style: textTheme.bodySmall?.copyWith(
-                          color: colors.onSurface.withOpacity(0.6),
+                          color: Colors.grey[800],
                         ),
                       ),
                     ],
@@ -260,7 +260,7 @@ class SettingsTab extends StatelessWidget {
                               child: Text(
                                 group['title'].toString().toUpperCase(),
                                 style: textTheme.labelLarge?.copyWith(
-                                  color: colors.onSurface.withOpacity(0.6),
+                                  color: Colors.grey[800],
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 0.5,
                                 ),

@@ -292,7 +292,7 @@ class ArticleReaderScreen extends StatelessWidget {
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 height: 1.5,
-                color: theme.colorScheme.onSurface.withOpacity(0.5),
+                color: Colors.grey[800],
               ),
             ),
           ),

@@ -389,7 +389,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                 padding: EdgeInsets.only(top: 4, left: 4),
                 child: Text(
                     'L\'email ne peut pas être modifié pour des raisons de sécurité',
-                    style: TextStyle(fontSize: 11, color: Colors.grey)),
+                    style: TextStyle(fontSize: 11, color: Colors.grey[800])),
               ),
               const SizedBox(height: 16),
 

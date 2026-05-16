@@ -58,7 +58,7 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
             Text(
               'Choisissez la langue de l\'application. Certaines langues sont encore en développement.',
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurface.withOpacity(0.6),
+                color: Colors.grey[800],
                 height: 1.5,
               ),
             ),

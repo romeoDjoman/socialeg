@@ -128,7 +128,7 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
                 Center(
                     child: Text("— Fin de l'analyse —",
                         style: TextStyle(
-                            color: textColor.withOpacity(0.2),
+                            color: Colors.grey[800],
                             fontStyle: FontStyle.italic))),
                 _buildLegalFooter(textColor),
                 const SizedBox(height: 60),
@@ -161,7 +161,7 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 height: 1.5,
-                color: textColor.withOpacity(0.5),
+                color: Colors.grey[800],
               ),
             ),
           ),
@@ -195,7 +195,7 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
                     color: textColor)),
             Text(widget.analysis.expert!.titleRole,
                 style:
-                    TextStyle(color: textColor.withOpacity(0.5), fontSize: 13)),
+                    TextStyle(color: Colors.grey[800], fontSize: 13)),
           ],
         ),
       ],
@@ -212,7 +212,7 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
         widget.analysis.excerpt,
         style: TextStyle(
             fontStyle: FontStyle.italic,
-            color: textColor.withOpacity(0.8),
+            color: Colors.grey[800],
             fontSize: prefs.fontSize * 1.1,
             height: 1.6),
       ),

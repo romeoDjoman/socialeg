@@ -429,7 +429,7 @@ class _ServicesTabState extends State<ServicesTab> {
                             Text(
                               e.value,
                               style: textTheme.bodyLarge?.copyWith(
-                                color: colors.onSurface.withOpacity(0.7),
+                                color: Colors.grey[800],
                               ),
                             ),
                           ],
@@ -456,7 +456,7 @@ class _ServicesTabState extends State<ServicesTab> {
             Text(
               'Aucun expert trouvé',
               style: TextStyle(
-                  color: colors.onSurface.withOpacity(0.4),
+                  color: Colors.grey[800],
                   fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
@@ -464,7 +464,7 @@ class _ServicesTabState extends State<ServicesTab> {
               'Essayez de modifier vos filtres ou votre recherche.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  color: colors.onSurface.withOpacity(0.3), fontSize: 12),
+                  color: Colors.grey[800], fontSize: 12),
             ),
           ],
         ),

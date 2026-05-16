@@ -48,7 +48,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 Text(
                   'Accédez à l\'intégralité des ressources et outils juridiques pour sécuriser votre futur.',
                   style: textTheme.bodyLarge?.copyWith(
-                    color: colors.onSurface.withOpacity(0.6),
+                    color: Colors.grey[800],
                   ),
                 ),
                 const SizedBox(height: 32),
@@ -108,7 +108,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         'Paiement 100% sécurisé via agrégateurs locaux',
                         textAlign: TextAlign.center,
                         style: textTheme.labelLarge?.copyWith(
-                          color: colors.onSurface.withOpacity(0.5),
+                          color: Colors.grey[800],
                           fontWeight: FontWeight.bold,
                         ),
                       ),

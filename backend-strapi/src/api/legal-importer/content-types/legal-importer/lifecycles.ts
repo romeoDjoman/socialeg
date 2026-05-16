@@ -271,7 +271,7 @@ export default {
     try {
       if (entryId) {
         await strapi.entityService.update(
-          'api::legal-importer.legal-importer',
+          'api::legal-importer.legal-importer' as any,
           entryId,
           {
             data: {
