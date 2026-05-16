@@ -34,8 +34,15 @@ class ApiConstants {
     'ngrok-skip-browser-warning': 'true',
   };
 
-  static String getFullUrl(String? path) {
-    if (path == null || path.isEmpty) return '';
+  static String getFullUrl(dynamic pathOrObj) {
+    if (pathOrObj == null) return '';
+    String path = '';
+    if (pathOrObj is String) {
+      path = pathOrObj;
+    } else if (pathOrObj is Map && pathOrObj['url'] != null) {
+      path = pathOrObj['url'];
+    }
+    if (path.isEmpty) return '';
     if (path.startsWith('http')) return path;
     return '$serverUrl$path';
   }

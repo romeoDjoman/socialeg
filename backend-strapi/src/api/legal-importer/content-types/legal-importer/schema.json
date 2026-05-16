@@ -1,0 +1,24 @@
+{
+  "kind": "singleType",
+  "collectionName": "legal_importer",
+  "info": {
+    "singularName": "legal-importer",
+    "pluralName": "legal-importers",
+    "displayName": "📥 Importateur de Document",
+    "description": "Collez un JSON généré par ChatGPT, cliquez sur Sauvegarder — le document est importé automatiquement."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "importPayload": {
+      "type": "json",
+      "description": "Collez ici le JSON de votre document juridique au format attendu."
+    },
+    "lastImportStatus": {
+      "type": "text",
+      "configurable": false
+    }
+  }
+}

@@ -50,12 +50,13 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   // Highlight helper for Text matching
   List<TextSpan> _getHighlightedSpans(
       String text, String query, BuildContext context) {
-    if (query.isEmpty)
+    if (query.isEmpty) {
       return [
         TextSpan(
             text: text,
             style: TextStyle(color: Theme.of(context).colorScheme.onSurface))
       ];
+    }
 
     final String lowerText = text.toLowerCase();
     final String lowerQuery = query.toLowerCase();

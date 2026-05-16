@@ -62,6 +62,7 @@ class DocumentNode {
   final int orderIndex;
   final DocumentNode? parent;
   final List<DocumentNode> children;
+  final List<LegalArticle> articles;
 
   DocumentNode({
     required this.id,
@@ -73,6 +74,7 @@ class DocumentNode {
     required this.orderIndex,
     this.parent,
     this.children = const [],
+    this.articles = const [],
   });
 
   factory DocumentNode.fromJson(Map<String, dynamic> json) {
@@ -88,6 +90,9 @@ class DocumentNode {
       children: (json['children'] as List<dynamic>?)
           ?.map((e) => DocumentNode.fromJson(e as Map<String, dynamic>))
           .toList() ?? [],
+      articles: (json['articles'] as List<dynamic>?)
+          ?.map((e) => LegalArticle.fromJson(e as Map<String, dynamic>))
+          .toList() ?? [],
     );
   }
 
@@ -101,6 +106,7 @@ class DocumentNode {
       'slug': slug,
       'orderIndex': orderIndex,
       'children': children.map((e) => e.toJson()).toList(),
+      'articles': articles.map((e) => e.toJson()).toList(),
     };
   }
 }

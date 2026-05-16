@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "preview_renderers",
+  "info": {
+    "singularName": "preview-renderer",
+    "pluralName": "preview-renderers",
+    "displayName": "Preview Renderer (System)",
+    "description": "API système pour le rendu HTML des prévisualisations."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": { "localized": false },
+    "content-manager": { "visible": false },
+    "content-type-builder": { "visible": false }
+  },
+  "attributes": {
+    "name": { "type": "string" }
+  }
+}
