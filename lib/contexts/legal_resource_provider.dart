@@ -2,20 +2,22 @@ import 'package:flutter/material.dart';
 import '../core/models/legal_models.dart';
 import '../core/models/resource_model.dart';
 import '../core/services/legal_resource_service.dart';
+import '../core/services/offline_service.dart';
 
 class LegalResourceProvider extends ChangeNotifier {
   final LegalResourceService _service = LegalResourceService();
 
   List<LegalDocument> _documents = [];
   List<ResourceModel> _resources = [];
-  Map<int, List<LegalArticle>> _documentArticles = {};
-  Map<int, List<DocumentNode>> _documentNodes = {};
+  final Map<int, List<LegalArticle>> _documentArticles = {};
+  final Map<int, List<DocumentNode>> _documentNodes = {};
   bool _isLoading = false;
   String? _error;
 
   // New states for interactive reader
   List<StructureDocumentModel> _interactiveTree = [];
-  List<dynamic> _flattenedDocument = []; // Contains both StructureDocumentModel and ArticleJuridiqueModel
+  List<dynamic> _flattenedDocument =
+      []; // Contains both StructureDocumentModel and ArticleJuridiqueModel
   int? _selectedNodeId;
 
   List<LegalDocument> get documents => _documents;
@@ -33,58 +35,87 @@ class LegalResourceProvider extends ChangeNotifier {
 
     try {
       final nodes = await _service.getInteractiveDocumentTree(documentId);
-      final allArticles = await _service.getArticlesForDocument(documentId, size: 5000);
-      
-      final nodeMap = {for (var n in nodes) n.id: n};
-      final List<StructureDocumentModel> tree = [];
-      
-      // Group articles by node ID
-      final Map<int, List<LegalArticle>> articlesByNode = {};
-      for (var article in allArticles) {
-        if (article.nodeId != 0) {
-          articlesByNode.putIfAbsent(article.nodeId, () => []).add(article);
-        }
-      }
-      
-      for (var node in nodes) {
-        if (node.parentNodeId != null && nodeMap.containsKey(node.parentNodeId)) {
-          final parent = nodeMap[node.parentNodeId]!;
-          // Remove shallow node parsed from JSON 'children' field if it exists
-          parent.children.removeWhere((c) => c.id == node.id);
-          // Add the rich node from the flat list so we preserve its descendants
-          parent.children.add(node);
-        } else {
-          tree.add(node);
-        }
-      }
-      
-      // Flatten tree and articles via DFS
-      final List<dynamic> flatList = [];
-      void traverse(StructureDocumentModel node) {
-        flatList.add(node);
-        if (articlesByNode.containsKey(node.id)) {
-           // Sort articles if needed (relying on API order for now)
-           flatList.addAll(articlesByNode[node.id]!);
-        }
-        for (var child in node.children) {
-          traverse(child);
-        }
-      }
-      
-      for (var root in tree) {
-        traverse(root);
-      }
-      
-      _interactiveTree = tree;
-      _flattenedDocument = flatList;
-      _selectedNodeId = null;
+      final allArticles =
+          await _service.getArticlesForDocument(documentId, size: 5000);
+
+      // Cache the raw data for offline use
+      final currentDoc = _documents.firstWhere((d) => d.id == documentId);
+      await OfflineService.cacheDocument(currentDoc, {
+        'nodes': nodes.map((n) => n.toJson()).toList(),
+        'articles': allArticles.map((a) => a.toJson()).toList(),
+      });
+
+      _applyInteractiveData(nodes, allArticles);
     } catch (e) {
-      _error = e.toString();
-      debugPrint("Error loading interactive tree: $e");
+      debugPrint("Network error, trying offline cache: $e");
+      final cached = await OfflineService.getCachedDocument(documentId);
+      if (cached != null) {
+        final List<StructureDocumentModel> nodes =
+            (cached['structure']['nodes'] as List)
+                .map((n) => StructureDocumentModel.fromJson(n))
+                .toList();
+        final List<LegalArticle> allArticles =
+            (cached['structure']['articles'] as List)
+                .map((a) => LegalArticle.fromJson(a))
+                .toList();
+
+        _applyInteractiveData(nodes, allArticles);
+        _error = "Affichage du mode hors-ligne (mise à jour impossible)";
+      } else {
+        _error = e.toString();
+      }
     } finally {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  void _applyInteractiveData(
+      List<StructureDocumentModel> nodes, List<LegalArticle> allArticles) {
+    final nodeMap = {for (var n in nodes) n.id: n};
+    final List<StructureDocumentModel> tree = [];
+
+    final Map<int, List<LegalArticle>> articlesByNode = {};
+    final List<LegalArticle> unattachedArticles = [];
+
+    for (var article in allArticles) {
+      if (article.nodeId != 0) {
+        articlesByNode.putIfAbsent(article.nodeId, () => []).add(article);
+      } else {
+        unattachedArticles.add(article);
+      }
+    }
+
+    for (var node in nodes) {
+      if (node.parentNodeId != null && nodeMap.containsKey(node.parentNodeId)) {
+        final parent = nodeMap[node.parentNodeId]!;
+        parent.children.removeWhere((c) => c.id == node.id);
+        parent.children.add(node);
+      } else {
+        tree.add(node);
+      }
+    }
+
+    final List<dynamic> flatList = [];
+    flatList.addAll(unattachedArticles);
+
+    void traverse(StructureDocumentModel node) {
+      flatList.add(node);
+      if (articlesByNode.containsKey(node.id)) {
+        flatList.addAll(articlesByNode[node.id]!);
+      }
+      for (var child in node.children) {
+        traverse(child);
+      }
+    }
+
+    for (var root in tree) {
+      traverse(root);
+    }
+
+    _interactiveTree = tree;
+    _flattenedDocument = flatList;
+    _selectedNodeId = null;
   }
 
   void selectNode(int nodeId) {
@@ -111,13 +142,17 @@ class LegalResourceProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> loadResources({int? categoryId, String? domainSlug, int? documentId}) async {
+  Future<void> loadResources(
+      {int? categoryId, String? domainSlug, int? documentId}) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
-      _resources = await _service.getResources(categoryId: categoryId, domainSlug: domainSlug, documentId: documentId);
+      _resources = await _service.getResources(
+          categoryId: categoryId,
+          domainSlug: domainSlug,
+          documentId: documentId);
     } catch (e) {
       _error = e.toString();
       debugPrint("Error loading resources: $e");
@@ -159,17 +194,19 @@ class LegalResourceProvider extends ChangeNotifier {
     return path;
   }
 
-  Future<List<LegalArticle>> loadMoreArticles(int documentId, {int page = 0}) async {
+  Future<List<LegalArticle>> loadMoreArticles(int documentId,
+      {int page = 0}) async {
     try {
-      final newArticles = await _service.getArticlesForDocument(documentId, page: page);
-      
+      final newArticles =
+          await _service.getArticlesForDocument(documentId, page: page);
+
       final currentArticles = _documentArticles[documentId] ?? [];
       if (page == 0) {
         _documentArticles[documentId] = newArticles;
       } else {
         _documentArticles[documentId] = [...currentArticles, ...newArticles];
       }
-      
+
       notifyListeners();
       return newArticles;
     } catch (e) {
@@ -180,5 +217,9 @@ class LegalResourceProvider extends ChangeNotifier {
 
   Future<List<LegalArticle>> getArticles(int nodeId) async {
     return await _service.getArticlesInNode(nodeId);
+  }
+
+  Future<List<LegalArticle>> searchArticles(String query) async {
+    return await _service.searchArticles(query);
   }
 }

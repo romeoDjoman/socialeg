@@ -20,6 +20,12 @@ class ToolsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  List<String> get categories {
+    final cats = _tools.map((t) => t.category).toSet().toList();
+    cats.sort();
+    return cats;
+  }
+
   void clearRequestedCategory() {
     _requestedCategoryName = null;
     notifyListeners();

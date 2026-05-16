@@ -4,7 +4,7 @@
   "info": {
     "singularName": "expert",
     "pluralName": "experts",
-    "displayName": "Expert"
+    "displayName": "Auteur-1 Expert / Auteur"
   },
   "options": {
     "draftAndPublish": true
@@ -15,16 +15,13 @@
       "type": "string",
       "required": true
     },
-    "titleRole": {
+    "profession": {
       "type": "string"
     },
     "bio": {
-      "type": "richtext"
+      "type": "text"
     },
-    "avatarUrl": {
-      "type": "string"
-    },
-    "linkedinUrl": {
+    "profilePicture": {
       "type": "string"
     },
     "analyses": {
@@ -32,12 +29,6 @@
       "relation": "oneToMany",
       "target": "api::analysis.analysis",
       "mappedBy": "expert"
-    },
-    "domains": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::domain.domain",
-      "mappedBy": "experts"
     }
   }
 }

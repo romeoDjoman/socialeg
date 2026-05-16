@@ -10,6 +10,9 @@ import '../../admin/presentation/screens/dashboard/admin_dashboard_screen.dart';
 import '../../admin/presentation/screens/news/admin_news_list_screen.dart';
 import '../../admin/presentation/screens/news/admin_news_editor_screen.dart';
 import '../../presentation/screens/notifications_screen.dart';
+import '../../presentation/screens/legal/interactive_document_reader_screen.dart';
+import '../../core/models/legal_models.dart';
+import '../../presentation/screens/legal/deep_link_reader_wrapper.dart';
 
 class AppRouter {
   static final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -34,8 +37,41 @@ class AppRouter {
       GoRoute(
         path: '/analyses/:id',
         builder: (context, state) {
-          final analysis = state.extra as Analysis;
+          final extra = state.extra;
+          final analysis = extra is Analysis 
+              ? extra 
+              : (extra is Map<String, dynamic> 
+                  ? Analysis.fromJson(extra) 
+                  : null);
+          
+          if (analysis == null) return const Scaffold(body: Center(child: Text("Erreur de navigation")));
           return AnalysisReaderScreen(analysis: analysis);
+        },
+      ),
+      GoRoute(
+        path: '/resources/:id',
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+          final target = state.uri.queryParameters['target'];
+          final extra = state.extra;
+          
+          final document = extra is LegalDocument 
+              ? extra 
+              : (extra is Map<String, dynamic> 
+                  ? LegalDocument.fromJson(extra) 
+                  : null);
+
+          if (document == null) {
+            return DeepLinkReaderWrapper(
+              documentId: id,
+              initialArticleNumber: target,
+            );
+          }
+
+          return InteractiveDocumentReaderScreen(
+            document: document,
+            initialArticleNumber: target,
+          );
         },
       ),
       ShellRoute(

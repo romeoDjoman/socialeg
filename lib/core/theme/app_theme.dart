@@ -2,28 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // Light Theme Colors
-  static const Color lightBackground = Color(0xFFF8F9FA);
-  static const Color lightForeground = Color(0xFF1A2B24);
+  // Light Theme Colors - Refined for a warmer, fresher, and more premium feel
+  static const Color lightBackground = Color(0xFFF7F9F8); // Very soft sage-tinted white
+  static const Color lightForeground = Color(0xFF0F1713); // Deep charcoal with green hint
   static const Color lightCard = Color(0xFFFFFFFF);
-  static const Color lightPrimary = Color(0xFF0F3D2E); // Brand Dark Green
-  static const Color lightSecondary = Color(0xFF4A6B5D);
-  static const Color lightAccent = Color(0xFFB9D8C2); // Brand Mint Green
-  static const Color lightMuted = Color(0xFFEDF2F0);
+  static const Color lightPrimary = Color(0xFF0F3D2E); // Solid Brand Green
+  static const Color lightSecondary = Color(0xFF8B5A2B); // Warmer, more vibrant brown
+  static const Color lightAccent = Color(0xFFD4E7DC); // Softer Mint Green
+  static const Color lightMuted = Color(0xFFF1F3F2);
   static const Color lightMutedForeground = Color(0xFF6E7E77);
-  static const Color lightDestructive = Color(0xFFF70A8D);
-  static const Color lightBorder = Color(0xFFE2E8E5);
+  static const Color lightDestructive = Color(0xFFE53935); 
+  static const Color lightBorder = Color(0xFFE9EDEA); // Softer border
 
   // Dark Theme Colors
-  static const Color darkBackground = Color(0xFF0A2E23); // Deep Forest Green
-  static const Color darkForeground = Color(0xFFF8F9FA);
-  static const Color darkCard = Color(0xFF133D30);
-  static const Color darkPrimary = Color(0xFFB9D8C2); // Mint Green as primary in dark mode for better contrast
-  static const Color darkSecondary = Color(0xFF4A6B5D);
-  static const Color darkMuted = Color(0xFF1B4332);
-  static const Color darkMutedForeground = Color(0xFFA6BCB2);
-  static const Color darkDestructive = Color(0xFFFF4D8D);
-  static const Color darkBorder = Color(0xFF1B4332);
+  static const Color darkBackground = Color(0xFF09090B); // Zinc 950 (Neutral Black)
+  static const Color darkForeground = Color(0xFFFAFAFA);
+  static const Color darkCard = Color(0xFF18181B); // Zinc 900
+  static const Color darkPrimary = Color(0xFFB9D8C2); // Brand Mint Green
+  static const Color darkSecondary = Color(0xFF8B5A2B); 
+  static const Color darkMuted = Color(0xFF27272A); // Zinc 800
+  static const Color darkMutedForeground = Color(0xFF71717A); // Zinc 500
+  static const Color darkDestructive = Color(0xFFEF4444); 
+  static const Color darkBorder = Color(0xFF27272A); // Zinc 800
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -51,10 +51,10 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: lightCard,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(15),
-          side: const BorderSide(color: lightBorder, width: 2),
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: lightBorder.withValues(alpha: 0.5), width: 1),
         ),
-        elevation: 0.04,
+        elevation: 0,
       ),
       dividerColor: lightBorder,
       iconTheme: const IconThemeData(color: lightForeground),

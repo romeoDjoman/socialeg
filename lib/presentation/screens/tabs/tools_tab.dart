@@ -21,7 +21,7 @@ class _ToolsTabState extends State<ToolsTab> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkRequestedCategory();
+      if (mounted) _checkRequestedCategory();
     });
   }
 
@@ -30,7 +30,7 @@ class _ToolsTabState extends State<ToolsTab> {
     final requestedName = provider.requestedCategoryName;
 
     if (requestedName != null) {
-      final categories = _getToolsCategories();
+      final categories = provider.categories.map((c) => _getCategoryData(context, c)).toList();
       final category = categories.firstWhere(
         (c) => c['title'] == requestedName,
         orElse: () => {},
@@ -44,7 +44,6 @@ class _ToolsTabState extends State<ToolsTab> {
             builder: (context) => ToolsCategoryScreen(
               categoryName: category['title'] as String,
               categoryIcon: category['icon'] as IconData,
-              categoryColor: category['color'] as Color,
             ),
           ),
         );
@@ -52,27 +51,39 @@ class _ToolsTabState extends State<ToolsTab> {
     }
   }
 
-  List<Map<String, dynamic>> _getToolsCategories() {
-    return [
-      {
+  Map<String, dynamic> _getCategoryData(BuildContext context, String category) {
+    final primary = Theme.of(context).primaryColor;
+    final normalized = category.toLowerCase().trim();
+    
+    if (normalized == 'contrats') {
+      return {
         'title': 'Contrats',
         'description': 'Modèles de contrats de travail (CDI, CDD, Intérim...)',
         'icon': LucideIcons.fileSignature,
-        'color': const Color(0xFF6366F1), // Indigo
-      },
-      {
+        'color': primary,
+      };
+    } else if (normalized == 'modèles' || normalized == 'modeles') {
+      return {
         'title': 'Modèles',
         'description': 'Lettres de licenciement, convocations, attestations...',
         'icon': LucideIcons.fileOutput,
-        'color': const Color(0xFF10B981), // Emerald
-      },
-      {
-        'title': 'Guides pratiques',
+        'color': primary,
+      };
+    } else if (normalized.contains('guide')) {
+      return {
+        'title': category,
         'description': 'Procédures CNPS, fiches de calcul, inspection du travail...',
         'icon': LucideIcons.library,
-        'color': const Color(0xFFF59E0B), // Amber
-      },
-    ];
+        'color': primary,
+      };
+    }
+    
+    return {
+      'title': category,
+      'description': 'Ressources et documents de type $category.',
+      'icon': LucideIcons.fileStack,
+      'color': primary,
+    };
   }
 
   List<Tool> _getRecentTools() {
@@ -94,9 +105,9 @@ class _ToolsTabState extends State<ToolsTab> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final toolsCategories = _getToolsCategories();
-    final recentTools = _getRecentTools();
     final provider = context.watch<ToolsProvider>();
+    final toolsCategories = provider.categories.map((c) => _getCategoryData(context, c)).toList();
+    final recentTools = _getRecentTools();
 
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
@@ -104,7 +115,7 @@ class _ToolsTabState extends State<ToolsTab> {
           // Header Modern
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
+              padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 0.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -120,7 +131,7 @@ class _ToolsTabState extends State<ToolsTab> {
                       .slideX(begin: -0.1, end: 0),
                   const SizedBox(height: 8),
                   Text(
-                    'Votre bibliothèque de documents, contrats et ressources RH.',
+                    'Votre bibliothèque de documents, RH et procédures.',
                     style: textTheme.bodyLarge?.copyWith(
                       color: colors.onSurface.withOpacity(0.6),
                       height: 1.4,
@@ -131,36 +142,37 @@ class _ToolsTabState extends State<ToolsTab> {
             ),
           ),
 
-          // Categories Section
+          // Categories Section Header
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Parcourir par catégorie',
-                    style: textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ).animate().fadeIn(delay: 150.ms),
-                  const SizedBox(height: 16),
-                  ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: toolsCategories.length,
-                    separatorBuilder: (context, index) => const SizedBox(height: 12),
-                    itemBuilder: (context, index) {
-                      final tool = toolsCategories[index];
-                      return _buildCategoryCard(context, tool, index);
-                    },
-                  ),
-                ],
+              padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 12.0),
+              child: Text(
+                'Parcourir par catégorie',
+                style: textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ).animate().fadeIn(delay: 150.ms),
+            ),
+          ),
+
+          // Categories Grid/List
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final tool = toolsCategories[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12.0),
+                    child: _buildCategoryCard(context, tool, index),
+                  );
+                },
+                childCount: toolsCategories.length,
               ),
             ),
           ),
 
-          // Recent Tools Section
+          // Recent Tools Section Header
           if (provider.isLoading)
             const SliverToBoxAdapter(
               child: Padding(
@@ -171,7 +183,7 @@ class _ToolsTabState extends State<ToolsTab> {
           else if (recentTools.isNotEmpty)
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 16.0),
+                padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 12.0),
                 child: Text(
                   'Récemment ajoutés',
                   style: textTheme.titleMedium?.copyWith(
@@ -215,7 +227,6 @@ class _ToolsTabState extends State<ToolsTab> {
             builder: (context) => ToolsCategoryScreen(
               categoryName: tool['title'] as String,
               categoryIcon: tool['icon'] as IconData,
-              categoryColor: tool['color'] as Color,
             ),
           ),
         );
@@ -286,13 +297,7 @@ class _ToolsTabState extends State<ToolsTab> {
     final auth = context.read<AuthStateProvider>();
     final isLocked = tool.isPremium && !auth.isSubscribed;
 
-    // Resolve category color
-    final categories = _getToolsCategories();
-    final categoryMap = categories.firstWhere(
-      (c) => c['title'] == tool.category,
-      orElse: () => {'color': colors.primary},
-    );
-    final categoryColor = categoryMap['color'] as Color;
+    final categoryColor = colors.primary;
 
     return GestureDetector(
       onTap: () {
@@ -313,7 +318,7 @@ class _ToolsTabState extends State<ToolsTab> {
         } else {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool, color: categoryColor)),
+            MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool)),
           );
         }
       },

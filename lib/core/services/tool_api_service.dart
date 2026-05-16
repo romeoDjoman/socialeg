@@ -1,20 +1,19 @@
 import 'dart:convert';
-import 'package:http/http.dart' as http;
 import '../models/tool_model.dart';
 import '../api_constants.dart';
+import 'api_client.dart';
 
 class ToolApiService {
-  final String _baseUrl = '${ApiConstants.baseUrl}/tools';
+  final String _baseUrl = ApiConstants.toolsEndpoint;
+  final ApiClient _apiClient = ApiClient();
 
   Future<List<Tool>> getTools({String? category}) async {
     try {
-      // Updated filter for flat 'category' string field
       final uri = (category != null && category.isNotEmpty)
           ? Uri.parse('$_baseUrl?filters[category][\$eq]=${Uri.encodeComponent(category)}&populate=*') 
           : Uri.parse('$_baseUrl?populate=*');
 
-      print('Fetching tools from: $uri');
-      final response = await http.get(uri);
+      final response = await _apiClient.get(uri);
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> body = json.decode(utf8.decode(response.bodyBytes));
@@ -34,9 +33,8 @@ class ToolApiService {
       final uri = Uri.parse('$_baseUrl/$id');
       // Simple PUT to increment (if permissions allow, though usually we'd want a custom endpoint)
       // For now, we just log as it's a side feature
-      print('Increment download for tool $id (Endpoint to be implemented if needed)');
+      // For now, we just log as it's a side feature
     } catch (e) {
-      print('Failed to increment download count: $e');
     }
   }
 }

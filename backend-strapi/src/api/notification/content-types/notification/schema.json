@@ -4,20 +4,18 @@
   "info": {
     "singularName": "notification",
     "pluralName": "notifications",
-    "displayName": "Notification",
-    "description": "Système de notifications utilisateurs"
+    "displayName": "Notif-1 Alerte Utilisateur"
   },
   "options": {
-    "draftAndPublish": false
+    "draftAndPublish": true
   },
+  "pluginOptions": {},
   "attributes": {
     "title": {
-      "type": "string",
-      "required": true
+      "type": "string"
     },
     "message": {
-      "type": "text",
-      "required": true
+      "type": "text"
     },
     "type": {
       "type": "enumeration",
@@ -26,21 +24,16 @@
         "success",
         "warning",
         "error"
-      ],
-      "default": "info"
+      ]
     },
     "isRead": {
-      "type": "boolean",
-      "default": false
+      "type": "boolean"
     },
     "user": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "plugin::users-permissions.user",
       "inversedBy": "notifications"
-    },
-    "link": {
-      "type": "string"
     }
   }
 }

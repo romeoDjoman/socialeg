@@ -4,7 +4,7 @@
   "info": {
     "singularName": "legal-article",
     "pluralName": "legal-articles",
-    "displayName": "Article Juridique"
+    "displayName": "Res-5 Contenu (Articles)"
   },
   "options": {
     "draftAndPublish": true
@@ -12,23 +12,17 @@
   "pluginOptions": {},
   "attributes": {
     "number": {
+      "type": "string"
+    },
+    "adminTitle": {
       "type": "string",
-      "required": true
+      "configurable": false
     },
     "title": {
       "type": "string"
     },
-    "excerpt": {
-      "type": "text"
-    },
     "content": {
-      "type": "richtext"
-    },
-    "effectiveDate": {
-      "type": "datetime"
-    },
-    "tags": {
-      "type": "string"
+      "type": "blocks"
     },
     "document_node": {
       "type": "relation",
@@ -41,10 +35,6 @@
       "relation": "manyToOne",
       "target": "api::legal-document.legal-document",
       "inversedBy": "legal_articles"
-    },
-    "isPremium": {
-      "type": "boolean",
-      "default": false
     }
   }
 }

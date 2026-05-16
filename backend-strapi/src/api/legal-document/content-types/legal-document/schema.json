@@ -4,7 +4,7 @@
   "info": {
     "singularName": "legal-document",
     "pluralName": "legal-documents",
-    "displayName": "Document Juridique"
+    "displayName": "Res-3 Texte de Référence"
   },
   "options": {
     "draftAndPublish": true
@@ -15,24 +15,35 @@
       "type": "string",
       "required": true
     },
+    "adminTitle": {
+      "type": "string",
+      "configurable": false
+    },
     "type": {
       "type": "enumeration",
       "enum": [
         "CODE",
         "LAW",
         "DECREE",
-        "CONVENTION",
-        "ARRETE"
+        "ARRETE",
+        "CONVENTION"
       ]
     },
     "officialSource": {
       "type": "string"
     },
     "promulgationDate": {
-      "type": "datetime"
+      "type": "date"
     },
-    "lastRevisionDate": {
-      "type": "datetime"
+    "isPremium": {
+      "type": "boolean",
+      "default": false
+    },
+    "domain": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::domain.domain",
+      "inversedBy": "legal_documents"
     },
     "document_nodes": {
       "type": "relation",
@@ -46,15 +57,11 @@
       "target": "api::legal-article.legal-article",
       "mappedBy": "legal_document"
     },
-    "domain": {
+    "resource": {
       "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::domain.domain",
-      "inversedBy": "legal_documents"
-    },
-    "isPremium": {
-      "type": "boolean",
-      "default": true
+      "relation": "oneToMany",
+      "target": "api::resource.resource",
+      "mappedBy": "reader_document"
     }
   }
 }

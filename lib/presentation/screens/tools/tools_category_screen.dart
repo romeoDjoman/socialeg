@@ -4,20 +4,17 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../contexts/tools_provider.dart';
 import '../../../contexts/auth_provider.dart';
-import '../premium/subscription_screen.dart';
 import '../../components/premium_paywall.dart';
 import 'tool_detail_screen.dart';
 
 class ToolsCategoryScreen extends StatefulWidget {
   final String categoryName;
   final IconData categoryIcon;
-  final Color categoryColor;
 
   const ToolsCategoryScreen({
     super.key,
     required this.categoryName,
     required this.categoryIcon,
-    required this.categoryColor,
   });
 
   @override
@@ -50,14 +47,16 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
             expandedHeight: 200,
             pinned: true,
             stretch: true,
-            backgroundColor: widget.categoryColor,
+            backgroundColor: colors.primary,
             elevation: 0,
             leading: Padding(
               padding: const EdgeInsets.all(8.0),
               child: CircleAvatar(
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.2),
+                backgroundColor:
+                    Theme.of(context).scaffoldBackgroundColor.withOpacity(0.2),
                 child: IconButton(
-                  icon: const Icon(LucideIcons.arrowLeft, color: Colors.white, size: 20),
+                  icon: const Icon(LucideIcons.arrowLeft,
+                      color: Colors.white, size: 20),
                   onPressed: () => Navigator.pop(context),
                 ),
               ),
@@ -68,9 +67,10 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                 fit: StackFit.expand,
                 children: [
                   Container(
-                    color: widget.categoryColor,
+                    color: colors.primary,
                     child: CustomPaint(
-                      painter: _BackgroundPatternPainter(color: Colors.white.withOpacity(0.05)),
+                      painter: _BackgroundPatternPainter(
+                          color: Colors.white.withOpacity(0.05)),
                     ),
                   ),
                   Positioned(
@@ -89,7 +89,9 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
-                          Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
+                          Theme.of(context)
+                              .scaffoldBackgroundColor
+                              .withOpacity(0.8),
                           Theme.of(context).scaffoldBackgroundColor,
                         ],
                       ),
@@ -108,7 +110,6 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
               centerTitle: true,
             ),
           ),
-          
           if (provider.isLoading && tools.isEmpty)
             const SliverFillRemaining(
               child: Center(child: CircularProgressIndicator()),
@@ -119,12 +120,12 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(widget.categoryIcon, size: 64, color: colors.onSurface.withOpacity(0.2)),
+                    Icon(widget.categoryIcon,
+                        size: 64, color: colors.onSurface.withOpacity(0.2)),
                     const SizedBox(height: 16),
-                    Text(
-                      "Aucun outil trouvé", 
-                      style: textTheme.bodyLarge?.copyWith(color: colors.onSurface.withOpacity(0.5))
-                    ),
+                    Text("Aucun outil trouvé",
+                        style: textTheme.bodyLarge?.copyWith(
+                            color: colors.onSurface.withOpacity(0.5))),
                   ],
                 ),
               ),
@@ -149,10 +150,13 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                               isScrollControlled: true,
                               backgroundColor: Colors.transparent,
                               builder: (context) => Container(
-                                height: MediaQuery.of(context).size.height * 0.7,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.7,
                                 decoration: BoxDecoration(
-                                  color: Theme.of(context).scaffoldBackgroundColor,
-                                  borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+                                  color:
+                                      Theme.of(context).scaffoldBackgroundColor,
+                                  borderRadius: const BorderRadius.vertical(
+                                      top: Radius.circular(32)),
                                 ),
                                 child: const PremiumPaywall(),
                               ),
@@ -160,7 +164,9 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                           } else {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool, color: widget.categoryColor)),
+                              MaterialPageRoute(
+                                  builder: (context) => ToolDetailScreen(
+                                      tool: tool)),
                             );
                           }
                         },
@@ -184,50 +190,67 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                               Container(
                                 width: 56,
                                 height: 56,
-                                decoration: BoxDecoration(
-                                  color: isLocked ? colors.onSurface.withOpacity(0.05) : widget.categoryColor.withOpacity(0.1),
+                                 decoration: BoxDecoration(
+                                  color: isLocked
+                                      ? colors.onSurface.withOpacity(0.05)
+                                      : colors.primary.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 alignment: Alignment.center,
                                 child: Icon(
-                                  isLocked ? LucideIcons.lock : LucideIcons.fileText, 
-                                  size: 28,
-                                  color: isLocked ? colors.onSurface.withOpacity(0.3) : widget.categoryColor
-                                ),
+                                    isLocked
+                                        ? LucideIcons.lock
+                                        : LucideIcons.fileText,
+                                    size: 28,
+                                    color: isLocked
+                                        ? colors.onSurface.withOpacity(0.3)
+                                        : colors.primary),
                               ),
                               const SizedBox(width: 16),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            tool.title, 
-                                            style: textTheme.titleMedium?.copyWith(
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8, vertical: 4),
+                                      decoration: BoxDecoration(
+                                        color:
+                                            colors.onSurface.withOpacity(0.05),
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            (tool.category ?? 'Outil')
+                                                .toUpperCase(),
+                                            style:
+                                                textTheme.labelSmall?.copyWith(
+                                              color: colors.onSurface
+                                                  .withOpacity(0.6),
                                               fontWeight: FontWeight.w800,
-                                              color: isLocked ? colors.onSurface.withOpacity(0.6) : colors.onSurface,
-                                              height: 1.2,
+                                              letterSpacing: 0.5,
+                                              fontSize: 9,
                                             ),
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
                                           ),
-                                        ),
-                                        if (tool.isPremium)
-                                          Padding(
-                                            padding: const EdgeInsets.only(left: 8.0),
-                                            child: Icon(LucideIcons.crown, size: 18, color: colors.primary),
-                                          ),
-                                      ],
+                                          if (tool.isPremium)
+                                            Icon(LucideIcons.crown,
+                                                size: 14,
+                                                color: colors.primary),
+                                        ],
+                                      ),
                                     ),
                                     const SizedBox(height: 8),
                                     Text(
-                                      tool.description?.replaceAll(RegExp(r'<[^>]*>|&[^;]+;'), '') ?? 'Aucune description',
-                                      style: textTheme.bodySmall?.copyWith(
-                                        color: colors.onSurface.withOpacity(0.6),
-                                        height: 1.4,
+                                      tool.title,
+                                      style: textTheme.titleMedium?.copyWith(
+                                        fontWeight: FontWeight.w800,
+                                        color: isLocked
+                                            ? colors.onSurface.withOpacity(0.6)
+                                            : colors.onSurface,
+                                        height: 1.2,
                                       ),
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
@@ -235,51 +258,25 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                                     const SizedBox(height: 16),
                                     Row(
                                       children: [
-                                        if (tool.fileFormat != null) ...[
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                            decoration: BoxDecoration(
-                                              color: colors.onSurface.withOpacity(0.05),
-                                              borderRadius: BorderRadius.circular(6),
-                                            ),
-                                            child: Text(
-                                              tool.fileFormat!.toUpperCase(),
-                                              style: textTheme.labelSmall?.copyWith(
-                                                color: colors.onSurface.withOpacity(0.6),
-                                                fontWeight: FontWeight.w800,
-                                              ),
+                                        Icon(LucideIcons.fileSearch,
+                                            size: 14, color: colors.primary),
+                                        const SizedBox(width: 6),
+                                        Text(
+                                          'Consulter l\'outil',
+                                          style: textTheme.labelSmall?.copyWith(
+                                            color: colors.primary,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        const Spacer(),
+                                        if (tool.fileFormat != null)
+                                          Text(
+                                            '${tool.fileFormat!.toUpperCase()} • ${tool.fileSize ?? ""}',
+                                            style: textTheme.labelSmall?.copyWith(
+                                              color: colors.onSurface.withOpacity(0.4),
+                                              fontSize: 9,
                                             ),
                                           ),
-                                          const SizedBox(width: 8),
-                                          Text(
-                                            tool.fileSize ?? '', 
-                                            style: textTheme.labelSmall?.copyWith(
-                                              color: colors.onSurface.withOpacity(0.5),
-                                              fontWeight: FontWeight.w600,
-                                            )
-                                          ),
-                                          const Spacer(),
-                                        ],
-                                        if (isLocked)
-                                          Text(
-                                            'PREMIUM',
-                                            style: textTheme.labelSmall?.copyWith(
-                                              color: colors.primary,
-                                              fontWeight: FontWeight.w900,
-                                              letterSpacing: 0.5,
-                                            ),
-                                          )
-                                        else ...[
-                                          Icon(LucideIcons.download, size: 14, color: colors.onSurface.withOpacity(0.4)),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            '${tool.downloadCount}', 
-                                            style: textTheme.labelSmall?.copyWith(
-                                              color: colors.onSurface.withOpacity(0.5),
-                                              fontWeight: FontWeight.w600,
-                                            )
-                                          ),
-                                        ],
                                       ],
                                     ),
                                   ],
@@ -288,14 +285,17 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                             ],
                           ),
                         ),
-                      ).animate().fadeIn(delay: Duration(milliseconds: 100 + (index * 50))).slideY(begin: 0.1, end: 0),
+                      )
+                          .animate()
+                          .fadeIn(
+                              delay: Duration(milliseconds: 100 + (index * 50)))
+                          .slideY(begin: 0.1, end: 0),
                     );
                   },
                   childCount: tools.length,
                 ),
               ),
             ),
-            
           const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
         ],
       ),

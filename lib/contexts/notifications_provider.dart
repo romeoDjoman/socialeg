@@ -1,30 +1,25 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import '../core/api_constants.dart';
+import '../core/services/api_client.dart';
 
 class NotificationsStateProvider extends ChangeNotifier {
   int _unreadCount = 0;
   List<Map<String, dynamic>> _items = [];
   bool _isLoading = false;
+  final ApiClient _apiClient = ApiClient();
 
   int get unreadCount => _unreadCount;
   List<Map<String, dynamic>> get items => _items;
   bool get isLoading => _isLoading;
 
-  Future<void> fetchNotifications(String? token) async {
-    if (token == null) return;
-
+  Future<void> fetchNotifications() async {
     _isLoading = true;
     notifyListeners();
 
     try {
-      final response = await http.get(
+      final response = await _apiClient.get(
         Uri.parse('${ApiConstants.notificationsEndpoint}?sort=createdAt:desc'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
       );
 
       if (response.statusCode == 200) {
@@ -32,15 +27,14 @@ class NotificationsStateProvider extends ChangeNotifier {
         final List<dynamic> fetchedItems = data['data'];
 
         _items = fetchedItems.map((item) {
-          final attrs = item['attributes'];
           return {
             'id': item['id'].toString(),
-            'documentId': item['documentId'], // Strapi 5
-            'title': attrs['title'],
-            'message': attrs['message'],
-            'type': attrs['type'],
-            'isRead': attrs['isRead'],
-            'link': attrs['link'],
+            'documentId': item['documentId'],
+            'title': item['title'],
+            'message': item['message'],
+            'type': item['type'],
+            'isRead': item['isRead'] ?? false,
+            'link': item['link'],
             'timestamp': item['createdAt'],
           };
         }).toList();
@@ -55,9 +49,7 @@ class NotificationsStateProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> markAsRead(String? token, String id, String documentId) async {
-    if (token == null) return;
-
+  Future<void> markAsRead(String id, String documentId) async {
     // Local update for immediate feedback
     final index = _items.indexWhere((i) => i['id'] == id);
     if (index != -1 && _items[index]['isRead'] == false) {
@@ -67,15 +59,11 @@ class NotificationsStateProvider extends ChangeNotifier {
 
       try {
         // In Strapi 5, we use documentId for updates
-        await http.put(
+        await _apiClient.put(
           Uri.parse('${ApiConstants.notificationsEndpoint}/$documentId'),
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer $token',
-          },
-          body: jsonEncode({
+          body: {
             'data': {'isRead': true}
-          }),
+          },
         );
       } catch (e) {
         debugPrint('Error marking notification as read: $e');
@@ -83,14 +71,12 @@ class NotificationsStateProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> markAllAsRead(String? token) async {
-    if (token == null) return;
-    
+  Future<void> markAllAsRead() async {
     // Simplification : mark locally and then update each on server
     // For a production app, a dedicated custom endpoint would be better
     for (var item in _items) {
       if (!item['isRead']) {
-        await markAsRead(token, item['id'], item['documentId']);
+        await markAsRead(item['id'], item['documentId']);
       }
     }
   }

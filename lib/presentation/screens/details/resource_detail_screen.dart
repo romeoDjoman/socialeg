@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
-import 'package:go_router/go_router.dart';
 import '../../../contexts/auth_provider.dart';
 import '../../components/premium_paywall.dart';
 import '../readers/immersive_reader.dart';
@@ -63,9 +62,7 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen> {
                   title: _document['title'],
                   type: _document['type'],
                   pages: _document['pages'],
-                  content: [
-                    'Extrait du contenu pour ${_document['title']}...'
-                  ],
+                  content: ['Extrait du contenu pour ${_document['title']}...'],
                 ),
                 onClose: () => Navigator.pop(ctx),
               )));
@@ -269,8 +266,9 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen> {
           ]),
           child: Consumer<AuthStateProvider>(
             builder: (context, auth, _) {
-              final isLocked = _document['isPremium'] == true && !auth.isSubscribed;
-              
+              final isLocked =
+                  _document['isPremium'] == true && !auth.isSubscribed;
+
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -306,7 +304,11 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(isLocked ? LucideIcons.lock : LucideIcons.bookOpen, size: 18),
+                          Icon(
+                              isLocked
+                                  ? LucideIcons.lock
+                                  : LucideIcons.bookOpen,
+                              size: 18),
                           const SizedBox(width: 8),
                           Text(isLocked ? "S'abonner" : "Lire",
                               style: const TextStyle(

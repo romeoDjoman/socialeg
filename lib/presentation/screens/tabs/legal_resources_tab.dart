@@ -8,7 +8,7 @@ import '../legal/legal_domain_screen.dart';
 import '../../../core/models/legal_models.dart';
 import '../legal/legal_document_details_screen.dart';
 import '../../../contexts/auth_provider.dart';
-import '../../components/premium_paywall.dart';
+import '../../components/skeletons.dart';
 
 class LegalResourcesTab extends StatefulWidget {
   const LegalResourcesTab({super.key});
@@ -30,7 +30,7 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
   List<LegalDocument> _getRecentDocuments() {
     final provider = context.watch<LegalResourceProvider>();
     if (provider.documents.isEmpty) return [];
-    
+
     // Sort logic assuming higher ID means more recent if no date is available
     final sortedDocs = List<LegalDocument>.from(provider.documents)
       ..sort((a, b) {
@@ -39,23 +39,31 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
         }
         return (b.id).compareTo(a.id);
       });
-      
+
     return sortedDocs.take(5).toList();
   }
 
   Color _getColor(String? hexCode) {
     if (hexCode == null || !hexCode.startsWith('#')) return Colors.blue;
-    try { return Color(int.parse(hexCode.replaceFirst('#', '0xFF'))); }
-    catch (_) { return Colors.blue; }
+    try {
+      return Color(int.parse(hexCode.replaceFirst('#', '0xFF')));
+    } catch (_) {
+      return Colors.blue;
+    }
   }
 
   IconData _getIconData(String? iconName) {
     switch (iconName) {
-      case 'bookOpen': return LucideIcons.bookOpen;
-      case 'shield': return LucideIcons.shield;
-      case 'briefcase': return LucideIcons.briefcase;
-      case 'scale': return LucideIcons.scale;
-      default: return LucideIcons.folder;
+      case 'bookOpen':
+        return LucideIcons.bookOpen;
+      case 'shield':
+        return LucideIcons.shield;
+      case 'briefcase':
+        return LucideIcons.briefcase;
+      case 'scale':
+        return LucideIcons.scale;
+      default:
+        return LucideIcons.folder;
     }
   }
 
@@ -69,9 +77,16 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
     final domains = rProvider.domains;
     final recentDocuments = _getRecentDocuments();
 
-    return CustomScrollView(
-      physics: const BouncingScrollPhysics(),
-      slivers: [
+    return RefreshIndicator(
+      onRefresh: () async {
+        await rProvider.fetchDomains();
+        await lProvider.loadDocuments(domainSlug: null);
+      },
+      color: colors.primary,
+      backgroundColor: colors.surface,
+      child: CustomScrollView(
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+        slivers: [
           // Header Modern
           SliverToBoxAdapter(
             child: Padding(
@@ -85,7 +100,10 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                       fontWeight: FontWeight.w900,
                       letterSpacing: -0.5,
                     ),
-                  ).animate().fadeIn(duration: 400.ms).slideX(begin: -0.1, end: 0),
+                  )
+                      .animate()
+                      .fadeIn(duration: 400.ms)
+                      .slideX(begin: -0.1, end: 0),
                   const SizedBox(height: 8),
                   Text(
                     'Votre bibliothèque exhaustive de textes légaux et codes.',
@@ -98,11 +116,12 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
               ),
             ),
           ),
-
+  
           // Domains (Categories) Section
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -114,16 +133,20 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                   ).animate().fadeIn(delay: 150.ms),
                   const SizedBox(height: 16),
                   if (rProvider.isLoading)
-                    const Padding(
-                      padding: EdgeInsets.all(24.0),
-                      child: Center(child: CircularProgressIndicator()),
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: 4,
+                      separatorBuilder: (context, index) => const SizedBox(height: 12),
+                      itemBuilder: (context, index) => const ResourceCardSkeleton(),
                     )
                   else
                     ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: domains.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: 12),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 12),
                       itemBuilder: (context, index) {
                         final domain = domains[index];
                         return _buildDomainCard(context, domain, index);
@@ -133,13 +156,19 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
               ),
             ),
           ),
-
+  
           // Recent Documents Section
           if (lProvider.isLoading)
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.all(48.0),
-                child: Center(child: CircularProgressIndicator()),
+            SliverPadding(
+              padding: const EdgeInsets.all(24),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => const Padding(
+                    padding: EdgeInsets.only(bottom: 12),
+                    child: ResourceCardSkeleton(),
+                  ),
+                  childCount: 3,
+                ),
               ),
             )
           else if (recentDocuments.isNotEmpty)
@@ -154,7 +183,7 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                 ).animate().fadeIn(delay: 200.ms),
               ),
             ),
-
+  
           if (recentDocuments.isNotEmpty)
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -171,10 +200,11 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                 ),
               ),
             ),
-
+  
           const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
         ],
-      );
+      ),
+    );
   }
 
   Widget _buildDomainCard(BuildContext context, dynamic domain, int index) {
@@ -243,16 +273,19 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
               ),
             ),
             const SizedBox(width: 8),
-            Icon(LucideIcons.chevronRight, color: colors.onSurface.withOpacity(0.2)),
+            Icon(LucideIcons.chevronRight,
+                color: colors.onSurface.withOpacity(0.2)),
           ],
         ),
       ),
-    ).animate()
-     .fadeIn(delay: Duration(milliseconds: 150 + (index * 50)))
-     .slideY(begin: 0.1, end: 0);
+    )
+        .animate()
+        .fadeIn(delay: Duration(milliseconds: 150 + (index * 50)))
+        .slideY(begin: 0.1, end: 0);
   }
 
-  Widget _buildRecentDocumentCard(BuildContext context, LegalDocument doc, int index) {
+  Widget _buildRecentDocumentCard(
+      BuildContext context, LegalDocument doc, int index) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -266,7 +299,8 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => LegalDocumentDetailsScreen(document: doc, color: docColor),
+            builder: (context) =>
+                LegalDocumentDetailsScreen(document: doc),
           ),
         );
       },
@@ -295,7 +329,11 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
-                isLocked ? LucideIcons.lock : (doc.type == 'CODE' ? LucideIcons.bookOpen : LucideIcons.fileText), 
+                isLocked
+                    ? LucideIcons.lock
+                    : (doc.type == 'CODE'
+                        ? LucideIcons.bookOpen
+                        : LucideIcons.fileText),
                 color: isLocked ? colors.onSurface.withOpacity(0.3) : docColor,
                 size: 24,
               ),
@@ -306,7 +344,8 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       color: colors.onSurface.withOpacity(0.05),
                       borderRadius: BorderRadius.circular(4),
@@ -324,7 +363,8 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
                           ),
                         ),
                         if (doc.isPremium)
-                          Icon(LucideIcons.crown, size: 14, color: colors.primary),
+                          Icon(LucideIcons.crown,
+                              size: 14, color: colors.primary),
                       ],
                     ),
                   ),
@@ -344,6 +384,9 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
           ],
         ),
       ),
-    ).animate().fadeIn(delay: Duration(milliseconds: 200 + (index * 50))).slideY(begin: 0.1, end: 0);
+    )
+        .animate()
+        .fadeIn(delay: Duration(milliseconds: 200 + (index * 50)))
+        .slideY(begin: 0.1, end: 0);
   }
 }

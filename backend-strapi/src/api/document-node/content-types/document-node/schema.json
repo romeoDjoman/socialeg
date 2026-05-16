@@ -4,8 +4,7 @@
   "info": {
     "singularName": "document-node",
     "pluralName": "document-nodes",
-    "displayName": "Structure Document",
-    "description": "Niveaux hiérarchiques (Livre, Titre, Chapitre...)"
+    "displayName": "Res-4 Sommaire (Structure)"
   },
   "options": {
     "draftAndPublish": true
@@ -16,6 +15,10 @@
       "type": "string",
       "required": true
     },
+    "adminTitle": {
+      "type": "string",
+      "configurable": false
+    },
     "levelType": {
       "type": "enumeration",
       "enum": [
@@ -23,30 +26,23 @@
         "TITRE",
         "CHAPITRE",
         "SECTION",
-        "SOUS-SECTION",
-        "AUTRE"
-      ],
-      "default": "CHAPITRE"
-    },
-    "slug": {
-      "type": "uid",
-      "targetField": "title"
+        "PARAGRAPHE"
+      ]
     },
     "orderIndex": {
-      "type": "integer",
-      "default": 1
-    },
-    "parent": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::document-node.document-node",
-      "inversedBy": "children"
+      "type": "integer"
     },
     "children": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::document-node.document-node",
       "mappedBy": "parent"
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::document-node.document-node",
+      "inversedBy": "children"
     },
     "legal_document": {
       "type": "relation",

@@ -230,15 +230,21 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
                               )
                             ],
                           ),
-                          child: Text(
-                            widget.document.content[_currentPage],
-                            style: TextStyle(
-                              color: textColor,
-                              fontSize: _fontSize,
-                              height: _lineHeight,
-                              fontWeight: FontWeight.w400,
+                            child: Column(
+                              children: [
+                                Text(
+                                  widget.document.content[_currentPage],
+                                  style: TextStyle(
+                                    color: textColor,
+                                    fontSize: _fontSize,
+                                    height: _lineHeight,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                                if (_currentPage == widget.document.content.length - 1)
+                                  _buildLegalFooter(textColor),
+                              ],
                             ),
-                          ),
                         ),
                       ],
                     ),
@@ -706,6 +712,36 @@ class _ImmersiveReaderScreenState extends State<ImmersiveReaderScreen> {
             style: TextStyle(
                 color: textColor, fontWeight: FontWeight.bold, fontSize: 14)),
       ],
+    );
+  }
+
+  Widget _buildLegalFooter(Color textColor) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 40),
+      child: Column(
+        children: [
+          const Divider(),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: textColor.withOpacity(0.03),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: textColor.withOpacity(0.05)),
+            ),
+            child: Text(
+              "AVERTISSEMENT : Socialeg fournit ces informations à titre documentaire. Consultez un avocat pour tout conseil juridique personnalisé.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11,
+                fontStyle: FontStyle.italic,
+                height: 1.5,
+                color: textColor.withOpacity(0.5),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

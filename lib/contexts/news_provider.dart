@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import '../core/api_constants.dart';
+import '../core/services/api_client.dart';
 
 class NewsProvider extends ChangeNotifier {
+  final ApiClient _apiClient = ApiClient();
   List<Map<String, dynamic>> _newsList = [];
   bool _isLoading = false;
   String? _error;
@@ -22,9 +23,8 @@ class NewsProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final response = await http.get(
+      final response = await _apiClient.get(
         Uri.parse('${ApiConstants.newsEndpoint}?populate=*'),
-        headers: {'Content-Type': 'application/json'},
       );
 
       if (response.statusCode == 200) {

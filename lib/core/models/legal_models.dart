@@ -1,3 +1,4 @@
+import '../utils/strapi_blocks_converter.dart';
 
 class LegalDocument {
   final int id;
@@ -76,18 +77,31 @@ class DocumentNode {
 
   factory DocumentNode.fromJson(Map<String, dynamic> json) {
     return DocumentNode(
-      id: json['id'],
+      id: json['id'] ?? 0,
       documentId: json['documentId'] is int ? json['documentId'] as int : 0,
       parentNodeId: json['parentNodeId'] ?? (json['parent'] != null ? json['parent']['id'] : null),
-      levelType: json['levelType'] ?? 'CHAPITRE',
-      title: json['title'] ?? '',
-      slug: json['slug'],
+      levelType: json['levelType']?.toString() ?? 'CHAPITRE',
+      title: json['title']?.toString() ?? '',
+      slug: json['slug']?.toString(),
       orderIndex: json['orderIndex'] ?? 0,
       parent: json['parent'] != null && json['parent']['id'] != null ? DocumentNode.fromJson(json['parent']) : null,
       children: (json['children'] as List<dynamic>?)
           ?.map((e) => DocumentNode.fromJson(e as Map<String, dynamic>))
           .toList() ?? [],
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'documentId': documentId,
+      'parentNodeId': parentNodeId,
+      'levelType': levelType,
+      'title': title,
+      'slug': slug,
+      'orderIndex': orderIndex,
+      'children': children.map((e) => e.toJson()).toList(),
+    };
   }
 }
 
@@ -158,22 +172,38 @@ class LegalArticle {
 
   factory LegalArticle.fromJson(Map<String, dynamic> json) {
     return LegalArticle(
-      id: json['id'],
+      id: json['id'] ?? 0,
       documentId: json['documentId'] is int ? json['documentId'] as int : 0,
       nodeId: json['nodeId'] is int ? json['nodeId'] as int : 0,
-      number: json['number'],
-      title: json['title'] ?? '',
-      excerpt: json['excerpt'],
-      content: json['content'],
+      number: json['number']?.toString() ?? '',
+      title: json['title']?.toString() ?? '',
+      excerpt: json['excerpt']?.toString(),
+      content: StrapiBlocksConverter.convert(json['content']),
       effectiveDate: json['effectiveDate'] != null 
-          ? DateTime.parse(json['effectiveDate']) 
+          ? DateTime.tryParse(json['effectiveDate'].toString()) 
           : null,
       tags: List<String>.from(json['tags'] ?? []),
-      status: json['status'],
+      status: json['status']?.toString() ?? 'PUBLISHED',
       revisions: (json['revisions'] as List? ?? [])
           .map((r) => LegalArticleRevision.fromJson(r))
           .toList(),
       isPremium: json['isPremium'] ?? false,
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'documentId': documentId,
+      'nodeId': nodeId,
+      'number': number,
+      'title': title,
+      'excerpt': excerpt,
+      'content': content,
+      'effectiveDate': effectiveDate?.toIso8601String(),
+      'tags': tags,
+      'status': status,
+      'isPremium': isPremium,
+    };
   }
 }

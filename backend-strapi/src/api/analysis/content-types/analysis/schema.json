@@ -4,7 +4,7 @@
   "info": {
     "singularName": "analysis",
     "pluralName": "analyses",
-    "displayName": "Analyse"
+    "displayName": "Ana-1 Analyse & Expertise"
   },
   "options": {
     "draftAndPublish": true
@@ -12,43 +12,25 @@
   "pluginOptions": {},
   "attributes": {
     "title": {
-      "type": "string",
-      "required": true
-    },
-    "slug": {
-      "type": "uid",
-      "targetField": "title"
+      "type": "string"
     },
     "excerpt": {
       "type": "text"
     },
     "content": {
-      "type": "richtext"
+      "type": "blocks"
     },
-    "viewCount": {
-      "type": "integer",
-      "default": 0
-    },
-    "readingTimeMinutes": {
-      "type": "integer"
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "analyses"
     },
     "expert": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::expert.expert",
       "inversedBy": "analyses"
-    },
-    "category": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::category.category"
-    },
-    "tags": {
-      "type": "string"
-    },
-    "isPremium": {
-      "type": "boolean",
-      "default": false
     }
   }
 }

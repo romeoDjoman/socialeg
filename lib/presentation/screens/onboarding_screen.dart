@@ -19,18 +19,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     {
       'icon': LucideIcons.gavel,
       'title': 'Le droit à votre portée',
-      'description': "Accédez instantanément aux textes de lois, codes et analyses juridiques de Côte d'Ivoire. Simple, rapide et partout avec vous.",
+      'description':
+          "Accédez instantanément aux textes de lois, codes et analyses juridiques de Côte d'Ivoire. Simple, rapide et partout avec vous.",
     },
     {
       'icon': LucideIcons.shieldCheck,
       'title': 'Confiance & Sérénité',
-      'description': 'Protégez vos activités et vos proches avec un accompagnement juridique fiable et transparent, sans frais cachés.',
+      'description':
+          'Protégez vos activités et vos proches avec un accompagnement juridique fiable et transparent, sans frais cachés.',
     },
     {
       'icon': LucideIcons.briefcase,
       'title': 'Partenaire des Pros',
-      'description': 'Entrepreneurs, PME ou indépendants : sécurisez vos contrats et démarches administratives pour faire grandir votre business.',
-    }
+      'description':
+          'Entrepreneurs, PME ou indépendants : sécurisez vos contrats et démarches administratives pour faire grandir votre business.',
+    },
   ];
 
   void _handleNext() {
@@ -62,6 +65,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 itemCount: _slides.length,
                 itemBuilder: (context, index) {
                   final slide = _slides[index];
+
                   return Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32.0),
                     child: Column(
@@ -71,7 +75,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           width: 128,
                           height: 128,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+                            color: Theme.of(context)
+                                .colorScheme
+                                .primary
+                                .withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(24),
                           ),
                           alignment: Alignment.center,
@@ -89,22 +96,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           slide['title'] as String,
                           style: Theme.of(context).textTheme.displayMedium,
                           textAlign: TextAlign.center,
-                        ).animate(key: ValueKey('title_$index')).fadeIn(delay: 100.ms).slideY(begin: 0.1, end: 0),
+                        )
+                            .animate(key: ValueKey('title_$index'))
+                            .fadeIn(delay: 100.ms)
+                            .slideY(begin: 0.1, end: 0),
                         const SizedBox(height: 16),
                         Text(
                           slide['description'] as String,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurface
+                                        .withValues(alpha: 0.6),
+                                  ),
                           textAlign: TextAlign.center,
-                        ).animate(key: ValueKey('desc_$index')).fadeIn(delay: 200.ms).slideY(begin: 0.1, end: 0),
+                        )
+                            .animate(key: ValueKey('desc_$index'))
+                            .fadeIn(delay: 200.ms)
+                            .slideY(begin: 0.1, end: 0),
                       ],
                     ),
                   );
                 },
               ),
             ),
-            
+
             // Progress Dots
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -118,14 +135,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   decoration: BoxDecoration(
                     color: _currentSlide == index
                         ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).colorScheme.secondary.withValues(alpha: 0.2),
+                        : Theme.of(context)
+                            .colorScheme
+                            .secondary
+                            .withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
               ),
             ),
             const SizedBox(height: 32),
-            
+
             // Next Button
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
@@ -146,7 +166,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        _currentSlide < _slides.length - 1 ? 'Suivant' : 'Commencer',
+                        _currentSlide < _slides.length - 1
+                            ? 'Suivant'
+                            : 'Commencer',
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,

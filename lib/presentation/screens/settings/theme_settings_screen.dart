@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import '../../../core/services/user_preferences_service.dart';
 
 class ThemeSettingsScreen extends StatefulWidget {
   const ThemeSettingsScreen({super.key});
@@ -9,7 +11,7 @@ class ThemeSettingsScreen extends StatefulWidget {
 }
 
 class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
-  String _theme = 'auto';
+  final String _theme = 'auto';
 
   final List<Map<String, dynamic>> _themes = [
     {
@@ -33,16 +35,28 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
   ];
 
   void _handleThemeChange(String newTheme) {
-    setState(() {
-      _theme = newTheme;
-    });
+    final prefs = context.read<UserPreferencesService>();
 
-    // TODO: Update actual app theme via a ThemeProvider
+    if (newTheme == 'dark' && !prefs.isDarkMode) {
+      prefs.toggleDarkMode();
+    } else if (newTheme == 'light' && prefs.isDarkMode) {
+      prefs.toggleDarkMode();
+    } else if (newTheme == 'auto') {
+      // For simplicity in this demo, auto will just follow system but can be more complex
+      final brightness = MediaQuery.of(context).platformBrightness;
+      if (brightness == Brightness.dark && !prefs.isDarkMode) {
+        prefs.toggleDarkMode();
+      } else if (brightness == Brightness.light && prefs.isDarkMode) {
+        prefs.toggleDarkMode();
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final prefs = context.watch<UserPreferencesService>();
+    final currentTheme = prefs.isDarkMode ? 'dark' : 'light';
 
     return Scaffold(
       appBar: AppBar(
@@ -57,7 +71,7 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
           children: [
             // Theme Options
             ..._themes.map((themeOption) {
-              final isSelected = _theme == themeOption['id'];
+              final isSelected = currentTheme == themeOption['id'];
 
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12.0),

@@ -38,21 +38,29 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
 
     try {
       final auth = context.read<AuthStateProvider>();
-      // Simulate password update
-      await Future.delayed(const Duration(seconds: 1));
+      final success = await auth.changePassword(
+        _currentController.text,
+        _newController.text,
+      );
       
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Mot de passe modifié avec succès'), backgroundColor: Colors.green),
-        );
-        _currentController.clear();
-        _newController.clear();
-        _confirmController.clear();
+        if (success) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Mot de passe modifié avec succès'), backgroundColor: Colors.green),
+          );
+          _currentController.clear();
+          _newController.clear();
+          _confirmController.clear();
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Le mot de passe actuel est incorrect ou une erreur est survenue'), backgroundColor: Colors.red),
+          );
+        }
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Erreur lors de la modification'), backgroundColor: Colors.red),
+          SnackBar(content: Text('Erreur: $e'), backgroundColor: Colors.red),
         );
       }
     } finally {

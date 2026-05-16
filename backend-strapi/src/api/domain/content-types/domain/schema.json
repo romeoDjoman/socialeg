@@ -4,7 +4,7 @@
   "info": {
     "singularName": "domain",
     "pluralName": "domains",
-    "displayName": "Domaine Juridique"
+    "displayName": "Res-1 Domaine Juridique"
   },
   "options": {
     "draftAndPublish": true
@@ -15,6 +15,14 @@
       "type": "string",
       "required": true
     },
+    "adminTitle": {
+      "type": "string",
+      "configurable": false
+    },
+    "slugId": {
+      "type": "uid",
+      "targetField": "name"
+    },
     "description": {
       "type": "text"
     },
@@ -23,26 +31,6 @@
     },
     "color": {
       "type": "string"
-    },
-    "slugId": {
-      "type": "uid",
-      "targetField": "name"
-    },
-    "resourceCount": {
-      "type": "integer",
-      "default": 0
-    },
-    "experts": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::expert.expert",
-      "inversedBy": "domains"
-    },
-    "categories": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::category.category",
-      "mappedBy": "domain"
     },
     "legal_documents": {
       "type": "relation",

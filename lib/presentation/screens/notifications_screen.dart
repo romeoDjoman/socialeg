@@ -4,7 +4,6 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import '../../contexts/notifications_provider.dart';
-import '../../contexts/auth_provider.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -18,8 +17,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final token = context.read<AuthStateProvider>().token;
-      context.read<NotificationsStateProvider>().fetchNotifications(token);
+      context.read<NotificationsStateProvider>().fetchNotifications();
     });
   }
 
@@ -27,7 +25,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final notifications = context.watch<NotificationsStateProvider>();
-    final token = context.watch<AuthStateProvider>().token;
 
     return Scaffold(
       backgroundColor: colors.surface,
@@ -38,7 +35,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         actions: [
           if (notifications.unreadCount > 0)
             TextButton(
-              onPressed: () => notifications.markAllAsRead(token),
+              onPressed: () => notifications.markAllAsRead(),
               child: const Text('Tout marquer comme lu'),
             ),
         ],
@@ -48,14 +45,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           : notifications.items.isEmpty
               ? _buildEmptyState(colors)
               : RefreshIndicator(
-                  onRefresh: () => notifications.fetchNotifications(token),
+                  onRefresh: () => notifications.fetchNotifications(),
                   child: ListView.separated(
                     padding: const EdgeInsets.all(16),
                     itemCount: notifications.items.length,
-                    separatorBuilder: (context, index) => const SizedBox(height: 12),
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 12),
                     itemBuilder: (context, index) {
                       final item = notifications.items[index];
-                      return _buildNotificationCard(context, item, notifications, token, colors);
+                      return _buildNotificationCard(
+                          context, item, notifications, colors);
                     },
                   ),
                 ),
@@ -67,7 +66,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(LucideIcons.bellOff, size: 64, color: colors.primary.withOpacity(0.2)),
+          Icon(LucideIcons.bellOff,
+              size: 64, color: colors.primary.withOpacity(0.2)),
           const SizedBox(height: 16),
           Text(
             'Pas de notifications',
@@ -91,15 +91,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     BuildContext context,
     Map<String, dynamic> item,
     NotificationsStateProvider provider,
-    String? token,
     ColorScheme colors,
   ) {
     final bool isRead = item['isRead'];
     final String type = item['type'];
-    
+
     IconData icon;
     Color iconColor;
-    
+
     switch (type) {
       case 'success':
         icon = LucideIcons.checkCircle;
@@ -121,7 +120,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return GestureDetector(
       onTap: () {
         if (!isRead) {
-          provider.markAsRead(token, item['id'], item['documentId']);
+          provider.markAsRead(item['id'], item['documentId']);
         }
         if (item['link'] != null) {
           context.push(item['link']);
@@ -133,7 +132,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           color: isRead ? colors.surface : colors.primary.withOpacity(0.05),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isRead ? colors.outlineVariant : colors.primary.withOpacity(0.2),
+            color: isRead
+                ? colors.outlineVariant
+                : colors.primary.withOpacity(0.2),
             width: 1,
           ),
         ),
@@ -160,7 +161,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         child: Text(
                           item['title'],
                           style: TextStyle(
-                            fontWeight: isRead ? FontWeight.w500 : FontWeight.bold,
+                            fontWeight:
+                                isRead ? FontWeight.w500 : FontWeight.bold,
                             fontSize: 16,
                           ),
                         ),

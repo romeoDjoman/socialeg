@@ -3,7 +3,10 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../contexts/news_provider.dart';
+import '../../../core/api_constants.dart';
 import '../details/news_detail_screen.dart';
+import '../../components/ui_states.dart';
+import '../../components/skeletons.dart';
 
 class NewsTab extends StatelessWidget {
   const NewsTab({super.key});
@@ -38,94 +41,100 @@ class NewsTab extends StatelessWidget {
     final newsProvider = context.watch<NewsProvider>();
     final actualites = newsProvider.newsList;
 
-    return CustomScrollView(
-      physics: const BouncingScrollPhysics(),
-      slivers: [
-          // Header Modern
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Actualités',
-                    style: textTheme.displayMedium?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.5,
-                    ),
-                  )
-                      .animate()
-                      .fadeIn(duration: 400.ms)
-                      .slideX(begin: -0.1, end: 0),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Retrouvez les dernières informations juridiques du moment.',
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: colors.onSurface.withOpacity(0.6),
-                      height: 1.4,
-                    ),
-                  ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
-                ],
-              ),
-            ),
-          ),
-
-          if (newsProvider.isLoading)
-            const SliverFillRemaining(
-              child: Center(child: CircularProgressIndicator()),
-            )
-          else if (actualites.isEmpty)
-            SliverFillRemaining(
-              child: Center(
+    return RefreshIndicator(
+      onRefresh: () => newsProvider.fetchNews(),
+      color: colors.primary,
+      backgroundColor: colors.surface,
+      child: CustomScrollView(
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+        slivers: [
+            // Header Modern
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(LucideIcons.newspaper,
-                        size: 64, color: colors.onSurface.withOpacity(0.2)),
-                    const SizedBox(height: 16),
                     Text(
-                      'Aucune actualité pour le moment',
-                      style: textTheme.titleMedium
-                          ?.copyWith(color: colors.onSurface.withOpacity(0.5)),
-                    ),
+                      'Actualités',
+                      style: textTheme.displayMedium?.copyWith(
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.5,
+                      ),
+                    )
+                        .animate()
+                        .fadeIn(duration: 400.ms)
+                        .slideX(begin: -0.1, end: 0),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Retrouvez les dernières informations juridiques du moment.',
+                      style: textTheme.bodyLarge?.copyWith(
+                        color: colors.onSurface.withOpacity(0.6),
+                        height: 1.4,
+                      ),
+                    ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
                   ],
                 ),
               ),
-            )
-          else
-            SliverPadding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final actu = actualites[index];
-                    final isFirst = index == 0;
-
-                    if (isFirst) {
-                      return _buildFeaturedNewsCard(context, actu)
-                          .animate()
-                          .fadeIn(delay: const Duration(milliseconds: 150))
-                          .slideY(begin: 0.1, end: 0);
-                    }
-                    return Padding(
-                      padding: const EdgeInsets.only(top: 24.0),
-                      child: _buildStandardNewsCard(context, actu)
-                          .animate()
-                          .fadeIn(
-                              delay: Duration(milliseconds: 150 + (index * 50)))
-                          .slideY(begin: 0.1, end: 0),
-                    );
-                  },
-                  childCount: actualites.length,
+            ),
+  
+            if (newsProvider.isLoading)
+              SliverPadding(
+                padding: const EdgeInsets.all(24),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) => const Padding(
+                      padding: EdgeInsets.only(bottom: 24),
+                      child: NewsCardSkeleton(),
+                    ),
+                    childCount: 3,
+                  ),
+                ),
+              )
+            else if (actualites.isEmpty)
+              SliverFillRemaining(
+                child: SocialegEmptyState(
+                  title: "Aucune actualité",
+                  message: "Restez connecté pour ne rien manquer de l'actualité juridique en Côte d'Ivoire.",
+                  icon: LucideIcons.newspaper,
+                  actionLabel: "Actualiser",
+                  onAction: () => newsProvider.fetchNews(),
+                ),
+              )
+            else
+              SliverPadding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final actu = actualites[index];
+                      final isFirst = index == 0;
+  
+                      if (isFirst) {
+                        return _buildFeaturedNewsCard(context, actu)
+                            .animate()
+                            .fadeIn(delay: const Duration(milliseconds: 150))
+                            .slideY(begin: 0.1, end: 0);
+                      }
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 24.0),
+                        child: _buildStandardNewsCard(context, actu)
+                            .animate()
+                            .fadeIn(
+                                delay: Duration(milliseconds: 150 + (index * 50)))
+                            .slideY(begin: 0.1, end: 0),
+                      );
+                    },
+                    childCount: actualites.length,
+                  ),
                 ),
               ),
-            ),
-
-          const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
-        ],
-      );
+  
+            const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
+          ],
+        ),
+    );
   }
 
   // Carte principale "A la une"
@@ -166,7 +175,7 @@ class NewsTab extends StatelessWidget {
                   aspectRatio: 16 / 10,
                   child: news['imageUrl'] != null
                       ? Image.network(
-                          news['imageUrl'],
+                          ApiConstants.getFullUrl(news['imageUrl']),
                           fit: BoxFit.cover,
                           errorBuilder: (ctx, err, stack) =>
                               _buildPlaceholderImage(colors),
@@ -267,7 +276,7 @@ class NewsTab extends StatelessWidget {
               clipBehavior: Clip.antiAlias,
               child: news['imageUrl'] != null
                   ? Image.network(
-                      news['imageUrl'],
+                      ApiConstants.getFullUrl(news['imageUrl']),
                       fit: BoxFit.cover,
                       errorBuilder: (ctx, err, stack) => Icon(LucideIcons.image,
                           color: colors.onSurface.withOpacity(0.2)),

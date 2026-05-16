@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../contexts/box_provider.dart';
+import '../../../core/api_constants.dart';
 
 class NewsDetailScreen extends StatelessWidget {
   final Map<String, dynamic> news;
@@ -96,7 +97,7 @@ class NewsDetailScreen extends StatelessWidget {
                       color: Colors.transparent,
                       child: news['imageUrl'] != null
                         ? Image.network(
-                            news['imageUrl'],
+                            ApiConstants.getFullUrl(news['imageUrl']),
                             fit: BoxFit.cover,
                             errorBuilder: (ctx, err, stack) => _buildPlaceholderImage(colors),
                           )

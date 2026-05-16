@@ -433,7 +433,7 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
 export interface ApiAnalysisAnalysis extends Struct.CollectionTypeSchema {
   collectionName: 'analyses';
   info: {
-    displayName: 'Analyse';
+    displayName: 'Ana-1 Analyse & Expertise';
     pluralName: 'analyses';
     singularName: 'analysis';
   };
@@ -442,13 +442,12 @@ export interface ApiAnalysisAnalysis extends Struct.CollectionTypeSchema {
   };
   attributes: {
     category: Schema.Attribute.Relation<'manyToOne', 'api::category.category'>;
-    content: Schema.Attribute.RichText;
+    content: Schema.Attribute.Blocks;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     excerpt: Schema.Attribute.Text;
     expert: Schema.Attribute.Relation<'manyToOne', 'api::expert.expert'>;
-    isPremium: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -456,21 +455,17 @@ export interface ApiAnalysisAnalysis extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    readingTimeMinutes: Schema.Attribute.Integer;
-    slug: Schema.Attribute.UID<'title'>;
-    tags: Schema.Attribute.String;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    viewCount: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
   };
 }
 
 export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   collectionName: 'categories';
   info: {
-    displayName: 'Cat\u00E9gorie';
+    displayName: 'Res-2 Type de Contenu';
     pluralName: 'categories';
     singularName: 'category';
   };
@@ -478,11 +473,11 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    colorCode: Schema.Attribute.String;
+    adminTitle: Schema.Attribute.String;
+    analyses: Schema.Attribute.Relation<'oneToMany', 'api::analysis.analysis'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    domain: Schema.Attribute.Relation<'manyToOne', 'api::domain.domain'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -491,9 +486,6 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    resources: Schema.Attribute.Relation<'oneToMany', 'api::resource.resource'>;
-    slug: Schema.Attribute.UID<'name'>;
-    tools: Schema.Attribute.Relation<'oneToMany', 'api::tool.tool'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -504,8 +496,7 @@ export interface ApiDocumentNodeDocumentNode
   extends Struct.CollectionTypeSchema {
   collectionName: 'document_nodes';
   info: {
-    description: 'Niveaux hi\u00E9rarchiques (Livre, Titre, Chapitre...)';
-    displayName: 'Structure Document';
+    displayName: 'Res-4 Sommaire (Structure)';
     pluralName: 'document-nodes';
     singularName: 'document-node';
   };
@@ -513,6 +504,7 @@ export interface ApiDocumentNodeDocumentNode
     draftAndPublish: true;
   };
   attributes: {
+    adminTitle: Schema.Attribute.String;
     children: Schema.Attribute.Relation<
       'oneToMany',
       'api::document-node.document-node'
@@ -529,22 +521,20 @@ export interface ApiDocumentNodeDocumentNode
       'api::legal-document.legal-document'
     >;
     levelType: Schema.Attribute.Enumeration<
-      ['LIVRE', 'TITRE', 'CHAPITRE', 'SECTION', 'SOUS-SECTION', 'AUTRE']
-    > &
-      Schema.Attribute.DefaultTo<'CHAPITRE'>;
+      ['LIVRE', 'TITRE', 'CHAPITRE', 'SECTION', 'PARAGRAPHE']
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::document-node.document-node'
     > &
       Schema.Attribute.Private;
-    orderIndex: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<1>;
+    orderIndex: Schema.Attribute.Integer;
     parent: Schema.Attribute.Relation<
       'manyToOne',
       'api::document-node.document-node'
     >;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID<'title'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -555,7 +545,7 @@ export interface ApiDocumentNodeDocumentNode
 export interface ApiDomainDomain extends Struct.CollectionTypeSchema {
   collectionName: 'domains';
   info: {
-    displayName: 'Domaine Juridique';
+    displayName: 'Res-1 Domaine Juridique';
     pluralName: 'domains';
     singularName: 'domain';
   };
@@ -563,16 +553,12 @@ export interface ApiDomainDomain extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    categories: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::category.category'
-    >;
+    adminTitle: Schema.Attribute.String;
     color: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Text;
-    experts: Schema.Attribute.Relation<'manyToMany', 'api::expert.expert'>;
     icon: Schema.Attribute.String;
     legal_documents: Schema.Attribute.Relation<
       'oneToMany',
@@ -586,7 +572,6 @@ export interface ApiDomainDomain extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    resourceCount: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     slugId: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -597,7 +582,7 @@ export interface ApiDomainDomain extends Struct.CollectionTypeSchema {
 export interface ApiExpertExpert extends Struct.CollectionTypeSchema {
   collectionName: 'experts';
   info: {
-    displayName: 'Expert';
+    displayName: 'Auteur-1 Expert / Auteur';
     pluralName: 'experts';
     singularName: 'expert';
   };
@@ -606,22 +591,20 @@ export interface ApiExpertExpert extends Struct.CollectionTypeSchema {
   };
   attributes: {
     analyses: Schema.Attribute.Relation<'oneToMany', 'api::analysis.analysis'>;
-    avatarUrl: Schema.Attribute.String;
-    bio: Schema.Attribute.RichText;
+    bio: Schema.Attribute.Text;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    domains: Schema.Attribute.Relation<'manyToMany', 'api::domain.domain'>;
     fullName: Schema.Attribute.String & Schema.Attribute.Required;
-    linkedinUrl: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::expert.expert'
     > &
       Schema.Attribute.Private;
+    profession: Schema.Attribute.String;
+    profilePicture: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    titleRole: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -632,7 +615,7 @@ export interface ApiLegalArticleLegalArticle
   extends Struct.CollectionTypeSchema {
   collectionName: 'legal_articles';
   info: {
-    displayName: 'Article Juridique';
+    displayName: 'Res-5 Contenu (Articles)';
     pluralName: 'legal-articles';
     singularName: 'legal-article';
   };
@@ -640,7 +623,8 @@ export interface ApiLegalArticleLegalArticle
     draftAndPublish: true;
   };
   attributes: {
-    content: Schema.Attribute.RichText;
+    adminTitle: Schema.Attribute.String;
+    content: Schema.Attribute.Blocks;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -648,9 +632,6 @@ export interface ApiLegalArticleLegalArticle
       'manyToOne',
       'api::document-node.document-node'
     >;
-    effectiveDate: Schema.Attribute.DateTime;
-    excerpt: Schema.Attribute.Text;
-    isPremium: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     legal_document: Schema.Attribute.Relation<
       'manyToOne',
       'api::legal-document.legal-document'
@@ -661,9 +642,8 @@ export interface ApiLegalArticleLegalArticle
       'api::legal-article.legal-article'
     > &
       Schema.Attribute.Private;
-    number: Schema.Attribute.String & Schema.Attribute.Required;
+    number: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    tags: Schema.Attribute.String;
     title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -675,7 +655,7 @@ export interface ApiLegalDocumentLegalDocument
   extends Struct.CollectionTypeSchema {
   collectionName: 'legal_documents';
   info: {
-    displayName: 'Document Juridique';
+    displayName: 'Res-3 Texte de R\u00E9f\u00E9rence';
     pluralName: 'legal-documents';
     singularName: 'legal-document';
   };
@@ -683,6 +663,7 @@ export interface ApiLegalDocumentLegalDocument
     draftAndPublish: true;
   };
   attributes: {
+    adminTitle: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -691,8 +672,7 @@ export interface ApiLegalDocumentLegalDocument
       'api::document-node.document-node'
     >;
     domain: Schema.Attribute.Relation<'manyToOne', 'api::domain.domain'>;
-    isPremium: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
-    lastRevisionDate: Schema.Attribute.DateTime;
+    isPremium: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     legal_articles: Schema.Attribute.Relation<
       'oneToMany',
       'api::legal-article.legal-article'
@@ -704,11 +684,12 @@ export interface ApiLegalDocumentLegalDocument
     > &
       Schema.Attribute.Private;
     officialSource: Schema.Attribute.String;
-    promulgationDate: Schema.Attribute.DateTime;
+    promulgationDate: Schema.Attribute.Date;
     publishedAt: Schema.Attribute.DateTime;
+    resource: Schema.Attribute.Relation<'oneToMany', 'api::resource.resource'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     type: Schema.Attribute.Enumeration<
-      ['CODE', 'LAW', 'DECREE', 'CONVENTION', 'ARRETE']
+      ['CODE', 'LAW', 'DECREE', 'ARRETE', 'CONVENTION']
     >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -716,34 +697,31 @@ export interface ApiLegalDocumentLegalDocument
   };
 }
 
-export interface ApiNewsNews extends Struct.CollectionTypeSchema {
+export interface ApiNewNew extends Struct.CollectionTypeSchema {
   collectionName: 'news';
   info: {
-    displayName: 'Actualit\u00E9';
-    pluralName: 'news-items';
-    singularName: 'news';
+    displayName: 'Actu-1 Actualit\u00E9 & Flash ';
+    pluralName: 'news';
+    singularName: 'new';
   };
   options: {
     draftAndPublish: true;
   };
   attributes: {
-    author: Schema.Attribute.String;
     category: Schema.Attribute.String;
     colorHex: Schema.Attribute.String;
-    content: Schema.Attribute.RichText;
+    content: Schema.Attribute.Blocks;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     excerpt: Schema.Attribute.Text;
     imageUrl: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::news.news'> &
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::new.new'> &
       Schema.Attribute.Private;
     publishDate: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
-    status: Schema.Attribute.Enumeration<['draft', 'published', 'archived']> &
-      Schema.Attribute.DefaultTo<'published'>;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -754,33 +732,72 @@ export interface ApiNotificationNotification
   extends Struct.CollectionTypeSchema {
   collectionName: 'notifications';
   info: {
-    description: 'Syst\u00E8me de notifications utilisateurs';
-    displayName: 'Notification';
+    displayName: 'Notif-1 Alerte Utilisateur';
     pluralName: 'notifications';
     singularName: 'notification';
   };
   options: {
-    draftAndPublish: false;
+    draftAndPublish: true;
   };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    isRead: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    link: Schema.Attribute.String;
+    isRead: Schema.Attribute.Boolean;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::notification.notification'
     > &
       Schema.Attribute.Private;
-    message: Schema.Attribute.Text & Schema.Attribute.Required;
+    message: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-    type: Schema.Attribute.Enumeration<
-      ['info', 'success', 'warning', 'error']
+    title: Schema.Attribute.String;
+    type: Schema.Attribute.Enumeration<['info', 'success', 'warning', 'error']>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    user: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
+export interface ApiPaymentPayment extends Struct.CollectionTypeSchema {
+  collectionName: 'payments';
+  info: {
+    description: 'Log of all payment attempts';
+    displayName: 'Payment';
+    pluralName: 'payments';
+    singularName: 'payment';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    amount: Schema.Attribute.Decimal & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    currency: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'XOF'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::payment.payment'
     > &
-      Schema.Attribute.DefaultTo<'info'>;
+      Schema.Attribute.Private;
+    provider: Schema.Attribute.Enumeration<['cinetpay', 'stripe']> &
+      Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    status: Schema.Attribute.Enumeration<['pending', 'success', 'failed']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'pending'>;
+    transactionId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -794,8 +811,7 @@ export interface ApiNotificationNotification
 export interface ApiResourceResource extends Struct.CollectionTypeSchema {
   collectionName: 'resources';
   info: {
-    description: '';
-    displayName: 'Ressource Juridique';
+    displayName: 'Outil-1 Ressource Pratique';
     pluralName: 'resources';
     singularName: 'resource';
   };
@@ -803,17 +819,12 @@ export interface ApiResourceResource extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    accessType: Schema.Attribute.Enumeration<
-      ['free', 'subscription', 'one-time']
-    >;
+    accessType: Schema.Attribute.Enumeration<['free', 'premium']>;
     author: Schema.Attribute.String;
-    category: Schema.Attribute.Relation<'manyToOne', 'api::category.category'>;
-    content: Schema.Attribute.RichText;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Text;
-    downloads: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -821,17 +832,14 @@ export interface ApiResourceResource extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     pages: Schema.Attribute.Integer;
-    price: Schema.Attribute.Decimal;
-    publishDate: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
-    rating: Schema.Attribute.Decimal & Schema.Attribute.DefaultTo<0>;
     reader_document: Schema.Attribute.Relation<
-      'oneToOne',
+      'manyToOne',
       'api::legal-document.legal-document'
     >;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String;
     type: Schema.Attribute.Enumeration<
-      ['code', 'textes', 'decrets', 'modeles', 'publications', 'mediatheque']
+      ['Contrats', 'Mod\u00E8les', 'Guides pratiques']
     >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -839,35 +847,43 @@ export interface ApiResourceResource extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiToolTool extends Struct.CollectionTypeSchema {
-  collectionName: 'tools';
+export interface ApiSubscriptionSubscription
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'subscriptions';
   info: {
-    displayName: 'Outil Pratique';
-    pluralName: 'tools';
-    singularName: 'tool';
+    description: 'User subscriptions for Socialeg+';
+    displayName: 'Subscription';
+    pluralName: 'subscriptions';
+    singularName: 'subscription';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
-    category: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    description: Schema.Attribute.RichText;
-    downloadCount: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
-    fileFormat: Schema.Attribute.String;
-    fileSize: Schema.Attribute.String;
-    fileUrl: Schema.Attribute.String;
-    isPremium: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    endDate: Schema.Attribute.DateTime & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::tool.tool'> &
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::subscription.subscription'
+    > &
       Schema.Attribute.Private;
+    plan: Schema.Attribute.Enumeration<['monthly', 'yearly']> &
+      Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    startDate: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    status: Schema.Attribute.Enumeration<['active', 'expired', 'cancelled']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'active'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    user: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
   };
 }
 
@@ -1327,7 +1343,6 @@ export interface PluginUsersPermissionsUser
   };
   options: {
     draftAndPublish: false;
-    timestamps: true;
   };
   attributes: {
     address: Schema.Attribute.Text;
@@ -1419,10 +1434,11 @@ declare module '@strapi/strapi' {
       'api::expert.expert': ApiExpertExpert;
       'api::legal-article.legal-article': ApiLegalArticleLegalArticle;
       'api::legal-document.legal-document': ApiLegalDocumentLegalDocument;
-      'api::news.news': ApiNewsNews;
+      'api::new.new': ApiNewNew;
       'api::notification.notification': ApiNotificationNotification;
+      'api::payment.payment': ApiPaymentPayment;
       'api::resource.resource': ApiResourceResource;
-      'api::tool.tool': ApiToolTool;
+      'api::subscription.subscription': ApiSubscriptionSubscription;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

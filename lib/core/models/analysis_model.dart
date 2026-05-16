@@ -1,3 +1,5 @@
+import '../utils/strapi_blocks_converter.dart';
+
 class AnalysisCategory {
   final int id;
   final String name;
@@ -13,7 +15,7 @@ class AnalysisCategory {
 
   factory AnalysisCategory.fromJson(Map<String, dynamic> json) {
     return AnalysisCategory(
-      id: json['id'],
+      id: json['id'] ?? 0,
       name: json['name'] ?? '',
       slug: json['slug'] ?? '',
       colorCode: json['colorCode'] ?? '#000000',
@@ -47,11 +49,11 @@ class Expert {
 
   factory Expert.fromJson(Map<String, dynamic> json) {
     return Expert(
-      id: json['id'],
-      fullName: json['fullName'] ?? '',
-      titleRole: json['titleRole'] ?? '',
+      id: json['id'] ?? 0,
+      fullName: json['fullName'] ?? json['name'] ?? '',
+      titleRole: json['titleRole'] ?? json['profession'] ?? '',
       bio: json['bio'] ?? '',
-      avatarUrl: json['avatarUrl'] ?? '',
+      avatarUrl: json['avatarUrl'] ?? json['profilePicture']?.toString() ?? '',
     );
   }
 
@@ -96,22 +98,35 @@ class Analysis {
   });
 
   factory Analysis.fromJson(Map<String, dynamic> json) {
+    // Handle relation that might be a list or object
+    dynamic expertData = json['expert'];
+    if (expertData is List && expertData.isNotEmpty) {
+      expertData = expertData[0];
+    } else if (expertData is List) {
+      expertData = null;
+    }
+
+    dynamic categoryData = json['category'];
+    if (categoryData is List && categoryData.isNotEmpty) {
+      categoryData = categoryData[0];
+    } else if (categoryData is List) {
+      categoryData = null;
+    }
+
     return Analysis(
-      id: json['id'],
+      id: json['id'] ?? 0,
       title: json['title'] ?? '',
       slug: json['slug'] ?? '',
       excerpt: json['excerpt'] ?? '',
-      content: json['content'] ?? '',
+      content: StrapiBlocksConverter.convert(json['content']),
       status: json['status'] ?? 'DRAFT',
       publishedAt: json['publishedAt'] != null
           ? DateTime.parse(json['publishedAt'])
           : DateTime.now(),
       viewCount: json['viewCount'] ?? 0,
       readingTimeMinutes: json['readingTimeMinutes'] ?? 0,
-      expert: json['expert'] != null ? Expert.fromJson(json['expert']) : null,
-      category: json['category'] != null
-          ? AnalysisCategory.fromJson(json['category'])
-          : null,
+      expert: expertData != null ? Expert.fromJson(expertData) : null,
+      category: categoryData != null ? AnalysisCategory.fromJson(categoryData) : null,
       isPremium: json['isPremium'] ?? false,
     );
   }

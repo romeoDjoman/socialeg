@@ -8,6 +8,7 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import '../../../contexts/legal_resource_provider.dart';
 import '../../../core/models/legal_models.dart';
 import '../../../core/services/user_preferences_service.dart';
+import '../../../core/services/analytics_service.dart';
 
 String removeDiacritics(String text) {
   const withDia = 'ÀÁÂÃÄÅàáâãäåÒÓÔÕÕÖØòóôõöøÈÉÊËèéêëðÇçÐÌÍÎÏìíîïÙÚÛÜùúûüÑñŠšŸÿýŽž';
@@ -62,6 +63,12 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
         }
       });
     }
+
+    // Audit 4.4: Increment consultations for App Review prompt
+    prefs.incrementConsultations();
+
+    // Audit 4.5: Log Analytics event
+    AnalyticsService().logDocumentConsultation(widget.document.id, widget.document.title);
   }
 
   void _onScrollPositionChanged() {
@@ -108,8 +115,8 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
     final prefs = context.watch<UserPreferencesService>();
     final articles = provider.getArticlesForDocument(widget.document.id);
 
-    final bgColor = prefs.isDarkMode ? const Color(0xFF111827) : const Color(0xFFFAFAFA);
-    final textColor = prefs.isDarkMode ? Colors.white : const Color(0xFF111827);
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
+    final textColor = Theme.of(context).colorScheme.onSurface;
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -187,7 +194,7 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
                     if (articleIndex == articles.length) {
                       return _isLoadingMore
                           ? const Padding(padding: EdgeInsets.all(32.0), child: Center(child: CircularProgressIndicator()))
-                          : const SizedBox(height: 100);
+                          : _buildLegalFooter(textColor);
                     }
 
                     final article = articles[articleIndex];
@@ -358,7 +365,7 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
               fontSize: prefs.fontSize,
               height: 1.8,
               color: textColor,
-              fontFamily: 'Georgia',
+              fontFamily: 'Lora',
             ),
           ),
           const SizedBox(height: 16),
@@ -385,6 +392,51 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
                 const PopupMenuItem(value: 'share', child: Text('Partager')),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLegalFooter(Color textColor) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(24, 64, 24, 80),
+      child: Column(
+        children: [
+          const Divider(),
+          const SizedBox(height: 32),
+          Text(
+            "Source : Journal Officiel de la République de Côte d'Ivoire",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: textColor.withOpacity(0.6),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: textColor.withOpacity(0.03),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: textColor.withOpacity(0.05)),
+            ),
+            child: Text(
+              "AVERTISSEMENT : Les informations contenues dans cette application sont fournies à titre indicatif et documentaire. Socialeg ne remplace en aucun cas le conseil personnalisé d'un avocat ou d'un professionnel du droit.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11,
+                fontStyle: FontStyle.italic,
+                height: 1.5,
+                color: textColor.withOpacity(0.5),
+              ),
+            ),
+          ),
+          const SizedBox(height: 32),
+          Text(
+            "Dernière mise à jour : Récemment",
+            style: TextStyle(fontSize: 10, color: textColor.withOpacity(0.3)),
           ),
         ],
       ),
@@ -490,7 +542,7 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
                       setModalState(() {});
                     }),
                     const SizedBox(width: 16),
-                    _buildThemeChoice(const Color(0xFF111827), Colors.white, "Sombre", prefs.isDarkMode, () {
+                    _buildThemeChoice(const Color(0xFF18181B), Colors.white, "Sombre", prefs.isDarkMode, () {
                       if (!prefs.isDarkMode) prefs.toggleDarkMode();
                       setModalState(() {});
                     }),

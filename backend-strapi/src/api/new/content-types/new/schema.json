@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "news",
+  "info": {
+    "singularName": "new",
+    "pluralName": "news",
+    "displayName": "Actu-1 Actualité & Flash "
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "content": {
+      "type": "blocks"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "colorHex": {
+      "type": "string"
+    },
+    "publishDate": {
+      "type": "datetime"
+    }
+  }
+}

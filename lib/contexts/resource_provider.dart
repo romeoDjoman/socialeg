@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import '../core/api_constants.dart';
+import '../core/services/api_client.dart';
 
 class ResourceProvider extends ChangeNotifier {
+  final ApiClient _apiClient = ApiClient();
   bool _isLoading = false;
   String? _error;
 
@@ -31,9 +32,8 @@ class ResourceProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final response = await http.get(
+      final response = await _apiClient.get(
         Uri.parse('${ApiConstants.domainsEndpoint}?populate=*'),
-        headers: {'Content-Type': 'application/json'},
       );
       if (response.statusCode == 200) {
         final Map<String, dynamic> body = jsonDecode(utf8.decode(response.bodyBytes));

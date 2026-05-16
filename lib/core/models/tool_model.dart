@@ -28,7 +28,7 @@ class Tool {
       id: json['id'],
       title: json['title'] ?? '',
       description: json['description'],
-      category: json['category'] ?? '',
+      category: json['type'] ?? json['category'] ?? '',
       fileUrl: json['fileUrl'],
       fileFormat: json['fileFormat'],
       fileSize: json['fileSize'],

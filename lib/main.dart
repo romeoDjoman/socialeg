@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
@@ -13,17 +14,27 @@ import 'contexts/news_provider.dart';
 import 'contexts/article_provider.dart';
 import 'contexts/legal_resource_provider.dart';
 import 'contexts/analysis_provider.dart';
+import 'contexts/expert_provider.dart';
 import 'contexts/tools_provider.dart';
 import 'contexts/global_search_provider.dart';
+import 'contexts/lexicon_provider.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'core/services/user_preferences_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
-  
+
+  // Initialize Stripe with your Publishable Key (pk_test_...)
+  Stripe.publishableKey =
+      "pk_test_51TXLDlE414k8Zzo0ksOzRBLUigO3pSO0ufyIvUQI5GZDogmuPvUyquDqDJuYbbGqrt1UnMVejdvK7A35HBXIW4wd00NdzXy9pM";
+  if (!kIsWeb) {
+    await Stripe.instance.applySettings();
+  }
+
   final prefsService = UserPreferencesService();
   await prefsService.init();
-  
+
   runApp(SocialegApp(prefsService: prefsService));
 }
 
@@ -44,8 +55,10 @@ class SocialegApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ArticleProvider()),
         ChangeNotifierProvider(create: (_) => LegalResourceProvider()),
         ChangeNotifierProvider(create: (_) => AnalysisProvider()),
+        ChangeNotifierProvider(create: (_) => ExpertProvider()),
         ChangeNotifierProvider(create: (_) => ToolsProvider()),
         ChangeNotifierProvider(create: (_) => GlobalSearchProvider()),
+        ChangeNotifierProvider(create: (_) => LexiconProvider()),
         ChangeNotifierProvider.value(value: prefsService),
       ],
       child: Consumer<UserPreferencesService>(

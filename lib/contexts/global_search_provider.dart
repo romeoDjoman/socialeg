@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'news_provider.dart';
 import 'tools_provider.dart';
 import 'legal_resource_provider.dart';
-import 'analysis_provider.dart';
 
 enum SearchResultType {
   news,
@@ -53,77 +52,59 @@ class GlobalSearchProvider extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    // Give a slight fake delay to act like a real async federated engine
-    await Future.delayed(const Duration(milliseconds: 300));
-
-    final String q = query.toLowerCase();
     List<SearchResultItem> newResults = [];
 
-    // 1. Search News
-    final newsProv = context.read<NewsProvider>();
-    final newsList = newsProv.newsList.where((n) {
-      final title = n['title'] ?? n['titre'] ?? '';
-      final excerpt = n['excerpt'] ?? n['resume'] ?? '';
-      return (title.toString().toLowerCase().contains(q) || excerpt.toString().toLowerCase().contains(q));
-    }).toList();
+    try {
+      final String q = query.trim();
 
-    for (var n in newsList) {
-      final title = n['title'] ?? n['titre'] ?? 'Sans titre';
-      newResults.add(SearchResultItem(
-        title: title.toString(),
-        subtitle: 'Actualités',
-        type: SearchResultType.news,
-        originalObject: n,
-      ));
+      // 1. Search Legal Articles via API (The most important)
+      final legalProv = context.read<LegalResourceProvider>();
+      final articles = await legalProv.searchArticles(q);
+
+      for (var a in articles) {
+        newResults.add(SearchResultItem(
+          title: a.title,
+          subtitle: 'Article / ${a.number}',
+          type: SearchResultType.legalDocument,
+          originalObject: a,
+        ));
+      }
+
+      // 2. Search News (Local + potential API if needed)
+      final newsProv = context.read<NewsProvider>();
+      final newsList = newsProv.newsList.where((n) {
+        final title = (n['title'] ?? n['titre'] ?? '').toString().toLowerCase();
+        return title.contains(q.toLowerCase());
+      }).toList();
+
+      for (var n in newsList) {
+        newResults.add(SearchResultItem(
+          title: (n['title'] ?? n['titre'] ?? 'Sans titre').toString(),
+          subtitle: 'Actualités',
+          type: SearchResultType.news,
+          originalObject: n,
+        ));
+      }
+
+      // 3. Search Tools
+      final toolsProv = context.read<ToolsProvider>();
+      final toolsList = toolsProv.tools.where((t) {
+        return t.title.toLowerCase().contains(q.toLowerCase());
+      }).toList();
+
+      for (var t in toolsList) {
+        newResults.add(SearchResultItem(
+          title: t.title,
+          subtitle: 'Outil / ${t.category}',
+          type: SearchResultType.tool,
+          originalObject: t,
+        ));
+      }
+    } catch (e) {
+      debugPrint('Global search error: $e');
     }
 
-    // 2. Search Tools
-    final toolsProv = context.read<ToolsProvider>();
-    final toolsList = toolsProv.tools.where((t) {
-      return (t.title.toLowerCase().contains(q) || t.category.toLowerCase().contains(q));
-    }).toList();
-
-    for (var t in toolsList) {
-      newResults.add(SearchResultItem(
-        title: t.title,
-        subtitle: 'Outil / ${t.category}',
-        type: SearchResultType.tool,
-        originalObject: t,
-        url: t.fileUrl,
-      ));
-    }
-
-    // 3. Search Legal Resources
-    final legalProv = context.read<LegalResourceProvider>();
-    final docsList = legalProv.documents.where((d) {
-      return (d.title.toLowerCase().contains(q));
-    }).toList();
-
-    for (var d in docsList) {
-      newResults.add(SearchResultItem(
-        title: d.title,
-        subtitle: 'Législation / ${d.type}',
-        type: SearchResultType.legalDocument,
-        originalObject: d,
-      ));
-    }
-
-    // 4. Search Analyses
-    final anProv = context.read<AnalysisProvider>();
-    final anList = anProv.analyses.where((a) {
-      return (a.title.toLowerCase().contains(q) || (a.content.toLowerCase().contains(q) ?? false));
-    }).toList();
-
-    for (var a in anList) {
-      newResults.add(SearchResultItem(
-        title: a.title,
-        subtitle: 'Analyse / ${a.category?.name ?? "Juridique"}',
-        type: SearchResultType.analysis,
-        originalObject: a,
-      ));
-    }
-
-    // Only update if it's the latest query
+    // Only update if it's still the same query
     if (_currentQuery == query) {
       _results = newResults;
       _isLoading = false;
