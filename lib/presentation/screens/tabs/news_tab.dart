@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../contexts/news_provider.dart';
+import '../../../core/api_constants.dart';
 import '../details/news_detail_screen.dart';
 import '../../components/ui_states.dart';
 import '../../components/skeletons.dart';
@@ -174,7 +175,7 @@ class NewsTab extends StatelessWidget {
                   aspectRatio: 16 / 10,
                   child: news['imageUrl'] != null
                       ? Image.network(
-                          news['imageUrl'],
+                          ApiConstants.getFullUrl(news['imageUrl']),
                           fit: BoxFit.cover,
                           errorBuilder: (ctx, err, stack) =>
                               _buildPlaceholderImage(colors),
@@ -275,7 +276,7 @@ class NewsTab extends StatelessWidget {
               clipBehavior: Clip.antiAlias,
               child: news['imageUrl'] != null
                   ? Image.network(
-                      news['imageUrl'],
+                      ApiConstants.getFullUrl(news['imageUrl']),
                       fit: BoxFit.cover,
                       errorBuilder: (ctx, err, stack) => Icon(LucideIcons.image,
                           color: colors.onSurface.withOpacity(0.2)),

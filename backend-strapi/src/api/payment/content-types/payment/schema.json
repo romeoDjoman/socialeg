@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payments",
+  "info": {
+    "singularName": "payment",
+    "pluralName": "payments",
+    "displayName": "Payment",
+    "description": "Log of all payment attempts"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "transactionId": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "currency": {
+      "type": "string",
+      "default": "XOF",
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "success",
+        "failed"
+      ],
+      "default": "pending",
+      "required": true
+    },
+    "provider": {
+      "type": "enumeration",
+      "enum": [
+        "cinetpay",
+        "stripe"
+      ],
+      "required": true
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

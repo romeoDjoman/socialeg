@@ -13,8 +13,8 @@ class NotificationSettingsScreen extends StatefulWidget {
 
 class _NotificationSettingsScreenState
     extends State<NotificationSettingsScreen> {
-  bool _pushEnabled = true;
-  bool _emailEnabled = true;
+  final bool _pushEnabled = true;
+  final bool _emailEnabled = true;
   bool _soundEnabled = true;
 
   bool _orders = true;

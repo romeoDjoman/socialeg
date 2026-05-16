@@ -48,7 +48,7 @@ class LegalArticle {
 }
 
 void main() async {
-  final url =
+  const url =
       'http://127.0.0.1:1338/api/legal-articles?filters[legal_document][id][\$eq]=196&pagination[page]=1&pagination[pageSize]=5000&populate=*';
   final req = await HttpClient().getUrl(Uri.parse(url));
   final res = await req.close();
@@ -60,8 +60,9 @@ void main() async {
     final articles = data.map((json) {
       final mapped = Map<String, dynamic>.from(json);
       mapped['documentId'] = 196;
-      if (json['document_node'] != null)
+      if (json['document_node'] != null) {
         mapped['nodeId'] = json['document_node']['id'];
+      }
       return LegalArticle.fromJson(mapped);
     }).toList();
     print("SUCCESS: \${articles.length} articles");

@@ -48,16 +48,26 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   }
 
   // Highlight helper for Text matching
-  List<TextSpan> _getHighlightedSpans(String text, String query, BuildContext context) {
-    if (query.isEmpty) return [TextSpan(text: text, style: TextStyle(color: Theme.of(context).colorScheme.onSurface))];
+  List<TextSpan> _getHighlightedSpans(
+      String text, String query, BuildContext context) {
+    if (query.isEmpty)
+      return [
+        TextSpan(
+            text: text,
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurface))
+      ];
 
     final String lowerText = text.toLowerCase();
     final String lowerQuery = query.toLowerCase();
     int start = 0;
     int indexOfMatch = lowerText.indexOf(lowerQuery, start);
-    
+
     if (indexOfMatch == -1) {
-       return [TextSpan(text: text, style: TextStyle(color: Theme.of(context).colorScheme.onSurface))];
+      return [
+        TextSpan(
+            text: text,
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurface))
+      ];
     }
 
     final List<TextSpan> spans = [];
@@ -72,7 +82,10 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
 
       spans.add(TextSpan(
         text: text.substring(indexOfMatch, indexOfMatch + lowerQuery.length),
-        style: TextStyle(color: primaryColor, fontWeight: FontWeight.bold, backgroundColor: primaryColor.withOpacity(0.1)),
+        style: TextStyle(
+            color: primaryColor,
+            fontWeight: FontWeight.bold,
+            backgroundColor: primaryColor.withOpacity(0.1)),
       ));
 
       start = indexOfMatch + lowerQuery.length;
@@ -91,16 +104,30 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   void _navigateToDetail(SearchResultItem item) {
     switch (item.type) {
       case SearchResultType.news:
-        Navigator.push(context, MaterialPageRoute(builder: (_) => NewsDetailScreen(news: item.originalObject)));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) => NewsDetailScreen(news: item.originalObject)));
         break;
       case SearchResultType.tool:
-        Navigator.push(context, MaterialPageRoute(builder: (_) => ToolDetailScreen(tool: item.originalObject)));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) => ToolDetailScreen(tool: item.originalObject)));
         break;
       case SearchResultType.legalDocument:
-        Navigator.push(context, MaterialPageRoute(builder: (_) => LegalDocumentDetailsScreen(document: item.originalObject)));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) =>
+                    LegalDocumentDetailsScreen(document: item.originalObject)));
         break;
       case SearchResultType.analysis:
-        Navigator.push(context, MaterialPageRoute(builder: (_) => AnalysisReaderScreen(analysis: item.originalObject)));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) =>
+                    AnalysisReaderScreen(analysis: item.originalObject)));
         break;
     }
   }
@@ -167,18 +194,22 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(LucideIcons.searchX, size: 64, color: colors.onSurface.withOpacity(0.2)),
+                  Icon(LucideIcons.searchX,
+                      size: 64, color: colors.onSurface.withOpacity(0.2)),
                   const SizedBox(height: 16),
                   Text("Aucun résultat trouvé", style: textTheme.titleMedium),
                   const SizedBox(height: 8),
-                  Text("Essayez d'autres mots-clés ou vérifiez l'orthographe", style: textTheme.bodyMedium?.copyWith(color: colors.onSurface.withOpacity(0.6))),
+                  Text("Essayez d'autres mots-clés ou vérifiez l'orthographe",
+                      style: textTheme.bodyMedium
+                          ?.copyWith(color: colors.onSurface.withOpacity(0.6))),
                 ],
               ),
             );
           }
 
           // Group results by type
-          final Map<SearchResultType, List<SearchResultItem>> groupedResults = {};
+          final Map<SearchResultType, List<SearchResultItem>> groupedResults =
+              {};
           for (var item in searchProvider.results) {
             groupedResults.putIfAbsent(item.type, () => []).add(item);
           }
@@ -189,7 +220,9 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
             itemBuilder: (context, index) {
               final type = groupedResults.keys.elementAt(index);
               final items = groupedResults[type]!;
-              final title = items.first.subtitle.split(' / ').first; // Extract category name
+              final title = items.first.subtitle
+                  .split(' / ')
+                  .first; // Extract category name
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,27 +243,33 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                         margin: const EdgeInsets.only(bottom: 8),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(color: colors.outlineVariant.withOpacity(0.3)),
+                          side: BorderSide(
+                              color: colors.outlineVariant.withOpacity(0.3)),
                         ),
                         child: ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 8),
                           leading: Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               color: colors.primary.withOpacity(0.1),
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: Icon(_getIconForType(item.type), color: colors.primary, size: 20),
+                            child: Icon(_getIconForType(item.type),
+                                color: colors.primary, size: 20),
                           ),
                           title: RichText(
                             text: TextSpan(
-                              children: _getHighlightedSpans(item.title, searchProvider.currentQuery, context),
+                              children: _getHighlightedSpans(item.title,
+                                  searchProvider.currentQuery, context),
                             ),
                           ),
-                          subtitle: Text(item.subtitle, style: textTheme.bodySmall?.copyWith(color: colors.onSurface.withOpacity(0.5))),
+                          subtitle: Text(item.subtitle,
+                              style: textTheme.bodySmall?.copyWith(
+                                  color: colors.onSurface.withOpacity(0.5))),
                           onTap: () => _navigateToDetail(item),
                         ),
-                      )).toList(),
+                      )),
                   const SizedBox(height: 16),
                 ],
               );
@@ -252,24 +291,38 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         children: [
           Row(
             children: [
-              Icon(LucideIcons.history, size: 18, color: colors.onSurface.withOpacity(0.5)),
+              Icon(LucideIcons.history,
+                  size: 18, color: colors.onSurface.withOpacity(0.5)),
               const SizedBox(width: 8),
-              Text('RECHERCHES POPULAIRES', style: textTheme.labelMedium?.copyWith(color: colors.onSurface.withOpacity(0.5), fontWeight: FontWeight.bold)),
+              Text('RECHERCHES POPULAIRES',
+                  style: textTheme.labelMedium?.copyWith(
+                      color: colors.onSurface.withOpacity(0.5),
+                      fontWeight: FontWeight.bold)),
             ],
           ),
           const SizedBox(height: 16),
           Wrap(
             spacing: 8,
             runSpacing: 12,
-            children: ['Code du Travail', 'Licenciement', 'Congés payés', 'Convention Collective', 'Contrat CDD', 'CNPS'].map((tag) {
+            children: [
+              'Code du Travail',
+              'Licenciement',
+              'Congés payés',
+              'Convention Collective',
+              'Contrat CDD',
+              'CNPS'
+            ].map((tag) {
               return ActionChip(
                 label: Text(tag),
                 onPressed: () {
                   _searchController.text = tag;
                   _onSearchChanged(tag);
                 },
-                backgroundColor: colors.surfaceContainerHighest.withOpacity(0.5),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide.none),
+                backgroundColor:
+                    colors.surfaceContainerHighest.withOpacity(0.5),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: BorderSide.none),
               );
             }).toList(),
           )

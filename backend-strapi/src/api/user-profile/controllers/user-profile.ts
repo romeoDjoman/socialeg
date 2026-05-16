@@ -1,6 +1,6 @@
 
 export default {
-  async updateMe(ctx) {
+  async updateMe(ctx: any) {
     const user = ctx.state.user;
     if (!user) {
       return ctx.unauthorized('You must be logged in to update your profile');
@@ -24,5 +24,18 @@ export default {
     } catch (error) {
       return ctx.badRequest('Error updating profile', { error });
     }
+  },
+
+  async getMe(ctx: any) {
+    const user = ctx.state.user;
+    if (!user) {
+      return ctx.unauthorized('Not logged in');
+    }
+
+    const fullUser = await strapi.entityService.findOne('plugin::users-permissions.user', user.id, {
+      populate: ['avatar', 'subscriptions'],
+    } as any);
+
+    return fullUser;
   },
 };

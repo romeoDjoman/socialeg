@@ -22,8 +22,9 @@ class SkeletonContainer extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
         borderRadius: BorderRadius.circular(borderRadius),
       ),
-    ).animate(onPlay: (controller) => controller.repeat())
-     .shimmer(duration: 1200.ms, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.1));
+    ).animate(onPlay: (controller) => controller.repeat()).shimmer(
+        duration: 1200.ms,
+        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.1));
   }
 }
 
@@ -32,16 +33,16 @@ class NewsCardSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SkeletonContainer(height: 200, borderRadius: 24),
-        const SizedBox(height: 16),
-        const SkeletonContainer(width: 100, height: 16),
-        const SizedBox(height: 12),
-        const SkeletonContainer(width: double.infinity, height: 24),
-        const SizedBox(height: 8),
-        const SkeletonContainer(width: 200, height: 24),
+        SkeletonContainer(height: 200, borderRadius: 24),
+        SizedBox(height: 16),
+        SkeletonContainer(width: 100, height: 16),
+        SizedBox(height: 12),
+        SkeletonContainer(width: double.infinity, height: 24),
+        SizedBox(height: 8),
+        SkeletonContainer(width: 200, height: 24),
       ],
     );
   }
@@ -52,14 +53,14 @@ class ResourceCardSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return const Row(
       children: [
-        const SkeletonContainer(width: 100, height: 100, borderRadius: 16),
-        const SizedBox(width: 16),
+        SkeletonContainer(width: 100, height: 100, borderRadius: 16),
+        SizedBox(width: 16),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               SkeletonContainer(width: 80, height: 12),
               SizedBox(height: 8),
               SkeletonContainer(width: double.infinity, height: 20),

@@ -10,7 +10,6 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/models/analysis_model.dart';
 import '../../../core/services/user_preferences_service.dart';
 import '../../../contexts/auth_provider.dart';
-import '../../../contexts/box_provider.dart';
 import '../../components/premium_paywall.dart';
 
 class AnalysisReaderScreen extends StatefulWidget {
@@ -47,12 +46,16 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(isBookmarked ? LucideIcons.bookmark : LucideIcons.bookmarkPlus,
-                color: isBookmarked ? theme.primaryColor : textColor.withOpacity(0.5)),
+            icon: Icon(
+                isBookmarked ? LucideIcons.bookmark : LucideIcons.bookmarkPlus,
+                color: isBookmarked
+                    ? theme.primaryColor
+                    : textColor.withOpacity(0.5)),
             onPressed: () => prefs.toggleBookmark(widget.analysis.id * 1000),
           ),
           IconButton(
-            icon: Icon(LucideIcons.settings2, color: textColor.withOpacity(0.5)),
+            icon:
+                Icon(LucideIcons.settings2, color: textColor.withOpacity(0.5)),
             onPressed: () => _showAdvancedSettings(context, prefs),
           ),
           _buildMoreMenu(textColor),
@@ -64,21 +67,28 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
         controller: _scrollController,
         child: Center(
           child: Container(
-            constraints: BoxConstraints(maxWidth: 800 * prefs.columnWidthFactor),
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
+            constraints:
+                BoxConstraints(maxWidth: 800 * prefs.columnWidthFactor),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (widget.analysis.category != null) ...[
                   Text(
                     widget.analysis.category!.name.toUpperCase(),
-                    style: TextStyle(color: theme.primaryColor, fontWeight: FontWeight.bold, letterSpacing: 1.5, fontSize: 12),
+                    style: TextStyle(
+                        color: theme.primaryColor,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                        fontSize: 12),
                   ),
                   const SizedBox(height: 16),
                 ],
                 Text(
                   widget.analysis.title,
-                  style: GoogleFonts.getFont(prefs.fontFamily,
+                  style: GoogleFonts.getFont(
+                    prefs.fontFamily,
                     fontWeight: FontWeight.bold,
                     fontSize: prefs.fontSize * 1.5,
                     height: 1.2,
@@ -107,12 +117,19 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
                         color: textColor,
                         margin: Margins.zero,
                       ),
-                      "h2": Style(fontSize: FontSize(prefs.fontSize * 1.3), fontWeight: FontWeight.bold, margin: Margins.only(top: 32, bottom: 16)),
+                      "h2": Style(
+                          fontSize: FontSize(prefs.fontSize * 1.3),
+                          fontWeight: FontWeight.bold,
+                          margin: Margins.only(top: 32, bottom: 16)),
                       "p": Style(margin: Margins.only(bottom: 20)),
                     },
                   ),
                 const SizedBox(height: 80),
-                Center(child: Text("— Fin de l'analyse —", style: TextStyle(color: textColor.withOpacity(0.2), fontStyle: FontStyle.italic))),
+                Center(
+                    child: Text("— Fin de l'analyse —",
+                        style: TextStyle(
+                            color: textColor.withOpacity(0.2),
+                            fontStyle: FontStyle.italic))),
                 _buildLegalFooter(textColor),
                 const SizedBox(height: 60),
               ],
@@ -160,28 +177,44 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
         CircleAvatar(
           radius: 24,
           backgroundColor: textColor.withOpacity(0.1),
-          backgroundImage: widget.analysis.expert!.avatarUrl.isNotEmpty ? NetworkImage(widget.analysis.expert!.avatarUrl) : null,
-          child: widget.analysis.expert!.avatarUrl.isEmpty ? Icon(LucideIcons.user, color: textColor.withOpacity(0.5)) : null,
+          backgroundImage: widget.analysis.expert!.avatarUrl.isNotEmpty
+              ? NetworkImage(widget.analysis.expert!.avatarUrl)
+              : null,
+          child: widget.analysis.expert!.avatarUrl.isEmpty
+              ? Icon(LucideIcons.user, color: textColor.withOpacity(0.5))
+              : null,
         ),
         const SizedBox(width: 16),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(widget.analysis.expert!.fullName, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: textColor)),
-            Text(widget.analysis.expert!.titleRole, style: TextStyle(color: textColor.withOpacity(0.5), fontSize: 13)),
+            Text(widget.analysis.expert!.fullName,
+                style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                    color: textColor)),
+            Text(widget.analysis.expert!.titleRole,
+                style:
+                    TextStyle(color: textColor.withOpacity(0.5), fontSize: 13)),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildExcerpt(Color accentColor, Color textColor, UserPreferencesService prefs) {
+  Widget _buildExcerpt(
+      Color accentColor, Color textColor, UserPreferencesService prefs) {
     return Container(
-      decoration: BoxDecoration(border: Border(left: BorderSide(color: accentColor, width: 4))),
+      decoration: BoxDecoration(
+          border: Border(left: BorderSide(color: accentColor, width: 4))),
       padding: const EdgeInsets.only(left: 20),
       child: Text(
         widget.analysis.excerpt,
-        style: TextStyle(fontStyle: FontStyle.italic, color: textColor.withOpacity(0.8), fontSize: prefs.fontSize * 1.1, height: 1.6),
+        style: TextStyle(
+            fontStyle: FontStyle.italic,
+            color: textColor.withOpacity(0.8),
+            fontSize: prefs.fontSize * 1.1,
+            height: 1.6),
       ),
     );
   }
@@ -191,10 +224,13 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
       icon: Icon(LucideIcons.moreVertical, color: textColor.withOpacity(0.5)),
       onSelected: (val) {
         if (val == 'copy') {
-          Clipboard.setData(ClipboardData(text: "${widget.analysis.title}\nSource: Socialeg"));
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Référence copiée !")));
+          Clipboard.setData(ClipboardData(
+              text: "${widget.analysis.title}\nSource: Socialeg"));
+          ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text("Référence copiée !")));
         } else if (val == 'share') {
-          Share.share("${widget.analysis.title}\nConsultez cette analyse sur Socialeg.");
+          Share.share(
+              "${widget.analysis.title}\nConsultez cette analyse sur Socialeg.");
         }
       },
       itemBuilder: (context) => [
@@ -204,7 +240,8 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
     );
   }
 
-  void _showAdvancedSettings(BuildContext context, UserPreferencesService prefs) {
+  void _showAdvancedSettings(
+      BuildContext context, UserPreferencesService prefs) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -216,49 +253,70 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
             color: theme.cardColor,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
           ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text("Réglages de lecture", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 24),
-            _buildSettingRow("Taille de police", Slider(value: prefs.fontSize, min: 12, max: 28, onChanged: prefs.setFontSize)),
-            _buildSettingRow("Interligne", Slider(value: prefs.lineHeight, min: 1.0, max: 2.2, onChanged: prefs.setLineHeight)),
-            const SizedBox(height: 16),
-            const Text("Police de caractère", style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 12),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: ['Lora', 'Roboto', 'Merriweather', 'Open Sans'].map((font) => 
-                  Padding(
-                    padding: const EdgeInsets.only(right: 12.0),
-                    child: ChoiceChip(
-                      label: Text(font, style: GoogleFonts.getFont(font)),
-                      selected: prefs.fontFamily == font,
-                      onSelected: (_) => prefs.setFontFamily(font),
-                    ),
-                  )
-                ).toList(),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text("Réglages de lecture",
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 24),
+              _buildSettingRow(
+                  "Taille de police",
+                  Slider(
+                      value: prefs.fontSize,
+                      min: 12,
+                      max: 28,
+                      onChanged: prefs.setFontSize)),
+              _buildSettingRow(
+                  "Interligne",
+                  Slider(
+                      value: prefs.lineHeight,
+                      min: 1.0,
+                      max: 2.2,
+                      onChanged: prefs.setLineHeight)),
+              const SizedBox(height: 16),
+              const Text("Police de caractère",
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: ['Lora', 'Roboto', 'Merriweather', 'Open Sans']
+                      .map((font) => Padding(
+                            padding: const EdgeInsets.only(right: 12.0),
+                            child: ChoiceChip(
+                              label:
+                                  Text(font, style: GoogleFonts.getFont(font)),
+                              selected: prefs.fontFamily == font,
+                              onSelected: (_) => prefs.setFontFamily(font),
+                            ),
+                          ))
+                      .toList(),
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-            ListTile(
-              leading: Icon(prefs.isDarkMode ? LucideIcons.moon : LucideIcons.sun),
-              title: const Text("Mode Sombre"),
-              trailing: Switch(value: prefs.isDarkMode, onChanged: (_) => prefs.toggleDarkMode()),
-            ),
-          ],
-        ),
-      );
-    },
-  );
-}
+              const SizedBox(height: 24),
+              ListTile(
+                leading:
+                    Icon(prefs.isDarkMode ? LucideIcons.moon : LucideIcons.sun),
+                title: const Text("Mode Sombre"),
+                trailing: Switch(
+                    value: prefs.isDarkMode,
+                    onChanged: (_) => prefs.toggleDarkMode()),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 
   Widget _buildSettingRow(String label, Widget widget) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16.0),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(label, style: const TextStyle(fontWeight: FontWeight.w500)), widget]),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(label, style: const TextStyle(fontWeight: FontWeight.w500)),
+        widget
+      ]),
     );
   }
 }

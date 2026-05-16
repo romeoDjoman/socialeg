@@ -14,26 +14,26 @@ class UserPreferencesService extends ChangeNotifier {
   bool _pushNotificationsEnabled = true;
   bool _emailNotificationsEnabled = true;
   double _columnWidthFactor = 0.95; // 1.0 = full width
-  
+
   // Bookmarks (Set of article IDs)
   Set<int> _bookmarkedArticleIds = {};
-  
+
   // Highlights: articleId -> List of { text, colorIndex }
   Map<int, List<Map<String, dynamic>>> _highlights = {};
-  
+
   // Notes: articleId -> NoteContent
   Map<int, String> _notes = {};
-  
+
   // Reading Positions: documentId -> articleIndex
-  Map<int, int> _readingPositions = {};
- 
+  final Map<int, int> _readingPositions = {};
+
   // Reading History: List of Map { documentId, title, timestamp }
   List<Map<String, dynamic>> _history = [];
- 
+
   // User Profiling
   String _userRole = 'Particulier';
   int _successfulConsultations = 0;
- 
+
   double get fontSize => _fontSize;
   double get lineHeight => _lineHeight;
   String get fontFamily => _fontFamily;
@@ -46,15 +46,15 @@ class UserPreferencesService extends ChangeNotifier {
   List<Map<String, dynamic>> get history => _history;
   String get userRole => _userRole;
   int get successfulConsultations => _successfulConsultations;
- 
+
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
     _loadPreferences();
   }
- 
+
   void _loadPreferences() {
     if (_prefs == null) return;
-    
+
     _fontSize = _prefs!.getDouble('reader_font_size') ?? 16.0;
     _lineHeight = _prefs!.getDouble('reader_line_height') ?? 1.6;
     _fontFamily = _prefs!.getString('reader_font_family') ?? 'Lora';
@@ -63,24 +63,28 @@ class UserPreferencesService extends ChangeNotifier {
     _pushNotificationsEnabled = _prefs!.getBool('push_notifications') ?? true;
     _emailNotificationsEnabled = _prefs!.getBool('email_notifications') ?? true;
     _columnWidthFactor = _prefs!.getDouble('reader_column_width') ?? 0.95;
-    
+
     final bookmarksList = _prefs!.getStringList('bookmarked_articles') ?? [];
-    _bookmarkedArticleIds = bookmarksList.map((e) => int.tryParse(e) ?? 0).where((e) => e != 0).toSet();
-    
+    _bookmarkedArticleIds = bookmarksList
+        .map((e) => int.tryParse(e) ?? 0)
+        .where((e) => e != 0)
+        .toSet();
+
     final historyStr = _prefs!.getString('reading_history') ?? '[]';
     _history = List<Map<String, dynamic>>.from(jsonDecode(historyStr));
 
     final notesStr = _prefs!.getString('reader_notes') ?? '{}';
-    _notes = Map<int, String>.from(jsonDecode(notesStr).map((k, v) => MapEntry(int.parse(k), v)));
+    _notes = Map<int, String>.from(
+        jsonDecode(notesStr).map((k, v) => MapEntry(int.parse(k), v)));
 
     final highlightsStr = _prefs!.getString('reader_highlights') ?? '{}';
     _highlights = Map<int, List<Map<String, dynamic>>>.from(
-      jsonDecode(highlightsStr).map((k, v) => MapEntry(int.parse(k), List<Map<String, dynamic>>.from(v)))
-    );
+        jsonDecode(highlightsStr).map((k, v) =>
+            MapEntry(int.parse(k), List<Map<String, dynamic>>.from(v))));
 
     _userRole = _prefs!.getString('user_role') ?? 'Particulier';
     _successfulConsultations = _prefs!.getInt('successful_consultations') ?? 0;
-    
+
     notifyListeners();
   }
 
@@ -142,25 +146,34 @@ class UserPreferencesService extends ChangeNotifier {
     } else {
       _bookmarkedArticleIds.add(articleId);
     }
-    _prefs?.setStringList('bookmarked_articles', _bookmarkedArticleIds.map((e) => e.toString()).toList());
+    _prefs?.setStringList('bookmarked_articles',
+        _bookmarkedArticleIds.map((e) => e.toString()).toList());
     notifyListeners();
   }
 
   // --- Notes & Highlights ---
   String getNote(int articleId) => _notes[articleId] ?? '';
-  
+
   void setNote(int articleId, String text) {
-    if (text.isEmpty) _notes.remove(articleId);
-    else _notes[articleId] = text;
-    _prefs?.setString('reader_notes', jsonEncode(_notes.map((k, v) => MapEntry(k.toString(), v))));
+    if (text.isEmpty) {
+      _notes.remove(articleId);
+    } else {
+      _notes[articleId] = text;
+    }
+    _prefs?.setString('reader_notes',
+        jsonEncode(_notes.map((k, v) => MapEntry(k.toString(), v))));
     notifyListeners();
   }
 
-  List<Map<String, dynamic>> getHighlights(int articleId) => _highlights[articleId] ?? [];
-  
+  List<Map<String, dynamic>> getHighlights(int articleId) =>
+      _highlights[articleId] ?? [];
+
   void addHighlight(int articleId, String text, int colorIndex) {
-    _highlights.putIfAbsent(articleId, () => []).add({'text': text, 'colorIndex': colorIndex});
-    _prefs?.setString('reader_highlights', jsonEncode(_highlights.map((k, v) => MapEntry(k.toString(), v))));
+    _highlights
+        .putIfAbsent(articleId, () => [])
+        .add({'text': text, 'colorIndex': colorIndex});
+    _prefs?.setString('reader_highlights',
+        jsonEncode(_highlights.map((k, v) => MapEntry(k.toString(), v))));
     notifyListeners();
   }
 

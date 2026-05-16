@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class SocialegLoading extends StatelessWidget {
@@ -25,7 +24,8 @@ class SocialegLoading extends StatelessWidget {
               strokeWidth: 3,
               valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
             ),
-          ).animate(onPlay: (c) => c.repeat()).shimmer(duration: 1500.ms, color: colors.primary.withOpacity(0.2)),
+          ).animate(onPlay: (c) => c.repeat()).shimmer(
+              duration: 1500.ms, color: colors.primary.withOpacity(0.2)),
           if (message != null) ...[
             const SizedBox(height: 16),
             Text(
@@ -76,7 +76,10 @@ class SocialegEmptyState extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Icon(icon, size: 48, color: colors.primary.withOpacity(0.3)),
-          ).animate().scale(duration: 400.ms, curve: Curves.easeOutBack).fadeIn(),
+          )
+              .animate()
+              .scale(duration: 400.ms, curve: Curves.easeOutBack)
+              .fadeIn(),
           const SizedBox(height: 24),
           Text(
             title,
@@ -99,11 +102,14 @@ class SocialegEmptyState extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: colors.primary,
                 foregroundColor: colors.onPrimary,
-                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16)),
                 elevation: 0,
               ),
-              child: Text(actionLabel!, style: const TextStyle(fontWeight: FontWeight.bold)),
+              child: Text(actionLabel!,
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
             ).animate().fadeIn(delay: 500.ms).scale(),
           ],
         ],

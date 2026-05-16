@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 Future<void> main() async {
-  final url = 'http://localhost:1338/api/legal-articles?filters[legal_document][id][\$eq]=196&pagination[page]=1&pagination[pageSize]=5000&populate=*';
+  const url =
+      'http://localhost:1338/api/legal-articles?filters[legal_document][id][\$eq]=196&pagination[page]=1&pagination[pageSize]=5000&populate=*';
   final req = await HttpClient().getUrl(Uri.parse(url));
   final res = await req.close();
   final body = await res.transform(utf8.decoder).join();

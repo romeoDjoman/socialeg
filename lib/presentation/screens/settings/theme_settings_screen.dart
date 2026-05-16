@@ -11,7 +11,7 @@ class ThemeSettingsScreen extends StatefulWidget {
 }
 
 class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
-  String _theme = 'auto';
+  final String _theme = 'auto';
 
   final List<Map<String, dynamic>> _themes = [
     {
@@ -36,7 +36,7 @@ class _ThemeSettingsScreenState extends State<ThemeSettingsScreen> {
 
   void _handleThemeChange(String newTheme) {
     final prefs = context.read<UserPreferencesService>();
-    
+
     if (newTheme == 'dark' && !prefs.isDarkMode) {
       prefs.toggleDarkMode();
     } else if (newTheme == 'light' && prefs.isDarkMode) {

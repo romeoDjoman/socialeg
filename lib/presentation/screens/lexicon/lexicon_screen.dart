@@ -156,7 +156,10 @@ class _LexiconScreenState extends State<LexiconScreen> {
           ),
         ],
       ),
-    ).animate().fadeIn(delay: Duration(milliseconds: 50 * index)).slideY(begin: 0.1, end: 0);
+    )
+        .animate()
+        .fadeIn(delay: Duration(milliseconds: 50 * index))
+        .slideY(begin: 0.1, end: 0);
   }
 
   Widget _buildLoadingState() {
@@ -171,9 +174,10 @@ class _LexiconScreenState extends State<LexiconScreen> {
   }
 
   Widget _buildEmptyState(ColorScheme colors) {
-    return SocialegEmptyState(
+    return const SocialegEmptyState(
       title: "Terme non trouvé",
-      message: "Nous n'avons pas encore de définition pour ce terme. Notre équipe travaille à enrichir le lexique.",
+      message:
+          "Nous n'avons pas encore de définition pour ce terme. Notre équipe travaille à enrichir le lexique.",
       icon: LucideIcons.bookOpen,
     );
   }

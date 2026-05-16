@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../contexts/resource_provider.dart';
@@ -22,7 +21,7 @@ class HomeTab extends StatefulWidget {
 
 class _HomeTabState extends State<HomeTab> {
   final ScrollController _tickerController = ScrollController();
-  
+
   @override
   void initState() {
     super.initState();
@@ -38,14 +37,15 @@ class _HomeTabState extends State<HomeTab> {
   void _startTickerAnimation() async {
     await Future.delayed(const Duration(seconds: 1));
     if (!mounted) return;
-    
+
     while (mounted) {
       if (_tickerController.hasClients) {
         final maxScroll = _tickerController.position.maxScrollExtent;
         if (maxScroll > 0) {
           await _tickerController.animateTo(
             maxScroll,
-            duration: Duration(milliseconds: (maxScroll * 30).toInt()), // Adjust speed here
+            duration: Duration(
+                milliseconds: (maxScroll * 30).toInt()), // Adjust speed here
             curve: Curves.linear,
           );
           if (mounted && _tickerController.hasClients) {
@@ -59,14 +59,22 @@ class _HomeTabState extends State<HomeTab> {
 
   IconData _getIconData(String? iconName) {
     switch (iconName) {
-      case 'bookOpen': return LucideIcons.bookOpen;
-      case 'shield': return LucideIcons.shield;
-      case 'briefcase': return LucideIcons.briefcase;
-      case 'scale': return LucideIcons.scale;
-      case 'fileText': return LucideIcons.fileText;
-      case 'fileCheck': return LucideIcons.fileCheck;
-      case 'lightbulb': return LucideIcons.lightbulb;
-      default: return LucideIcons.folder;
+      case 'bookOpen':
+        return LucideIcons.bookOpen;
+      case 'shield':
+        return LucideIcons.shield;
+      case 'briefcase':
+        return LucideIcons.briefcase;
+      case 'scale':
+        return LucideIcons.scale;
+      case 'fileText':
+        return LucideIcons.fileText;
+      case 'fileCheck':
+        return LucideIcons.fileCheck;
+      case 'lightbulb':
+        return LucideIcons.lightbulb;
+      default:
+        return LucideIcons.folder;
     }
   }
 
@@ -84,8 +92,18 @@ class _HomeTabState extends State<HomeTab> {
     try {
       final date = DateTime.parse(isoDate);
       return '${date.day.toString().padLeft(2, '0')} ${[
-        'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin',
-        'Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'
+        'Jan',
+        'Fév',
+        'Mar',
+        'Avr',
+        'Mai',
+        'Juin',
+        'Juil',
+        'Aoû',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Déc'
       ][date.month - 1]} ${date.year}';
     } catch (_) {
       return isoDate;
@@ -140,17 +158,22 @@ class _HomeTabState extends State<HomeTab> {
                 const SizedBox(height: 16),
                 GestureDetector(
                   onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const GlobalSearchScreen()));
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const GlobalSearchScreen()));
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 14),
                     decoration: BoxDecoration(
                       color: colors.onSurface.withOpacity(0.05),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       children: [
-                        Icon(LucideIcons.search, size: 20, color: colors.onSurface.withOpacity(0.5)),
+                        Icon(LucideIcons.search,
+                            size: 20, color: colors.onSurface.withOpacity(0.5)),
                         const SizedBox(width: 12),
                         Text(
                           'Rechercher un document...',
@@ -166,11 +189,12 @@ class _HomeTabState extends State<HomeTab> {
             ),
           ),
         ),
-        
+
         // Actualités
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
             child: _buildActualitesSection(context),
           ),
         ),
@@ -194,7 +218,8 @@ class _HomeTabState extends State<HomeTab> {
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           sliver: resourceProvider.isLoading
-              ? const SliverToBoxAdapter(child: Center(child: CircularProgressIndicator()))
+              ? const SliverToBoxAdapter(
+                  child: Center(child: CircularProgressIndicator()))
               : SliverGrid(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
@@ -207,14 +232,20 @@ class _HomeTabState extends State<HomeTab> {
                       final domain = domains[index];
                       final Color pColor = _getColor(domain['color']);
                       final IconData pIcon = _getIconData(domain['icon']);
-                      final String? imageUrl = domain['image']?['url'] ?? domain['imageUrl'];
-                      
-                      final String enrichedDesc = "${domain['description'] ?? ''}. Accédez aux textes intégraux.";
+                      final String? imageUrl =
+                          domain['image']?['url'] ?? domain['imageUrl'];
+
+                      final String enrichedDesc =
+                          "${domain['description'] ?? ''}. Accédez aux textes intégraux.";
 
                       return InkWell(
                         onTap: () {
-                          final domainId = domain['slugId']?.toString() ?? domain['id']?.toString() ?? '';
-                          context.read<ResourceProvider>().setSelectedLegalDomain(domainId);
+                          final domainId = domain['slugId']?.toString() ??
+                              domain['id']?.toString() ??
+                              '';
+                          context
+                              .read<ResourceProvider>()
+                              .setSelectedLegalDomain(domainId);
                           MainTabScreen.setTabIndex(1);
                         },
                         borderRadius: BorderRadius.circular(20),
@@ -253,15 +284,21 @@ class _HomeTabState extends State<HomeTab> {
                                   clipBehavior: Clip.antiAlias,
                                   child: imageUrl != null
                                       ? Image.network(
-                                          imageUrl.startsWith('http') ? imageUrl : '${ApiConstants.baseUrl}$imageUrl',
+                                          ApiConstants.getFullUrl(imageUrl),
                                           fit: BoxFit.cover,
-                                          errorBuilder: (_, __, ___) => Icon(pIcon, color: pColor, size: 40),
+                                          errorBuilder: (_, __, ___) => Icon(
+                                              pIcon,
+                                              color: pColor,
+                                              size: 40),
                                         )
-                                      : Center(child: Icon(pIcon, color: pColor, size: 40)),
+                                      : Center(
+                                          child: Icon(pIcon,
+                                              color: pColor, size: 40)),
                                 ),
                               ),
                               Padding(
-                                padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+                                padding:
+                                    const EdgeInsets.fromLTRB(12, 4, 12, 12),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -279,7 +316,8 @@ class _HomeTabState extends State<HomeTab> {
                                     Text(
                                       enrichedDesc,
                                       style: textTheme.bodySmall?.copyWith(
-                                        color: colors.onSurface.withOpacity(0.6),
+                                        color:
+                                            colors.onSurface.withOpacity(0.6),
                                         height: 1.4,
                                         fontSize: 11.5,
                                       ),
@@ -289,7 +327,8 @@ class _HomeTabState extends State<HomeTab> {
                                     const SizedBox(height: 10),
                                     Row(
                                       children: [
-                                        Icon(LucideIcons.bookOpen, size: 12, color: pColor),
+                                        Icon(LucideIcons.bookOpen,
+                                            size: 12, color: pColor),
                                         const SizedBox(width: 4),
                                         Text(
                                           "Textes & Codes",
@@ -307,7 +346,11 @@ class _HomeTabState extends State<HomeTab> {
                             ],
                           ),
                         ),
-                      ).animate().fadeIn(delay: Duration(milliseconds: 200 + (index * 50))).slideY(begin: 0.1, end: 0);
+                      )
+                          .animate()
+                          .fadeIn(
+                              delay: Duration(milliseconds: 200 + (index * 50)))
+                          .slideY(begin: 0.1, end: 0);
                     },
                     childCount: domains.length,
                   ),
@@ -366,7 +409,8 @@ class _HomeTabState extends State<HomeTab> {
                     ),
                   ),
                   const SizedBox(width: 2),
-                  Icon(LucideIcons.chevronRight, size: 16, color: colors.primary),
+                  Icon(LucideIcons.chevronRight,
+                      size: 16, color: colors.primary),
                 ],
               ),
             ),
@@ -380,10 +424,12 @@ class _HomeTabState extends State<HomeTab> {
         // Horizontal scrollable cards
         SizedBox(
           height: 260,
-          child: newsProvider.isLoading 
+          child: newsProvider.isLoading
               ? const Center(child: CircularProgressIndicator())
-              : actualites.isEmpty 
-                  ? Center(child: Text('Aucune actualité', style: textTheme.bodyLarge))
+              : actualites.isEmpty
+                  ? Center(
+                      child:
+                          Text('Aucune actualité', style: textTheme.bodyLarge))
                   : ListView.separated(
                       scrollDirection: Axis.horizontal,
                       clipBehavior: Clip.none,
@@ -397,7 +443,8 @@ class _HomeTabState extends State<HomeTab> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => NewsDetailScreen(news: actu),
+                                builder: (context) =>
+                                    NewsDetailScreen(news: actu),
                               ),
                             );
                           },
@@ -427,9 +474,12 @@ class _HomeTabState extends State<HomeTab> {
                                       color: Colors.transparent,
                                       child: actu['imageUrl'] != null
                                           ? Image.network(
-                                              actu['imageUrl'],
+                                              ApiConstants.getFullUrl(
+                                                  actu['imageUrl']),
                                               fit: BoxFit.cover,
-                                              errorBuilder: (ctx, err, stack) => _buildPlaceholderImage(colors),
+                                              errorBuilder: (ctx, err, stack) =>
+                                                  _buildPlaceholderImage(
+                                                      colors),
                                             )
                                           : _buildPlaceholderImage(colors),
                                     ),
@@ -440,20 +490,30 @@ class _HomeTabState extends State<HomeTab> {
                                   child: Padding(
                                     padding: const EdgeInsets.all(16),
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
                                           children: [
                                             Container(
-                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 4),
                                               decoration: BoxDecoration(
-                                                color: colors.primary.withOpacity(0.1),
-                                                borderRadius: BorderRadius.circular(6),
+                                                color: colors.primary
+                                                    .withOpacity(0.1),
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
                                               ),
                                               child: Text(
-                                                (actu['category'] ?? 'Actualité').toUpperCase(),
-                                                style: textTheme.labelSmall?.copyWith(
+                                                (actu['category'] ??
+                                                        'Actualité')
+                                                    .toUpperCase(),
+                                                style: textTheme.labelSmall
+                                                    ?.copyWith(
                                                   color: colors.primary,
                                                   fontWeight: FontWeight.w800,
                                                   letterSpacing: 0.5,
@@ -463,8 +523,10 @@ class _HomeTabState extends State<HomeTab> {
                                             ),
                                             Text(
                                               _formatDate(actu['publishDate']),
-                                              style: textTheme.labelSmall?.copyWith(
-                                                color: colors.onSurface.withOpacity(0.4),
+                                              style: textTheme.labelSmall
+                                                  ?.copyWith(
+                                                color: colors.onSurface
+                                                    .withOpacity(0.4),
                                                 fontWeight: FontWeight.w600,
                                                 fontSize: 9,
                                               ),
@@ -485,9 +547,13 @@ class _HomeTabState extends State<HomeTab> {
                                         const SizedBox(height: 6),
                                         Expanded(
                                           child: Text(
-                                            actu['excerpt'] ?? actu['content'] ?? '',
-                                            style: textTheme.bodySmall?.copyWith(
-                                              color: colors.onSurface.withOpacity(0.5),
+                                            actu['excerpt'] ??
+                                                actu['content'] ??
+                                                '',
+                                            style:
+                                                textTheme.bodySmall?.copyWith(
+                                              color: colors.onSurface
+                                                  .withOpacity(0.5),
                                               height: 1.4,
                                             ),
                                             maxLines: 2,
@@ -513,7 +579,8 @@ class _HomeTabState extends State<HomeTab> {
     return Container(
       color: colors.onSurface.withOpacity(0.05),
       child: Center(
-        child: Icon(LucideIcons.newspaper, size: 32, color: colors.onSurface.withOpacity(0.2)),
+        child: Icon(LucideIcons.newspaper,
+            size: 32, color: colors.onSurface.withOpacity(0.2)),
       ),
     );
   }
@@ -555,15 +622,18 @@ class _HomeTabState extends State<HomeTab> {
               ),
             ),
             GestureDetector(
-              onTap: () => MainTabScreen.setTabIndex(4), // Redirige vers l'onglet Outils
+              onTap: () =>
+                  MainTabScreen.setTabIndex(4), // Redirige vers l'onglet Outils
               child: Row(
                 children: [
                   Text(
                     'Tout voir',
-                    style: textTheme.labelLarge?.copyWith(color: colors.primary, fontWeight: FontWeight.w600),
+                    style: textTheme.labelLarge?.copyWith(
+                        color: colors.primary, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(width: 2),
-                  Icon(LucideIcons.chevronRight, size: 16, color: colors.primary),
+                  Icon(LucideIcons.chevronRight,
+                      size: 16, color: colors.primary),
                 ],
               ),
             ),
@@ -584,9 +654,13 @@ class _HomeTabState extends State<HomeTab> {
               return GestureDetector(
                 onTap: () {
                   if (tool['title'] == 'Lexique') {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const LexiconScreen()));
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const LexiconScreen()));
                   } else {
-                    context.read<ToolsProvider>().requestedCategoryName = tool['title'] as String;
+                    context.read<ToolsProvider>().requestedCategoryName =
+                        tool['title'] as String;
                     MainTabScreen.setTabIndex(4);
                   }
                 },
@@ -621,7 +695,8 @@ class _HomeTabState extends State<HomeTab> {
                               color: color.withOpacity(0.1),
                               shape: BoxShape.circle,
                             ),
-                            child: Icon(_getIconData(tool['icon']?.toString()), size: 28, color: color),
+                            child: Icon(_getIconData(tool['icon']?.toString()),
+                                size: 28, color: color),
                           ),
                         ),
                       ),
@@ -667,7 +742,10 @@ class _HomeTabState extends State<HomeTab> {
                     ],
                   ),
                 ),
-              ).animate().fadeIn(delay: Duration(milliseconds: 300 + (index * 50))).slideY(begin: 0.1, end: 0);
+              )
+                  .animate()
+                  .fadeIn(delay: Duration(milliseconds: 300 + (index * 50)))
+                  .slideY(begin: 0.1, end: 0);
             },
           ),
         ),
@@ -774,7 +852,8 @@ class _HomeTabState extends State<HomeTab> {
                     children: [
                       Row(
                         children: [
-                          Icon(LucideIcons.sparkles, size: 14, color: colors.secondary),
+                          Icon(LucideIcons.sparkles,
+                              size: 14, color: colors.secondary),
                           const SizedBox(width: 6),
                           Text(
                             "SOCIALEG PREMIUM",
@@ -809,14 +888,14 @@ class _HomeTabState extends State<HomeTab> {
                 const SizedBox(width: 12),
                 ElevatedButton(
                   onPressed: () {
-                     ScaffoldMessenger.of(context).showSnackBar(
-                       const SnackBar(content: Text("Redirection vers les offres..."))
-                     );
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                        content: Text("Redirection vers les offres...")));
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: colors.primary,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -863,5 +942,4 @@ class _HomeTabState extends State<HomeTab> {
       ],
     );
   }
-
 }

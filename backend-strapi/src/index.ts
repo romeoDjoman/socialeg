@@ -8,34 +8,47 @@ export default {
 
     // ── 0. AUTO-GRANT PUBLIC PERMISSIONS ───────────────────────────
     try {
-      const publicRole = await s.db.query('plugin::users-permissions.role').findOne({
-        where: { type: 'public' }
-      });
+      const rolesToUpdate = ['public', 'authenticated'];
+      
+      for (const roleType of rolesToUpdate) {
+        const role = await s.db.query('plugin::users-permissions.role').findOne({
+          where: { type: roleType }
+        });
 
-      if (publicRole) {
-        console.log('🛡️  Ensuring Public API Permissions for Socialeg...');
-        const permissions = [
-          { action: 'api::domain.domain.find' }, { action: 'api::domain.domain.findOne' },
-          { action: 'api::category.category.find' }, { action: 'api::category.category.findOne' },
-          { action: 'api::resource.resource.find' }, { action: 'api::resource.resource.findOne' },
-          { action: 'api::legal-document.legal-document.find' }, { action: 'api::legal-document.legal-document.findOne' },
-          { action: 'api::legal-article.legal-article.find' }, { action: 'api::legal-article.legal-article.findOne' },
-          { action: 'api::document-node.document-node.find' }, { action: 'api::document-node.document-node.findOne' },
-          { action: 'api::new.new.find' }, { action: 'api::new.new.findOne' },
-          { action: 'api::analysis.analysis.find' }, { action: 'api::analysis.analysis.findOne' },
-          { action: 'api::expert.expert.find' }, { action: 'api::expert.expert.findOne' },
-          { action: 'api::notification.notification.find' }, { action: 'api::notification.notification.update' }
-        ];
+        if (role) {
+          console.log(`🛡️  Ensuring ${roleType} API Permissions for Socialeg...`);
+          const publicPermissions = [
+            { action: 'api::domain.domain.find' }, { action: 'api::domain.domain.findOne' },
+            { action: 'api::category.category.find' }, { action: 'api::category.category.findOne' },
+            { action: 'api::resource.resource.find' }, { action: 'api::resource.resource.findOne' },
+            { action: 'api::legal-document.legal-document.find' }, { action: 'api::legal-document.legal-document.findOne' },
+            { action: 'api::legal-article.legal-article.find' }, { action: 'api::legal-article.legal-article.findOne' },
+            { action: 'api::document-node.document-node.find' }, { action: 'api::document-node.document-node.findOne' },
+            { action: 'api::new.new.find' }, { action: 'api::new.new.findOne' },
+            { action: 'api::analysis.analysis.find' }, { action: 'api::analysis.analysis.findOne' },
+            { action: 'api::expert.expert.find' }, { action: 'api::expert.expert.findOne' },
+          ];
+          const authenticatedPermissions = [
+            ...publicPermissions,
+            { action: 'api::notification.notification.find' }, { action: 'api::notification.notification.update' },
+            { action: 'api::payment.payment.initiate' }, { action: 'api::payment.payment.cinetpayWebhook' }, { action: 'api::payment.payment.stripeWebhook' },
+            { action: 'api::subscription.subscription.find' }, { action: 'api::subscription.subscription.findOne' }, { action: 'api::subscription.subscription.createSubscription' }, { action: 'api::subscription.subscription.verifyPayment' },
+            { action: 'api::user-profile.user-profile.getMe' }, { action: 'api::user-profile.user-profile.updateMe' },
+            // Standard Strapi users/me endpoint — required for subscription status polling
+            { action: 'plugin::users-permissions.user.me' },
+          ];
+          const permissions = roleType === 'authenticated' ? authenticatedPermissions : publicPermissions;
 
-        for (const perm of permissions) {
-          const action = perm.action;
-          const existing = await s.db.query('plugin::users-permissions.permission').findOne({
-            where: { action, role: publicRole.id }
-          });
-          if (!existing) {
-            await s.db.query('plugin::users-permissions.permission').create({
-              data: { action, role: publicRole.id }
+          for (const perm of permissions) {
+            const action = perm.action;
+            const existing = await s.db.query('plugin::users-permissions.permission').findOne({
+              where: { action, role: role.id }
             });
+            if (!existing) {
+              await s.db.query('plugin::users-permissions.permission').create({
+                data: { action, role: role.id }
+              });
+            }
           }
         }
       }
@@ -43,7 +56,7 @@ export default {
       console.error('❌ Failed to set permissions:', err);
     }
 
-    // ── 0.5 ENABLE EMAIL CONFIRMATION ───────────────────────────
+    // ── 0.5 ENABLE EMAIL CONFIRMATION & SET PREMIUM TEMPLATE ───────────────────────────
     try {
       const pluginStore = s.store({ type: 'plugin', name: 'users-permissions' });
       const advancedSettings = await pluginStore.get({ key: 'advanced' });
@@ -53,12 +66,139 @@ export default {
         value: {
           ...advancedSettings,
           email_confirmation: true,
-          email_confirmation_redirection: 'http://localhost:1338/api/auth/email-confirmation', // Fallback
+          email_confirmation_redirection: 'http://localhost:1338/', // Redirect to home page instead of looping back
+          email_reset_password: 'http://localhost:1338/api/auth/reset-password', // The endpoint to handle reset
         },
       });
-      console.log('📧 Email Confirmation system active in Strapi settings.');
+      
+      const emailSettings = await pluginStore.get({ key: 'email' });
+      const confirmationTemplate = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: 'Inter', Helvetica, Arial, sans-serif; background-color: #F8FAFC; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+    .header { background-color: #0F3D2E; padding: 40px 20px; text-align: center; }
+    .header h1 { color: #ffffff; margin: 0; font-size: 32px; font-weight: 800; letter-spacing: 0.5px; }
+    .header p { color: #A7F3D0; margin: 8px 0 0 0; font-size: 15px; font-weight: 500; }
+    .content { padding: 48px 40px; color: #334155; line-height: 1.6; }
+    .content h2 { color: #0F3D2E; font-size: 24px; margin-top: 0; font-weight: 700; }
+    .button-container { text-align: center; margin: 40px 0; }
+    .button { display: inline-block; padding: 16px 36px; background-color: #0F3D2E; color: #ffffff !important; text-decoration: none; border-radius: 12px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(15, 61, 46, 0.2); transition: all 0.2s ease; }
+    .footer { background-color: #F1F5F9; padding: 24px; text-align: center; font-size: 13px; color: #64748B; border-top: 1px solid #E2E8F0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Socialeg</h1>
+      <p>La plateforme juridique de référence en Côte d'Ivoire</p>
+    </div>
+    <div class="content">
+      <h2>Bienvenue à bord !</h2>
+      <p>Bonjour,</p>
+      <p>Merci d'avoir rejoint <strong>Socialeg</strong>. Afin de garantir la sécurité de vos données et d'activer pleinement votre profil, veuillez confirmer votre adresse e-mail en cliquant sur le bouton ci-dessous.</p>
+      
+      <div class="button-container">
+        <a href="<%= URL %>?confirmation=<%= CODE %>" class="button">Activer mon compte</a>
+      </div>
+      
+      <p style="font-size: 14px; color: #64748B; margin-top: 32px;">Si le bouton ne fonctionne pas, copiez ce lien sécurisé dans votre navigateur :</p>
+      <p style="font-size: 13px; word-break: break-all; background: #F8FAFC; padding: 12px; border-radius: 8px; border: 1px solid #E2E8F0; color: #475569;">
+        <%= URL %>?confirmation=<%= CODE %>
+      </p>
+    </div>
+    <div class="footer">
+      <p>Cet e-mail est généré automatiquement. Merci de ne pas y répondre.</p>
+      <p>&copy; 2026 Socialeg. Tous droits réservés.</p>
+    </div>
+  </div>
+</body>
+</html>
+      `;
+
+      const resetPasswordTemplate = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: 'Inter', Helvetica, Arial, sans-serif; background-color: #F8FAFC; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+    .header { background-color: #0F3D2E; padding: 40px 20px; text-align: center; }
+    .header h1 { color: #ffffff; margin: 0; font-size: 32px; font-weight: 800; letter-spacing: 0.5px; }
+    .header p { color: #A7F3D0; margin: 8px 0 0 0; font-size: 15px; font-weight: 500; }
+    .content { padding: 48px 40px; color: #334155; line-height: 1.6; }
+    .content h2 { color: #0F3D2E; font-size: 24px; margin-top: 0; font-weight: 700; }
+    .code-box { background: #F1F5F9; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 20px; text-align: center; margin: 32px 0; word-break: break-all; }
+    .code { font-family: 'Courier New', monospace; font-size: 20px; font-weight: 800; color: #0F3D2E; letter-spacing: 1px; line-height: 1.4; }
+    .button-container { text-align: center; margin: 32px 0; }
+    .button { display: inline-block; padding: 14px 28px; background-color: #0F3D2E; color: #ffffff !important; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 15px; }
+    .footer { background-color: #F1F5F9; padding: 24px; text-align: center; font-size: 13px; color: #64748B; border-top: 1px solid #E2E8F0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Socialeg</h1>
+      <p>La plateforme juridique de référence en Côte d'Ivoire</p>
+    </div>
+    <div class="content">
+      <h2>Réinitialisation de mot de passe</h2>
+      <p>Bonjour,</p>
+      <p>Utilisez le code de sécurité ci-dessous dans l'application <strong>Socialeg</strong> pour réinitialiser votre mot de passe :</p>
+      
+      <div class="code-box">
+        <div class="code"><%= TOKEN %></div>
+      </div>
+      
+      <p style="font-size: 14px; color: #64748B;">Copiez ce code et collez-le dans l'écran de réinitialisation de l'application.</p>
+      
+      <div class="button-container">
+        <p style="font-size: 13px; color: #94A3B8; margin-bottom: 12px;">Ou cliquez sur le bouton si vous êtes sur mobile :</p>
+        <a href="<%= URL %>?code=<%= TOKEN %>" class="button">Ouvrir l'application</a>
+      </div>
+    </div>
+    <div class="footer">
+      <p>Cet e-mail est généré automatiquement. Merci de ne pas y répondre.</p>
+      <p>&copy; 2026 Socialeg. Tous droits réservés.</p>
+    </div>
+  </div>
+</body>
+</html>
+      `;
+
+      if (emailSettings) {
+        await pluginStore.set({
+          key: 'email',
+          value: {
+            ...emailSettings,
+            email_confirmation: {
+              ...emailSettings.email_confirmation,
+              options: {
+                from: { name: 'Socialeg', email: 'no-reply@socialeg.com' },
+                response_email: 'contact@socialeg.com',
+                object: 'Confirmation de votre inscription - Socialeg',
+                message: confirmationTemplate,
+              },
+            },
+            reset_password: {
+              ...emailSettings.reset_password,
+              options: {
+                from: { name: 'Socialeg', email: 'no-reply@socialeg.com' },
+                response_email: 'contact@socialeg.com',
+                object: 'Réinitialisation de votre mot de passe - Socialeg',
+                message: resetPasswordTemplate,
+              },
+            },
+          },
+        });
+      }
+      console.log('📧 Email system (Confirmation & Reset) active in Strapi settings.');
     } catch (err) {
-      console.error('❌ Failed to enable email confirmation:', err);
+      console.error('❌ Failed to configure email templates:', err);
     }
 
     // ── 1. SPECIALIZED AUTHENTIC SEEDING (SEED=true) ─────────────────────────

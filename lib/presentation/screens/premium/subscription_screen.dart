@@ -3,9 +3,19 @@ import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../contexts/subscription_provider.dart';
+import '../../../contexts/auth_provider.dart';
+import '../../components/payment_method_selector.dart';
+import '../../components/payment_success_dialog.dart';
 
-class SubscriptionScreen extends StatelessWidget {
+class SubscriptionScreen extends StatefulWidget {
   const SubscriptionScreen({super.key});
+
+  @override
+  State<SubscriptionScreen> createState() => _SubscriptionScreenState();
+}
+
+class _SubscriptionScreenState extends State<SubscriptionScreen> {
+  bool _isProcessingPayment = false;
 
   @override
   Widget build(BuildContext context) {
@@ -20,104 +30,116 @@ class SubscriptionScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         foregroundColor: colors.onSurface,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Passez au niveau supérieur',
-              style: textTheme.displayMedium?.copyWith(
-                color: colors.primary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Accédez à l\'intégralité des ressources et outils juridiques pour sécuriser votre futur.',
-              style: textTheme.bodyLarge?.copyWith(
-                color: colors.onSurface.withOpacity(0.6),
-              ),
-            ),
-            const SizedBox(height: 32),
-            
-            // Plans
-            _buildPlanCard(
-              context,
-              title: 'Starter',
-              price: '5.000 FCFA',
-              period: 'par mois',
-              features: [
-                'Accès à toutes les ressources',
-                'Analyses d\'experts hebdomadaires',
-                'Support basique',
-              ],
-              isPopular: false,
-              onSubscribe: () => _showPaymentSelection(context, 'starter_plan'),
-            ),
-            const SizedBox(height: 24),
-            _buildPlanCard(
-              context,
-              title: 'Professionnel',
-              price: '15.000 FCFA',
-              period: 'par trimestre',
-              benefits: 'Économisez 15%',
-              features: [
-                'Tout le contenu Starter',
-                'Outils de rédaction de contrats',
-                'Webinars mensuels',
-                'Support prioritaire',
-              ],
-              isPopular: true,
-              onSubscribe: () => _showPaymentSelection(context, 'pro_plan'),
-            ),
-            const SizedBox(height: 24),
-            _buildPlanCard(
-              context,
-              title: 'Business',
-              price: '50.000 FCFA',
-              period: 'par an',
-              benefits: 'Économisez 20%',
-              features: [
-                'Accès illimité pour 3 utilisateurs',
-                'Consultations thématiques',
-                'Veille juridique personnalisée',
-                'Support dédié 24/7',
-              ],
-              isPopular: false,
-              onSubscribe: () => _showPaymentSelection(context, 'business_plan'),
-            ),
-            
-            const SizedBox(height: 48),
-            Center(
-              child: Column(
-                children: [
-                  Text(
-                    'Paiement 100% sécurisé via agrégateurs locaux',
-                    textAlign: TextAlign.center,
-                    style: textTheme.labelLarge?.copyWith(
-                      color: colors.onSurface.withOpacity(0.5),
-                      fontWeight: FontWeight.bold,
-                    ),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Passez au niveau supérieur',
+                  style: textTheme.displayMedium?.copyWith(
+                    color: colors.primary,
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Accédez à l\'intégralité des ressources et outils juridiques pour sécuriser votre futur.',
+                  style: textTheme.bodyLarge?.copyWith(
+                    color: colors.onSurface.withOpacity(0.6),
+                  ),
+                ),
+                const SizedBox(height: 32),
+
+                // Plans
+                _buildPlanCard(
+                  context,
+                  title: 'Starter',
+                  price: '5.000 FCFA',
+                  period: 'par mois',
+                  features: [
+                    'Accès à toutes les ressources',
+                    'Analyses d\'experts hebdomadaires',
+                    'Support basique',
+                  ],
+                  isPopular: false,
+                  onSubscribe: () => _showPaymentSelection(context, 'starter'),
+                ),
+                const SizedBox(height: 24),
+                _buildPlanCard(
+                  context,
+                  title: 'Professionnel',
+                  price: '15.000 FCFA',
+                  period: 'par trimestre',
+                  benefits: 'Économisez 15%',
+                  features: [
+                    'Tout le contenu Starter',
+                    'Outils de rédaction de contrats',
+                    'Webinars mensuels',
+                    'Support prioritaire',
+                  ],
+                  isPopular: true,
+                  onSubscribe: () => _showPaymentSelection(context, 'pro'),
+                ),
+                const SizedBox(height: 24),
+                _buildPlanCard(
+                  context,
+                  title: 'Business',
+                  price: '50.000 FCFA',
+                  period: 'par an',
+                  benefits: 'Économisez 20%',
+                  features: [
+                    'Accès illimité pour 3 utilisateurs',
+                    'Consultations thématiques',
+                    'Veille juridique personnalisée',
+                    'Support dédié 24/7',
+                  ],
+                  isPopular: false,
+                  onSubscribe: () => _showPaymentSelection(context, 'business'),
+                ),
+
+                const SizedBox(height: 48),
+                Center(
+                  child: Column(
                     children: [
-                      _buildPaymentLogo('OM', Colors.orange),
-                      const SizedBox(width: 12),
-                      _buildPaymentLogo('MTN', Colors.yellow.shade700),
-                      const SizedBox(width: 12),
-                      _buildPaymentLogo('WAVE', Colors.blue),
-                      const SizedBox(width: 12),
-                      _buildPaymentLogo('VISA', Colors.indigo),
+                      Text(
+                        'Paiement 100% sécurisé via agrégateurs locaux',
+                        textAlign: TextAlign.center,
+                        style: textTheme.labelLarge?.copyWith(
+                          color: colors.onSurface.withOpacity(0.5),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          _buildPaymentLogo('OM', Colors.orange),
+                          const SizedBox(width: 12),
+                          _buildPaymentLogo('MTN', Colors.yellow.shade700),
+                          const SizedBox(width: 12),
+                          _buildPaymentLogo('WAVE', Colors.blue),
+                          const SizedBox(width: 12),
+                          _buildPaymentLogo('VISA', Colors.indigo),
+                        ],
+                      ),
                     ],
                   ),
-                ],
+                ),
+              ],
+            ),
+          ),
+          // Loading overlay when processing payment
+          if (_isProcessingPayment || subscription.isLoading)
+            Container(
+              color: Colors.black.withOpacity(0.3),
+              child: const Center(
+                child: CircularProgressIndicator(),
               ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }
@@ -169,7 +191,8 @@ class SubscriptionScreen extends StatelessWidget {
               ),
               if (isPopular)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(12),
@@ -201,7 +224,9 @@ class SubscriptionScreen extends StatelessWidget {
               Text(
                 period,
                 style: textTheme.bodyMedium?.copyWith(
-                  color: isPopular ? Colors.white.withOpacity(0.8) : colors.onSurface.withOpacity(0.6),
+                  color: isPopular
+                      ? Colors.white.withOpacity(0.8)
+                      : colors.onSurface.withOpacity(0.6),
                 ),
               ),
             ],
@@ -288,154 +313,72 @@ class SubscriptionScreen extends StatelessWidget {
   }
 
   void _showPaymentSelection(BuildContext context, String planId) {
-    final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    double amount = 5000;
+    if (planId == 'pro') amount = 15000;
+    if (planId == 'business') amount = 50000;
+
+    // Save the screen's context BEFORE opening the bottom sheet
+    final screenContext = context;
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (context) => Container(
-        padding: const EdgeInsets.all(32),
-        decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: colors.onSurface.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              'Choisir le mode de paiement',
-              style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Sélectionnez votre moyen de paiement local préféré',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: colors.onSurface.withOpacity(0.6)),
-            ),
-            const SizedBox(height: 32),
-            _buildPaymentOption(
-              context,
-              name: 'Orange Money',
-              icon: Icons.smartphone,
-              color: Colors.orange,
-              onTap: () => _processPayment(context, planId, 'OM'),
-            ),
-            const SizedBox(height: 12),
-            _buildPaymentOption(
-              context,
-              name: 'MTN MoMo',
-              icon: Icons.smartphone,
-              color: Colors.yellow.shade700,
-              onTap: () => _processPayment(context, planId, 'MTN'),
-            ),
-            const SizedBox(height: 12),
-            _buildPaymentOption(
-              context,
-              name: 'Wave',
-              icon: Icons.waves,
-              color: Colors.blue,
-              onTap: () => _processPayment(context, planId, 'WAVE'),
-            ),
-            const SizedBox(height: 12),
-            _buildPaymentOption(
-              context,
-              name: 'Carte Bancaire (CinetPay)',
-              icon: Icons.credit_card,
-              color: colors.primary,
-              onTap: () => _processPayment(context, planId, 'CARD'),
-            ),
-            const SizedBox(height: 32),
-          ],
-        ),
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => PaymentMethodSelector(
+        onSelected: (method) {
+          // 1. Close the BottomSheet first
+          Navigator.pop(sheetContext);
+          // 2. Use the SCREEN context (not the sheet context) to process payment
+          _processPayment(screenContext, planId, amount, method);
+        },
       ),
     );
   }
 
-  Widget _buildPaymentOption(
-    BuildContext context, {
-    required String name,
-    required IconData icon,
-    required Color color,
-    required VoidCallback onTap,
-  }) {
-    final colors = Theme.of(context).colorScheme;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          border: Border.all(color: colors.outlineVariant),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: color, size: 20),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                name,
-                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-              ),
-            ),
-            const Icon(LucideIcons.chevronRight, size: 18),
-          ],
-        ),
-      ),
-    );
-  }
+  Future<void> _processPayment(BuildContext context, String planId,
+      double amount, PaymentMethod method) async {
+    if (!mounted) return;
 
-  void _processPayment(BuildContext context, String planId, String method) {
-    Navigator.pop(context); // Close sheet
+    setState(() => _isProcessingPayment = true);
+
     final subscription = context.read<SubscriptionProvider>();
-    
-    // Simulate payment flow
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CircularProgressIndicator(color: Colors.white),
-            SizedBox(height: 16),
-            Text(
-              'Initialisation du paiement...',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-            ),
-          ],
-        ),
-      ),
+    final auth = context.read<AuthStateProvider>();
+
+    final success = await subscription.startPayment(
+      context,
+      planType: planId,
+      amount: amount,
+      method: method,
+      userData: auth.currentUser ?? {},
+      authProvider: auth, // ← enables synchronous DB update
     );
 
-    Future.delayed(const Duration(seconds: 2), () {
-      Navigator.pop(context); // Close loading
-      subscription.subscribe(planId);
-      
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Paiement via $method réussi ! Vous êtes maintenant Premium.'),
-          backgroundColor: Colors.green,
-        ),
-      );
-    });
+    if (!mounted) return;
+    setState(() => _isProcessingPayment = false);
+
+    if (success) {
+      // auth.isSubscribed is already true here (set by updateUserFromPayment)
+      // Show the success dialog, then close this screen
+      showDialog(
+        context: context,
+        useRootNavigator: true,
+        barrierDismissible: false,
+        builder: (_) => const PaymentSuccessDialog(),
+      ).then((_) {
+        // After user taps "Découvrir mes avantages", pop subscription screen
+        if (mounted && Navigator.canPop(context)) {
+          Navigator.pop(context);
+        }
+      });
+    } else if (subscription.error != null) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(subscription.error!),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
   }
 }

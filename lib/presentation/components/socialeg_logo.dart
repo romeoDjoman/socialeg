@@ -33,29 +33,31 @@ class SocialegLogo extends StatelessWidget {
           children: [
             Text(
               's',
-              style: GoogleFonts.lexendDeca(
+              style: GoogleFonts.montserrat(
                 fontSize: size,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w900,
                 color: baseColor,
                 height: 0.9,
               ),
             ),
             Text(
               'l',
-              style: GoogleFonts.lexendDeca(
+              style: GoogleFonts.montserrat(
                 fontSize: size * 1.15,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w900,
                 color: baseColor,
                 height: 0.9,
               ),
             ),
-            Text(
-              'l',
-              style: GoogleFonts.lexendDeca(
-                fontSize: size * 1.15,
-                fontWeight: FontWeight.w700,
-                color: Theme.of(context).colorScheme.secondary,
-                height: 0.9,
+            const SizedBox(width: 4),
+            Container(
+              width: size * 0.18,
+              height: size * 1.05,
+              decoration: BoxDecoration(
+                color: const Color(0xFFC49667).withOpacity(0.85), // Light Brown with Opacity
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(size * 0.4),
+                ),
               ),
             ),
           ],
@@ -64,9 +66,9 @@ class SocialegLogo extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'SL LEGAL',
-            style: GoogleFonts.lexendDeca(
+            style: GoogleFonts.montserrat(
               fontSize: size * 0.18,
-              fontWeight: FontWeight.w300,
+              fontWeight: FontWeight.w600,
               color: baseColor.withOpacity(0.9),
               letterSpacing: size * 0.08,
             ),

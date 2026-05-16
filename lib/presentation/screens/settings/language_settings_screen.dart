@@ -11,7 +11,7 @@ class LanguageSettingsScreen extends StatefulWidget {
 }
 
 class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
-  String _selectedLanguage = 'fr';
+  final String _selectedLanguage = 'fr';
 
   final List<Map<String, dynamic>> _languages = [
     {'code': 'fr', 'name': 'Français', 'flag': '🇫🇷', 'available': true},

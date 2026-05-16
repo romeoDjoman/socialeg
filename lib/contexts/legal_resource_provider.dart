@@ -9,14 +9,15 @@ class LegalResourceProvider extends ChangeNotifier {
 
   List<LegalDocument> _documents = [];
   List<ResourceModel> _resources = [];
-  Map<int, List<LegalArticle>> _documentArticles = {};
-  Map<int, List<DocumentNode>> _documentNodes = {};
+  final Map<int, List<LegalArticle>> _documentArticles = {};
+  final Map<int, List<DocumentNode>> _documentNodes = {};
   bool _isLoading = false;
   String? _error;
 
   // New states for interactive reader
   List<StructureDocumentModel> _interactiveTree = [];
-  List<dynamic> _flattenedDocument = []; // Contains both StructureDocumentModel and ArticleJuridiqueModel
+  List<dynamic> _flattenedDocument =
+      []; // Contains both StructureDocumentModel and ArticleJuridiqueModel
   int? _selectedNodeId;
 
   List<LegalDocument> get documents => _documents;
@@ -34,8 +35,9 @@ class LegalResourceProvider extends ChangeNotifier {
 
     try {
       final nodes = await _service.getInteractiveDocumentTree(documentId);
-      final allArticles = await _service.getArticlesForDocument(documentId, size: 5000);
-      
+      final allArticles =
+          await _service.getArticlesForDocument(documentId, size: 5000);
+
       // Cache the raw data for offline use
       final currentDoc = _documents.firstWhere((d) => d.id == documentId);
       await OfflineService.cacheDocument(currentDoc, {
@@ -48,13 +50,15 @@ class LegalResourceProvider extends ChangeNotifier {
       debugPrint("Network error, trying offline cache: $e");
       final cached = await OfflineService.getCachedDocument(documentId);
       if (cached != null) {
-        final List<StructureDocumentModel> nodes = (cached['structure']['nodes'] as List)
-            .map((n) => StructureDocumentModel.fromJson(n))
-            .toList();
-        final List<LegalArticle> allArticles = (cached['structure']['articles'] as List)
-            .map((a) => LegalArticle.fromJson(a))
-            .toList();
-        
+        final List<StructureDocumentModel> nodes =
+            (cached['structure']['nodes'] as List)
+                .map((n) => StructureDocumentModel.fromJson(n))
+                .toList();
+        final List<LegalArticle> allArticles =
+            (cached['structure']['articles'] as List)
+                .map((a) => LegalArticle.fromJson(a))
+                .toList();
+
         _applyInteractiveData(nodes, allArticles);
         _error = "Affichage du mode hors-ligne (mise à jour impossible)";
       } else {
@@ -66,13 +70,14 @@ class LegalResourceProvider extends ChangeNotifier {
     }
   }
 
-  void _applyInteractiveData(List<StructureDocumentModel> nodes, List<LegalArticle> allArticles) {
+  void _applyInteractiveData(
+      List<StructureDocumentModel> nodes, List<LegalArticle> allArticles) {
     final nodeMap = {for (var n in nodes) n.id: n};
     final List<StructureDocumentModel> tree = [];
-    
+
     final Map<int, List<LegalArticle>> articlesByNode = {};
     final List<LegalArticle> unattachedArticles = [];
-    
+
     for (var article in allArticles) {
       if (article.nodeId != 0) {
         articlesByNode.putIfAbsent(article.nodeId, () => []).add(article);
@@ -80,7 +85,7 @@ class LegalResourceProvider extends ChangeNotifier {
         unattachedArticles.add(article);
       }
     }
-    
+
     for (var node in nodes) {
       if (node.parentNodeId != null && nodeMap.containsKey(node.parentNodeId)) {
         final parent = nodeMap[node.parentNodeId]!;
@@ -90,24 +95,24 @@ class LegalResourceProvider extends ChangeNotifier {
         tree.add(node);
       }
     }
-    
+
     final List<dynamic> flatList = [];
     flatList.addAll(unattachedArticles);
-    
+
     void traverse(StructureDocumentModel node) {
       flatList.add(node);
       if (articlesByNode.containsKey(node.id)) {
-         flatList.addAll(articlesByNode[node.id]!);
+        flatList.addAll(articlesByNode[node.id]!);
       }
       for (var child in node.children) {
         traverse(child);
       }
     }
-    
+
     for (var root in tree) {
       traverse(root);
     }
-    
+
     _interactiveTree = tree;
     _flattenedDocument = flatList;
     _selectedNodeId = null;
@@ -137,13 +142,17 @@ class LegalResourceProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> loadResources({int? categoryId, String? domainSlug, int? documentId}) async {
+  Future<void> loadResources(
+      {int? categoryId, String? domainSlug, int? documentId}) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
-      _resources = await _service.getResources(categoryId: categoryId, domainSlug: domainSlug, documentId: documentId);
+      _resources = await _service.getResources(
+          categoryId: categoryId,
+          domainSlug: domainSlug,
+          documentId: documentId);
     } catch (e) {
       _error = e.toString();
       debugPrint("Error loading resources: $e");
@@ -185,17 +194,19 @@ class LegalResourceProvider extends ChangeNotifier {
     return path;
   }
 
-  Future<List<LegalArticle>> loadMoreArticles(int documentId, {int page = 0}) async {
+  Future<List<LegalArticle>> loadMoreArticles(int documentId,
+      {int page = 0}) async {
     try {
-      final newArticles = await _service.getArticlesForDocument(documentId, page: page);
-      
+      final newArticles =
+          await _service.getArticlesForDocument(documentId, page: page);
+
       final currentArticles = _documentArticles[documentId] ?? [];
       if (page == 0) {
         _documentArticles[documentId] = newArticles;
       } else {
         _documentArticles[documentId] = [...currentArticles, ...newArticles];
       }
-      
+
       notifyListeners();
       return newArticles;
     } catch (e) {

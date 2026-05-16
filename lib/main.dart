@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
@@ -17,15 +18,23 @@ import 'contexts/expert_provider.dart';
 import 'contexts/tools_provider.dart';
 import 'contexts/global_search_provider.dart';
 import 'contexts/lexicon_provider.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'core/services/user_preferences_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
-  
+
+  // Initialize Stripe with your Publishable Key (pk_test_...)
+  Stripe.publishableKey =
+      "pk_test_51TXLDlE414k8Zzo0ksOzRBLUigO3pSO0ufyIvUQI5GZDogmuPvUyquDqDJuYbbGqrt1UnMVejdvK7A35HBXIW4wd00NdzXy9pM";
+  if (!kIsWeb) {
+    await Stripe.instance.applySettings();
+  }
+
   final prefsService = UserPreferencesService();
   await prefsService.init();
-  
+
   runApp(SocialegApp(prefsService: prefsService));
 }
 

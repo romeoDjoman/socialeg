@@ -1,5 +1,6 @@
 class ApiConstants {
-  static const String baseUrl = 'http://192.168.1.36:1338/api';
+  static const String serverUrl = 'https://sizing-backtrack-swaddling.ngrok-free.dev';
+  static const String baseUrl = '$serverUrl/api';
 
   // Auth endpoints (Strapi Users & Permissions)
   static const String loginEndpoint = '$baseUrl/auth/local';
@@ -16,11 +17,26 @@ class ApiConstants {
   static const String notificationsEndpoint = '$baseUrl/notifications';
   
   // User Profile & Sync
-  static const String userMeEndpoint = '$baseUrl/users/me';
-  static const String updateMeEndpoint = '$baseUrl/user-profile/me'; // Custom if exists
+  static const String userMeEndpoint = '$baseUrl/users/me?populate=*';
+  static const String updateMeEndpoint = '$baseUrl/users/me?populate=*'; // Standard Strapi endpoint (includes subscriptionStatus)
+  static const String userProfileEndpoint = '$baseUrl/user-profile/me'; // Custom profile endpoint
   static const String boxSyncEndpoint = '$baseUrl/user-box-items';
 
   // Subscriptions & Payments
+  static const String initiatePaymentEndpoint = '$baseUrl/payments/initiate';
   static const String subscribeEndpoint = '$baseUrl/subscriptions/subscribe';
-  static const String plansEndpoint = '$baseUrl/subscription-plans';
+  static const String verifyPaymentEndpoint = '$baseUrl/subscriptions/verify-payment';
+  static const String subscriptionsEndpoint = '$baseUrl/subscriptions';
+
+  static Map<String, String> get headers => {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    'ngrok-skip-browser-warning': 'true',
+  };
+
+  static String getFullUrl(String? path) {
+    if (path == null || path.isEmpty) return '';
+    if (path.startsWith('http')) return path;
+    return '$serverUrl$path';
+  }
 }

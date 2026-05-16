@@ -4,7 +4,6 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import '../../contexts/notifications_provider.dart';
-import '../../contexts/auth_provider.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -46,14 +45,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           : notifications.items.isEmpty
               ? _buildEmptyState(colors)
               : RefreshIndicator(
-                onRefresh: () => notifications.fetchNotifications(),
+                  onRefresh: () => notifications.fetchNotifications(),
                   child: ListView.separated(
                     padding: const EdgeInsets.all(16),
                     itemCount: notifications.items.length,
-                    separatorBuilder: (context, index) => const SizedBox(height: 12),
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 12),
                     itemBuilder: (context, index) {
                       final item = notifications.items[index];
-                      return _buildNotificationCard(context, item, notifications, colors);
+                      return _buildNotificationCard(
+                          context, item, notifications, colors);
                     },
                   ),
                 ),
@@ -65,7 +66,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(LucideIcons.bellOff, size: 64, color: colors.primary.withOpacity(0.2)),
+          Icon(LucideIcons.bellOff,
+              size: 64, color: colors.primary.withOpacity(0.2)),
           const SizedBox(height: 16),
           Text(
             'Pas de notifications',
@@ -93,10 +95,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   ) {
     final bool isRead = item['isRead'];
     final String type = item['type'];
-    
+
     IconData icon;
     Color iconColor;
-    
+
     switch (type) {
       case 'success':
         icon = LucideIcons.checkCircle;
@@ -130,7 +132,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           color: isRead ? colors.surface : colors.primary.withOpacity(0.05),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isRead ? colors.outlineVariant : colors.primary.withOpacity(0.2),
+            color: isRead
+                ? colors.outlineVariant
+                : colors.primary.withOpacity(0.2),
             width: 1,
           ),
         ),
@@ -157,7 +161,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         child: Text(
                           item['title'],
                           style: TextStyle(
-                            fontWeight: isRead ? FontWeight.w500 : FontWeight.bold,
+                            fontWeight:
+                                isRead ? FontWeight.w500 : FontWeight.bold,
                             fontSize: 16,
                           ),
                         ),

@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'news_provider.dart';
 import 'tools_provider.dart';
 import 'legal_resource_provider.dart';
-import 'analysis_provider.dart';
 
 enum SearchResultType {
   news,
@@ -57,11 +56,11 @@ class GlobalSearchProvider extends ChangeNotifier {
 
     try {
       final String q = query.trim();
-      
+
       // 1. Search Legal Articles via API (The most important)
       final legalProv = context.read<LegalResourceProvider>();
       final articles = await legalProv.searchArticles(q);
-      
+
       for (var a in articles) {
         newResults.add(SearchResultItem(
           title: a.title,
@@ -101,7 +100,6 @@ class GlobalSearchProvider extends ChangeNotifier {
           originalObject: t,
         ));
       }
-
     } catch (e) {
       debugPrint('Global search error: $e');
     }
