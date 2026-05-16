@@ -15,6 +15,10 @@
       "type": "string",
       "required": true
     },
+    "adminTitle": {
+      "type": "string",
+      "configurable": false
+    },
     "type": {
       "type": "enumeration",
       "enum": [
