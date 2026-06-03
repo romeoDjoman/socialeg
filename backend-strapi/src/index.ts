@@ -214,7 +214,7 @@ async function seedData(strapi: Core.Strapi) {
   // 2. DOMAINS (100% fields)
   const domainDocs: any = {};
   for (const d of [
-    { name: "Droit du Travail", slugId: "droit-du-travail", description: "Réglementation complète régissant les relations entre employeurs et employés en Côte d'Ivoire, incluant le Code du Travail 2015 et les conventions collectives.", icon: "briefcase", color: "#1B4F72" },
+    { name: "Droit du Travail", slugId: "droit-du-travail", description: "Réglementation des relations de travail et conventions collectives en Côte d'Ivoire.", icon: "briefcase", color: "#1B4F72" },
     { name: "Prévoyance Sociale", slugId: "prevoyance-sociale", description: "Tout savoir sur les cotisations, les prestations familiales, les retraites et la couverture maladie gérée par la CNPS et la CGRAE.", icon: "shield-check", color: "#148F77" }
   ]) {
     const doc = await s.documents('api::domain.domain').create({ data: { ...d, publishedAt: new Date() }, status: 'published' });
