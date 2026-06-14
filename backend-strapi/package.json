@@ -18,6 +18,7 @@
     "@strapi/plugin-cloud": "5.42.1",
     "@strapi/plugin-users-permissions": "5.42.1",
     "@strapi/provider-email-nodemailer": "^5.44.0",
+    "@strapi/provider-upload-cloudinary": "^5.48.0",
     "@strapi/strapi": "5.42.1",
     "axios": "^1.16.1",
     "better-sqlite3": "^12.10.0",
