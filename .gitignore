@@ -48,6 +48,6 @@ app.*.map.json
 
 # Node
 node_modules/
-Socialeg_mobile/admin/node_modules/
-Socialeg_mobile/admin/dist/
-Socialeg_mobile/admin/.vite/
+socialeg_web/admin/node_modules/
+socialeg_web/admin/dist/
+socialeg_web/admin/.vite/
