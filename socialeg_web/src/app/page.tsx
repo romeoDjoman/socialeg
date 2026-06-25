@@ -9,8 +9,8 @@ export default function Home() {
       {/* Configure body attributes for Home page */}
       <script dangerouslySetInnerHTML={{ __html: `
         document.body.id = "home";
-        document.body.className = "theme-dark";
-        document.body.setAttribute("data-color-scheme", "dark");
+        document.body.className = "theme-light";
+        document.body.setAttribute("data-color-scheme", "light");
       `}} />
 
       {/* Home specific CSS */}
