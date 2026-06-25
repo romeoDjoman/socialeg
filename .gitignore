@@ -35,11 +35,8 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-/build/
-/coverage/
-
-# Symbolication related
-app.*.symbols
+Socialeg_mobile/build/
+Socialeg_mobile/coverage/
 
 # Obfuscation related
 app.*.map.json
@@ -51,6 +48,6 @@ app.*.map.json
 
 # Node
 node_modules/
-admin/node_modules/
-admin/dist/
-admin/.vite/
+Socialeg_mobile/admin/node_modules/
+Socialeg_mobile/admin/dist/
+Socialeg_mobile/admin/.vite/
