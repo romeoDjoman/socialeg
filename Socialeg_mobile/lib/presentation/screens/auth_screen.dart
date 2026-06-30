@@ -562,7 +562,7 @@ class _RegisterViewState extends State<_RegisterView> {
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               "Votre inscription est une réussite. Nous venons de vous envoyer un email de confirmation.",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 16, height: 1.5, color: Colors.grey[800]),

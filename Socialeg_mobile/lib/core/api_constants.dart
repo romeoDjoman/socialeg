@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const String serverUrl = 'https://sizing-backtrack-swaddling.ngrok-free.dev';
+  static const String serverUrl = 'https://socialeg-mobile.onrender.com';
   static const String baseUrl = '$serverUrl/api';
 
   // Auth endpoints (Strapi Users & Permissions)
@@ -15,24 +15,27 @@ class ApiConstants {
   static const String categoriesEndpoint = '$baseUrl/categories';
   static const String expertsEndpoint = '$baseUrl/experts';
   static const String notificationsEndpoint = '$baseUrl/notifications';
-  
+
   // User Profile & Sync
   static const String userMeEndpoint = '$baseUrl/users/me?populate=*';
-  static const String updateMeEndpoint = '$baseUrl/users/me?populate=*'; // Standard Strapi endpoint (includes subscriptionStatus)
-  static const String userProfileEndpoint = '$baseUrl/user-profile/me'; // Custom profile endpoint
+  static const String updateMeEndpoint =
+      '$baseUrl/users/me?populate=*'; // Standard Strapi endpoint (includes subscriptionStatus)
+  static const String userProfileEndpoint =
+      '$baseUrl/user-profile/me'; // Custom profile endpoint
   static const String boxSyncEndpoint = '$baseUrl/user-box-items';
 
   // Subscriptions & Payments
   static const String initiatePaymentEndpoint = '$baseUrl/payments/initiate';
   static const String subscribeEndpoint = '$baseUrl/subscriptions/subscribe';
-  static const String verifyPaymentEndpoint = '$baseUrl/subscriptions/verify-payment';
+  static const String verifyPaymentEndpoint =
+      '$baseUrl/subscriptions/verify-payment';
   static const String subscriptionsEndpoint = '$baseUrl/subscriptions';
 
   static Map<String, String> get headers => {
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-    'ngrok-skip-browser-warning': 'true',
-  };
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'ngrok-skip-browser-warning': 'true',
+      };
 
   static String getFullUrl(dynamic pathOrObj) {
     if (pathOrObj == null) return '';

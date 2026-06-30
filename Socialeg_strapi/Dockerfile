@@ -8,6 +8,7 @@ RUN apk update && apk add --no-cache build-base gcc autoconf automake zlib-dev l
 
 # Install dependencies first for Docker caching advantage
 COPY package.json package-lock.json ./
+ENV SHARP_IGNORE_GLOBAL_LIBVIPS=1
 RUN npm install
 ENV PATH /opt/node_modules/.bin:$PATH
 

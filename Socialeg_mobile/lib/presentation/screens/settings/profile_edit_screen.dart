@@ -385,8 +385,8 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                 enabled: false,
                 hint: 'votre@email.com',
               ),
-              const Padding(
-                padding: EdgeInsets.only(top: 4, left: 4),
+              Padding(
+                padding: const EdgeInsets.only(top: 4, left: 4),
                 child: Text(
                     'L\'email ne peut pas être modifié pour des raisons de sécurité',
                     style: TextStyle(fontSize: 11, color: Colors.grey[800])),

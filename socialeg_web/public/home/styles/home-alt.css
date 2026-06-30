@@ -9,8 +9,13 @@ html #ac-globalnav {
 }
 
 :root {
+    --bg-main: #fff;
+}
+
+body[data-color-scheme="dark"] {
     --bg-main: #111;
 }
+
 
 .main {
     position: relative;
@@ -1073,6 +1078,11 @@ html.ie .section-promos .homepage-section-positions>.homepage-section-item .unit
 
 .section.section-whats-new a.unit-link,
 .section.section-whats-new a.unit-link span.more {
+    color: #0066cc;
+}
+
+body[data-color-scheme="dark"] .section.section-whats-new a.unit-link,
+body[data-color-scheme="dark"] .section.section-whats-new a.unit-link span.more {
     color: #fff;
 }
 

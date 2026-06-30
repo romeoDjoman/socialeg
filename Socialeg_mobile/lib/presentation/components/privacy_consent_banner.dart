@@ -71,14 +71,16 @@ class _PrivacyConsentBannerState extends State<PrivacyConsentBanner> {
                 style: TextStyle(fontSize: 13, color: Colors.grey[800], height: 1.5),
               ),
               const SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 8,
                 children: [
                   TextButton(
                     onPressed: () => setState(() => _isVisible = false),
                     child: const Text("Plus tard"),
                   ),
-                  const SizedBox(width: 12),
                   ElevatedButton(
                     onPressed: _acceptConsent,
                     style: ElevatedButton.styleFrom(

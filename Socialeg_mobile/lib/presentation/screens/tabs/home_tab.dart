@@ -11,6 +11,7 @@ import '../../../contexts/tools_provider.dart';
 import '../../../contexts/auth_provider.dart';
 import '../../../core/api_constants.dart';
 import '../lexicon/lexicon_screen.dart';
+import '../legal/legal_domain_screen.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
@@ -21,6 +22,7 @@ class HomeTab extends StatefulWidget {
 
 class _HomeTabState extends State<HomeTab> {
   final ScrollController _tickerController = ScrollController();
+  bool _showTicker = true;
 
   @override
   void initState() {
@@ -87,6 +89,68 @@ class _HomeTabState extends State<HomeTab> {
     }
   }
 
+  String _getContentString(dynamic content) {
+    if (content == null) return '';
+    if (content is String) return content;
+    if (content is List) {
+      try {
+        final buffer = StringBuffer();
+        for (var block in content) {
+          if (block is Map && block.containsKey('children')) {
+            final children = block['children'];
+            if (children is List) {
+              for (var child in children) {
+                if (child is Map && child.containsKey('text')) {
+                  buffer.write(child['text']);
+                }
+              }
+            }
+          }
+        }
+        return buffer.toString();
+      } catch (_) {}
+    }
+    return content.toString();
+  }
+
+  String _getCategoryName(dynamic category) {
+    if (category == null) return 'Actualité';
+    if (category is String) return category;
+    if (category is List && category.isNotEmpty) {
+      final first = category.first;
+      if (first is Map && first.containsKey('name')) {
+        return first['name']?.toString() ?? 'Actualité';
+      }
+      return first.toString();
+    }
+    if (category is Map && category.containsKey('name')) {
+      return category['name']?.toString() ?? 'Actualité';
+    }
+    return category.toString();
+  }
+
+  String _getReadTime(dynamic content) {
+    final rawText = _getContentString(content);
+    if (rawText.isEmpty) return '1 min';
+    final wordCount = rawText.split(' ').length;
+    final minutes = (wordCount / 200).ceil();
+    return '$minutes min';
+  }
+
+  Color _getCategoryColor(dynamic category, Color defaultColor) {
+    final name = _getCategoryName(category).toLowerCase();
+    if (name.contains('loi') || name.contains('légis') || name.contains('legis')) {
+      return const Color(0xFF0C66E4); // Premium Blue
+    } else if (name.contains('juris') || name.contains('décision') || name.contains('decision')) {
+      return const Color(0xFF22C55E); // Emerald Green
+    } else if (name.contains('fiscal') || name.contains('impôt') || name.contains('impot')) {
+      return const Color(0xFFF97316); // Warm Orange
+    } else if (name.contains('social') || name.contains('travail')) {
+      return const Color(0xFFEC4899); // Pink
+    }
+    return defaultColor;
+  }
+
   String _formatDate(String? isoDate) {
     if (isoDate == null) return '';
     try {
@@ -127,7 +191,7 @@ class _HomeTabState extends State<HomeTab> {
         // Search Header
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 0.0),
+            padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 8.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -150,51 +214,68 @@ class _HomeTabState extends State<HomeTab> {
                 const SizedBox(height: 4),
                 Text(
                   'Le droit à votre portée',
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: Colors.grey[800],
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurface.withValues(alpha: 0.65),
                     fontWeight: FontWeight.w500,
+                    fontSize: 15,
                   ),
                 ),
                 const SizedBox(height: 16),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const GlobalSearchScreen()));
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 14),
-                    decoration: BoxDecoration(
-                      color: colors.onSurface.withOpacity(0.05),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(LucideIcons.search,
-                            size: 20, color: colors.onSurface.withOpacity(0.5)),
-                        const SizedBox(width: 12),
-                        Text(
-                          'Rechercher un document...',
-                          style: textTheme.bodyLarge?.copyWith(
-                            color: Colors.grey[800],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+                 Hero(
+                   tag: 'global_search_bar',
+                   child: Material(
+                     color: Colors.transparent,
+                     child: GestureDetector(
+                       onTap: () {
+                         Navigator.push(
+                             context,
+                             MaterialPageRoute(
+                                 builder: (_) => const GlobalSearchScreen()));
+                       },
+                       child: Container(
+                         padding: const EdgeInsets.symmetric(
+                             horizontal: 16, vertical: 14),
+                         decoration: BoxDecoration(
+                           color: colors.onSurface.withValues(alpha: 0.04),
+                           borderRadius: BorderRadius.circular(16),
+                           border: Border.all(
+                               color: colors.onSurface.withValues(alpha: 0.08),
+                               width: 1.5),
+                         ),
+                         child: Row(
+                           children: [
+                             Icon(LucideIcons.search,
+                                 size: 20,
+                                 color: colors.onSurface.withValues(alpha: 0.4)),
+                             const SizedBox(width: 12),
+                             Text(
+                               'Rechercher un document...',
+                               style: textTheme.bodyLarge?.copyWith(
+                                 color: colors.onSurface.withValues(alpha: 0.5),
+                                 fontSize: 14.5,
+                                 fontWeight: FontWeight.w500,
+                               ),
+                             ),
+                           ],
+                         ),
+                       ),
+                     ),
+                   ),
+                 ),
+                  if (_showTicker) ...[
+                    const SizedBox(height: 16),
+                    _buildNewsTicker(context),
+                  ],
+               ],
+             ),
+           ),
         ),
 
         // Actualités
         SliverToBoxAdapter(
           child: Padding(
             padding:
-                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
+                const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 0.0),
             child: _buildActualitesSection(context),
           ),
         ),
@@ -202,15 +283,54 @@ class _HomeTabState extends State<HomeTab> {
         // Ressources Juridiques Header
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24.0, 0.0, 24.0, 12.0),
-            child: Text(
-              'RESSOURCES JURIDIQUES',
-              style: textTheme.labelLarge?.copyWith(
-                color: Colors.grey[800],
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.5,
-              ),
-            ).animate().fadeIn(delay: 200.ms).slideX(begin: -0.1, end: 0),
+            padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 12.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 4,
+                      height: 16,
+                      decoration: BoxDecoration(
+                        color: colors.primary,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'RESSOURCES JURIDIQUES',
+                      style: textTheme.titleSmall?.copyWith(
+                        color: colors.onSurface.withValues(alpha: 0.8),
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.7,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+                GestureDetector(
+                  onTap: () {
+                    context.read<ResourceProvider>().setSelectedLegalDomain(null);
+                    MainTabScreen.setTabIndex(1);
+                  },
+                  child: Row(
+                    children: [
+                      Text(
+                        'Tout voir',
+                        style: textTheme.labelLarge?.copyWith(
+                          color: colors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      Icon(LucideIcons.chevronRight,
+                          size: 16, color: colors.primary),
+                    ],
+                  ),
+                ),
+              ],
+            ).animate().fadeIn(delay: 200.ms).slideX(begin: -0.05, end: 0),
           ),
         ),
 
@@ -220,136 +340,125 @@ class _HomeTabState extends State<HomeTab> {
           sliver: resourceProvider.isLoading
               ? const SliverToBoxAdapter(
                   child: Center(child: CircularProgressIndicator()))
-              : SliverGrid(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 0.58,
-                  ),
+              : SliverList(
                   delegate: SliverChildBuilderDelegate(
                     (context, index) {
                       final domain = domains[index];
                       final Color pColor = _getColor(domain['color']);
                       final IconData pIcon = _getIconData(domain['icon']);
-                      final String? imageUrl =
-                          domain['image']?['url'] ?? domain['imageUrl'];
 
-                      final String enrichedDesc =
-                          "${domain['description'] ?? ''}. Accédez aux textes intégraux.";
-
-                      return InkWell(
-                        onTap: () {
-                          final domainId = domain['slugId']?.toString() ??
-                              domain['id']?.toString() ??
-                              '';
-                          context
-                              .read<ResourceProvider>()
-                              .setSelectedLegalDomain(domainId);
-                          MainTabScreen.setTabIndex(1);
-                        },
-                        borderRadius: BorderRadius.circular(20),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.04),
-                                blurRadius: 12,
-                                offset: const Offset(0, 4),
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 14.0),
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    LegalDomainScreen(domain: domain),
                               ),
-                            ],
-                          ),
-                          clipBehavior: Clip.antiAlias,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Magazine Cover Style Image
-                              AspectRatio(
-                                aspectRatio: 1 / 1.1,
-                                child: Container(
-                                  margin: const EdgeInsets.all(8),
+                            );
+                          },
+                          borderRadius: BorderRadius.circular(20),
+                          child: Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).cardColor,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                  color: pColor.withValues(alpha: 0.15),
+                                  width: 1.5),
+                              gradient: LinearGradient(
+                                colors: [
+                                  pColor.withValues(alpha: 0.05),
+                                  Theme.of(context).cardColor,
+                                ],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: pColor.withValues(alpha: 0.03),
+                                  blurRadius: 16,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                // Left Side: Icon Portal Circular Badge
+                                Container(
+                                  width: 56,
+                                  height: 56,
                                   decoration: BoxDecoration(
-                                    color: pColor.withOpacity(0.1),
-                                    borderRadius: BorderRadius.circular(12),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: pColor.withOpacity(0.2),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 4),
+                                    color: pColor.withValues(alpha: 0.12),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                        color: pColor.withValues(alpha: 0.25),
+                                        width: 1.5),
+                                  ),
+                                  child: Icon(
+                                    pIcon,
+                                    color: pColor,
+                                    size: 26,
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                // Center Side: Text Infos
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        domain['name'] ?? '',
+                                        style: textTheme.titleMedium?.copyWith(
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 16,
+                                          color: colors.onSurface,
+                                          height: 1.2,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        domain['description'] ?? '',
+                                        style: textTheme.bodyMedium?.copyWith(
+                                          color: colors.onSurface.withValues(alpha: 0.65),
+                                          fontSize: 13.5,
+                                          height: 1.4,
+                                        ),
+                                        maxLines: 3,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ],
                                   ),
-                                  clipBehavior: Clip.antiAlias,
-                                  child: imageUrl != null
-                                      ? Image.network(
-                                          ApiConstants.getFullUrl(imageUrl),
-                                          fit: BoxFit.cover,
-                                          errorBuilder: (_, __, ___) => Icon(
-                                              pIcon,
-                                              color: pColor,
-                                              size: 40),
-                                        )
-                                      : Center(
-                                          child: Icon(pIcon,
-                                              color: pColor, size: 40)),
                                 ),
-                              ),
-                              Padding(
-                                padding:
-                                    const EdgeInsets.fromLTRB(12, 4, 12, 12),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      domain['name'] ?? '',
-                                      style: textTheme.titleSmall?.copyWith(
-                                        fontWeight: FontWeight.w800,
-                                        height: 1.1,
-                                        fontSize: 14,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      enrichedDesc,
-                                      style: textTheme.bodySmall?.copyWith(
-                                        color: Colors.grey[800],
-                                        height: 1.4,
-                                        fontSize: 11.5,
-                                      ),
-                                      maxLines: 3,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    const SizedBox(height: 10),
-                                    Row(
-                                      children: [
-                                        Icon(LucideIcons.bookOpen,
-                                            size: 12, color: pColor),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          "Textes & Codes",
-                                          style: textTheme.labelSmall?.copyWith(
-                                            color: pColor,
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 9,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                                const SizedBox(width: 12),
+                                // Right Side: Enter Indicator
+                                Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: pColor.withValues(alpha: 0.08),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    LucideIcons.chevronRight,
+                                    size: 18,
+                                    color: pColor,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       )
                           .animate()
                           .fadeIn(
-                              delay: Duration(milliseconds: 200 + (index * 50)))
-                          .slideY(begin: 0.1, end: 0);
+                              delay: Duration(milliseconds: 150 + (index * 50)))
+                          .slideY(begin: 0.08, end: 0);
                     },
                     childCount: domains.length,
                   ),
@@ -359,14 +468,14 @@ class _HomeTabState extends State<HomeTab> {
         // Premium Promo
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.all(24.0),
+            padding: const EdgeInsets.fromLTRB(24.0, 18.0, 24.0, 0.0),
             child: _buildPremiumPromotionSection(context),
           ),
         ),
 
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24.0, 0.0, 24.0, 40.0),
+            padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 40.0),
             child: _buildOutilsSection(context),
           ),
         ),
@@ -388,13 +497,27 @@ class _HomeTabState extends State<HomeTab> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              'ACTUALITÉS',
-              style: textTheme.labelLarge?.copyWith(
-                color: Colors.grey[800],
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.5,
-              ),
+            Row(
+              children: [
+                Container(
+                  width: 4,
+                  height: 16,
+                  decoration: BoxDecoration(
+                    color: colors.primary,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  'ACTUALITÉS',
+                  style: textTheme.titleSmall?.copyWith(
+                    color: colors.onSurface.withValues(alpha: 0.8),
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.7,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
             ),
             GestureDetector(
               onTap: () => MainTabScreen.setTabIndex(0),
@@ -416,13 +539,10 @@ class _HomeTabState extends State<HomeTab> {
           ],
         ),
         const SizedBox(height: 16),
-        // ── TICKER ──────────────────────────────────────────────────
-        _buildNewsTicker(context),
-        const SizedBox(height: 16),
 
         // Horizontal scrollable cards
         SizedBox(
-          height: 260,
+          height: 325,
           child: newsProvider.isLoading
               ? const Center(child: CircularProgressIndicator())
               : actualites.isEmpty
@@ -437,6 +557,7 @@ class _HomeTabState extends State<HomeTab> {
                       itemBuilder: (context, index) {
                         final actu = actualites[index];
                         final color = colors.primary;
+                        final Color catColor = _getCategoryColor(actu['category'], colors.primary);
                         return GestureDetector(
                           onTap: () {
                             Navigator.push(
@@ -464,25 +585,59 @@ class _HomeTabState extends State<HomeTab> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                // True Image from backend with Hero Animation
-                                AspectRatio(
-                                  aspectRatio: 16 / 9,
-                                  child: Hero(
-                                    tag: 'news_image_${actu['id']}',
-                                    child: Material(
-                                      color: Colors.transparent,
-                                      child: actu['imageUrl'] != null
-                                          ? Image.network(
-                                              ApiConstants.getFullUrl(
-                                                  actu['imageUrl']),
-                                              fit: BoxFit.cover,
-                                              errorBuilder: (ctx, err, stack) =>
-                                                  _buildPlaceholderImage(
-                                                      colors),
-                                            )
-                                          : _buildPlaceholderImage(colors),
+                                Stack(
+                                  children: [
+                                    AspectRatio(
+                                      aspectRatio: 16 / 9,
+                                      child: Hero(
+                                        tag: 'news_image_${actu['id']}',
+                                        child: Material(
+                                          color: Colors.transparent,
+                                          child: actu['imageUrl'] != null
+                                              ? Image.network(
+                                                  ApiConstants.getFullUrl(
+                                                      actu['imageUrl']),
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (ctx, err, stack) =>
+                                                      _buildPlaceholderImage(
+                                                          colors),
+                                                )
+                                              : _buildPlaceholderImage(colors),
+                                        ),
+                                      ),
                                     ),
-                                  ),
+                                    Positioned(
+                                      top: 10,
+                                      left: 10,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8, vertical: 4),
+                                        decoration: BoxDecoration(
+                                          color: Color.lerp(catColor, Theme.of(context).cardColor, 0.85),
+                                          borderRadius: BorderRadius.circular(6),
+                                          border: Border.all(
+                                              color: catColor.withValues(alpha: 0.3),
+                                              width: 1),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(0.08),
+                                              blurRadius: 4,
+                                              offset: const Offset(0, 2),
+                                            ),
+                                          ],
+                                        ),
+                                        child: Text(
+                                          _getCategoryName(actu['category']).toUpperCase(),
+                                          style: textTheme.labelSmall?.copyWith(
+                                            color: catColor,
+                                            fontWeight: FontWeight.w900,
+                                            letterSpacing: 0.5,
+                                            fontSize: 9,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                                 // Text content
                                 Expanded(
@@ -492,42 +647,37 @@ class _HomeTabState extends State<HomeTab> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
+                                        Wrap(
+                                          crossAxisAlignment: WrapCrossAlignment.center,
+                                          spacing: 6,
+                                          runSpacing: 4,
                                           children: [
-                                            Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 8,
-                                                      vertical: 4),
-                                              decoration: BoxDecoration(
-                                                color: colors.primary
-                                                    .withOpacity(0.1),
-                                                borderRadius:
-                                                    BorderRadius.circular(6),
+                                            Icon(
+                                              LucideIcons.clock,
+                                              size: 11,
+                                              color: colors.onSurface.withValues(alpha: 0.4),
+                                            ),
+                                            Text(
+                                              _getReadTime(actu['content']),
+                                              style: textTheme.labelSmall?.copyWith(
+                                                color: colors.onSurface.withValues(alpha: 0.4),
+                                                fontWeight: FontWeight.w700,
+                                                fontSize: 10,
                                               ),
-                                              child: Text(
-                                                (actu['category'] ??
-                                                        'Actualité')
-                                                    .toUpperCase(),
-                                                style: textTheme.labelSmall
-                                                    ?.copyWith(
-                                                  color: colors.primary,
-                                                  fontWeight: FontWeight.w800,
-                                                  letterSpacing: 0.5,
-                                                  fontSize: 9,
-                                                ),
+                                            ),
+                                            Text(
+                                              "•",
+                                              style: textTheme.labelSmall?.copyWith(
+                                                color: colors.onSurface.withValues(alpha: 0.3),
+                                                fontSize: 10,
                                               ),
                                             ),
                                             Text(
                                               _formatDate(actu['publishDate']),
-                                              style: textTheme.labelSmall
-                                                  ?.copyWith(
-                                                color: colors.onSurface
-                                                    .withOpacity(0.4),
+                                              style: textTheme.labelSmall?.copyWith(
+                                                color: colors.onSurface.withOpacity(0.4),
                                                 fontWeight: FontWeight.w600,
-                                                fontSize: 9,
+                                                fontSize: 10,
                                               ),
                                             ),
                                           ],
@@ -537,6 +687,7 @@ class _HomeTabState extends State<HomeTab> {
                                           actu['title'] ?? '',
                                           style: textTheme.titleSmall?.copyWith(
                                             fontWeight: FontWeight.w800,
+                                            fontSize: 16,
                                             height: 1.2,
                                             color: colors.onSurface,
                                           ),
@@ -549,13 +700,13 @@ class _HomeTabState extends State<HomeTab> {
                                             actu['excerpt'] ??
                                                 actu['content'] ??
                                                 '',
-                                            style:
-                                                textTheme.bodySmall?.copyWith(
+                                            style: textTheme.bodySmall?.copyWith(
                                               color: colors.onSurface
-                                                  .withOpacity(0.5),
+                                                  .withValues(alpha: 0.65),
+                                              fontSize: 13.5,
                                               height: 1.4,
                                             ),
-                                            maxLines: 2,
+                                            maxLines: 4,
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
@@ -612,13 +763,27 @@ class _HomeTabState extends State<HomeTab> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'OUTILS',
-              style: textTheme.labelLarge?.copyWith(
-                color: Colors.grey[800],
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.5,
-              ),
+            Row(
+              children: [
+                Container(
+                  width: 4,
+                  height: 16,
+                  decoration: BoxDecoration(
+                    color: colors.primary,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  'OUTILS',
+                  style: textTheme.titleSmall?.copyWith(
+                    color: colors.onSurface.withValues(alpha: 0.8),
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.7,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
             ),
             GestureDetector(
               onTap: () =>
@@ -640,7 +805,7 @@ class _HomeTabState extends State<HomeTab> {
         ).animate().fadeIn(delay: 300.ms).slideX(begin: -0.1, end: 0),
         const SizedBox(height: 16),
         SizedBox(
-          height: 120,
+          height: 130,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.zero,
@@ -712,14 +877,15 @@ class _HomeTabState extends State<HomeTab> {
                                 color: colors.primary,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 0.5,
-                                fontSize: 9,
+                                fontSize: 10,
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               tool['title'] as String,
                               style: textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 16,
                                 color: colors.onSurface,
                               ),
                               maxLines: 1,
@@ -729,10 +895,11 @@ class _HomeTabState extends State<HomeTab> {
                             Text(
                               tool['desc'] as String,
                               style: textTheme.bodySmall?.copyWith(
-                                color: Colors.grey[800],
-                                height: 1.3,
+                                color: colors.onSurface.withValues(alpha: 0.65),
+                                fontSize: 13.5,
+                                height: 1.4,
                               ),
-                              maxLines: 2,
+                              maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ],
@@ -756,6 +923,8 @@ class _HomeTabState extends State<HomeTab> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
+    if (!_showTicker) return const SizedBox.shrink();
+
     return Container(
       height: 38,
       decoration: BoxDecoration(
@@ -768,26 +937,22 @@ class _HomeTabState extends State<HomeTab> {
         children: [
           // Badge
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
-              color: colors.secondary,
+              color: colors.secondary.withOpacity(0.15),
               borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(8),
                 bottomRight: Radius.circular(8),
               ),
             ),
             alignment: Alignment.center,
-            child: Text(
-              "FLASH INFO",
-              style: textTheme.labelSmall?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w900,
-                fontSize: 9,
-                letterSpacing: 0.5,
-              ),
+            child: Icon(
+              LucideIcons.megaphone,
+              size: 16,
+              color: colors.secondary,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           // Scrolling Text
           Expanded(
             child: ListView(
@@ -800,12 +965,28 @@ class _HomeTabState extends State<HomeTab> {
                     "🚀 Nouveau Code de l'Urbanisme : Les 5 points clés à retenir pour vos projets immobiliers dès ce mois-ci. • 📄 Nouveau modèle de contrat de travail disponible dans l'onglet Outils. • ⚖️ Analyse : Impact de la nouvelle loi sur le foncier rural.",
                     style: textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: Colors.grey[800],
+                      color: colors.onSurface.withValues(alpha: 0.8),
                     ),
                   ),
                 ),
                 const SizedBox(width: 100), // Gap before repeat
               ],
+            ),
+          ),
+          // Close button
+          GestureDetector(
+            onTap: () {
+              setState(() {
+                _showTicker = false;
+              });
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Icon(
+                LucideIcons.x,
+                size: 16,
+                color: colors.onSurface.withValues(alpha: 0.4),
+              ),
             ),
           ),
         ],

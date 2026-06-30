@@ -30,7 +30,7 @@ class AppTheme {
       brightness: Brightness.light,
       primaryColor: lightPrimary,
       scaffoldBackgroundColor: lightBackground,
-      colorScheme: const ColorScheme.light(
+      colorScheme: ColorScheme.light(
         primary: lightPrimary,
         secondary: lightSecondary,
         surface: lightCard,
@@ -81,7 +81,7 @@ class AppTheme {
       brightness: Brightness.dark,
       primaryColor: darkPrimary,
       scaffoldBackgroundColor: darkBackground,
-      colorScheme: const ColorScheme.dark(
+      colorScheme: ColorScheme.dark(
         primary: darkPrimary,
         secondary: darkSecondary,
         surface: darkCard,

@@ -186,8 +186,8 @@ class _MainTabScreenState extends State<MainTabScreen> {
                               child: Transform.scale(
                                 scale: 0.9 + (0.1 * t),
                                 child: Container(
-                                  width: 36,
-                                  height: 36,
+                                  width: 48,
+                                  height: 48,
                                   decoration: BoxDecoration(
                                     color:
                                         colors.primary.withValues(alpha: 0.1),
@@ -200,7 +200,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
                                         : 'U',
                                     style: TextStyle(
                                       color: colors.primary,
-                                      fontSize: 14,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -208,21 +208,8 @@ class _MainTabScreenState extends State<MainTabScreen> {
                               ),
                             ),
 
-                            // Center: Logo
-                            Expanded(
-                              child: Center(
-                                child: Opacity(
-                                  opacity: 0.8 + (0.2 * t),
-                                  child: Transform.scale(
-                                    scale: 0.85 + (0.15 * t),
-                                    child: const SocialegLogo(
-                                      size: 19,
-                                      showText: false,
-                                      hasBorder: true,
-                                    ),
-                                  ),
-                                ),
-                              ),
+                            const Expanded(
+                              child: SizedBox.shrink(),
                             ),
 
                             // Right: Actions
@@ -250,16 +237,6 @@ class _MainTabScreenState extends State<MainTabScreen> {
                                   },
                                 ),
                                 const SizedBox(width: 6),
-                                if (t > 0.8) ...[
-                                  _buildActionButton(
-                                    icon: LucideIcons.star,
-                                    scale: 0.9 + (0.1 * t),
-                                    onTap: () {
-                                      // TODO: Open Subscription Screen
-                                    },
-                                  ),
-                                  const SizedBox(width: 6),
-                                ],
                                 _buildActionButton(
                                   icon: LucideIcons.bell,
                                   scale: 0.9 + (0.1 * t),
@@ -345,14 +322,14 @@ class _MainTabScreenState extends State<MainTabScreen> {
           clipBehavior: Clip.none,
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: 48,
+              height: 48,
               decoration: BoxDecoration(
                 color: colors.onSurface.withValues(alpha: 0.05),
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: Icon(icon, size: 20, color: colors.onSurface),
+              child: Icon(icon, size: 22, color: colors.onSurface),
             ),
             if (count > 0 && !isDot)
               Positioned(

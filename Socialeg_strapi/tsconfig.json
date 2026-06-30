@@ -2,7 +2,9 @@
   "compilerOptions": {
     "module": "CommonJS",
     "moduleResolution": "Node",
-    "lib": ["ES2020"],
+    "lib": [
+      "ES2020"
+    ],
     "target": "ES2019",
     "strict": false,
     "skipLibCheck": true,
@@ -13,29 +15,27 @@
     "noEmitOnError": true,
     "noImplicitThis": true,
     "outDir": "dist",
-    "rootDir": "."
+    "rootDir": ""
   },
   "include": [
     // Include root files
-    "./",
+    "",
     // Include all ts files
-    "./**/*.ts",
+    "**/*.ts",
     // Include all js files
-    "./**/*.js",
+    "**/*.js",
     // Force the JSON files in the src folder to be included
     "src/**/*.json"
   ],
-
   "exclude": [
-    "node_modules/",
-    "build/",
-    "dist/",
-    ".cache/",
-    ".tmp/",
-    ".strapi/",
-
+    "node_modules",
+    "build",
+    "dist",
+    ".cache",
+    ".tmp",
+    ".strapi",
     // Do not include admin files in the server compilation
-    "src/admin/",
+    "src/admin",
     // Do not include test files
     "**/*.test.*",
     // Do not include plugins in the server compilation
