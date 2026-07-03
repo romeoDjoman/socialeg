@@ -4,7 +4,9 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../contexts/legal_resource_provider.dart';
 import '../../../contexts/auth_provider.dart';
-import 'legal_document_details_screen.dart';
+import '../../../core/models/legal_models.dart';
+import '../../components/legal_document_card.dart';
+import '../../components/skeletons.dart';
 
 class LegalDomainScreen extends StatefulWidget {
   final Map<String, dynamic> domain;
@@ -19,14 +21,46 @@ class LegalDomainScreen extends StatefulWidget {
 }
 
 class _LegalDomainScreenState extends State<LegalDomainScreen> {
+  String _selectedCategory = 'TOUT';
+  String _searchQuery = '';
+  final TextEditingController _searchController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  final FocusNode _searchFocusNode = FocusNode();
+  bool _isScrolled = false;
+
+  String _formatDate(DateTime? date) {
+    if (date == null) return '-';
+    return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
+  }
+
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context
           .read<LegalResourceProvider>()
           .loadDocuments(domainSlug: widget.domain['slugId']);
     });
+  }
+
+  void _onScroll() {
+    if (_scrollController.hasClients) {
+      if (_scrollController.offset > 240 && !_isScrolled) {
+        setState(() => _isScrolled = true);
+      } else if (_scrollController.offset <= 240 && _isScrolled) {
+        setState(() => _isScrolled = false);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _scrollController.dispose();
+    _searchFocusNode.dispose();
+    _scrollController.removeListener(_onScroll);
+    super.dispose();
   }
 
   Color _getColor(String? hexCode) {
@@ -55,6 +89,57 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
     }
   }
 
+  String _normalizeType(String? type) {
+    if (type == null) return 'DOCUMENT';
+    switch (type.toUpperCase()) {
+      case 'DECRET':
+      case 'DÉCRET':
+      case 'DECREE':
+        return 'DÉCRET';
+      case 'ARRETE':
+      case 'ARRÊTÉ':
+        return 'ARRÊTÉ';
+      case 'LOI':
+        return 'LOI';
+      case 'ORDONNANCE':
+        return 'ORDONNANCE';
+      case 'CODE':
+        return 'CODE';
+      case 'CONVENTION':
+        return 'CONVENTION';
+      default:
+        return type.toUpperCase();
+    }
+  }
+
+  List<String> _getCategories(List<LegalDocument> docs) {
+    final Set<String> categories = {'TOUT'};
+    for (var doc in docs) {
+      if (doc.type != null && doc.type!.isNotEmpty) {
+        categories.add(_normalizeType(doc.type));
+      }
+    }
+    return categories.toList();
+  }
+
+  List<LegalDocument> _getFilteredDocuments(List<LegalDocument> docs) {
+    var filtered = docs;
+    if (_selectedCategory != 'TOUT') {
+      filtered = filtered
+          .where((doc) => _normalizeType(doc.type) == _selectedCategory)
+          .toList();
+    }
+    if (_searchQuery.isNotEmpty) {
+      final query = _searchQuery.toLowerCase();
+      filtered = filtered
+          .where((doc) =>
+              doc.title.toLowerCase().contains(query) ||
+              (doc.description != null && doc.description!.toLowerCase().contains(query)))
+          .toList();
+    }
+    return filtered;
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -65,84 +150,191 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
     final domainIcon = _getIconData(widget.domain['icon']);
     final domainName = widget.domain['name'] ?? 'Domaine';
 
+    final categories = _getCategories(provider.documents);
+    final filteredDocs = _getFilteredDocuments(provider.documents);
+
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
+        controller: _scrollController,
         physics: const BouncingScrollPhysics(),
         slivers: [
           SliverAppBar(
-            expandedHeight: 200,
             pinned: true,
-            stretch: true,
-            backgroundColor: colors.primary,
-            elevation: 0,
+            scrolledUnderElevation: 4,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            elevation: _isScrolled ? 2 : 0,
+            leadingWidth: 72,
             leading: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: CircleAvatar(
-                backgroundColor:
-                    Theme.of(context).scaffoldBackgroundColor.withOpacity(0.2),
-                child: IconButton(
-                  icon: const Icon(LucideIcons.arrowLeft,
-                      color: Colors.white, size: 20),
-                  onPressed: () => Navigator.pop(context),
+              padding: const EdgeInsets.only(left: 24.0, top: 8.0, bottom: 8.0),
+              child: GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerHighest.withOpacity(0.5),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(LucideIcons.arrowLeft, size: 20, color: colors.onSurface),
                 ),
               ),
             ),
-            flexibleSpace: FlexibleSpaceBar(
-              stretchModes: const [StretchMode.zoomBackground],
-              background: Stack(
-                fit: StackFit.expand,
+            actions: [
+              AnimatedOpacity(
+                opacity: _isScrolled ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 200),
+                child: _isScrolled
+                    ? Padding(
+                        padding: const EdgeInsets.only(right: 24.0),
+                        child: GestureDetector(
+                          onTap: () {
+                            _scrollController.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+                            Future.delayed(const Duration(milliseconds: 300), () {
+                              _searchFocusNode.requestFocus();
+                            });
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: colors.primary.withOpacity(0.1),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(LucideIcons.search, size: 20, color: colors.primary),
+                          ),
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+          // Header Modern
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24.0, 16.0, 24.0, 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    color: colors.primary,
-                    child: CustomPaint(
-                      painter: _BackgroundPatternPainter(
-                          color: Colors.white.withOpacity(0.05)),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: domainColor.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Icon(domainIcon, size: 28, color: domainColor),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Text(
+                          domainName,
+                          style: textTheme.displaySmall?.copyWith(
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: -0.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ).animate().fadeIn(duration: 400.ms).slideX(begin: -0.1, end: 0),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Explorez les textes légaux, codes et décrets liés à ce domaine.',
+                    style: textTheme.bodyLarge?.copyWith(
+                      color: Colors.grey[800],
+                      height: 1.4,
                     ),
-                  ),
-                  Positioned(
-                    right: -20,
-                    bottom: -20,
-                    child: Icon(
-                      domainIcon,
-                      size: 140,
-                      color: Colors.white.withOpacity(0.1),
-                    ),
-                  ),
+                  ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
+                  const SizedBox(height: 24),
                   Container(
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Theme.of(context)
-                              .scaffoldBackgroundColor
-                              .withOpacity(0.8),
-                          Theme.of(context).scaffoldBackgroundColor,
-                        ],
+                      color: colors.onSurface.withValues(alpha: 0.04),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                          color: colors.onSurface.withValues(alpha: 0.08),
+                          width: 1.5),
+                    ),
+                    child: TextField(
+                      controller: _searchController,
+                      focusNode: _searchFocusNode,
+                      onChanged: (value) {
+                        setState(() {
+                          _searchQuery = value;
+                        });
+                      },
+                      decoration: InputDecoration(
+                        hintText: 'Rechercher dans ce domaine...',
+                        hintStyle: textTheme.bodyLarge?.copyWith(
+                          color: colors.onSurface.withValues(alpha: 0.5),
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        prefixIcon: Icon(LucideIcons.search, color: colors.onSurface.withValues(alpha: 0.4), size: 20),
+                        suffixIcon: _searchQuery.isNotEmpty
+                            ? IconButton(
+                                icon: Icon(LucideIcons.x, color: colors.onSurface.withValues(alpha: 0.5), size: 20),
+                                onPressed: () {
+                                  _searchController.clear();
+                                  setState(() {
+                                    _searchQuery = '';
+                                  });
+                                },
+                              )
+                            : null,
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                       ),
                     ),
-                  ),
+                  ).animate().fadeIn(delay: 150.ms).slideX(begin: -0.1, end: 0),
                 ],
               ),
-              title: Text(
-                domainName,
-                style: textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w900,
-                  color: Colors.white,
-                  letterSpacing: -0.5,
-                ),
-              ),
-              centerTitle: true,
             ),
           ),
+
+          // Categories / Type de Contenu
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 48,
+              child: ListView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                scrollDirection: Axis.horizontal,
+                itemCount: categories.length,
+                itemBuilder: (context, index) {
+                  final cat = categories[index];
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _selectedCategory = cat;
+                      });
+                    },
+                    child: _buildCategoryTag(
+                      context,
+                      cat,
+                      isSelected: _selectedCategory == cat,
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+
           if (provider.isLoading && provider.documents.isEmpty)
-            const SliverFillRemaining(
-              child: Center(child: CircularProgressIndicator()),
+            SliverPadding(
+              padding: const EdgeInsets.all(24),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => const Padding(
+                    padding: EdgeInsets.only(bottom: 16),
+                    child: ResourceCardSkeleton(),
+                  ),
+                  childCount: 4,
+                ),
+              ),
             )
-          else if (provider.documents.isEmpty)
+          else if (filteredDocs.isEmpty)
             SliverFillRemaining(
+              hasScrollBody: false,
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -150,149 +342,35 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                     Icon(domainIcon,
                         size: 64, color: colors.onSurface.withOpacity(0.2)),
                     const SizedBox(height: 16),
-                    Text("Aucun document trouvé",
-                        style: textTheme.bodyLarge?.copyWith(
-                            color: Colors.grey[800])),
+                    Text(
+                      _selectedCategory == 'TOUT' 
+                          ? "Aucun document trouvé"
+                          : "Aucun document pour cette catégorie",
+                      style: textTheme.bodyLarge?.copyWith(
+                        color: Colors.grey[800],
+                      ),
+                    ),
                   ],
                 ),
               ),
             )
           else
             SliverPadding(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {
-                    final doc = provider.documents[index];
-                    final auth = context.read<AuthStateProvider>();
-                    final isLocked = doc.isPremium && !auth.isSubscribed;
-
+                    final doc = filteredDocs[index];
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 16.0),
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => LegalDocumentDetailsScreen(
-                                  document: doc),
-                            ),
-                          );
-                        },
-                        behavior: HitTestBehavior.opaque,
-                        child: Container(
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(24),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.06),
-                                blurRadius: 20,
-                                offset: const Offset(0, 10),
-                              ),
-                            ],
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                width: 56,
-                                height: 56,
-                                decoration: BoxDecoration(
-                                  color: colors.primary.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                alignment: Alignment.center,
-                                child: Icon(
-                                    isLocked
-                                        ? LucideIcons.lock
-                                        : (doc.type == 'CODE'
-                                            ? LucideIcons.bookOpen
-                                            : LucideIcons.fileText),
-                                    size: 28,
-                                    color: isLocked
-                                        ? colors.onSurface.withOpacity(0.3)
-                                        : colors.primary),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 8, vertical: 4),
-                                      decoration: BoxDecoration(
-                                        color:
-                                            colors.onSurface.withOpacity(0.05),
-                                        borderRadius: BorderRadius.circular(6),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            (doc.type ?? 'Document')
-                                                .toUpperCase(),
-                                            style:
-                                                textTheme.labelSmall?.copyWith(
-                                              color: colors.onSurface
-                                                  .withOpacity(0.6),
-                                              fontWeight: FontWeight.w800,
-                                              letterSpacing: 0.5,
-                                              fontSize: 9,
-                                            ),
-                                          ),
-                                          if (doc.isPremium)
-                                            Icon(LucideIcons.crown,
-                                                size: 14,
-                                                color: colors.primary),
-                                        ],
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      doc.title,
-                                      style: textTheme.titleMedium?.copyWith(
-                                        fontWeight: FontWeight.w800,
-                                        height: 1.2,
-                                      ),
-                                      maxLines: 3,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    const SizedBox(height: 16),
-                                    Row(
-                                      children: [
-                                        Icon(LucideIcons.fileSearch,
-                                            size: 14, color: colors.primary),
-                                        const SizedBox(width: 6),
-                                        Text(
-                                          'Consulter le document',
-                                          style: textTheme.labelSmall?.copyWith(
-                                            color: colors.primary,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Icon(LucideIcons.chevronRight,
-                                  color: colors.onSurface.withOpacity(0.2)),
-                            ],
-                          ),
-                        ),
-                      )
-                          .animate()
-                          .fadeIn(
-                              delay: Duration(milliseconds: 100 + (index * 50)))
-                          .slideY(begin: 0.1, end: 0),
+                      child: LegalDocumentCard(
+                        doc: doc,
+                        index: index,
+                        docColor: domainColor,
+                      ),
                     );
                   },
-                  childCount: provider.documents.length,
+                  childCount: filteredDocs.length,
                 ),
               ),
             ),
@@ -301,30 +379,31 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
       ),
     );
   }
-}
 
-class _BackgroundPatternPainter extends CustomPainter {
-  final Color color;
-
-  _BackgroundPatternPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 2
-      ..style = PaintingStyle.stroke;
-
-    const spacing = 30.0;
-    for (double i = -size.height; i < size.width; i += spacing) {
-      canvas.drawLine(
-        Offset(i, 0),
-        Offset(i + size.height, size.height),
-        paint,
-      );
-    }
+  Widget _buildCategoryTag(BuildContext context, String label,
+      {bool isSelected = false}) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: isSelected
+            ? colors.secondary
+            : colors.surfaceContainerHighest.withOpacity(0.5),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isSelected ? colors.secondary : colors.outlineVariant,
+        ),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        label,
+        style: TextStyle(
+          color: isSelected ? colors.onSecondary : colors.onSurfaceVariant,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+          fontSize: 12,
+        ),
+      ),
+    );
   }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

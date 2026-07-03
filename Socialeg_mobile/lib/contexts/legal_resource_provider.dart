@@ -106,6 +106,18 @@ class LegalResourceProvider extends ChangeNotifier {
       }
     }
 
+    void sortNode(StructureDocumentModel node) {
+      node.children.sort((a, b) => a.orderIndex.compareTo(b.orderIndex));
+      for (var child in node.children) {
+        sortNode(child);
+      }
+    }
+
+    tree.sort((a, b) => a.orderIndex.compareTo(b.orderIndex));
+    for (var root in tree) {
+      sortNode(root);
+    }
+
     final List<dynamic> flatList = [];
     flatList.addAll(unattachedArticles);
 

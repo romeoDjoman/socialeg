@@ -469,32 +469,31 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                final nodes = snapshot.data ?? [];
-                return ListView.builder(
-                  itemCount: nodes.length,
-                  itemBuilder: (context, index) {
-                    final node = nodes[index];
-                    double indent = 0;
-                    if (node.levelType == 'TITRE') indent = 16.0;
-                    if (node.levelType == 'CHAPITRE') indent = 32.0;
-                    if (node.levelType == 'SECTION') indent = 48.0;
+                final flatNodes = snapshot.data ?? [];
+                
+                // Construire l'arbre à partir de la liste plate
+                final Map<int, DocumentNode> nodeMap = {for (var n in flatNodes) n.id: n};
+                final List<DocumentNode> tree = [];
+                
+                // Nettoyer les enfants pour éviter les doublons en cas de re-rendu
+                for (var node in flatNodes) {
+                  if (node.children.isNotEmpty) {
+                    node.children.clear();
+                  }
+                }
 
-                    return Padding(
-                      padding: EdgeInsets.only(left: indent),
-                      child: ListTile(
-                        dense: true,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
-                        title: Text(
-                          node.title,
-                          style: TextStyle(
-                            fontSize: node.levelType == 'LIVRE' ? 14 : 13,
-                            fontWeight: node.levelType == 'LIVRE' ? FontWeight.bold : (node.levelType == 'TITRE' ? FontWeight.w600 : FontWeight.normal),
-                            color: node.levelType == 'LIVRE' ? Theme.of(context).primaryColor : null,
-                          ),
-                        ),
-                        onTap: () => _jumpToNode(node),
-                      ),
-                    );
+                for (var node in flatNodes) {
+                  if (node.parentNodeId != null && nodeMap.containsKey(node.parentNodeId)) {
+                    nodeMap[node.parentNodeId]!.children.add(node);
+                  } else {
+                    tree.add(node);
+                  }
+                }
+
+                return ListView.builder(
+                  itemCount: tree.length,
+                  itemBuilder: (context, index) {
+                    return _buildNodeTile(context, tree[index], 0);
                   },
                 );
               },
@@ -503,6 +502,44 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
         ],
       ),
     );
+  }
+
+  Widget _buildNodeTile(BuildContext context, DocumentNode node, int depth) {
+    final hasChildren = node.children.isNotEmpty;
+    // L'indentation augmente avec la profondeur
+    final indent = depth * 16.0;
+    
+    final isTopLevel = node.levelType == 'LIVRE' || node.levelType == 'TITRE';
+    
+    final titleWidget = Text(
+      node.title,
+      style: TextStyle(
+        fontSize: isTopLevel ? 14 : 13,
+        fontWeight: isTopLevel ? FontWeight.bold : (node.levelType == 'CHAPITRE' ? FontWeight.w600 : FontWeight.normal),
+        color: isTopLevel ? Theme.of(context).primaryColor : null,
+      ),
+    );
+
+    if (hasChildren) {
+      return Padding(
+        padding: EdgeInsets.only(left: indent),
+        child: ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+          title: titleWidget,
+          children: node.children.map((child) => _buildNodeTile(context, child, depth + 1)).toList(),
+        ),
+      );
+    } else {
+      return Padding(
+        padding: EdgeInsets.only(left: indent),
+        child: ListTile(
+          dense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+          title: titleWidget,
+          onTap: () => _jumpToNode(node),
+        ),
+      );
+    }
   }
 
   void _showSettingsSheet(BuildContext context, UserPreferencesService prefs) {

@@ -42,20 +42,14 @@ class _HomeTabState extends State<HomeTab> {
 
     while (mounted) {
       if (_tickerController.hasClients) {
-        final maxScroll = _tickerController.position.maxScrollExtent;
-        if (maxScroll > 0) {
-          await _tickerController.animateTo(
-            maxScroll,
-            duration: Duration(
-                milliseconds: (maxScroll * 30).toInt()), // Adjust speed here
-            curve: Curves.linear,
-          );
-          if (mounted && _tickerController.hasClients) {
-            _tickerController.jumpTo(0);
-          }
-        }
+        await _tickerController.animateTo(
+          _tickerController.offset + 5000,
+          duration: const Duration(seconds: 150),
+          curve: Curves.linear,
+        );
+      } else {
+        await Future.delayed(const Duration(milliseconds: 500));
       }
-      await Future.delayed(const Duration(milliseconds: 50));
     }
   }
 
@@ -221,47 +215,6 @@ class _HomeTabState extends State<HomeTab> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                 Hero(
-                   tag: 'global_search_bar',
-                   child: Material(
-                     color: Colors.transparent,
-                     child: GestureDetector(
-                       onTap: () {
-                         Navigator.push(
-                             context,
-                             MaterialPageRoute(
-                                 builder: (_) => const GlobalSearchScreen()));
-                       },
-                       child: Container(
-                         padding: const EdgeInsets.symmetric(
-                             horizontal: 16, vertical: 14),
-                         decoration: BoxDecoration(
-                           color: colors.onSurface.withValues(alpha: 0.04),
-                           borderRadius: BorderRadius.circular(16),
-                           border: Border.all(
-                               color: colors.onSurface.withValues(alpha: 0.08),
-                               width: 1.5),
-                         ),
-                         child: Row(
-                           children: [
-                             Icon(LucideIcons.search,
-                                 size: 20,
-                                 color: colors.onSurface.withValues(alpha: 0.4)),
-                             const SizedBox(width: 12),
-                             Text(
-                               'Rechercher un document...',
-                               style: textTheme.bodyLarge?.copyWith(
-                                 color: colors.onSurface.withValues(alpha: 0.5),
-                                 fontSize: 14.5,
-                                 fontWeight: FontWeight.w500,
-                               ),
-                             ),
-                           ],
-                         ),
-                       ),
-                     ),
-                   ),
-                 ),
                   if (_showTicker) ...[
                     const SizedBox(height: 16),
                     _buildNewsTicker(context),
@@ -955,22 +908,26 @@ class _HomeTabState extends State<HomeTab> {
           const SizedBox(width: 10),
           // Scrolling Text
           Expanded(
-            child: ListView(
+            child: ListView.builder(
               controller: _tickerController,
               scrollDirection: Axis.horizontal,
               physics: const NeverScrollableScrollPhysics(),
-              children: [
-                Center(
-                  child: Text(
-                    "🚀 Nouveau Code de l'Urbanisme : Les 5 points clés à retenir pour vos projets immobiliers dès ce mois-ci. • 📄 Nouveau modèle de contrat de travail disponible dans l'onglet Outils. • ⚖️ Analyse : Impact de la nouvelle loi sur le foncier rural.",
-                    style: textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: colors.onSurface.withValues(alpha: 0.8),
+              itemBuilder: (context, index) {
+                return Row(
+                  children: [
+                    Center(
+                      child: Text(
+                        "🚀 Nouveau Code de l'Urbanisme : Les 5 points clés à retenir pour vos projets immobiliers dès ce mois-ci. • 📄 Nouveau modèle de contrat de travail disponible dans l'onglet Outils. • ⚖️ Analyse : Impact de la nouvelle loi sur le foncier rural.",
+                        style: textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: colors.onSurface.withValues(alpha: 0.8),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                const SizedBox(width: 100), // Gap before repeat
-              ],
+                    const SizedBox(width: 200), // ~5 seconds of scrolling space
+                  ],
+                );
+              },
             ),
           ),
           // Close button

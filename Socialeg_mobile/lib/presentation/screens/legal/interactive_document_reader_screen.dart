@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../contexts/legal_resource_provider.dart';
 import '../../../core/models/legal_models.dart';
@@ -89,8 +90,8 @@ class _InteractiveDocumentReaderScreenState
     if (firstVisibleIndex == 9999) return;
 
     final provider = context.read<LegalResourceProvider>();
-    if (firstVisibleIndex < provider.flattenedDocument.length) {
-      final item = provider.flattenedDocument[firstVisibleIndex];
+    if (firstVisibleIndex > 0 && firstVisibleIndex <= provider.flattenedDocument.length) {
+      final item = provider.flattenedDocument[firstVisibleIndex - 1];
       if (item is StructureDocumentModel) {
         if (_currentNode?.id != item.id) {
           setState(() => _currentNode = item);
@@ -109,7 +110,7 @@ class _InteractiveDocumentReaderScreenState
     final index = provider.flattenedDocument.indexOf(node);
     if (index != -1 && _itemScrollController.isAttached) {
       _itemScrollController.scrollTo(
-        index: index,
+        index: index + 1,
         duration: const Duration(milliseconds: 400),
         curve: Curves.fastOutSlowIn,
       );
@@ -121,7 +122,7 @@ class _InteractiveDocumentReaderScreenState
     }
   }
 
-  void _handleSearch(String query) {
+  void _handleSearch(String query, {bool shouldScroll = false}) {
     if (query.isEmpty) {
       setState(() {
         _searchResults = [];
@@ -158,7 +159,7 @@ class _InteractiveDocumentReaderScreenState
       _currentSearchIndex = results.isNotEmpty ? 0 : -1;
     });
 
-    if (results.isNotEmpty) {
+    if (shouldScroll && results.isNotEmpty) {
       _jumpToSearchResult(0);
     }
   }
@@ -175,7 +176,7 @@ class _InteractiveDocumentReaderScreenState
 
     if (index != -1 && _itemScrollController.isAttached) {
       _itemScrollController.scrollTo(
-        index: index,
+        index: index + 1,
         duration: const Duration(seconds: 1),
         curve: Curves.fastOutSlowIn,
       );
@@ -185,7 +186,7 @@ class _InteractiveDocumentReaderScreenState
   void _jumpToSearchResult(int index) {
     if (index < 0 || index >= _searchResults.length) return;
     _itemScrollController.scrollTo(
-      index: _searchResults[index],
+      index: _searchResults[index] + 1,
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
     );
@@ -273,8 +274,15 @@ class _InteractiveDocumentReaderScreenState
       leading: _isSearching
           ? IconButton(
               icon: const Icon(LucideIcons.arrowLeft),
-              onPressed: () => setState(() => _isSearching = false))
-          : null,
+              onPressed: () {
+                _searchController.clear();
+                _handleSearch('', shouldScroll: false);
+                setState(() => _isSearching = false);
+              })
+          : IconButton(
+              icon: const Icon(LucideIcons.arrowLeft),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
       title: _isSearching
           ? TextField(
               controller: _searchController,
@@ -283,7 +291,8 @@ class _InteractiveDocumentReaderScreenState
               decoration: const InputDecoration(
                   hintText: "Rechercher dans le document...",
                   border: InputBorder.none),
-              onSubmitted: _handleSearch,
+              onChanged: (val) => _handleSearch(val, shouldScroll: false),
+              onSubmitted: (val) => _handleSearch(val, shouldScroll: true),
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -302,7 +311,11 @@ class _InteractiveDocumentReaderScreenState
         if (!_isSearching)
           IconButton(
               icon: const Icon(LucideIcons.search),
-              onPressed: () => setState(() => _isSearching = true)),
+              onPressed: () {
+                _searchController.clear();
+                _handleSearch('', shouldScroll: false);
+                setState(() => _isSearching = true);
+              }),
         IconButton(
           icon: const Icon(LucideIcons.fileOutput),
           tooltip: "Exporter en PDF",
@@ -534,15 +547,16 @@ class _InteractiveDocumentReaderScreenState
 
     final items = provider.flattenedDocument;
     return ScrollablePositionedList.builder(
-      itemCount: items.length + 1,
+      itemCount: items.length + 2,
       itemScrollController: _itemScrollController,
       itemPositionsListener: _itemPositionsListener,
-      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
+      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 24),
       itemBuilder: (context, index) {
-        if (index == items.length) return _buildLegalFooter(textColor);
-        final item = items[index];
+        if (index == 0) return _buildDocumentAboutHeader(context);
+        if (index == items.length + 1) return _buildLegalFooter(textColor);
+        final item = items[index - 1];
         if (item is StructureDocumentModel) {
-          return _buildNodeHeader(item, textColor, accentColor);
+          return _buildNodeHeader(item, textColor, accentColor, prefs.fontFamily);
         }
         if (item is ArticleJuridiqueModel) {
           return _buildArticle(item, textColor, accentColor, prefs);
@@ -553,34 +567,57 @@ class _InteractiveDocumentReaderScreenState
   }
 
   Widget _buildNodeHeader(
-      StructureDocumentModel node, Color textColor, Color accentColor) {
-    double size = 20;
+      StructureDocumentModel node, Color textColor, Color accentColor, String fontFamily) {
+    double size = 14;
+    double topPadding = 16;
+    double bottomPadding = 6;
+    FontWeight weight = FontWeight.w600;
+    double letterSpacing = 0.0;
+
     if (node.levelType == 'LIVRE') {
-      size = 28;
-    } else if (node.levelType == 'TITRE') size = 24;
+      size = 20;
+      topPadding = 32;
+      bottomPadding = 12;
+      weight = FontWeight.w900;
+      letterSpacing = 1.0;
+    } else if (node.levelType == 'TITRE') {
+      size = 17;
+      topPadding = 24;
+      bottomPadding = 10;
+      weight = FontWeight.w800;
+      letterSpacing = 0.5;
+    } else if (node.levelType == 'CHAPITRE') {
+      size = 15;
+      topPadding = 20;
+      bottomPadding = 8;
+      weight = FontWeight.w700;
+      letterSpacing = 0.2;
+    }
 
     return Padding(
-      padding: const EdgeInsets.only(top: 48, bottom: 24),
+      padding: EdgeInsets.only(top: topPadding, bottom: bottomPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (node.levelType == 'LIVRE')
             Divider(
-                height: 80, color: textColor.withOpacity(0.1), thickness: 1),
+                height: 48, color: textColor.withOpacity(0.08), thickness: 1),
           Text(
             node.title.toUpperCase(),
-            style: TextStyle(
-                fontSize: size,
-                fontWeight: FontWeight.w900,
-                color: node.levelType == 'LIVRE' ? accentColor : textColor,
-                letterSpacing: 1.5),
+            style: _getUnifiedStyle(
+              fontFamily: fontFamily,
+              fontSize: size,
+              fontWeight: weight,
+              color: node.levelType == 'LIVRE' ? accentColor : textColor.withOpacity(0.9),
+              letterSpacing: letterSpacing,
+            ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Container(
-              width: 60,
-              height: 4,
+              width: 40,
+              height: 3,
               decoration: BoxDecoration(
-                  color: accentColor, borderRadius: BorderRadius.circular(2))),
+                  color: accentColor.withOpacity(0.7), borderRadius: BorderRadius.circular(2))),
         ],
       ),
     );
@@ -588,15 +625,49 @@ class _InteractiveDocumentReaderScreenState
 
   Widget _buildArticle(ArticleJuridiqueModel article, Color textColor,
       Color accentColor, UserPreferencesService prefs) {
-    final note = prefs.getNote(article.id);
     final bool isBookmarked = prefs.isBookmarked(article.id);
     final query = _searchController.text.trim();
 
+    // Basic markdown to HTML list parsing
+    String _markdownToHtml(String text) {
+      final lines = text.split('\n');
+      final htmlLines = <String>[];
+      bool inList = false;
+
+      for (var line in lines) {
+        if (line.trim().startsWith('- ')) {
+          if (!inList) {
+            htmlLines.add('<ul>');
+            inList = true;
+          }
+          htmlLines.add('<li>${line.replaceFirst('- ', '').trim()}</li>');
+        } else {
+          if (inList) {
+            htmlLines.add('</ul>');
+            inList = false;
+          }
+          if (line.trim().isNotEmpty) {
+            // Replace bold syntax
+            String parsedLine = line.trim().replaceAllMapped(
+                RegExp(r'\*\*(.*?)\*\*'), (m) => '<strong>${m[1]}</strong>');
+            htmlLines.add('<p>$parsedLine</p>');
+          } else {
+            htmlLines.add('<br>');
+          }
+        }
+      }
+      if (inList) {
+        htmlLines.add('</ul>');
+      }
+      return htmlLines.join('\n');
+    }
+
+    String htmlContent = _markdownToHtml(article.content);
+
     // In-text highlighting logic
-    String highlightedContent = article.content;
     if (query.isNotEmpty && (query.length > 2 || int.tryParse(query) != null)) {
       final escapedQuery = RegExp.escape(query);
-      highlightedContent = article.content.replaceAllMapped(
+      htmlContent = htmlContent.replaceAllMapped(
           RegExp(escapedQuery, caseSensitive: false),
           (match) =>
               '<span style="background-color: #FDE047; color: #000; padding: 2px 4px; border-radius: 4px;">${match.group(0)}</span>');
@@ -604,88 +675,86 @@ class _InteractiveDocumentReaderScreenState
 
     return Container(
       key: ValueKey("article_${article.id}"),
-      margin: const EdgeInsets.only(bottom: 32),
-      padding: const EdgeInsets.all(24),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       decoration: BoxDecoration(
-        color: isBookmarked
-            ? accentColor.withOpacity(0.03)
-            : textColor.withOpacity(0.01),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-            color: isBookmarked
-                ? accentColor.withOpacity(0.2)
-                : Colors.transparent),
+        color: isBookmarked ? accentColor.withOpacity(0.04) : Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
+        border: Border(
+          left: BorderSide(
+            color: isBookmarked ? accentColor : Colors.transparent,
+            width: 3,
+          ),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Text(article.number,
-                  style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: accentColor)),
+              Text(
+                article.number,
+                style: _getUnifiedStyle(
+                  fontFamily: prefs.fontFamily,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: accentColor,
+                ),
+              ),
               const Spacer(),
               IconButton(
                 icon: Icon(
                     isBookmarked
                         ? LucideIcons.bookmark
                         : LucideIcons.bookmarkPlus,
-                    size: 20,
+                    size: 18,
                     color: isBookmarked
                         ? accentColor
-                        : textColor.withOpacity(0.3)),
+                        : textColor.withOpacity(0.2)),
                 onPressed: () => prefs.toggleBookmark(article.id),
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
               ),
-              _buildArticleMenu(article, prefs, textColor, accentColor),
             ],
           ),
           if (article.title.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Text(article.title,
-                style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    fontStyle: FontStyle.italic,
-                    color: Colors.grey[800])),
+            const SizedBox(height: 4),
+            Text(
+              article.title,
+              style: _getUnifiedStyle(
+                fontFamily: prefs.fontFamily,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: textColor.withOpacity(0.8),
+                fontStyle: FontStyle.italic,
+              ),
+            ),
           ],
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           SelectionArea(
             child: Html(
-              data: highlightedContent,
+              data: htmlContent,
               style: {
                 "body": Style(
                   fontFamily: prefs.fontFamily,
                   fontSize: FontSize(prefs.fontSize),
                   lineHeight: LineHeight(prefs.lineHeight),
-                  color: textColor,
+                  color: textColor.withOpacity(0.9),
                   margin: Margins.zero,
                 ),
+                "ul": Style(
+                  margin: Margins.only(top: 8, bottom: 8),
+                  padding: HtmlPaddings.only(left: 20),
+                ),
+                "li": Style(
+                  margin: Margins.only(bottom: 4),
+                ),
+                "strong": Style(
+                  fontWeight: FontWeight.w700,
+                )
               },
             ),
           ),
-          if (note.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                  color: Colors.amber.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.amber.withOpacity(0.3))),
-              child: Row(
-                children: [
-                  const Icon(LucideIcons.stickyNote,
-                      size: 16, color: Colors.amber),
-                  const SizedBox(width: 8),
-                  Expanded(
-                      child: Text(note,
-                          style: const TextStyle(
-                              fontSize: 13, fontStyle: FontStyle.italic))),
-                ],
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -949,4 +1018,327 @@ class _InteractiveDocumentReaderScreenState
       ),
     );
   }
+
+  TextStyle _getUnifiedStyle({
+    required String fontFamily,
+    double? fontSize,
+    FontWeight? fontWeight,
+    Color? color,
+    double? letterSpacing,
+    double? height,
+    FontStyle? fontStyle,
+  }) {
+    try {
+      return GoogleFonts.getFont(
+        fontFamily,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        color: color,
+        letterSpacing: letterSpacing,
+        height: height,
+        fontStyle: fontStyle,
+      );
+    } catch (_) {
+      return TextStyle(
+        fontFamily: fontFamily,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        color: color,
+        letterSpacing: letterSpacing,
+        height: height,
+        fontStyle: fontStyle,
+      );
+    }
+  }
+
+  Widget _buildDocumentAboutHeader(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final document = widget.document;
+    final prefs = context.read<UserPreferencesService>();
+    final String fontFamily = prefs.fontFamily;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          height: 180,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor.withOpacity(0.05),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: CustomPaint(
+                  painter: _BackgroundDotsPainter(
+                      color: Theme.of(context).primaryColor.withOpacity(0.08)),
+                ),
+              ),
+              Center(
+                child: _buildDocumentMockup(context).animate().scale(
+                    delay: 100.ms,
+                    duration: 400.ms,
+                    curve: Curves.easeOutBack),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor.withOpacity(0.08),
+            borderRadius: BorderRadius.circular(6),
+          ),
+          child: Text(
+            document.type.toUpperCase(),
+            style: _getUnifiedStyle(
+              fontFamily: fontFamily,
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              color: Theme.of(context).primaryColor,
+              letterSpacing: 0.5,
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          document.title,
+          style: _getUnifiedStyle(
+            fontFamily: fontFamily,
+            fontSize: 22,
+            fontWeight: FontWeight.w900,
+            color: colors.onSurface,
+            letterSpacing: -0.5,
+            height: 1.2,
+          ),
+        ),
+        if (document.officialSource != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            "Source : ${document.officialSource!}",
+            style: _getUnifiedStyle(
+              fontFamily: fontFamily,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: colors.primary,
+            ),
+          ),
+        ],
+        const SizedBox(height: 20),
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(
+            border: Border.symmetric(
+              horizontal: BorderSide(
+                  color: colors.onSurface.withOpacity(0.08)),
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildMetaItem(
+                context,
+                LucideIcons.calendar,
+                'Promulgué',
+                document.promulgationDate != null
+                    ? "${document.promulgationDate!.day.toString().padLeft(2, '0')}/${document.promulgationDate!.month.toString().padLeft(2, '0')}/${document.promulgationDate!.year}"
+                    : "-",
+                fontFamily,
+              ),
+              Container(
+                  width: 1,
+                  height: 32,
+                  color: colors.onSurface.withOpacity(0.08)),
+              _buildMetaItem(
+                context,
+                LucideIcons.refreshCw,
+                'Mise à jour',
+                document.lastRevisionDate != null
+                    ? "${document.lastRevisionDate!.day.toString().padLeft(2, '0')}/${document.lastRevisionDate!.month.toString().padLeft(2, '0')}/${document.lastRevisionDate!.year}"
+                    : "-",
+                fontFamily,
+              ),
+              Container(
+                  width: 1,
+                  height: 32,
+                  color: colors.onSurface.withOpacity(0.08)),
+              _buildMetaItem(
+                context,
+                LucideIcons.checkCircle,
+                'Statut',
+                document.status,
+                fontFamily,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+        Divider(color: colors.onSurface.withOpacity(0.08), thickness: 1),
+        if (document.description != null && document.description!.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            decoration: BoxDecoration(
+              color: colors.primary.withOpacity(0.04),
+              border: Border(
+                left: BorderSide(
+                  color: colors.primary.withOpacity(0.6),
+                  width: 4,
+                ),
+              ),
+              borderRadius: const BorderRadius.only(
+                topRight: Radius.circular(8),
+                bottomRight: Radius.circular(8),
+              ),
+            ),
+            child: Text(
+              document.description!,
+              style: _getUnifiedStyle(
+                fontFamily: fontFamily,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                fontStyle: FontStyle.italic,
+                color: colors.onSurface.withOpacity(0.85),
+                height: 1.6,
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Divider(color: colors.onSurface.withOpacity(0.08), thickness: 1),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildMetaItem(
+      BuildContext context, IconData icon, String label, String value, String fontFamily) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Column(
+      children: [
+        Icon(icon, size: 18, color: colors.onSurface.withOpacity(0.4)),
+        const SizedBox(height: 6),
+        Text(
+          value,
+          style: _getUnifiedStyle(
+            fontFamily: fontFamily,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            color: colors.onSurface,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: _getUnifiedStyle(
+            fontFamily: fontFamily,
+            fontSize: 10,
+            fontWeight: FontWeight.w500,
+            color: Colors.grey[600],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDocumentMockup(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final document = widget.document;
+
+    return Container(
+      width: 110,
+      height: 150,
+      decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: colors.outlineVariant.withOpacity(0.5)),
+          boxShadow: [
+            BoxShadow(
+              color: colors.shadow.withOpacity(0.08),
+              blurRadius: 15,
+              offset: const Offset(0, 8),
+            )
+          ]),
+      child: Stack(
+        children: [
+          Positioned(
+              top: 24,
+              left: 16,
+              right: 16,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                      height: 6,
+                      width: 70,
+                      decoration: BoxDecoration(
+                          color: colors.onSurface.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(3))),
+                  const SizedBox(height: 12),
+                  Container(
+                      height: 4,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          color: colors.onSurface.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(2))),
+                  const SizedBox(height: 6),
+                  Container(
+                      height: 4,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          color: colors.onSurface.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(2))),
+                ],
+              )),
+          Align(
+            alignment: Alignment.center,
+            child: Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: Theme.of(context).primaryColor.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                document.type == 'CODE'
+                    ? LucideIcons.bookOpen
+                    : LucideIcons.scale,
+                color: Theme.of(context).primaryColor,
+                size: 22,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BackgroundDotsPainter extends CustomPainter {
+  final Color color;
+
+  _BackgroundDotsPainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
+
+    const spacing = 16.0;
+    const radius = 1.2;
+
+    for (double i = 0; i < size.width; i += spacing) {
+      for (double j = 0; j < size.height; j += spacing) {
+        canvas.drawCircle(Offset(i, j), radius, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

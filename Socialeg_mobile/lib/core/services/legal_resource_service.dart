@@ -59,7 +59,7 @@ class LegalResourceService {
   Future<List<DocumentNode>> getTableOfContents(int documentId) async {
     // Strapi 5 Filter: find nodes where legal_document.id == documentId
     final response = await _apiClient.get(Uri.parse(
-        '$baseUrl/document-nodes?filters[legal_document][id][\$eq]=$documentId&sort=orderIndex:asc&populate=*'));
+        '$baseUrl/document-nodes?filters[legal_document][id][\$eq]=$documentId&sort=orderIndex:asc&populate[0]=parent&populate[1]=legal_document&pagination[pageSize]=1000'));
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =
           jsonDecode(utf8.decode(response.bodyBytes));
@@ -81,7 +81,7 @@ class LegalResourceService {
 
   Future<List<DocumentNode>> getInteractiveDocumentTree(int documentId) async {
     final response = await _apiClient.get(Uri.parse(
-        '$baseUrl/document-nodes?filters[legal_document][id][\$eq]=$documentId&sort=orderIndex:asc&populate=*'));
+        '$baseUrl/document-nodes?filters[legal_document][id][\$eq]=$documentId&sort=orderIndex:asc&populate[0]=parent&populate[1]=legal_document&pagination[pageSize]=1000'));
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =
           jsonDecode(utf8.decode(response.bodyBytes));
@@ -102,7 +102,7 @@ class LegalResourceService {
   Future<List<LegalArticle>> getArticlesInNode(int nodeId) async {
     // Strapi 5 Filter: find articles where document_node.id == nodeId
     final response = await _apiClient.get(Uri.parse(
-        '$baseUrl/legal-articles?filters[document_node][id][\$eq]=$nodeId&populate=*'));
+        '$baseUrl/legal-articles?filters[document_node][id][\$eq]=$nodeId&populate=*&pagination[pageSize]=1000'));
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =
           jsonDecode(utf8.decode(response.bodyBytes));
@@ -126,7 +126,7 @@ class LegalResourceService {
     // Strapi 5 uses 1-based paging
     final int strapiPage = page + 1;
     final response = await _apiClient.get(Uri.parse(
-        '$baseUrl/legal-articles?filters[legal_document][id][\$eq]=$documentId&pagination[page]=$strapiPage&pagination[pageSize]=$size&populate=*'));
+        '$baseUrl/legal-articles?filters[legal_document][id][\$eq]=$documentId&sort[0]=document_node.orderIndex:asc&sort[1]=id:asc&pagination[page]=$strapiPage&pagination[pageSize]=$size&populate=*'));
 
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =

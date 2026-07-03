@@ -6,8 +6,9 @@ import 'dart:async';
 import '../../../contexts/global_search_provider.dart';
 import '../details/news_detail_screen.dart';
 import '../tools/tool_detail_screen.dart';
-import '../legal/legal_document_details_screen.dart';
+import '../legal/interactive_document_reader_screen.dart';
 import '../analyses/analysis_reader_screen.dart';
+import '../../../core/models/legal_models.dart';
 
 class GlobalSearchScreen extends StatefulWidget {
   const GlobalSearchScreen({super.key});
@@ -40,9 +41,9 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
 
   void _onSearchChanged(String query) {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
-    _debounce = Timer(const Duration(milliseconds: 300), () {
+    _debounce = Timer(const Duration(milliseconds: 500), () {
       if (mounted) {
-        context.read<GlobalSearchProvider>().search(context, query);
+        context.read<GlobalSearchProvider>().search(query);
       }
     });
   }
@@ -117,11 +118,27 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 builder: (_) => ToolDetailScreen(tool: item.originalObject)));
         break;
       case SearchResultType.legalDocument:
+        // Parse the document object to pass to the reader
+        // If it's an article, it might have a related legal_document inside
+        dynamic rawDoc = item.originalObject;
+        String? targetArticleId;
+        if (rawDoc['legal_document'] != null) {
+          // This is an article, we should extract the parent document and the article ID
+          targetArticleId = rawDoc['id'].toString();
+          rawDoc = rawDoc['legal_document']; 
+        }
+
+        // Convert the dynamic map into a LegalDocument model
+        final LegalDocument doc = LegalDocument.fromJson(rawDoc);
+        
         Navigator.push(
             context,
             MaterialPageRoute(
                 builder: (_) =>
-                    LegalDocumentDetailsScreen(document: item.originalObject)));
+                    InteractiveDocumentReaderScreen(
+                      document: doc, 
+                      initialArticleNumber: targetArticleId,
+                    )));
         break;
       case SearchResultType.analysis:
         Navigator.push(
@@ -265,9 +282,30 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                                   searchProvider.currentQuery, context),
                             ),
                           ),
-                          subtitle: Text(item.subtitle,
-                              style: textTheme.bodySmall?.copyWith(
-                                  color: Colors.grey[800])),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(item.subtitle,
+                                  style: textTheme.bodySmall?.copyWith(
+                                      color: colors.primary)),
+                              if (item.excerpt != null && item.excerpt!.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 4.0),
+                                  child: RichText(
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    text: TextSpan(
+                                      style: textTheme.bodySmall?.copyWith(color: Colors.grey[700]),
+                                      children: _getHighlightedSpans(
+                                        item.excerpt!,
+                                        searchProvider.currentQuery,
+                                        context,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
                           onTap: () => _navigateToDetail(item),
                         ),
                       )),

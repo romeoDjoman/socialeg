@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const String serverUrl = 'https://socialeg-mobile.onrender.com';
+  static const String serverUrl = 'http://127.0.0.1:1337';
   static const String baseUrl = '$serverUrl/api';
 
   // Auth endpoints (Strapi Users & Permissions)
@@ -15,6 +15,12 @@ class ApiConstants {
   static const String categoriesEndpoint = '$baseUrl/categories';
   static const String expertsEndpoint = '$baseUrl/experts';
   static const String notificationsEndpoint = '$baseUrl/notifications';
+
+  // Global Search endpoints
+  static const String searchArticlesEndpoint = '$baseUrl/res-5-contenu-articles';
+  static const String searchDocumentsEndpoint = '$baseUrl/res-3-texte-de-references';
+  static const String searchNewsEndpoint = '$baseUrl/actu-1-actualite-flashs';
+  static const String searchAnalysesEndpoint = '$baseUrl/ana-1-analyse-expertises';
 
   // User Profile & Sync
   static const String userMeEndpoint = '$baseUrl/users/me?populate=*';

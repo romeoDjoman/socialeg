@@ -190,7 +190,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
                                   height: 48,
                                   decoration: BoxDecoration(
                                     color:
-                                        colors.primary.withValues(alpha: 0.1),
+                                        colors.secondary.withValues(alpha: 0.1),
                                     shape: BoxShape.circle,
                                   ),
                                   alignment: Alignment.center,
@@ -198,10 +198,9 @@ class _MainTabScreenState extends State<MainTabScreen> {
                                     firstName.isNotEmpty
                                         ? firstName[0].toUpperCase()
                                         : 'U',
-                                    style: TextStyle(
-                                      color: colors.primary,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
+                                    style: textTheme.titleLarge?.copyWith(
+                                      color: colors.secondary,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
                                 ),

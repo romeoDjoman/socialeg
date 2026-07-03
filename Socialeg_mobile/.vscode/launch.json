@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Lancer Legal API",
+            "request": "launch",
+            "mainClass": "com.flinsc.legal.api.Application",
+            "projectName": "legal.api",
+            "env": {
+                "DB_PASSWORD": "Flinsc_Legal_2026!"
+            }
+        }
+    ]
+}

@@ -394,7 +394,7 @@ class _BoxTabState extends State<BoxTab> {
                         Text(
                           (analysis.category?.name ?? 'ANALYSE').toUpperCase(),
                           style: textTheme.labelSmall?.copyWith(
-                            color: colors.primary,
+                            color: colors.secondary,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.2,
                           ),
@@ -402,7 +402,7 @@ class _BoxTabState extends State<BoxTab> {
                         if (analysis.isPremium) ...[
                           const SizedBox(width: 8),
                           Icon(LucideIcons.crown,
-                              size: 14, color: colors.primary),
+                              size: 14, color: colors.secondary),
                         ],
                       ],
                     ),

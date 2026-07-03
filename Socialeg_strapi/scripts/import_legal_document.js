@@ -50,8 +50,8 @@ const axios = require('axios');
 const STRAPI_URL = 'http://localhost:1337/api';
 const STRAPI_TOKEN = '6393274ad3372ca5466090a57d94c8c651292094ea8671b56fcd3779b194b2eedf9cd6501154e26f6544a8de0a423b4246f10fe7d6e35a7b90611a59dcb573cd0b9bb96d859bccc8581a7723bfef8c95afe1062397ff10867d1912f3262202e07b592499d3774b08d666ac54161b002bf170da9daf1a29f61f38068d2e098318'; // Strapi Admin > Settings > API Tokens
 
-// Chemin vers votre fichier de données (par défaut : même dossier que ce script)
-const DATA_FILE = path.join(__dirname, 'data_import.json');
+// Chemin vers votre fichier de données (argument 1 ou par défaut)
+const DATA_FILE = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, '../../socialeg_data/01_droit_du_travail/decrets/travail_decret_1963_medaille-honneur.json');
 
 // Délai en ms entre les requêtes (évite de surcharger Strapi)
 const DELAY_MS = 150;
@@ -70,7 +70,7 @@ const ROUTE_ARTICLE = '/legal-articles';  // api::legal-article.legal-article   
 const api = axios.create({
   baseURL: STRAPI_URL,
   headers: {
-    Authorization: `Bearer ${STRAPI_TOKEN}`,
+    Authorization: `Bearer my-super-secret-token`,
     'Content-Type': 'application/json',
   },
 });
@@ -104,15 +104,94 @@ function toStrapiBlocks(content) {
 
   if (paragraphs.length === 0) return null;
 
-  return paragraphs.map((para) => ({
-    type: 'paragraph',
-    children: [
-      {
-        type: 'text',
-        text: para.replace(/\n/g, ' '), // Fusionne les sauts simples en espace
-      },
-    ],
-  }));
+  const blocks = [];
+
+  for (const para of paragraphs) {
+    const lines = para.split('\n').map((l) => l.trim());
+
+    const isUnordered = (l) => l.startsWith('- ') || l.startsWith('* ');
+    const isOrdered = (l) => /^\d+\.\s/.test(l);
+    const isListItem = (l) => isUnordered(l) || isOrdered(l);
+
+    const hasList = lines.some(isListItem);
+
+    if (hasList) {
+      let currentText = [];
+      let currentList = [];
+      let currentListFormat = 'unordered';
+
+      for (const line of lines) {
+        if (isListItem(line)) {
+          if (currentText.length > 0) {
+            blocks.push({
+              type: 'paragraph',
+              children: [{ type: 'text', text: currentText.join(' ') }],
+            });
+            currentText = [];
+          }
+          
+          const format = isOrdered(line) ? 'ordered' : 'unordered';
+          
+          if (currentList.length > 0 && currentListFormat !== format) {
+             // Different list format, flush previous
+             blocks.push({
+               type: 'list',
+               format: currentListFormat,
+               children: currentList.map((item) => ({
+                 type: 'list-item',
+                 children: [{ type: 'text', text: item }],
+               })),
+             });
+             currentList = [];
+          }
+          
+          currentListFormat = format;
+          const textWithoutMarker = isOrdered(line) 
+              ? line.replace(/^\d+\.\s/, '') 
+              : line.substring(2);
+              
+          currentList.push(textWithoutMarker.trim());
+        } else {
+          if (currentList.length > 0) {
+            blocks.push({
+              type: 'list',
+              format: currentListFormat,
+              children: currentList.map((item) => ({
+                type: 'list-item',
+                children: [{ type: 'text', text: item }],
+              })),
+            });
+            currentList = [];
+          }
+          currentText.push(line);
+        }
+      }
+
+      if (currentText.length > 0) {
+        blocks.push({
+          type: 'paragraph',
+          children: [{ type: 'text', text: currentText.join(' ') }],
+        });
+      }
+      if (currentList.length > 0) {
+        blocks.push({
+          type: 'list',
+          format: currentListFormat,
+          children: currentList.map((item) => ({
+            type: 'list-item',
+            children: [{ type: 'text', text: item }],
+          })),
+        });
+      }
+    } else {
+      blocks.push({
+        type: 'paragraph',
+        children: [{ type: 'text', text: lines.join(' ') }],
+      });
+    }
+  }
+
+  return blocks;
 }
 
 /**
@@ -288,8 +367,12 @@ async function importData() {
     docResponse = await api.post(ROUTE_DOC, {
       data: {
         title: data.document.title,
+        description: data.document.description || null,
         type: data.document.type || null,
         officialSource: data.document.officialSource || null,
+        promulgationDate: data.document.promulgationDate || null,
+        lastRevisionDate: data.document.lastRevisionDate || null,
+        status: data.document.status || null,
         domain: domainConnect,
         // Publier immédiatement (sinon reste en brouillon car draftAndPublish: true)
         publishedAt: new Date().toISOString(),
@@ -306,33 +389,39 @@ async function importData() {
   // 2. Boucle sur les nœuds de sommaire (Res-4 Sommaire / Structure)
   // ──────────────────────────────────────────────────────────────────────────
   const nodes = data.nodes || [];
-  let nodeOrder = 1;
   let totalArticles = 0;
+  let totalNodes = 0;
 
-  for (const node of nodes) {
-    console.log(`\n  📁 Nœud [${nodeOrder}] : "${node.title}" (${node.levelType})...`);
+  async function processNode(node, documentId, parentId = null, orderIndex = 1) {
+    console.log(`\n  📁 Nœud [${orderIndex}] : "${node.title}" (${node.levelType})...`);
 
     await sleep(DELAY_MS);
 
     let nodeResponse;
     try {
-      nodeResponse = await api.post(ROUTE_NODE, {
-        data: {
-          title: node.title,
-          levelType: node.levelType || null,
-          orderIndex: nodeOrder,
-          // Relation avec le document
-          legal_document: { connect: [{ id: documentId }] },
-          publishedAt: new Date().toISOString(),
-        },
-      });
+      const nodeData = {
+        title: node.title,
+        levelType: (node.levelType === 'ROOT') ? null : (node.levelType || null),
+        orderIndex: orderIndex,
+        // Relation avec le document
+        legal_document: { connect: [{ id: documentId }] },
+        publishedAt: new Date().toISOString(),
+      };
+      
+      // Relation de parenté
+      if (parentId) {
+        nodeData.parent = { connect: [{ id: parentId }] };
+      }
+
+      nodeResponse = await api.post(ROUTE_NODE, { data: nodeData });
     } catch (err) {
       logStrapiError(err, `Création nœud "${node.title}"`);
+      return;
     }
 
     const nodeId = nodeResponse.data.data.id;
+    totalNodes++;
     console.log(`  ✅ Nœud créé — ID : ${nodeId}`);
-    nodeOrder++;
 
     // ────────────────────────────────────────────────────────────────────────
     // 3. Boucle sur les articles du nœud (Res-5 Contenu / Articles)
@@ -363,6 +452,23 @@ async function importData() {
         logStrapiError(err, `Création article "${article.number}"`);
       }
     }
+
+    // ────────────────────────────────────────────────────────────────────────
+    // 4. Enfants récursifs (Sous-chapitres, sections, etc.)
+    // ────────────────────────────────────────────────────────────────────────
+    const children = node.children || [];
+    let childOrder = 1;
+    for (const child of children) {
+      await processNode(child, documentId, nodeId, childOrder);
+      childOrder++;
+    }
+  }
+
+  // Lancement du parsing récursif
+  let rootOrder = 1;
+  for (const node of nodes) {
+    await processNode(node, documentId, null, rootOrder);
+    rootOrder++;
   }
 
   // ──────────────────────────────────────────────────────────────────────────
@@ -372,7 +478,7 @@ async function importData() {
   console.log('🎉 IMPORTATION TERMINÉE AVEC SUCCÈS !');
   console.log('═'.repeat(60));
   console.log(`   📄 Document  : "${data.document.title}" (ID: ${documentId})`);
-  console.log(`   📁 Nœuds     : ${nodes.length}`);
+  console.log(`   📁 Nœuds     : ${totalNodes}`);
   console.log(`   📝 Articles  : ${totalArticles}`);
   console.log('═'.repeat(60));
 }

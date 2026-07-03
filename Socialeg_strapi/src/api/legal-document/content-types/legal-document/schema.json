@@ -15,6 +15,9 @@
       "type": "string",
       "required": true
     },
+    "description": {
+      "type": "text"
+    },
     "adminTitle": {
       "type": "string",
       "configurable": false
@@ -34,6 +37,12 @@
     },
     "promulgationDate": {
       "type": "date"
+    },
+    "lastRevisionDate": {
+      "type": "date"
+    },
+    "status": {
+      "type": "string"
     },
     "isPremium": {
       "type": "boolean",

@@ -4,7 +4,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../../contexts/box_provider.dart';
 import '../details/news_detail_screen.dart';
-import '../legal/legal_document_details_screen.dart';
+import '../legal/interactive_document_reader_screen.dart';
 import '../tools/tool_detail_screen.dart';
 import '../../../core/models/legal_models.dart';
 import '../../../core/models/tool_model.dart';
@@ -64,7 +64,7 @@ class _BoxDrawerState extends State<BoxDrawer> with TickerProviderStateMixin {
         break;
       case 'resources':
         Navigator.of(context).push(MaterialPageRoute(
-            builder: (ctx) => LegalDocumentDetailsScreen(
+            builder: (ctx) => InteractiveDocumentReaderScreen(
                 document: LegalDocument.fromJson(item))));
         break;
       case 'tools':

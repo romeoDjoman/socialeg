@@ -8,6 +8,7 @@ class LegalDocument {
   final String? officialSource;
   final DateTime? promulgationDate;
   final DateTime? lastRevisionDate;
+  final String? description;
 
   final bool isPremium;
 
@@ -19,6 +20,7 @@ class LegalDocument {
     this.officialSource,
     this.promulgationDate,
     this.lastRevisionDate,
+    this.description,
     this.isPremium = true,
   });
 
@@ -35,6 +37,7 @@ class LegalDocument {
       lastRevisionDate: json['lastRevisionDate'] != null 
           ? DateTime.tryParse(json['lastRevisionDate']) 
           : null,
+      description: json['description'],
       isPremium: json['isPremium'] ?? true,
     );
   }
@@ -47,6 +50,7 @@ class LegalDocument {
       'officialSource': officialSource,
       'promulgationDate': promulgationDate?.toIso8601String(),
       'lastRevisionDate': lastRevisionDate?.toIso8601String(),
+      'description': description,
       'isPremium': isPremium,
     };
   }
