@@ -1,0 +1,90 @@
+{
+    "document": {
+        "title": "Décret n° 2024-902 relatif aux obligations des employeurs",
+        "type": "DECREE",
+        "officialSource": "Décret n° 2024-902 du 16 octobre 2024",
+        "domain_slug": "travail",
+        "description": "Ce récent décret met à jour les formalités administratives de l'employeur (déclarations d'entreprise, registres d'employeur et déclarations périodiques) en conformité avec le Code du travail actuel.",
+        "promulgationDate": "2024-10-16",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "CHAPITRE I : DECLARATION D’ENTREPRISE",
+            "levelType": "CHAPITRE",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Toute entreprise ou tout établissement, quelles qu’en soient la forme juridique et l'activité, occupant des travailleurs au sens défini à l'article 2 du Code du travail, est soumis aux dispositions prévues par le présent décret."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Toute personne physique ou morale qui exploite ou qui se propose de créer et d'ouvrir une entreprise ou un établissement employant des travailleurs soumis aux dispositions du Code du travail, doit en faire la déclaration à l'Inspecteur du Travail et des Lois sociales de son ressort avec toutes les indications portées sur un imprimé dont le modèle est prescrit par le Ministre chargé du Travail."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Les personnes employant exclusivement du personnel domestique ou gens de maison, sont tenues d'en faire la déclaration auprès de l’Institution de Prévoyance Sociale compétente."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Une déclaration particulière doit être faite à l’Inspecteur du Travail et des Lois sociales du ressort, dans les cas suivants :\n- cessation partielle ou complète de l'activité de l'entreprise qu'elle qu'en soit la durée et reprise de l'activité ;\n- fermeture définitive de l'entreprise ou de l'établissement ;\n- changement de son statut juridique ;\n- transfert de son emplacement ;\n- changement d'activité.\n\nLa déclaration doit être faite préalablement à l'événement qui l'a motivée ou au plus tard **huit (8) jours** après."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Les différentes déclarations prescrites sont expédiées ou remises à l'Inspecteur du Travail et des Lois sociales du ressort par tous moyens susceptibles de preuve."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "CHAPITRE II : DECLARATION PERIODIQUE DE LA SITUATION DE LA MAIN-D'ŒUVRE",
+            "levelType": "CHAPITRE",
+            "articles": [
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Tout chef d'entreprise ou d'établissement soumis à la déclaration d'entreprise prévue à l'article 3, doit également fournir avant le **31 janvier** de chaque année, une déclaration de la situation de la main-d'œuvre qu'il utilise.\n\nLa déclaration couvre la période comprise entre le 1er janvier et le 31 décembre de l'année précédente."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "La déclaration relative à la situation de la main-d'œuvre est établie en double exemplaire dont l'un est destiné à l'Inspecteur du Travail et des Lois sociales du ressort, et l'autre à l’organisme public de placement.\n\nElle doit comporter toutes les indications prévues sur l'imprimé dont le modèle en annexe est établi par le Ministre chargé du Travail.\n\nLa déclaration doit également porter sur toute information statistique concernant la main-d’œuvre ainsi que les informations communiquées à l’organisme public de placement."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "La déclaration est expédiée ou remise aux autorités administratives mentionnées au précédent article, par tous moyens susceptibles de preuve."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "CHAPITRE III : REGISTRE D’EMPLOYEUR",
+            "levelType": "CHAPITRE",
+            "articles": [
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "Toute personne, physique ou morale, publique ou privée, laïque ou religieuse, employant une main d’œuvre salariée, doit tenir à jour au lieu d’exploitation un registre dit « registre d’employeur » comprenant trois fascicules."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Le présent décret abroge toutes dispositions antérieures contraires portant sur le même objet."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "Le Ministre de l'Emploi et de la Protection Sociale est chargé de l'exécution du présent décret qui sera publié au Journal Officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 16 octobre 2024**\n\n**Alassane OUATARA**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

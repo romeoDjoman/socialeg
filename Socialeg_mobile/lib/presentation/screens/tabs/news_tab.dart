@@ -4,6 +4,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../contexts/news_provider.dart';
 import '../../../core/api_constants.dart';
+import '../../../core/models/bookmark_item.dart';
+import '../../components/bookmark_button.dart';
 import '../details/news_detail_screen.dart';
 import '../../components/ui_states.dart';
 import '../../components/skeletons.dart';
@@ -208,12 +210,24 @@ class NewsTab extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Text(
-                        _formatDate(news['publishDate']),
-                        style: textTheme.labelSmall?.copyWith(
-                          color: Colors.grey[800],
-                          fontWeight: FontWeight.w600,
-                        ),
+                      Row(
+                        children: [
+                          Text(
+                            _formatDate(news['publishDate']),
+                            style: textTheme.labelSmall?.copyWith(
+                              color: Colors.grey[800],
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          BookmarkButton(
+                            itemId: news['id'],
+                            type: BookmarkType.news,
+                            title: news['title'] ?? '',
+                            subtitle: news['category'] ?? 'Actualité',
+                            size: 20,
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -314,12 +328,24 @@ class NewsTab extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  _formatDate(news['publishDate']),
-                  style: textTheme.labelSmall?.copyWith(
-                    color: Colors.grey[800],
-                    fontWeight: FontWeight.w500,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      _formatDate(news['publishDate']),
+                      style: textTheme.labelSmall?.copyWith(
+                        color: Colors.grey[800],
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    BookmarkButton(
+                      itemId: news['id'],
+                      type: BookmarkType.news,
+                      title: news['title'] ?? '',
+                      subtitle: news['category'] ?? 'Actualité',
+                      size: 18,
+                    ),
+                  ],
                 ),
               ],
             ),

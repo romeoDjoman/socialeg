@@ -1,0 +1,161 @@
+{
+    "document": {
+        "title": "Décret n° 96-286 relatif à l'apprentissage",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-286 du 3 avril 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret réglemente les contrats d'apprentissage en Côte d'Ivoire. Il définit le statut du maître d'apprentissage, l'encadrement pédagogique, la pré-rémunération (minimum 30% du SMIG à partir du 13e mois) et les conditions d'examen.",
+        "promulgationDate": "1996-04-03",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "L'apprentissage consiste en un système de transmission de savoir professionnel entre une personne qualifiée, reconnue «maître d'apprentissage », et une personne désireuse d'apprendre un métier ou une profession correspondant à la qualification du maître et pour lequel l'aptitude de la personne a été déterminée par voie d'orientation."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "L'apprentissage est fondé sur une formation en alternance de l'apprenti, à raison de **75 %** du temps de formation en pratique obligatoire du métier dans l'entreprise d'accueil, et **25 %** dans un centre de formation théorique complémentaire."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Nul ne peut recevoir d'apprenti s'il n'est titulaire d’une carte de « maître d'apprentissage » délivrée par le ministre chargé de la Formation professionnelle.\n\nPour la détermination des critères de délivrance de cette carte, le ministre peut solliciter l'organisation professionnelle concernée.\n\nLe maître doit satisfaire aux exigences prévues aux articles 12.4, 12.5, et 12.6 du Code du Travail."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "L'encadrement technique, pédagogique et administratif des personnes placées en apprentissage dans l'entreprise est assuré par des conseillers d'apprentissage.\n\nLe conseiller d'apprentissage est un agent technique ayant la formation théorique et une expérience pratique avérée de l'enseignement d'un métier.\n\nLe conseiller d'apprentissage est appelé à :\n- suivre les progrès accomplis par les apprentis ;\n- Conseiller techniquement et pédagogiquement toute personne responsable de la formation ;\n- dispenser des cours théoriques et pratiques complémentaires dans sa spécialité."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Toute personne physique ou morale qui forme un apprenti sans remplir les conditions prévues à l'article 3 du présent décret, sera considérée comme employeur du prétendu apprenti et soumis à toutes les obligations attachées à la qualité d'employeur, à compter de la date de l'apprentissage irrégulier."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Tout candidat à l'apprentissage, doit subir un examen médical, avant le début de sa formation, pour déterminer son aptitude aux conditions de l'apprentissage et à celles ultérieures concernant l'exercice de la profession ou du métier envisagé.\n\nL'examen médical du futur apprenti est effectué par :\n- le médecin de l'Inspection médicale du Travail ;\n- le médecin de centre médico-scolaire ou de centre hospitalier universitaire, régional ou local ;\n- tout autre médecin agréé, à cet effet, par le ministre de la Santé.\n\nEn cas d'inaptitude médicalement constatée, l'apprentissage ne peut avoir lieu pour le métier ou la profession initialement envisagé."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Pour l'efficacité de l'apprentissage tout apprenti peut subir un test, permettant de déceler ses aptitudes au métier à lui apprendre.\n\nCette orientation est faite par la structure chargée de l'organisation pédagogique de l'apprentissage."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Le contrat d'apprentissage est conclu, par écrit, conformément à l'article 12.2, alinéa 2 du Code du Travail, compte tenu des usages dans le métier ou la profession, et des conventions de l'Organisation internationale du Travail applicables en Côte d'Ivoire."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "Le contrat d'apprentissage est rédigé en **cinq originaux**, et soumis, par le maître d'apprentissage à l'Agence nationale de la Formation professionnelle pour être visé."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Après visa, l'Agence nationale de la Formation professionnelle transmet :\n\n- un exemplaire du contrat à l'Agence d'Etude et de Promotion de l'Emploi pour l'évaluation des potentialités d'emploi ultérieur ;\n- un exemplaire à l'inspecteur du Travail et des Lois sociales du ressort territorial ou à son délégué, pour le suivi des conditions de travail des apprentis ;\n- un exemplaire au « maître d'Apprentissage » ;\n- un exemplaire à l'apprenti ou à son représentant légal.\n- l'Agence conserve le dernier exemplaire dans ses archives pour y être reconnu en cas de besoin."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "La durée du contrat d'apprentissage peut varier selon le métier à apprendre. Elle ne peut excéder **trois années**. Si pour une raison indépendante de la volonté de l'apprenti ou du maître, la durée prévue dans le contrat n'a pu suffire à la formation, l'Agence nationale de la Formation professionnelle peut accorder une prorogation, qui en tout état de cause, ne peut excéder **douze mois**.\n\nLa durée minimum peut être réduite, notamment dans les cas de complément d'apprentissage, en vue d'une qualification supérieure."
+                },
+                {
+                    "number": "Article 12",
+                    "title": null,
+                    "content": "Le contrat d'apprentissage fait obligatoirement mention :\n\n- des nom, prénoms, âge, profession et domicile du maître, ou raison sociale de l'entreprise qui engage l'apprenti ;\n- des nom, prénoms et qualification du maître d'apprentissage ;\n- des nom, prénoms, âge et domicile de l'apprenti ;\n- des nom, prénoms, profession et domicile de ses père et mère ou de son tuteur ;\n- de la date et de la durée du contrat ;\n- de la mention du métier qui sera enseigné ;\n- des conditions de rémunération, de nourriture, de logement et de toutes autres conditions conformes à la réglementation en vigueur ;\n- du lieu d'exécution du contrat ;\n- de la mention des cours professionnels que le maître s'engage à dispenser à l'apprenti."
+                },
+                {
+                    "number": "Article 13",
+                    "title": null,
+                    "content": "L'inspecteur du Travail et des lois sociales ou son délégué peut aider ou participer à la rédaction du contrat d'apprentissage, à l'initiative de toute partie concernée.\n\nIl a compétence pour exiger, de l'apprenti ou du maître, en accord avec le conseiller d'apprentissage, la modification ou la suppression de toute clause dudit contrat qui s'avère contraire à la législation du Travail et aux intérêts de l'Etat."
+                },
+                {
+                    "number": "Article 14",
+                    "title": null,
+                    "content": "Le maître d'apprentissage bénéfice d'avantages financiers attachés à la conclusion du contrat.\n\nCes avantages financiers seront déterminés par arrêté du ministre de l'Economie et des Finances.\n\nLa taxe d'apprentissage contribue à ces avantages."
+                },
+                {
+                    "number": "Article 15",
+                    "title": null,
+                    "content": "Le contrat d'apprentissage doit prévoir une pré-rémunération de l'apprenti à compter du treizième mois.\n\nCette pré-rémunération sera fixée d'accord parties. Elle ne peut être inférieure à **30 % du SMIG**."
+                },
+                {
+                    "number": "Article 16",
+                    "title": null,
+                    "content": "Outre la pré-rémunération, l'apprenti a droit à une carte de transport dans les mêmes conditions que l'élève ou l'étudiant."
+                },
+                {
+                    "number": "Article 17",
+                    "title": null,
+                    "content": "Nul candidat ne peut être admis en apprentissage s'il n'est couvert par une assurance contre les accidents du travail et les maladies professionnelles."
+                },
+                {
+                    "number": "Article 18",
+                    "title": null,
+                    "content": "Au terme de la durée de la formation, le maître d'apprentissage doit délivrer une attestation constatant l'exécution du contrat conformément à l'article 12.9, alinéa 2 du Code du Travail.\n\nL'attestation doit mentionner particulièrement la catégorie professionnelle obtenue. Le maître en adresse copie à l'Agence de la Formation professionnelle qui délivre à son tour à l'apprenti un Certificat de fin d'Apprentissage. L'Agence constate la fin de l'apprentissage et en informe l'Agence d'Etude et de Promotion de l'Emploi et l'Inspection du Travail."
+                },
+                {
+                    "number": "Article 19",
+                    "title": null,
+                    "content": "Tout apprenti peut être admis à se présenter aux différents niveaux d'examens professionnels et techniques, organisés notamment par les structures compétentes en vue de recevoir le ou les diplômes correspondants."
+                },
+                {
+                    "number": "Article 20",
+                    "title": null,
+                    "content": "Le contrat d'apprentissage peut être renouvelé à son terme, dans les conditions de l'article 11 au cas où la qualification de l'apprenti est estimée insuffisante par :\n- le maître d'apprentissage ;\n- le conseiller d'apprentissage.\n\nLe renouvellement est également possible, après l'échec l'apprenti à l'examen mentionné à l'article 12.10 du Code du Travail ou aux examens prévus au précédent article."
+                },
+                {
+                    "number": "Article 21",
+                    "title": null,
+                    "content": "Le contrat d'apprentissage peut être rompu :\n\n- d'accord parties ;\n- à l'initiative du maître d'apprentissage ou de l'apprenti majeur, ou de son représentant légal lorsqu'ils estiment avoir une cause légitime ;\n- en cas de force majeure."
+                },
+                {
+                    "number": "Article 22",
+                    "title": null,
+                    "content": "Dans le cadre de l'organisation de l'enseignement professionnel, des cours théoriques sont dispensés aux apprentis.\n\nLe maître laisse à l'apprenti le temps et la liberté de les suivre. La fréquentation des cours par l'apprenti est obligatoire.\n\nUn livret spécial dénommé livret d'assiduité que signent au moins une fois par mois le maître et le représentant de l'apprenti permet de contrôler cette fréquentation.\n\nLes services de l'enseignement professionnel peuvent solliciter la collaboration des organisations professionnelles et des structures de formation privées habilitées.\n\nDes modalités particulières de prise en charge du coût de cet enseignement, feront l'objet d'un arrêté conjoint du ministre chargé de l'apprentissage et du ministre de l'Economie et des Finances."
+                },
+                {
+                    "number": "Article 23",
+                    "title": null,
+                    "content": "L'apprenti qui a subi avec succès l'examen prévu aux articles 12.10 du Code du Travail et 19 du présent décret, doit recevoir un diplôme de fin d'apprentissage déterminant son classement dans la hiérarchie professionnelle."
+                },
+                {
+                    "number": "Article 24",
+                    "title": null,
+                    "content": "Au terme de la formation, l'apprenti qui ne subit pas d'examen, doit recevoir une attestation de fin d'apprentissage délivrée par le maître en vue de faciliter son embauche."
+                },
+                {
+                    "number": "Article 25",
+                    "title": null,
+                    "content": "Tout maître dont l'apprenti ou plus de 50 % des apprentis, ont échoué deux fois successivement à l'un des examens mentionnés à l'article 19, ne peut recevoir d'autres apprentis à former, sauf s'il obtient, après un délai minimal de **deux ans**, à compter de la date de constat du deuxième échec, un nouvel agrément conformément à l'article 3, alinéa premier du présent décret."
+                },
+                {
+                    "number": "Article 26",
+                    "title": null,
+                    "content": "Les maîtres d'apprentissage qui forment des apprentis peuvent se regrouper par secteur ou branche d'activité, ou selon toute autre modalité, pour s'organiser et pour faciliter leurs relations avec les institutions et les organismes intervenant dans le domaine de l'apprentissage, ou susceptibles de leur fournir toute forme d'assistance."
+                },
+                {
+                    "number": "Article 27",
+                    "title": null,
+                    "content": "Sont abrogées toutes dispositions antérieures contraires au présent décret."
+                },
+                {
+                    "number": "Article 28",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale, le ministre de l'Economie et des Finances et le ministre de l'Enseignement technique et de la Formation professionnelle sont chargés, chacun en ce qui le concerne, de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 3 avril 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

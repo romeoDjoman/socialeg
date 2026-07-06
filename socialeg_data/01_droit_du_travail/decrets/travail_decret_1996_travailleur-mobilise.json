@@ -1,0 +1,76 @@
+{
+    "document": {
+        "title": "Décret n° 96-199 relatif aux droits et obligations du travailleur mobilisé",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-199 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret fixe les droits et obligations des travailleurs appelés sous les drapeaux ou effectuant un service militaire. Il garantit la suspension du contrat, le maintien de certains avantages et les conditions de réintégration.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "En cas d'appel sous les drapeaux, le travailleur a l'obligation de présenter à son employeur, dès sa réception, l'acte d'appel émanant de l'autorité militaire."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Le contrat de travail est suspendu pendant la durée du service militaire et le cas échéant, pendant les périodes d'instruction militaire auxquelles le travailleur peut être astreint."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Sous peine de licenciement, le travailleur déclaré inapte à la visite d'incorporation, doit se présenter à son employeur pour la reprise de son service dans un délai maximum de **huit jours** suivant sa libération, muni du document justificatif délivré par l'autorité compétente."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Avant le départ du travailleur sous les drapeaux, l'employeur est tenu de lui verser une indemnité égale au montant de sa rémunération dans la limite du préavis.\n\nCette indemnité sera considérée, en fonction du temps de présence effective sous les drapeaux, comme un salaire anticipé, au cas où le travailleur aura été déclaré inapte au service militaire et qu'il aura été réintégré dans son emploi, dans le délai prescrit au précédent article."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Au terme de son service militaire, le travailleur est réintégré dans son emploi à condition :\n\n- qu'il ait avisé son employeur, par lettre recommandée, avec accusé de réception, un mois avant sa libération, s'il en connaît la date, ou dans le mois suivant sa libération ;\n- qu'il se présente à son employeur au plus tard à la fin du mois qui suit sa libération."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Sauf en cas de force majeure, le travailleur libéré de ses obligations militaires qui n'obtient pas sa réintégration dans son emploi précédent ou dans un emploi équivalent, peut se considérer comme licencié et demander la réparation par son employeur du préjudice qu'il aura subi."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "L'employeur peut faire constater la démission du travailleur précédemment sous les drapeaux et qui n'a pas repris son service à l'expiration du mois suivant sa libération ou à la suite d'une vérification qu'il en a faite auprès de l'autorité militaire.\n\nLe cas échéant, l'employeur pourra réclamer à l'intéressé la réparation du préjudice qu'il aura subi."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "La période de suspension du contrat de travail correspondant au temps de service militaire du travailleur est prise en compte, notamment dans la détermination de son ancienneté et le cas échéant, de l'indemnité de licenciement."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "Lorsque le travailleur bénéficie du logement au moment de son appel sous les drapeaux, il conserve cet avantage pendant la durée du service militaire.\n\nAu cas où à la fin du mois suivant sa libération il n'a pas repris son service, l'employeur est en droit de mettre fin à cet avantage, après un délai d'**un mois** qu'il notifie au travailleur concerné par lettre recommandée avec avis de réception."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Sont abrogées toutes dispositions antérieures contraires à celles du présent décret."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

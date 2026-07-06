@@ -1,0 +1,391 @@
+{
+  "document": {
+    "title": "Corpus Droit du Travail Ivoirien — Loi 2015-532 et Décrets 2026",
+    "type": "CODE",
+    "officialSource": "Loi n° 2015-532 du 20 juillet 2015 — Ord. 2021-902 — Décrets 2026-197/198/199 du 15 avril 2026",
+    "domain_slug": "travail",
+    "status": "EN_VIGUEUR",
+    "promulgation_date": "2015-07-20",
+    "last_revision_date": "2026-04-15",
+    "is_premium": false,
+    "access_type": "free"
+  },
+  "nodes": [
+    {
+      "title": "LOI N° 2015-532 DU 20 JUILLET 2015 PORTANT CODE DU TRAVAIL",
+      "levelType": "LIVRE",
+      "order": 1,
+      "nodes": [
+        {
+          "title": "DISPOSITIONS PRÉLIMINAIRES",
+          "levelType": "TITRE",
+          "order": 1,
+          "articles": [
+            {
+              "number": "Article 1",
+              "title": "Champ d'application territorial",
+              "order": 1,
+              "content": "Le présent Code du Travail est applicable sur tout le territoire de la **République de Côte d'Ivoire**.\n\nIl régit les relations entre employeurs et travailleurs résultant de contrats de travail conclus pour être exécutés sur le territoire de la **République de Côte d'Ivoire**.\n\nIl régit également l'exécution occasionnelle, sur le territoire de la **République de Côte d'Ivoire**, d'un contrat de travail conclu pour être exécuté dans un autre État.\n\nToutefois, cette dernière disposition n'est pas applicable aux travailleurs déplacés pour une mission temporaire n'excédant pas **trois (3) mois**.\n\nIl s'applique en certaines de ses dispositions aux apprentis et à toute autre personne liée à l'entreprise en vue d'acquérir une qualification ou une expérience professionnelle."
+            },
+            {
+              "number": "Article 2",
+              "title": "Définition du travailleur",
+              "order": 2,
+              "content": "Au sens du présent Code, est considérée comme **travailleur** ou **salarié** quels que soient son sexe, sa race et sa nationalité, toute personne physique qui s'est engagée à mettre son activité professionnelle, moyennant **rémunération** sous la direction et l'autorité d'une autre personne physique ou morale, publique ou privée, appelée **employeur**.\n\nPour la détermination de la qualité de travailleur, il n'est tenu compte ni du statut juridique de l'employeur, ni de celui de l'employé.\n\nToutefois, les dispositions du présent Code ne sont pas applicables aux personnes nommées dans un emploi permanent d'une administration publique. De même, les travailleurs employés au service de l'État ou des personnes morales de droit public et qui relèvent d'un statut particulier échappent, dans la limite de ce statut et de celle des principes généraux du droit administratif, à l'application du présent Code."
+            },
+            {
+              "number": "Article 3",
+              "title": "Interdiction du travail forcé",
+              "order": 3,
+              "content": "Le **travail forcé ou obligatoire** est interdit de façon absolue. On entend par travail forcé ou obligatoire tout travail ou service exigé d'un individu sous la menace d'une peine quelconque pour lequel ledit individu ne s'est pas offert de son plein gré."
+            },
+            {
+              "number": "Article 4",
+              "title": "Non-discrimination",
+              "order": 4,
+              "content": "Sous réserve des dispositions expresses du présent Code ou de tout autre texte de nature législative ou réglementaire protégeant les femmes et les enfants, ainsi que des dispositions relatives à la condition des étrangers, aucun employeur ne peut prendre en considération le sexe, l'âge, l'ascendance nationale, la race, la religion, l'opinion politique et religieuse, l'origine sociale, l'appartenance ou la non appartenance à un syndicat et l'activité syndicale, la séropositivité au **VIH** ou le **SIDA** avérés ou présumés, le handicap des travailleurs pour arrêter ses décisions en ce qui concerne, notamment, l'embauchage, la conduite et la répartition du travail, la formation professionnelle, l'avancement, la promotion, la rémunération, l'octroi d'avantages sociaux, la discipline ou la rupture du contrat de travail."
+            },
+            {
+              "number": "Article 5",
+              "title": "Protection contre le harcèlement",
+              "order": 5,
+              "content": "Aucun salarié, aucune personne en formation ou en stage ne peut être sanctionné ni licencié pour avoir refusé de subir les agissements de **harcèlement moral ou sexuel** d'un employeur, de son représentant ou de toute personne qui, abusant de l'autorité que lui confèrent ses fonctions, a donné des ordres, proféré des menaces, imposé des contraintes ou exercé des pressions de toutes natures sur ce salarié.\n\nAucun salarié ne peut être sanctionné ni licencié pour avoir témoigné des agissements définis à l'alinéa précédent ou pour les avoir relatés.\n\nConstituent un **harcèlement sexuel**, les comportements abusifs, les menaces, les attaques, les paroles, les intimidations, les écrits, les attitudes, les agissements répétés à l'encontre d'un salarié, ayant une connotation sexuelle, dont le but est d'obtenir des faveurs de nature sexuelle à son profit ou au profit d'un tiers.\n\nConstituent un **harcèlement moral**, les comportements abusifs, les menaces, les attaques, les paroles, les intimidations, les écrits, les attitudes, les agissements répétés à l'encontre d'un salarié, ayant pour objet ou pour effet la dégradation de ses conditions de travail susceptibles de porter atteinte à ses droits et à sa dignité, d'altérer sa santé physique ou mentale ou de compromettre son avenir professionnel.\n\nLe harcèlement se prouve par tous moyens."
+            },
+            {
+              "number": "Article 6",
+              "title": "Nullité du licenciement en cas d'action en justice",
+              "order": 6,
+              "content": "Tout licenciement motivé par l'action en justice pour faire respecter les principes et droits fondamentaux au travail est **nul et de nul effet**. La réintégration du salarié licencié au mépris de cette interdiction est de droit.\n\nEn cas de refus de réintégration l'employeur est tenu au paiement de **dommages et intérêts** dans les conditions de l'article 18.15 ci-après."
+            },
+            {
+              "number": "Article 7",
+              "title": "Affichage obligatoire",
+              "order": 7,
+              "content": "Les dispositions prévues aux articles 4 et 5 sont affichées sur les lieux de travail ainsi que dans les locaux ou à la porte des locaux où se fait l'embauche.\n\nIl en est de même pour les textes pris pour l'application desdits articles."
+            },
+            {
+              "number": "Article 8",
+              "title": "Ordre public et dispositions protectrices",
+              "order": 8,
+              "content": "Sous réserve de dérogation expresse, les dispositions du présent Code sont **d'ordre public**. En conséquence, toute règle résultant d'une décision unilatérale, d'un contrat ou d'une convention et qui ne respecte pas les dispositions dudit Code ou des textes pris pour son application est **nulle de plein droit**.\n\nToutefois, le caractère d'ordre public ne fait pas obstacle à ce que des garanties ou droits supérieurs à ceux prévus par le présent Code soient accordés aux travailleurs par décision unilatérale d'un employeur ou d'un groupement patronal par un contrat de travail, une convention collective ou un usage."
+            },
+            {
+              "number": "Article 9",
+              "title": "Conservation des avantages antérieurs",
+              "order": 9,
+              "content": "Les travailleurs qui bénéficient d'avantages consentis préalablement à l'entrée en vigueur du présent Code au titre d'une décision unilatérale de l'employeur, d'un contrat de travail, d'une convention collective ou d'un accord d'établissement continuent à en bénéficier pendant leur durée respective, lorsque ces avantages sont supérieurs à ceux qui leur sont reconnus par le présent Code."
+            },
+            {
+              "number": "Article 10",
+              "title": "Diffusion du Code du Travail",
+              "order": 10,
+              "content": "Un exemplaire du présent Code doit être offert par l'employeur aux représentants :\n- des **délégués du personnel** ;\n- de chaque **centrale syndicale** ;\n- du **comité de santé et de sécurité au travail**."
+            }
+          ]
+        },
+        {
+          "title": "TITRE III : SALAIRE",
+          "levelType": "TITRE",
+          "order": 3,
+          "nodes": [
+            {
+              "title": "CHAPITRE PREMIER : DÉTERMINATION DU SALAIRE",
+              "levelType": "CHAPITRE",
+              "order": 1,
+              "articles": [
+                {
+                  "number": "Article 31.1",
+                  "title": "Définition du salaire",
+                  "order": 1,
+                  "content": "Par **rémunération ou salaire**, il faut entendre le salaire minimum catégoriel et ses accessoires ainsi que tous les autres avantages, payés directement ou indirectement, en espèces ou en nature, par l'employeur au travailleur en raison de l'emploi de ce dernier.\n\nIl ne peut être inférieur au **salaire minimum catégoriel** fixé par convention ou accord ou à défaut par voie réglementaire.\n\nAucun salaire n'est dû en cas d'absence, en dehors des cas prévus par la réglementation et sauf accord entre les parties intéressées."
+                },
+                {
+                  "number": "Article 31.2",
+                  "title": "Égalité de rémunération",
+                  "order": 2,
+                  "content": "Dans les conditions prévues au présent titre, tout employeur est tenu d'assurer, pour un même travail ou un travail de valeur égale, **l'égalité de rémunération** entre les salariés, quels que soient leur sexe, leur âge, leur ascendance nationale, leur race, leur religion, leurs opinions politiques et religieuses, leur origine sociale, leur appartenance ou leur non appartenance à un syndicat.\n\nSont considérés comme ayant une valeur égale les travaux qui exigent des salariés un ensemble comparable de connaissances professionnelles consacrées par un titre, un diplôme ou une pratique professionnelle, de capacités découlant de l'expérience acquise, de responsabilités et de charge physique ou mentale."
+                },
+                {
+                  "number": "Article 31.3",
+                  "title": "Normes identiques pour hommes et femmes",
+                  "order": 3,
+                  "content": "Les différents éléments composant la rémunération doivent être établis selon des normes identiques pour les hommes et pour les femmes.\n\nLes catégories et classifications professionnelles ainsi que les critères de promotion professionnelle doivent être communs aux travailleurs des deux sexes.\n\nLes méthodes d'évaluation des emplois doivent reposer sur des considérations objectives basées essentiellement sur la nature des travaux que ces emplois comportent."
+                },
+                {
+                  "number": "Article 31.4",
+                  "title": "Fixation réglementaire des salaires minima",
+                  "order": 4,
+                  "content": "À défaut de convention ou accord collectif, des règlements fixent :\n- les catégories professionnelles et les **salaires minima** correspondants ;\n- les taux minima de majoration des **heures supplémentaires** effectuées de jour et de nuit pendant les jours ouvrables, les dimanches et les jours fériés ;\n- éventuellement les **primes d'ancienneté** et d'assiduité."
+                },
+                {
+                  "number": "Article 31.5",
+                  "title": "Rémunération à la tâche ou aux pièces",
+                  "order": 5,
+                  "content": "La rémunération d'un travail à la tâche ou aux pièces doit être calculée de telle sorte qu'elle procure au travailleur de capacité moyenne et travaillant normalement un salaire au moins égal à celui du travailleur rémunéré au temps effectuant un travail analogue."
+                },
+                {
+                  "number": "Article 31.7",
+                  "title": "Logement et ravitaillement",
+                  "order": 7,
+                  "content": "Dans le cas où le travailleur permanent, qui n'est pas originaire du lieu d'emploi et n'y a pas sa résidence habituelle, ne peut, par ses propres moyens, se procurer un **logement suffisant** pour lui et sa famille, l'employeur est tenu de le lui assurer dans les conditions fixées par décret.\n\nL'employeur est également tenu de fournir ou d'aider à la fourniture de **denrées alimentaires**, lorsque ce même travailleur ne peut, par ses propres moyens, obtenir pour lui et sa famille un ravitaillement régulier.\n\nCes prestations éventuelles constituent un élément du salaire."
+                },
+                {
+                  "number": "Article 31.8",
+                  "title": "SMIG et SMAG",
+                  "order": 8,
+                  "content": "Un décret fixe les montants du **Salaire minimum interprofessionnel garanti (SMIG)** et le **Salaire minimum agricole garanti (SMAG)**, après avis de la Commission consultative du Travail.\n\nLes partenaires sociaux négocient tous les **trois (3) ans**, les montants du SMIG et du SMAG au sein de la Commission consultative du Travail."
+                },
+                {
+                  "number": "Article 31.9",
+                  "title": "Calcul des indemnités sur commissions",
+                  "order": 9,
+                  "content": "Lorsque la rémunération des services est constituée, en totalité ou en partie, par des commissions ou primes et prestations diverses ou des indemnités représentatives de ces prestations, dans la mesure où celles-ci ne constituent pas un remboursement de frais, il en est tenu compte pour le calcul de la rémunération du congé payé, ainsi que pour le calcul des indemnités de préavis, de licenciement et des dommages-intérêts.\n\nLe montant à prendre en considération à ce titre est la **moyenne mensuelle** des éléments visés à l'alinéa précédent.\n\nToutefois, la période sur laquelle s'effectue ce calcul ne peut excéder les **douze (12) mois** de service précédant la cessation du travail."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TITRE I : EMPLOI — CHAPITRE 8 : RUPTURE DU CONTRAT DE TRAVAIL",
+          "levelType": "TITRE",
+          "order": 8,
+          "articles": [
+            {
+              "number": "Article 18.1",
+              "title": "Rupture pendant la période d'essai",
+              "order": 1,
+              "content": "Pendant la **période d'essai** fixée sans fraude ni abus, le contrat de travail peut être rompu librement sans préavis et sans que l'une ou l'autre des parties puisse prétendre à indemnités."
+            },
+            {
+              "number": "Article 18.3",
+              "title": "Rupture du CDI",
+              "order": 3,
+              "content": "Le contrat de travail à **durée indéterminée** peut toujours cesser par la volonté du salarié. Il peut cesser par la volonté de l'employeur qui dispose d'un motif légitime.\n\nLe licenciement n'est légitime que dans les cas suivants :\n- impossibilité d'aménagement raisonnable du poste de travail et de reclassement du travailleur ;\n- refus par le travailleur de la proposition de reclassement qui lui est faite ;\n- inaptitude à tout emploi constatée par un médecin du travail.\n\nDans ces cas, le travailleur perçoit l'intégralité de ses droits de rupture de son contrat de travail."
+            },
+            {
+              "number": "Article 18.4",
+              "title": "Obligation de préavis",
+              "order": 4,
+              "content": "Dans les cas prévus à l'article 18.3, la résiliation du contrat de travail est subordonnée à un **préavis** donné par la partie qui prend l'initiative de la rupture. En l'absence de conventions collectives, un décret détermine les conditions et la durée du préavis, compte tenu, notamment, de la durée du contrat et des catégories professionnelles.\n\nLa partie qui prend l'initiative de la rupture du contrat doit **notifier par écrit** sa décision à l'autre. Lorsque l'initiative émane de l'employeur, cette notification doit être **motivée**."
+            },
+            {
+              "number": "Article 18.6",
+              "title": "Jours de liberté pendant le préavis",
+              "order": 6,
+              "content": "Pendant la durée du délai de préavis, l'employeur et le travailleur sont tenus au respect de toutes les obligations réciproques qui leur incombent.\n\nEn vue de la recherche d'un autre emploi, le travailleur bénéficie, pendant la durée du préavis, de **deux (2) jours** de liberté par semaine, globalement payés à plein salaire."
+            },
+            {
+              "number": "Article 18.7",
+              "title": "Indemnité compensatrice de préavis",
+              "order": 7,
+              "content": "Toute rupture de contrat à durée indéterminée, sans préavis ou sans que le délai de préavis ait été intégralement observé, emporte obligation, pour la partie responsable, de verser à l'autre une **indemnité compensatrice** dont le montant correspond à la rémunération et aux avantages de toute nature dont aurait bénéficié le travailleur durant le délai de préavis qui n'a pas été effectivement respecté.\n\nCependant, la rupture de contrat peut intervenir sans préavis en cas de **faute lourde**, sous réserve de l'appréciation de la juridiction compétente, en ce qui concerne la gravité de la faute."
+            },
+            {
+              "number": "Article 18.9",
+              "title": "Licenciement pour motif économique",
+              "order": 9,
+              "content": "Constitue un **licenciement pour motif économique**, le licenciement opéré par un employeur en raison d'une suppression ou transformation d'emploi, consécutives notamment à des mutations technologiques, à une restructuration ou à des difficultés économiques de nature à compromettre réellement l'équilibre financier de l'entreprise.\n\nLe travailleur congédié par suite de licenciement pour motif économique, bénéficie pendant **deux (2) ans** d'une **priorité d'embauche** dans la même catégorie d'emploi."
+            },
+            {
+              "number": "Article 18.11 NOUVEAU",
+              "title": "Dossier de licenciement collectif — Ord. 2021-902",
+              "order": 11,
+              "content": "*(Modifié par l'Ordonnance n° 2021-902 du 22 décembre 2021)*\n\nLe chef d'entreprise adresse au **Conseil national du Dialogue social**, pour avis et propositions, aux délégués du personnel et à l'inspecteur du Travail et des Lois sociales du ressort, **quinze (15) jours** ouvrables au moins avant la réunion prévue à l'article précédent, un dossier précisant les causes du licenciement projeté, les critères retenus par l'entreprise, la liste du personnel concerné et la date du licenciement ainsi que tout document nécessaire à l'appréciation de la situation.\n\nLes modalités d'application de l'alinéa précédent sont fixées par décret."
+            },
+            {
+              "number": "Article 18.15",
+              "title": "Dommages-intérêts pour rupture abusive",
+              "order": 15,
+              "content": "Toute rupture abusive du contrat donne lieu à **dommages-intérêts**. Les licenciements effectués sans motif légitime ou en violation des dispositions de l'article 4 du présent Code, ou les licenciements économiques collectifs sans respect de la procédure requise ou pour faux motif, sont abusifs.\n\nLe montant des **dommages et intérêts** est fixé en tenant compte de tous les éléments qui peuvent justifier l'existence et déterminer l'étendue du préjudice causé et notamment :\n- lorsque la responsabilité incombe au travailleur : dans la limite maximale de **six (6) mois** de salaire ;\n- lorsque la responsabilité incombe à l'employeur : **un (1) mois** de salaire brut par année d'ancienneté, ne pouvant être inférieur à **trois (3) mois** ni excéder **vingt (20) mois** de salaire brut."
+            },
+            {
+              "number": "Article 18.16",
+              "title": "Indemnité de licenciement",
+              "order": 16,
+              "content": "Dans tous les cas où la rupture du contrat n'est pas imputable au travailleur, y compris celui de la force majeure, une **indemnité de licenciement**, fonction de la durée de service continu dans l'entreprise, est acquise au travailleur ou à ses héritiers.\n\nLe taux de l'indemnité de licenciement, la durée de service continu y ouvrant droit et les modalités de son attribution sont fixés par décret dans le silence ou l'absence des conventions collectives."
+            },
+            {
+              "number": "Article 18.18",
+              "title": "Certificat de travail",
+              "order": 18,
+              "content": "À l'expiration du contrat, l'employeur doit remettre au travailleur, sous peine de **dommages-intérêts**, un **certificat de travail** indiquant exclusivement la date de son entrée, celle de sa sortie, la nature et les dates des emplois successivement occupés, un relevé nominatif de salaire de l'Institution de prévoyance sociale à laquelle le travailleur est affilié.\n\nCe certificat est exempt de tous **droits de timbre et d'enregistrement**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ORDONNANCE N° 2021-902 DU 22 DÉCEMBRE 2021 — MODIFICATION CODE DU TRAVAIL",
+      "levelType": "LIVRE",
+      "order": 2,
+      "articles": [
+        {
+          "number": "Art. 18.11 (nouvelle rédaction)",
+          "title": "Licenciement collectif — Procédure renforcée",
+          "order": 1,
+          "content": "*(Ordonnance n° 2021-902 du **22 décembre 2021** ratifiée par la Loi n° 2023-594 du **7 juin 2023**)*\n\nLe chef d'entreprise qui envisage d'effectuer un licenciement de plus d'un travailleur pour motif économique doit adresser au **Conseil national du Dialogue social**, aux délégués du personnel et à l'inspecteur du Travail et des Lois sociales un dossier complet **quinze (15) jours** ouvrables avant la réunion d'information et d'explication.\n\nCe dossier précise : les causes du licenciement projeté, les critères retenus, la liste du personnel concerné et la date prévue du licenciement.\n\nCette ordonnance modifie également les articles 18.14 et ajoute des dispositions sur le télétravail (art. 16.12 à 16.15 nouveaux) en conformité avec les impératifs du marché du travail contemporain."
+        },
+        {
+          "number": "Art. 16.12 à 16.15 NOUVEAUX",
+          "title": "Télétravail — Dispositions nouvelles",
+          "order": 2,
+          "content": "*(Introduits par l'Ordonnance n° 2021-902 du **22 décembre 2021**)*\n\nLe **télétravail** désigne toute forme d'organisation du travail dans laquelle un travail qui aurait pu être exécuté dans les locaux de l'employeur est effectué par un salarié hors de ces locaux, de façon régulière et volontaire, en utilisant les technologies de l'information et de la communication.\n\nLe télétravail est mis en place dans le cadre d'un accord collectif ou, à défaut, dans le cadre d'une charte élaborée par l'employeur après consultation des délégués du personnel ou, à défaut, par tout accord entre l'employeur et le travailleur.\n\nLes modalités détaillées sont précisées par **décret** pris en Conseil des ministres."
+        }
+      ]
+    },
+    {
+      "title": "DÉCRETS D'APPLICATION DU 15 AVRIL 2026",
+      "levelType": "LIVRE",
+      "order": 3,
+      "nodes": [
+        {
+          "title": "DÉCRET N° 2026-197 DU 15 AVRIL 2026 RELATIF AU CONTRAT DE TRAVAIL",
+          "levelType": "TITRE",
+          "order": 1,
+          "articles": [
+            {
+              "number": "Article 1",
+              "title": "Définition du contrat de travail",
+              "order": 1,
+              "content": "Le **contrat de travail** est un accord de volontés par lequel une personne physique s'engage à mettre son activité professionnelle sous la direction et l'autorité d'une autre personne physique ou d'une personne morale, moyennant **rémunération**."
+            },
+            {
+              "number": "Article 2",
+              "title": "Liberté et formes du contrat",
+              "order": 2,
+              "content": "Le contrat de travail est passé librement et sous réserve des dispositions du Code du travail, il est conclu dans les formes qu'il convient aux parties contractantes d'adopter.\n\nToutefois, le **contrat de travail à durée déterminée (CDD)** doit être stipulé par écrit, conformément aux dispositions prévues à l'article 15.2 du Code du travail."
+            },
+            {
+              "number": "Article 3",
+              "title": "Mentions obligatoires du contrat",
+              "order": 3,
+              "content": "Le contrat de travail doit comporter les mentions suivantes :\n- la date et le lieu d'établissement du contrat ;\n- les **nom, prénoms, sexe, date et lieu de naissance**, la filiation, le domicile et la nationalité du travailleur, son métier ou sa profession ;\n- la **nature et la durée** du contrat ;\n- les nom, prénoms, profession et domicile ou raison sociale de l'employeur ;\n- le **classement du travailleur** dans la hiérarchie professionnelle, son salaire et les accessoires du salaire ;\n- le ou les emplois que le travailleur est appelé à tenir dans l'entreprise ou ses établissements implantés en Côte d'Ivoire ;\n- la référence aux textes législatifs, réglementaires ainsi qu'aux conventions collectives qui régissent l'ensemble des rapports entre employeur et travailleur ;\n- éventuellement, les **clauses particulières** convenues entre les parties."
+            },
+            {
+              "number": "Article 4",
+              "title": "Lettre d'embauche",
+              "order": 4,
+              "content": "Une **lettre d'embauche** peut remplacer le contrat. La lettre d'embauche devra toutefois comporter les six premières mentions prévues au précédent article."
+            },
+            {
+              "number": "Article 5",
+              "title": "Langue et signature",
+              "order": 5,
+              "content": "Le contrat de travail ou la lettre d'embauche est rédigé en **langue française**.\n\nIl doit être revêtu de la signature de l'employeur et de celle du travailleur.\n\nSi l'une des parties ne sait pas lire ou signer, l'indication est faite sur le contrat que l'intéressé a pu se faire expliquer le contenu du contrat, le cas échéant, par un moyen susceptible de preuve."
+            },
+            {
+              "number": "Article 6",
+              "title": "Obligations de l'employeur lors de la conclusion",
+              "order": 6,
+              "content": "Dès sa conclusion, l'employeur devra :\n- faire la mention de tout contrat ou de toute lettre d'embauche, sur le **registre d'employeur** prévu à l'article 92.3 du Code du travail ;\n- remettre un exemplaire du contrat ou de la lettre d'embauche au travailleur intéressé."
+            },
+            {
+              "number": "Article 7",
+              "title": "Déclaration mensuelle des embauches",
+              "order": 7,
+              "content": "L'employeur doit transmettre, par tout moyen laissant trace écrite, à la fin de chaque **mois**, à l'organisme public de placement et sur un formulaire établi à cet effet, un état des embauches conclues, en vue du suivi des questions intéressant la main d'œuvre."
+            },
+            {
+              "number": "Article 8",
+              "title": "Travailleurs étrangers — Visa",
+              "order": 8,
+              "content": "Sauf disposition contraire expressément prévue par les conventions et les engagements internationaux souscrits par la Côte d'Ivoire, notamment ceux régissant la **CEDEAO** et l'**UEMOA**, tout travailleur d'une autre nationalité doit être titulaire d'un contrat de travail ou d'une lettre d'embauche soumis au visa préalable du **Ministre chargé du Travail**, sur un formulaire établi à cet effet.\n\nLe visa doit être délivré dans un délai maximum de **huit (8) jours** suivant le dépôt du formulaire."
+            },
+            {
+              "number": "Article 13",
+              "title": "Abrogation du Décret n° 96-287 du 03 avril 1996",
+              "order": 13,
+              "content": "Le présent décret abroge le **décret n° 96-287 du 03 avril 1996** relatif au contrat de travail."
+            },
+            {
+              "number": "Article 14",
+              "title": "Exécution et publication",
+              "order": 14,
+              "content": "Le **Ministre de l'Emploi, de la Protection Sociale et de la Formation Professionnelle** et le **Ministre de l'Économie, des Finances et du Budget** sont chargés, chacun en ce qui le concerne, de l'exécution du présent décret qui sera publié au Journal Officiel de la **République de Côte d'Ivoire**."
+            }
+          ]
+        },
+        {
+          "title": "DÉCRET N° 2026-198 DU 15 AVRIL 2026 RELATIF À LA DURÉE DU PRÉAVIS DE RUPTURE DU CONTRAT DE TRAVAIL",
+          "levelType": "TITRE",
+          "order": 2,
+          "articles": [
+            {
+              "number": "Article 1",
+              "title": "Barème des délais de préavis",
+              "order": 1,
+              "content": "Sous réserve de dispositions plus favorables prévues par la Convention collective ou le contrat de travail, le **préavis** visé à l'article 18.4 du Code du travail est fixé pour l'ensemble des travailleurs comme suit :\n\n**1°) Travailleurs payés à l'heure, à la journée, à la semaine ou à la quinzaine et classés dans les cinq premières catégories :**\n- **8 jours** : jusqu'à 6 mois d'ancienneté ;\n- **15 jours** : de 6 mois à 1 an d'ancienneté ;\n- **1 mois** : de 1 an à 6 ans d'ancienneté ;\n- **2 mois** : de 6 ans à 11 ans d'ancienneté ;\n- **3 mois** : de 11 ans à 16 ans d'ancienneté ;\n- **4 mois** : au-delà de 16 ans d'ancienneté.\n\n**2°) Travailleurs payés au mois et classés dans les cinq premières catégories :**\n- **1 mois** : jusqu'à 6 ans d'ancienneté ;\n- **2 mois** : de 6 ans à 11 ans d'ancienneté ;\n- **3 mois** : de 11 ans à 16 ans d'ancienneté ;\n- **4 mois** : au-delà de 16 ans d'ancienneté.\n\n**3°) Travailleurs classés en 6ème catégorie et au-delà :**\n- **3 mois** : jusqu'à 16 ans d'ancienneté ;\n- **4 mois** : au-delà de 16 ans d'ancienneté.\n\n**4°) Travailleurs frappés d'une incapacité permanente partielle estimée à plus de 40 % :**\n- **Délai normal de préavis** : jusqu'à 6 mois d'ancienneté ;\n- **Deux fois le délai normal** : après 6 mois d'ancienneté."
+            },
+            {
+              "number": "Article 2",
+              "title": "Abrogation du Décret n° 96-200 du 7 mars 1996",
+              "order": 2,
+              "content": "Le présent décret abroge le **décret n° 96-200 du 7 mars 1996** relatif à la durée du préavis de rupture du contrat de travail."
+            }
+          ]
+        },
+        {
+          "title": "DÉCRET N° 2026-199 DU 15 AVRIL 2026 RELATIF AU RÈGLEMENT INTÉRIEUR",
+          "levelType": "TITRE",
+          "order": 3,
+          "articles": [
+            {
+              "number": "Article 1",
+              "title": "Obligation d'établir un règlement intérieur",
+              "order": 1,
+              "content": "En application de l'article 16.1 du Code du travail, un **règlement intérieur** est obligatoire dans les entreprises ou établissements industriels, commerciaux, agricoles employant habituellement **plus de dix travailleurs**.\n\nL'effectif indiqué ci-dessus n'inclut ni les travailleurs journaliers, ni les travailleurs temporaires.\n\nToutefois, dès son affichage, l'ensemble du personnel de l'entreprise est assujetti à son règlement intérieur, y compris les travailleurs mentionnés au précédent alinéa."
+            },
+            {
+              "number": "Article 3",
+              "title": "Contenu obligatoire du règlement intérieur",
+              "order": 3,
+              "content": "Le **règlement intérieur** est un document écrit par lequel l'employeur fixe obligatoirement les règles relatives :\n- à l'**organisation technique du travail** ;\n- à la **discipline**, en déterminant la nature et l'échelle des sanctions susceptibles d'être prononcées, ainsi que les dispositions garantissant les droits de défense reconnus au travailleur ;\n- aux prescriptions concernant l'**hygiène et la sécurité** nécessaires à la bonne marche de l'entreprise."
+            },
+            {
+              "number": "Article 4",
+              "title": "Procédure de consultation des représentants",
+              "order": 4,
+              "content": "Le règlement intérieur est rédigé par la direction de l'entreprise ou de l'établissement.\n\nIl est soumis pour avis aux **délégués du personnel** et aux **syndicats de base** s'il en existe.\n\nSi l'entreprise ne possède ni délégué du personnel ni syndicat de base, l'employeur soumet son projet de règlement intérieur aux travailleurs désignés par leurs pairs."
+            },
+            {
+              "number": "Article 5",
+              "title": "Délai de consultation",
+              "order": 5,
+              "content": "Dans les **quinze (15) jours** suivant la réception du règlement intérieur, les délégués du personnel et les syndicats de base ou les travailleurs désignés par leurs pairs doivent adresser, par écrit, leurs observations éventuelles au chef d'entreprise ou d'établissement.\n\nL'absence de réponse dans le délai prescrit vaut **acceptation** par eux du règlement intérieur."
+            },
+            {
+              "number": "Article 7",
+              "title": "Contrôle de l'Inspecteur du Travail",
+              "order": 7,
+              "content": "L'inspecteur du travail et des lois sociales dispose d'un délai de **trente (30) jours** à compter de la date de réception du règlement intérieur pour faire ses observations.\n\nPassé ce délai, l'employeur doit déposer le règlement intérieur au greffe du **Tribunal du Travail** ou au greffe de la juridiction la plus rapprochée et l'afficher dans les locaux de l'entreprise ou de l'établissement."
+            },
+            {
+              "number": "Article 8",
+              "title": "Avis définitif et recours hiérarchique",
+              "order": 8,
+              "content": "Au cas où l'inspecteur du travail et des lois sociales demande l'adjonction, la modification ou le retrait de certaines dispositions du règlement intérieur, l'employeur peut :\n- soit y procéder et retourner le document modifié, en vue de recevoir l'avis définitif dans le délai maximum de **huit (8) jours** à compter de la date de réception du règlement intérieur modifié ;\n- soit exercer un **recours hiérarchique**."
+            },
+            {
+              "number": "Article 13",
+              "title": "Date d'entrée en vigueur du règlement",
+              "order": 13,
+              "content": "Le règlement intérieur doit indiquer la date à partir de laquelle il rentre en vigueur. Cette date devra être **postérieure de deux (2) semaines** au moins à celle de son dépôt au greffe du Tribunal du Travail ou de la juridiction la plus rapprochée de l'entreprise et de son affichage dans les locaux de l'entreprise ou de l'établissement."
+            },
+            {
+              "number": "Article 14",
+              "title": "Nouvelles entreprises — Délai pour établir le règlement intérieur",
+              "order": 14,
+              "content": "Toute nouvelle entreprise soumise à l'obligation d'avoir un règlement intérieur devra en disposer et l'afficher dans ses locaux, avant le délai maximum de **trois (3) mois** suivant son ouverture."
+            },
+            {
+              "number": "Article 18",
+              "title": "Abrogation du Décret n° 96-197 du 7 mars 1996",
+              "order": 18,
+              "content": "Le présent décret abroge le **décret n° 96-197** relatif au règlement intérieur."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

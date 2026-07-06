@@ -14,6 +14,10 @@ class ToolsProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   String? get requestedCategoryName => _requestedCategoryName;
+
+  Tool? getToolById(int id) {
+    return _tools.where((t) => t.id == id).firstOrNull;
+  }
   
   set requestedCategoryName(String? value) {
     _requestedCategoryName = value;

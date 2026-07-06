@@ -21,6 +21,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   Timer? _debounce;
+  SearchResultType? _selectedFilter;
 
   @override
   void initState() {
@@ -43,7 +44,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 500), () {
       if (mounted) {
-        context.read<GlobalSearchProvider>().search(query);
+        context.read<GlobalSearchProvider>().performGlobalSearch(query);
       }
     });
   }
@@ -118,17 +119,30 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 builder: (_) => ToolDetailScreen(tool: item.originalObject)));
         break;
       case SearchResultType.legalDocument:
-        // Parse the document object to pass to the reader
-        // If it's an article, it might have a related legal_document inside
+        final LegalDocument doc = LegalDocument.fromJson(item.originalObject);
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) =>
+                    InteractiveDocumentReaderScreen(
+                      document: doc, 
+                    )));
+        break;
+      case SearchResultType.article:
         dynamic rawDoc = item.originalObject;
         String? targetArticleId;
         if (rawDoc['legal_document'] != null) {
-          // This is an article, we should extract the parent document and the article ID
           targetArticleId = rawDoc['id'].toString();
-          rawDoc = rawDoc['legal_document']; 
+          // Extract the parent document data properly
+          final docData = rawDoc['legal_document'];
+          // Handle Strapi v4 wrapper if present
+          final docAttributes = docData['data'] != null ? docData['data']['attributes'] ?? docData['data'] : docData;
+          if (docAttributes['id'] == null && docData['data'] != null) {
+            docAttributes['id'] = docData['data']['id'];
+          }
+          rawDoc = docAttributes;
         }
 
-        // Convert the dynamic map into a LegalDocument model
         final LegalDocument doc = LegalDocument.fromJson(rawDoc);
         
         Navigator.push(
@@ -158,8 +172,25 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         return LucideIcons.briefcase;
       case SearchResultType.legalDocument:
         return LucideIcons.bookOpen;
+      case SearchResultType.article:
+        return LucideIcons.fileText;
       case SearchResultType.analysis:
         return LucideIcons.lineChart;
+    }
+  }
+
+  String _getLabelForType(SearchResultType type) {
+    switch (type) {
+      case SearchResultType.news:
+        return 'Actualités';
+      case SearchResultType.tool:
+        return 'Outils & Ressources';
+      case SearchResultType.legalDocument:
+        return 'Textes Juridiques';
+      case SearchResultType.article:
+        return 'Articles de Loi';
+      case SearchResultType.analysis:
+        return 'Analyses';
     }
   }
 
@@ -226,93 +257,142 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
           }
 
           // Group results by type
-          final Map<SearchResultType, List<SearchResultItem>> groupedResults =
+          final Map<SearchResultType, List<SearchResultItem>> allGroupedResults =
               {};
           for (var item in searchProvider.results) {
-            groupedResults.putIfAbsent(item.type, () => []).add(item);
+            allGroupedResults.putIfAbsent(item.type, () => []).add(item);
           }
 
-          return ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            itemCount: groupedResults.length,
-            itemBuilder: (context, index) {
-              final type = groupedResults.keys.elementAt(index);
-              final items = groupedResults[type]!;
-              final title = items.first.subtitle
-                  .split(' / ')
-                  .first; // Extract category name
+          final Map<SearchResultType, List<SearchResultItem>> displayResults = 
+              _selectedFilter == null 
+                  ? allGroupedResults 
+                  : {_selectedFilter!: allGroupedResults[_selectedFilter!] ?? []};
 
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Text(
-                      "$title (${items.length})".toUpperCase(),
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colors.primary,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
+          return Column(
+            children: [
+              // Filter Chips
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Wrap(
+                  spacing: 8.0,
+                  runSpacing: 8.0,
+                  children: [
+                    ChoiceChip(
+                      label: Text("Tous (${searchProvider.results.length})"),
+                      selected: _selectedFilter == null,
+                      onSelected: (selected) {
+                        if (selected) setState(() => _selectedFilter = null);
+                      },
+                      selectedColor: colors.primary.withOpacity(0.2),
+                      labelStyle: TextStyle(
+                        color: _selectedFilter == null ? colors.primary : colors.onSurface,
+                        fontWeight: _selectedFilter == null ? FontWeight.bold : FontWeight.normal,
                       ),
                     ),
-                  ),
-                  ...items.map((item) => Card(
-                        elevation: 0,
-                        margin: const EdgeInsets.only(bottom: 8),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(
-                              color: colors.outlineVariant.withOpacity(0.3)),
+                    ...allGroupedResults.keys.map((type) {
+                      final count = allGroupedResults[type]!.length;
+                      final isSelected = _selectedFilter == type;
+                      return ChoiceChip(
+                        label: Text("${_getLabelForType(type)} ($count)"),
+                        selected: isSelected,
+                        onSelected: (selected) {
+                          setState(() => _selectedFilter = selected ? type : null);
+                        },
+                        selectedColor: colors.primary.withOpacity(0.2),
+                        labelStyle: TextStyle(
+                          color: isSelected ? colors.primary : colors.onSurface,
+                          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                         ),
-                        child: ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 8),
-                          leading: Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: colors.primary.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(10),
+                      );
+                    }).toList(),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  itemCount: displayResults.length,
+                  itemBuilder: (context, index) {
+                    final type = displayResults.keys.elementAt(index);
+                    final items = displayResults[type]!;
+                    if (items.isEmpty) return const SizedBox.shrink();
+                    final title = _getLabelForType(type);
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (_selectedFilter == null)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            child: Text(
+                              "$title (${items.length})".toUpperCase(),
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colors.primary,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.2,
+                              ),
                             ),
-                            child: Icon(_getIconForType(item.type),
-                                color: colors.primary, size: 20),
                           ),
-                          title: RichText(
-                            text: TextSpan(
-                              children: _getHighlightedSpans(item.title,
-                                  searchProvider.currentQuery, context),
-                            ),
-                          ),
-                          subtitle: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(item.subtitle,
-                                  style: textTheme.bodySmall?.copyWith(
-                                      color: colors.primary)),
-                              if (item.excerpt != null && item.excerpt!.isNotEmpty)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 4.0),
-                                  child: RichText(
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    text: TextSpan(
-                                      style: textTheme.bodySmall?.copyWith(color: Colors.grey[700]),
-                                      children: _getHighlightedSpans(
-                                        item.excerpt!,
-                                        searchProvider.currentQuery,
-                                        context,
-                                      ),
-                                    ),
+                        ...items.map((item) => Card(
+                              elevation: 0,
+                              margin: const EdgeInsets.only(bottom: 8),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                side: BorderSide(
+                                    color: colors.outlineVariant.withOpacity(0.3)),
+                              ),
+                              child: ListTile(
+                                contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 8),
+                                leading: Container(
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: colors.primary.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Icon(_getIconForType(item.type),
+                                      color: colors.primary, size: 20),
+                                ),
+                                title: RichText(
+                                  text: TextSpan(
+                                    children: _getHighlightedSpans(item.title,
+                                        searchProvider.currentQuery, context),
                                   ),
                                 ),
-                            ],
-                          ),
-                          onTap: () => _navigateToDetail(item),
-                        ),
-                      )),
-                  const SizedBox(height: 16),
-                ],
-              );
-            },
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(item.subtitle,
+                                        style: textTheme.bodySmall?.copyWith(
+                                            color: colors.primary)),
+                                    if (item.excerpt != null && item.excerpt!.isNotEmpty)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 4.0),
+                                        child: RichText(
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          text: TextSpan(
+                                            style: textTheme.bodySmall?.copyWith(color: Colors.grey[700]),
+                                            children: _getHighlightedSpans(
+                                              item.excerpt!,
+                                              searchProvider.currentQuery,
+                                              context,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                                onTap: () => _navigateToDetail(item),
+                              ),
+                            )),
+                        const SizedBox(height: 16),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
           );
         },
       ),

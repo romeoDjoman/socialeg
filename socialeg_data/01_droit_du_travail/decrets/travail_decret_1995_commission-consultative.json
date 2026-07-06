@@ -1,0 +1,56 @@
+{
+    "document": {
+        "title": "Décret n° 95-542 relatif à la composition et à la durée du mandat des membres de la Commission Consultative du Travail",
+        "type": "DECREE",
+        "officialSource": "Décret n° 95-542 du 14 juillet 1995",
+        "domain_slug": "travail",
+        "description": "Ce décret fixe la composition paritaire (employeurs et travailleurs) de la Commission consultative du Travail et précise les modalités de désignation et la durée du mandat de ses membres.",
+        "promulgationDate": "1995-07-14",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "La Commission consultative du Travail est composée, en nombre égal, de représentants des employeurs et de représentants des travailleurs.\n\nLe nombre des représentants de chacune de ces catégories est limité à **douze**."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Les douze représentants des employeurs sont désignés par les Organisations d’employeurs représentatives ci-après :\n\n- le Conseil national du Patronat ivoirien (CNPI) ;\n- l’Union des employeurs agricoles et forestiers (UNEMAF) ;\n- le Syndicat des Commerçants importateurs et distributeurs (SCIMPEX) ;\n- le Syndicat des Entrepreneurs et Industriels de Côte d’Ivoire (S.E.I.C.I) ;\n- le Mouvement des Petites et Moyennes Entreprises (MPME) ;\n- l’Union ivoirienne des Professions libérales (UNIPL).\n\nDes membres suppléants sont désignés au nombre égal à celui des membres titulaires dans les mêmes conditions et simultanément."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Les douze représentants des travailleurs sont respectivement désignés par les Centrales syndicales ci-après existant à la date du présent décret :\n\n- l'Union générale des Travailleurs de Côte d'Ivoire (UGTCI) ;\n- la Fédération des Syndicats autonomes de Côte d'Ivoire (FESACI);\n- la Centrale des Syndicats libres de Côte d'Ivoire-Dignité.\n\nDes membres suppléants sont désignés en nombre égal à celui des membres titulaires dans les mêmes conditions et simultanément."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Sous réserve de leur remplacement, à la demande des Organisations d'employeurs ou des Centrales syndicales auxquelles ils appartiennent, la durée du mandat des membres de la Commission consultative du Travail n'est soumise à aucune limitation."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "La composition nominative des membres de la Commission consultative du Travail est déterminée par arrêté du ministre de l'Emploi et de la Fonction publique, sur propositions des Organisations d'employeurs et des Centrales syndicales mentionnées aux articles 2 et 3 du présent décret."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Sont abrogées toutes dispositions antérieures contraires au présent décret."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi et de la Fonction publique est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de la Côte d’Ivoire.\n\n**Fait à Abidjan, le 14 juillet 1995**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

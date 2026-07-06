@@ -3,20 +3,22 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/models/analysis_model.dart';
+import '../../../core/models/bookmark_item.dart';
 import '../../../contexts/analysis_provider.dart';
 import '../../../contexts/auth_provider.dart';
-import '../../../core/models/analysis_model.dart';
 import '../../components/premium_paywall.dart';
+import '../../components/bookmark_button.dart';
 import '../../components/ui_states.dart';
 
-class BoxTab extends StatefulWidget {
-  const BoxTab({super.key});
+class AnalysesTab extends StatefulWidget {
+  const AnalysesTab({super.key});
 
   @override
-  State<BoxTab> createState() => _BoxTabState();
+  State<AnalysesTab> createState() => _AnalysesTabState();
 }
 
-class _BoxTabState extends State<BoxTab> {
+class _AnalysesTabState extends State<AnalysesTab> {
   @override
   void initState() {
     super.initState();
@@ -267,12 +269,24 @@ class _BoxTabState extends State<BoxTab> {
                           ],
                         ],
                       ),
-                      Text(
-                        _formatDate(analysis.publishedAt),
-                        style: textTheme.labelSmall?.copyWith(
-                          color: Colors.grey[800],
-                          fontWeight: FontWeight.w600,
-                        ),
+                      Row(
+                        children: [
+                          Text(
+                            _formatDate(analysis.publishedAt),
+                            style: textTheme.labelSmall?.copyWith(
+                              color: Colors.grey[800],
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          BookmarkButton(
+                            itemId: analysis.id,
+                            type: BookmarkType.analysis,
+                            title: analysis.title,
+                            subtitle: analysis.category?.name ?? 'Analyse',
+                            size: 20,
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -437,12 +451,24 @@ class _BoxTabState extends State<BoxTab> {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    Text(
-                      _formatDate(analysis.publishedAt),
-                      style: textTheme.labelSmall?.copyWith(
-                        color: Colors.grey[800],
-                        fontWeight: FontWeight.w500,
-                      ),
+                    Row(
+                      children: [
+                        Text(
+                          _formatDate(analysis.publishedAt),
+                          style: textTheme.labelSmall?.copyWith(
+                            color: Colors.grey[800],
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        BookmarkButton(
+                          itemId: analysis.id,
+                          type: BookmarkType.analysis,
+                          title: analysis.title,
+                          subtitle: analysis.category?.name ?? 'Analyse',
+                          size: 18,
+                        ),
+                      ],
                     ),
                   ],
                 ),

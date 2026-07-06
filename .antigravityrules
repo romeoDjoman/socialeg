@@ -1,0 +1,16 @@
+# PROTOCOLE DE GESTION GIT POUR SOCIALEG
+
+Tu dois impérativement respecter ce flux de travail pour toute modification de code :
+
+1. TRAVAIL EN COURS : Toutes les nouvelles fonctionnalités ou corrections doivent être développées sur la branche 'develop'. Ne travaille jamais directement sur 'main'.
+
+2. PROCESSUS DE PUSH : Lorsque je te demande de "pousser" ou "sauvegarder" les changements sur GitHub :
+   a. Crée ou déplace-toi sur une branche temporaire nommée 'feature/[nom-de-la-tache]' (ex: feature/fix-login).
+   b. Effectue le commit sur cette branche feature.
+   c. Fusionne (merge) ensuite cette branche sur la branche 'develop'.
+   d. Pousse la branche 'develop' vers le dépôt distant (origin develop).
+   e. Supprime la branche feature locale après le merge réussi.
+
+3. SÉCURITÉ : Ne fais jamais de push vers la branche 'main' sans mon autorisation explicite. La branche 'main' est réservée aux déploiements finaux sur Render et les Stores.
+
+4. CONTEXTE : Rappelle-toi que le projet est divisé en 'Socialeg_mobile' (Flutter) et 'Socialeg_strapi' (Backend). Assure-toi de faire les commits dans les bons répertoires.

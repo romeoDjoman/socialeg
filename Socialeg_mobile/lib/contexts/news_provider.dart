@@ -13,6 +13,10 @@ class NewsProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
 
+  Map<String, dynamic>? getNewsById(int id) {
+    return _newsList.where((n) => n['id'] == id).firstOrNull;
+  }
+
   NewsProvider() {
     fetchNews();
   }

@@ -1,0 +1,81 @@
+{
+    "document": {
+        "title": "Décret n° 96-196 relatif aux conditions de constitution d'une garantie financière ou cautionnement",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-196 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret encadre la pratique du cautionnement financier exigé par certains employeurs. Il précise les conditions de dépôt, de retrait et de restitution de cette garantie pour protéger le travailleur.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Lorsqu'il est appelé par ses fonctions soit à détenir des sommes d'argent ou des marchandises, soit à assumer certaines responsabilités susceptibles d'engager financièrement l'entreprise, l'employeur peut exiger du travailleur, à titre de garantie, le versement d'un cautionnement au moment de la conclusion du contrat de travail ou pendant son exécution."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "La garantie financière ou cautionnement prévu à l'article 13.5 du Code du Travail, peut être constituée en numéraire ou en titres.\n\nElle peut être retenue par l'organisme qui en reçoit le dépôt pour faciliter un prêt octroyé par cet organisme au travailleur concerné."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Dès sa réception, l'employeur qui exige une garantie financière doit :\n\n- délivrer un récépissé au travailleur et le mentionner au registre d'employeur prévu à l'article 93.2 du Code du Travail ;\n- dans un délai maximum de **huit jours** après cette réception, effectuer le dépôt de la garantie, au nom du travailleur, soit dans une institution d'épargne, soit dans une banque et faire également mention du dépôt au registre d'employeur ;\n- transmettre une copie du certificat dudit dépôt, à l'inspecteur du Travail et des Lois sociales de son ressort pour information."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Bénéficient du privilège sur la garantie financière, l'employeur et les tiers qui formeraient des saisies-arrêt entre les mains dudit employeur, au détriment du travailleur concerné.\n\nEst nulle de plein droit, toute saisie-arrêt opérée directement entre les mains des établissements où le dépôt de la garantie a été effectué."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Le retrait de la garantie financière, en partie ou en totalité est effectuée :\n\n- soit sur la double signature du travailleur et de l'employeur ou de leurs mandataires ;\n- soit sur la seule signature du travailleur ou de l'employeur, porteur d'une décision judiciaire l'habilitant au retrait."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "La restitution au travailleur, en partie ou en totalité, de la garantie financière, doit être mentionnée sur le registre d'employeur, à la date où elle a lieu avec indication de son motif."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "En cas de règlement judiciaire ou de faillite de l’entreprise, et s'il y a lieu, l'autorisation de retrait et de restitution de la garantie financière, en partie ou en totalité, est donnée par le juge ou le syndic sur justification de sa qualité, par la production de l'extrait du jugement déclaratif de faillite ou celle de l'annonce légale de publication de ce jugement."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Le décès de l'employeur ne permet à lui seul, ni le retrait, ni la restitution de la garantie financière au profit du travailleur, sauf en cas de changement d'emploi dudit travailleur ne nécessitant plus cette garantie ou dans le cas de cessation du contrat de travail, avec le consentement du travailleur concerné."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "En cas de décès du travailleur, ses ayants-droit peuvent obtenir la restitution de la garantie financière à laquelle ils peuvent prétendre, dans la limite des droits qui leurs sont réservés par la réglementation en vigueur."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Constituent des contraventions de la **deuxième classe** les infractions aux dispositions relatives à la garantie financière."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "Sont abrogées toutes dispositions antérieures contraires à celles du présent décret."
+                },
+                {
+                    "number": "Article 12",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

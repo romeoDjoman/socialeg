@@ -10,6 +10,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/models/analysis_model.dart';
 import '../../../core/services/user_preferences_service.dart';
 import '../../../contexts/auth_provider.dart';
+import '../../../contexts/box_provider.dart';
+import '../../../core/models/bookmark_item.dart';
 import '../../components/premium_paywall.dart';
 
 class AnalysisReaderScreen extends StatefulWidget {
@@ -35,7 +37,7 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
     final bgColor = theme.scaffoldBackgroundColor;
     final textColor = theme.colorScheme.onSurface;
 
-    final isBookmarked = prefs.isBookmarked(widget.analysis.id * 1000);
+
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -45,13 +47,40 @@ class _AnalysisReaderScreenState extends State<AnalysisReaderScreen> {
           onPressed: () => context.pop(),
         ),
         actions: [
-          IconButton(
-            icon: Icon(
-                isBookmarked ? LucideIcons.bookmark : LucideIcons.bookmarkPlus,
-                color: isBookmarked
-                    ? theme.primaryColor
-                    : textColor.withOpacity(0.5)),
-            onPressed: () => prefs.toggleBookmark(widget.analysis.id * 1000),
+          Consumer<BoxStateProvider>(
+            builder: (context, boxProvider, child) {
+              final isBookmarked = boxProvider.isBookmarked(
+                widget.analysis.id,
+                BookmarkType.analysis,
+              );
+              return IconButton(
+                icon: Icon(
+                    isBookmarked ? LucideIcons.bookmark : LucideIcons.bookmark,
+                    color: isBookmarked
+                        ? theme.primaryColor
+                        : textColor.withOpacity(0.5)),
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  boxProvider.toggleBookmark(
+                    BookmarkItem(
+                      itemId: widget.analysis.id,
+                      type: BookmarkType.analysis,
+                      title: widget.analysis.title,
+                      subtitle: widget.analysis.category?.name ?? "Analyse",
+                    ),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(isBookmarked
+                          ? "Retiré de Ma Boîte"
+                          : "Ajouté à Ma Boîte"),
+                      behavior: SnackBarBehavior.floating,
+                      duration: const Duration(seconds: 2),
+                    ),
+                  );
+                },
+              );
+            },
           ),
           IconButton(
             icon:

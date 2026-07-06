@@ -13,6 +13,8 @@ import '../../../core/models/legal_models.dart';
 import '../../../core/services/user_preferences_service.dart';
 import '../../../core/services/pdf_service.dart';
 import '../../../core/services/analytics_service.dart';
+import '../../../contexts/box_provider.dart';
+import '../../../core/models/bookmark_item.dart';
 
 class InteractiveDocumentReaderScreen extends StatefulWidget {
   final LegalDocument document;
@@ -53,7 +55,7 @@ class _InteractiveDocumentReaderScreenState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final provider = context.read<LegalResourceProvider>();
-      await provider.loadInteractiveDocument(widget.document.id);
+      await provider.loadInteractiveDocument(widget.document);
       context
           .read<UserPreferencesService>()
           .addToHistory(widget.document.id, widget.document.title);
@@ -316,6 +318,40 @@ class _InteractiveDocumentReaderScreenState
                 _handleSearch('', shouldScroll: false);
                 setState(() => _isSearching = true);
               }),
+        Consumer<BoxStateProvider>(
+          builder: (context, boxProvider, child) {
+            final isBookmarked = boxProvider.isBookmarked(
+              widget.document.id,
+              BookmarkType.document,
+            );
+            return IconButton(
+              icon: Icon(
+                isBookmarked ? LucideIcons.bookmark : LucideIcons.bookmark,
+                color: isBookmarked ? accentColor : textColor,
+              ),
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                boxProvider.toggleBookmark(
+                  BookmarkItem(
+                    itemId: widget.document.id,
+                    type: BookmarkType.document,
+                    title: widget.document.title,
+                    subtitle: widget.document.officialSource ?? "Texte Juridique",
+                  ),
+                );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(isBookmarked
+                        ? "Retiré de Ma Boîte"
+                        : "Ajouté à Ma Boîte"),
+                    behavior: SnackBarBehavior.floating,
+                    duration: const Duration(seconds: 2),
+                  ),
+                );
+              },
+            );
+          },
+        ),
         IconButton(
           icon: const Icon(LucideIcons.fileOutput),
           tooltip: "Exporter en PDF",

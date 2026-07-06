@@ -1,0 +1,156 @@
+{
+    "document": {
+        "title": "Décret n° 96-202 relatif au travail à temps partiel",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-202 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret définit le cadre juridique du travail à temps partiel en Côte d'Ivoire. Il fixe les limites horaires, les obligations contractuelles, les droits aux heures complémentaires, ainsi que les règles de rémunération et de représentation syndicale pour ces travailleurs.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Est considéré comme travail à temps partiel en application de l'article 21.2, alinéa 3 du Code, le travail effectué de façon régulière et volontaire dont la durée est inférieure ou au plus égale à **trente heures** par semaine ou **cent vingt heures** par mois."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Le travailleur à temps partiel est celui dont la durée du travail ne peut être supérieure à trente heures par semaine ou à cent vingt heures par mois, sous réserve des dispositions prévues à l'article 10 du présent décret."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Avant l'institution ou le recours au travail à temps partiel, l'employeur en informe l'inspecteur du Travail et des Lois sociales de son ressort."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Les horaires de travail à temps partiel prévus dans l’entreprise ainsi que la liste des travailleurs auxquels ils s'appliquent, doivent être transmis par l'employeur à l'inspecteur du Travail et des Lois sociales de son ressort, préalablement à leur affichage et à leur exécution."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Le contrat à temps partiel doit être écrit et mentionner notamment :\n\n- la durée de la période d'essai, éventuellement convenue ;\n- la qualification ou la catégorie professionnelle du travailleur ;\n- les différents éléments de la rémunération (salaire de base, accessoires du salaire s'il y a lieu) ;\n- la durée hebdomadaire ou mensuelle de travail ;\n- le cas échéant, la répartition de la durée du travail entre les jours de la semaine ou les semaines du mois ;\n- les conditions de la modification éventuelle de cette répartition, qui doit être notifiée au travailleur dans un délai compris entre **trois jours** et **sept jours** avant son application, en fonction de l'horaire de travail convenu."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "La période d'essai d'un travailleur à temps partiel, ne peut avoir une durée supérieure à celle d'un travailleur à plein temps appartenant à la même catégorie professionnelle."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "A défaut d'écrit, le contrat à temps partiel est réputé être un contrat de travail à plein temps et à durée indéterminée."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Le temps de présence journalière dans l'entreprise d'un travailleur à temps partiel est toujours retenu comme un temps de travail effectif, dans la limite de la durée journalière de travail prévue au contrat de l'intéressé."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "Le contrat de travail à temps partiel doit le cas échéant fixer la limite dans laquelle, au-delà de la durée hebdomadaire ou mensuelle convenue dans ledit contrat, des heures complémentaires peuvent être effectuées par le travailleur."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Constitue une heure complémentaire toute heure de travail effectuée par le travailleur à temps partiel au-delà de la limite hebdomadaire ou mensuelle fixée à l'article premier du présent décret, en cas d'accord préalable des parties.\n\nToutefois, le nombre total des heures de travail effectuées y compris les heures complémentaires, devra être dans tous cas inférieur à la durée légale du travail, hebdomadaire ou mensuelle."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "Sauf dispositions contraires formulées par écrit et d'accord parties, les heures complémentaires sont retenues et rémunérées comme des heures normales de travail."
+                },
+                {
+                    "number": "Article 12",
+                    "title": null,
+                    "content": "Le refus d'effectuer des heures complémentaires, ne constitue ni une faute, ni un motif de licenciement du travailleur."
+                },
+                {
+                    "number": "Article 13",
+                    "title": null,
+                    "content": "Le travailleur à temps partiel bénéficie de tous les droits légaux et réglementaires reconnus au travailleur à plein temps, notamment dans les domaines :\n\n- du droit d'organisation, de négociation collective et de représentation dans l'entreprise ;\n- de la protection de la maternité ;\n- du congé payé et des jours fériés ;\n- du congé de maladie ;\n- de la cessation du contrat de travail.\n\nLes prestations pécuniaires découlant de ces droits sont déterminées à proportion de la durée du travail et des gains obtenus."
+                },
+                {
+                    "number": "Article 14",
+                    "title": null,
+                    "content": "Le travailleur à temps partiel est soumis aux cotisations dues à la Caisse nationale de Prévoyance sociale.\n\nIl bénéficie des prestations servies par cet organisme, à proportion des cotisations versées.\n\nToutefois, aucune restriction de prestation n'est applicable au travailleur à temps partiel en matière d'accident du travail ou de maladie professionnelle."
+                },
+                {
+                    "number": "Article 15",
+                    "title": null,
+                    "content": "L'employeur d'un travailleur à temps partiel doit s'acquitter du paiement des cotisations dues à la Caisse nationale de Prévoyance sociale.\n\nCes cotisations sont calculées et versées dans les mêmes conditions que celles concernant le travailleur à plein temps.\n\nLe ministre chargé du Travail et le ministre chargé de tutelle de la Caisse nationale de Prévoyance sociale peuvent déterminer d'autres modalités de paiement des cotisations visées aux précédents alinéas."
+                },
+                {
+                    "number": "Article 16",
+                    "title": null,
+                    "content": "L'employeur doit porter à la connaissance de ses travailleurs à temps partiel, la liste des emplois à plein temps disponibles dans l'entreprise, avant tout recrutement pour ces emplois.\n\nA défaut, il peut être condamné à la réparation du préjudice causé aux intéressés."
+                },
+                {
+                    "number": "Article 17",
+                    "title": null,
+                    "content": "A qualification égale, le travailleur à temps partiel ayant des responsabilités familiales bénéficie d'une priorité pour accéder à un emploi à plein temps prévu dans l'entreprise ou vice versa."
+                },
+                {
+                    "number": "Article 18",
+                    "title": null,
+                    "content": "Les responsabilités familiales visées au précédent article s'apprécient en fonction du statut et du nombre d'enfants à charge du travailleur conformément à la réglementation en vigueur.\n\nEn cas d'égalité de statut et du nombre d'enfants à charge, l'ancienneté du travailleur est prise en compte. L'ancienneté du travailleur à temps partiel est décomptée comme pour le travailleur à plein temps."
+                },
+                {
+                    "number": "Article 19",
+                    "title": null,
+                    "content": "Le travailleur engagé pour remplacer un autre occupant un emploi à temps partiel doit lui-même être engagé à temps partiel sous réserve de modification ultérieure de son contrat."
+                },
+                {
+                    "number": "Article 20",
+                    "title": null,
+                    "content": "Pour des raisons de difficulté économique ou de restructuration de l'entreprise, l'employeur peut recourir au travail à temps partiel, pour tout ou partie de ses salariés pendant une durée ne pouvant excéder **trois mois**, éventuellement renouvelable une seule fois, au cours d'une même période de **douze mois**."
+                },
+                {
+                    "number": "Article 21",
+                    "title": null,
+                    "content": "La rupture du contrat de travail à temps partiel est soumise à un préavis dont la durée ne peut être supérieure à celle d'un travailleur à plein temps de même catégorie professionnelle."
+                },
+                {
+                    "number": "Article 22",
+                    "title": null,
+                    "content": "L'indemnité de licenciement, l'indemnité de départ à la retraite et tous les avantages dont peut bénéficier le travailleur occupé successivement à plein temps et à temps partiel dans la même entreprise, sont calculés proportionnellement aux périodes d'emploi effectuées selon l'une ou l'autre de ces deux modalités."
+                },
+                {
+                    "number": "Article 23",
+                    "title": null,
+                    "content": "L'employeur est tenu d'informer, au moins une fois par an, les délégués du personnel et les délégués syndicaux s'il en existe ; ainsi que l'inspecteur du Travail et des Lois sociales de son ressort sur le bilan de l'emploi à temps partiel.\n\nCe bilan portera sur le nombre, le sexe, la qualification ou la catégorie professionnelle des travailleurs concernés."
+                },
+                {
+                    "number": "Article 24",
+                    "title": null,
+                    "content": "Pour l'appréciation de l'effectif de l'entreprise, les travailleurs à temps partiel sont pris en compte en divisant la somme totale des horaires inscrits dans leur contrat de travail (à l'exclusion des heures complémentaires) par la durée légale du travail."
+                },
+                {
+                    "number": "Article 25",
+                    "title": null,
+                    "content": "Est électeur au scrutin concernant les délégués du personnel, tout travailleur à temps partiel dont le nombre d'heures d'emploi est au moins égal à **vingt-cinq heures hebdomadaires** ou à **cent heures mensuelles**."
+                },
+                {
+                    "number": "Article 26",
+                    "title": null,
+                    "content": "Outre les autres conditions, est éligible aux fonctions de délégué du personnel, tout travailleur à temps partiel dont le nombre d'heures d'emploi est égal à **trente heures hebdomadaires** ou à **cent vingt heures mensuelles** conformément à l'article premier ci-dessus."
+                },
+                {
+                    "number": "Article 27",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

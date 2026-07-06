@@ -1,0 +1,31 @@
+{
+    "document": {
+        "title": "Décret n° 2013-791 portant revalorisation du Salaire Minimum Interprofessionnel Garanti (SMIG)",
+        "type": "DECREE",
+        "officialSource": "Décret n° 2013-791 du 20 novembre 2013",
+        "domain_slug": "travail",
+        "description": "Ce décret revalorise le Salaire Minimum Interprofessionnel Garanti (SMIG) applicable en Côte d'Ivoire en le fixant à 60 000 FCFA.",
+        "promulgationDate": "2013-11-20",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Le Salaire Minimum Interprofessionnel Garanti, en abrégé SMIG, est fixé à **soixante mille (60 000) francs CFA**."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Le Ministre d’Etat, Ministre de l’Emploi, des Affaires Sociales et de la Formation Professionnelle est chargé de l’exécution du présent décret qui sera publié au Journal Officiel de la République de Côte d’Ivoire."
+                }
+            ],
+            "children": []
+        }
+    ]
+}

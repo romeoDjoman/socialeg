@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/models/legal_models.dart';
+import '../../core/models/bookmark_item.dart';
 import '../../contexts/auth_provider.dart';
 import '../screens/legal/interactive_document_reader_screen.dart';
+import 'bookmark_button.dart';
 
 class LegalDocumentCard extends StatelessWidget {
   final LegalDocument doc;
@@ -199,6 +201,13 @@ class LegalDocumentCard extends StatelessWidget {
                             fontSize: 11,
                           ),
                         ),
+                      ),
+                      BookmarkButton(
+                        itemId: doc.id,
+                        type: BookmarkType.document,
+                        title: doc.title,
+                        subtitle: doc.type,
+                        size: 18,
                       ),
                     ],
                   ),

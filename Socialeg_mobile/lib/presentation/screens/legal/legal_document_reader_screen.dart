@@ -9,6 +9,8 @@ import '../../../contexts/legal_resource_provider.dart';
 import '../../../core/models/legal_models.dart';
 import '../../../core/services/user_preferences_service.dart';
 import '../../../core/services/analytics_service.dart';
+import '../../../contexts/box_provider.dart';
+import '../../../core/models/bookmark_item.dart';
 
 String removeDiacritics(String text) {
   const withDia = 'ÀÁÂÃÄÅàáâãäåÒÓÔÕÕÖØòóôõöøÈÉÊËèéêëðÇçÐÌÍÎÏìíîïÙÚÛÜùúûüÑñŠšŸÿýŽž';
@@ -21,7 +23,8 @@ String removeDiacritics(String text) {
 
 class LegalDocumentReaderScreen extends StatefulWidget {
   final LegalDocument document;
-  const LegalDocumentReaderScreen({super.key, required this.document});
+  final String? initialArticleNumber;
+  const LegalDocumentReaderScreen({super.key, required this.document, this.initialArticleNumber});
 
   @override
   State<LegalDocumentReaderScreen> createState() => _LegalDocumentReaderScreenState();
@@ -69,6 +72,25 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
 
     // Audit 4.5: Log Analytics event
     AnalyticsService().logDocumentConsultation(widget.document.id, widget.document.title);
+
+    if (widget.initialArticleNumber != null) {
+      _jumpToArticle(widget.initialArticleNumber!);
+    }
+  }
+
+  void _jumpToArticle(String targetArticleId) {
+     final provider = context.read<LegalResourceProvider>();
+     final articles = provider.getArticlesForDocument(widget.document.id);
+     for (int i = 0; i < articles.length; i++) {
+        if (articles[i].id.toString() == targetArticleId) {
+           Future.delayed(const Duration(milliseconds: 500), () {
+             if (_itemScrollController.isAttached) {
+               _itemScrollController.scrollTo(index: i + 1, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
+             }
+           });
+           return;
+        }
+     }
   }
 
   void _onScrollPositionChanged() {
@@ -163,6 +185,40 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
                     );
                  });
                }
+             },
+           ),
+           Consumer<BoxStateProvider>(
+             builder: (context, boxProvider, child) {
+               final isBookmarked = boxProvider.isBookmarked(
+                 widget.document.id,
+                 BookmarkType.document,
+               );
+               return IconButton(
+                 icon: Icon(
+                   isBookmarked ? LucideIcons.bookmarkCheck : LucideIcons.bookmark,
+                   color: isBookmarked ? Theme.of(context).primaryColor : textColor,
+                 ),
+                 onPressed: () {
+                   HapticFeedback.lightImpact();
+                   boxProvider.toggleBookmark(
+                     BookmarkItem(
+                       itemId: widget.document.id,
+                       type: BookmarkType.document,
+                       title: widget.document.title,
+                       subtitle: widget.document.officialSource ?? "Texte Juridique",
+                     ),
+                   );
+                   ScaffoldMessenger.of(context).showSnackBar(
+                     SnackBar(
+                       content: Text(isBookmarked
+                           ? "Retiré de Ma Boîte"
+                           : "Ajouté à Ma Boîte"),
+                       behavior: SnackBarBehavior.floating,
+                       duration: const Duration(seconds: 2),
+                     ),
+                   );
+                 },
+               );
              },
            ),
            IconButton(

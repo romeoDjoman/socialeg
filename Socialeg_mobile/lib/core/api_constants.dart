@@ -17,10 +17,10 @@ class ApiConstants {
   static const String notificationsEndpoint = '$baseUrl/notifications';
 
   // Global Search endpoints
-  static const String searchArticlesEndpoint = '$baseUrl/res-5-contenu-articles';
-  static const String searchDocumentsEndpoint = '$baseUrl/res-3-texte-de-references';
-  static const String searchNewsEndpoint = '$baseUrl/actu-1-actualite-flashs';
-  static const String searchAnalysesEndpoint = '$baseUrl/ana-1-analyse-expertises';
+  static const String searchArticlesEndpoint = '$baseUrl/legal-articles';
+  static const String searchDocumentsEndpoint = '$baseUrl/legal-documents';
+  static const String searchNewsEndpoint = '$baseUrl/news';
+  static const String searchAnalysesEndpoint = '$baseUrl/analyses';
 
   // User Profile & Sync
   static const String userMeEndpoint = '$baseUrl/users/me?populate=*';

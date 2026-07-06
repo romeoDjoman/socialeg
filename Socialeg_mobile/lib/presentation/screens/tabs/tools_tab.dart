@@ -4,6 +4,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../contexts/tools_provider.dart';
 import '../../../core/models/tool_model.dart';
+import '../../../core/models/bookmark_item.dart';
+import '../../components/bookmark_button.dart';
 import '../tools/tools_category_screen.dart';
 import '../tools/tool_detail_screen.dart';
 import '../../../contexts/auth_provider.dart';
@@ -392,22 +394,34 @@ class _ToolsTabState extends State<ToolsTab> {
                   ),
                   const SizedBox(height: 8),
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      if (tool.fileFormat != null) ...[
-                        Text(
-                          tool.fileFormat!.toUpperCase(),
-                          style: textTheme.labelSmall?.copyWith(
-                            color: Colors.grey[800],
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          ' • ${tool.fileSize ?? ""}',
-                          style: textTheme.labelSmall?.copyWith(
-                            color: Colors.grey[800],
-                          ),
-                        ),
-                      ],
+                      Row(
+                        children: [
+                          if (tool.fileFormat != null) ...[
+                            Text(
+                              tool.fileFormat!.toUpperCase(),
+                              style: textTheme.labelSmall?.copyWith(
+                                color: Colors.grey[800],
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              ' • ${tool.fileSize ?? ""}',
+                              style: textTheme.labelSmall?.copyWith(
+                                color: Colors.grey[800],
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      BookmarkButton(
+                        itemId: tool.id ?? 0,
+                        type: BookmarkType.tool,
+                        title: tool.title,
+                        subtitle: tool.category,
+                        size: 18,
+                      ),
                     ],
                   ),
                 ],

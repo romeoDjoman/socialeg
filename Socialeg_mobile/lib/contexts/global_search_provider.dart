@@ -10,6 +10,7 @@ import 'tools_provider.dart';
 import 'legal_resource_provider.dart';
 
 enum SearchResultType {
+  article,
   news,
   tool,
   legalDocument,
@@ -50,7 +51,7 @@ class GlobalSearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> search(String query) async {
+  Future<void> performGlobalSearch(String query) async {
     if (query.trim().isEmpty) {
       clearSearch();
       return;
@@ -67,19 +68,22 @@ class GlobalSearchProvider extends ChangeNotifier {
       final encodedQ = Uri.encodeComponent(q);
 
       final articlesUrl = Uri.parse(
-          '${ApiConstants.searchArticlesEndpoint}?filters[\$or][0][content][\$containsi]=$encodedQ&filters[\$or][1][number][\$containsi]=$encodedQ&populate=*');
+          '${ApiConstants.searchArticlesEndpoint}?filters[\$or][0][content][\$containsi]=$encodedQ&filters[\$or][1][number][\$containsi]=$encodedQ&populate=legal_document');
       final docsUrl = Uri.parse(
           '${ApiConstants.searchDocumentsEndpoint}?filters[\$or][0][title][\$containsi]=$encodedQ&filters[\$or][1][description][\$containsi]=$encodedQ&populate=*');
       final newsUrl = Uri.parse(
           '${ApiConstants.searchNewsEndpoint}?filters[\$or][0][title][\$containsi]=$encodedQ&filters[\$or][1][content][\$containsi]=$encodedQ&populate=*');
       final anaUrl = Uri.parse(
           '${ApiConstants.searchAnalysesEndpoint}?filters[\$or][0][title][\$containsi]=$encodedQ&populate=*');
+      final toolsUrl = Uri.parse(
+          '${ApiConstants.toolsEndpoint}?filters[\$or][0][title][\$containsi]=$encodedQ&filters[\$or][1][description][\$containsi]=$encodedQ&populate=*');
 
       final responses = await Future.wait([
         _apiClient.get(articlesUrl),
         _apiClient.get(docsUrl),
         _apiClient.get(newsUrl),
         _apiClient.get(anaUrl),
+        _apiClient.get(toolsUrl),
       ]);
 
       // 1. Articles
@@ -87,11 +91,19 @@ class GlobalSearchProvider extends ChangeNotifier {
         final body = jsonDecode(utf8.decode(responses[0].bodyBytes));
         final List<dynamic> data = body['data'] ?? [];
         for (var item in data) {
-          final content = item['content']?.toString() ?? '';
+          final content = _extractTextFromBlocks(item['content']);
+          final legalDoc = item['legal_document'];
+          String subtitle = 'Article de Loi';
+          if (legalDoc != null) {
+            final docType = _mapDocumentType(legalDoc['type']?.toString());
+            final docTitle = legalDoc['title']?.toString() ?? '';
+            subtitle = docTitle.isNotEmpty ? '$docType - $docTitle' : docType;
+          }
+
           newResults.add(SearchResultItem(
             title: item['number']?.toString() ?? 'Article',
-            subtitle: 'Article de Loi',
-            type: SearchResultType.legalDocument,
+            subtitle: subtitle,
+            type: SearchResultType.article,
             originalObject: item,
             excerpt: _getExcerpt(content, q),
           ));
@@ -103,10 +115,13 @@ class GlobalSearchProvider extends ChangeNotifier {
         final body = jsonDecode(utf8.decode(responses[1].bodyBytes));
         final List<dynamic> data = body['data'] ?? [];
         for (var item in data) {
-          final desc = item['description']?.toString() ?? '';
+          final desc = _extractTextFromBlocks(item['description']);
+          final docType = _mapDocumentType(item['type']?.toString());
+          final docTitle = item['title']?.toString() ?? '';
+
           newResults.add(SearchResultItem(
-            title: item['title']?.toString() ?? 'Texte Juridique',
-            subtitle: 'Texte de Référence',
+            title: docTitle.isNotEmpty ? docTitle : 'Texte Juridique',
+            subtitle: docType,
             type: SearchResultType.legalDocument, // Group with legal docs
             originalObject: item,
             excerpt: _getExcerpt(desc, q),
@@ -119,10 +134,13 @@ class GlobalSearchProvider extends ChangeNotifier {
         final body = jsonDecode(utf8.decode(responses[2].bodyBytes));
         final List<dynamic> data = body['data'] ?? [];
         for (var item in data) {
-          final content = item['content']?.toString() ?? '';
+          final content = _extractTextFromBlocks(item['content']);
+          final categoryStr = _extractCategoryName(item['category']);
+          final subtitle = categoryStr.isNotEmpty ? 'Actualité - $categoryStr' : 'Actualité';
+
           newResults.add(SearchResultItem(
             title: (item['title'] ?? item['titre'] ?? 'Actualité').toString(),
-            subtitle: 'Actualités',
+            subtitle: subtitle,
             type: SearchResultType.news,
             originalObject: item,
             excerpt: _getExcerpt(content, q),
@@ -135,14 +153,38 @@ class GlobalSearchProvider extends ChangeNotifier {
         final body = jsonDecode(utf8.decode(responses[3].bodyBytes));
         final List<dynamic> data = body['data'] ?? [];
         for (var item in data) {
-          // Assume content or description exists
-          final content = item['content']?.toString() ?? '';
+          final content = _extractTextFromBlocks(item['content']);
+          
+          String themeStr = _extractCategoryName(item['theme']);
+          if (themeStr.isEmpty) {
+            themeStr = _extractCategoryName(item['category']);
+          }
+
+          final subtitle = themeStr.isNotEmpty ? 'Analyse - $themeStr' : 'Analyse & Expertise';
           newResults.add(SearchResultItem(
             title: item['title']?.toString() ?? 'Analyse',
-            subtitle: 'Analyse & Expertise',
+            subtitle: subtitle,
             type: SearchResultType.analysis,
             originalObject: item,
             excerpt: _getExcerpt(content, q),
+          ));
+        }
+      }
+
+      // 5. Tools
+      if (responses[4].statusCode == 200) {
+        final body = jsonDecode(utf8.decode(responses[4].bodyBytes));
+        final List<dynamic> data = body['data'] ?? [];
+        for (var item in data) {
+          final desc = _extractTextFromBlocks(item['description']);
+          final categoryStr = _extractCategoryName(item['category']);
+          final subtitle = categoryStr.isNotEmpty ? 'Outil - $categoryStr' : 'Outils & Ressources';
+          newResults.add(SearchResultItem(
+            title: item['title']?.toString() ?? 'Outil',
+            subtitle: subtitle,
+            type: SearchResultType.tool,
+            originalObject: item,
+            excerpt: _getExcerpt(desc, q),
           ));
         }
       }
@@ -155,6 +197,71 @@ class GlobalSearchProvider extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  String _mapDocumentType(String? type) {
+    switch (type?.toUpperCase()) {
+      case 'DECREE':
+        return 'Décret';
+      case 'LAW':
+        return 'Loi';
+      case 'CODE':
+        return 'Code';
+      case 'ORDER':
+        return 'Arrêté';
+      case 'CONVENTION':
+        return 'Convention Collective';
+      default:
+        return 'Texte de Référence';
+    }
+  }
+
+  String _extractTextFromBlocks(dynamic contentData) {
+    if (contentData == null) return '';
+    if (contentData is String) {
+      try {
+        final decoded = jsonDecode(contentData);
+        if (decoded is List) {
+          return _parseBlocks(decoded);
+        }
+      } catch (_) {
+        return contentData;
+      }
+      return contentData;
+    }
+    if (contentData is List) {
+      return _parseBlocks(contentData);
+    }
+    return contentData.toString();
+  }
+
+  String _parseBlocks(List blocks) {
+    final buffer = StringBuffer();
+    for (var block in blocks) {
+      if (block is Map<String, dynamic>) {
+        if (block['type'] == 'paragraph' || block['type'] == 'heading') {
+          final children = block['children'] as List?;
+          if (children != null) {
+            for (var child in children) {
+              if (child is Map<String, dynamic> && child['text'] != null) {
+                buffer.write(child['text']);
+              }
+            }
+          }
+          buffer.write(' ');
+        }
+      }
+    }
+    return buffer.toString().trim();
+  }
+
+  String _extractCategoryName(dynamic categoryData) {
+    if (categoryData == null) return '';
+    if (categoryData is String) return categoryData;
+    if (categoryData is Map && categoryData.containsKey('name')) {
+      return categoryData['name']?.toString() ?? '';
+    }
+    return '';
   }
 
   String _getExcerpt(String text, String query) {

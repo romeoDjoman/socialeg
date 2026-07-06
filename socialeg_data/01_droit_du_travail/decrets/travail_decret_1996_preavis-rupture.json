@@ -1,0 +1,36 @@
+{
+    "document": {
+        "title": "Décret n° 96-200 relatif à la durée du préavis de rupture de contrat de travail",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-200 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret détermine la durée légale du préavis imposé lors de la rupture d'un contrat de travail à durée indéterminée, en fonction de la catégorie professionnelle et de l'ancienneté du salarié.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Sous réserve de dispositions plus favorables prévues par convention collective ou contrat de travail, le préavis visé à l'article 16.4, alinéa premier du Code du Travail est fixé pour l'ensemble des travailleurs comme suit :\n\n**1° Travailleurs payés à l'heure, à la journée, à la semaine ou à la quinzaine et classés dans les cinq premières catégories :**\n- **huit jours**, jusqu'à six mois d'ancienneté dans l'entreprise ;\n- **quinze jours**, de six mois à un an d'ancienneté dans l'entreprise ;\n- **un mois**, d'un an à six ans d'ancienneté dans l'entreprise ;\n- **deux mois**, de six ans à onze ans d'ancienneté dans l'entreprise ;\n- **trois mois**, de onze ans à seize ans d'ancienneté dans l'entreprise ;\n- **quatre mois**, au-delà de seize ans d'ancienneté dans l'entreprise.\n\n**2° Travailleurs payés au mois et classés dans les cinq premières catégories :**\n- **un mois**, jusqu'à six ans d'ancienneté dans l'entreprise ;\n- **deux mois**, de six ans à onze ans d'ancienneté dans l'entreprise ;\n- **trois mois**, de onze ans à seize ans d'ancienneté dans l'entreprise ;\n- **quatre mois**, au-delà de seize ans d'ancienneté dans l'entreprise.\n\n**3° Travailleurs classés en sixième catégorie et au-delà :**\n- **trois mois**, jusqu'à seize ans d'ancienneté dans l'entreprise ;\n- **quatre mois**, au-delà de seize ans d'ancienneté dans l'entreprise.\n\n**4° Travailleurs de toutes catégories frappés d'une incapacité permanente partielle estimée à plus de 40 % :**\n- délai normal de préavis jusqu'à six mois d'ancienneté dans l'entreprise ;\n- **deux fois** le délai normal de préavis après six mois d'ancienneté dans l'entreprise."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Sont abrogées toutes dispositions antérieures contraires à celles du présent décret."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

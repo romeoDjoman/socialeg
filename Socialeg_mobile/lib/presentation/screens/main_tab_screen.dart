@@ -13,10 +13,10 @@ import '../../contexts/resource_provider.dart';
 import 'tabs/home_tab.dart';
 import 'tabs/news_tab.dart';
 import 'tabs/legal_resources_tab.dart';
-import 'tabs/box_tab.dart';
+import 'tabs/analyses_tab.dart';
+import 'box_screen.dart';
 import 'tabs/tools_tab.dart';
 import 'tabs/settings_tab.dart';
-import 'drawers/box_drawer.dart';
 
 import 'drawers/notifications_drawer.dart';
 import 'search/global_search_screen.dart';
@@ -41,7 +41,6 @@ class MainTabScreen extends StatefulWidget {
 
 class _MainTabScreenState extends State<MainTabScreen> {
   int _currentIndex = 2; // Default to Library (center)
-  bool _isBoxOpen = false;
 
   bool _isNotificationsOpen = false;
 
@@ -50,7 +49,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
     const NewsTab(),
     const LegalResourcesTab(),
     const HomeTab(),
-    const BoxTab(),
+    const AnalysesTab(),
     const ToolsTab(),
   ];
 
@@ -230,9 +229,9 @@ class _MainTabScreenState extends State<MainTabScreen> {
                                 _buildActionButton(
                                   icon: LucideIcons.archive,
                                   scale: 0.9 + (0.1 * t),
-                                  count: box.totalItems,
+                                  count: box.bookmarks.length,
                                   onTap: () {
-                                    setState(() => _isBoxOpen = true);
+                                    Navigator.push(context, MaterialPageRoute(builder: (_) => const BoxScreen()));
                                   },
                                 ),
                                 const SizedBox(width: 6),
@@ -293,8 +292,6 @@ class _MainTabScreenState extends State<MainTabScreen> {
           ),
         ),
         // Overlays for drawers inside Scaffold body to overlap UI correctly
-        if (_isBoxOpen)
-          BoxDrawer(onClose: () => setState(() => _isBoxOpen = false)),
 
         if (_isNotificationsOpen)
           NotificationsDrawer(

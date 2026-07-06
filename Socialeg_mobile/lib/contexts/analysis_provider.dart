@@ -13,6 +13,10 @@ class AnalysisProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
 
+  Analysis? getAnalysisById(int id) {
+    return _analyses.where((a) => a.id == id).firstOrNull;
+  }
+
   Future<void> loadAnalyses() async {
     _isLoading = true;
     _error = null;

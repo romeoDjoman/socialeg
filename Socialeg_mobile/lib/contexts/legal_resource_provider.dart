@@ -23,6 +23,10 @@ class LegalResourceProvider extends ChangeNotifier {
 
   List<LegalDocument> get documents => _documents;
   List<ResourceModel> get resources => _resources;
+
+  LegalDocument? getDocumentById(int id) {
+    return _documents.where((d) => d.id == id).firstOrNull;
+  }
   bool get isLoading => _isLoading;
   String? get error => _error;
   List<StructureDocumentModel> get interactiveTree => _interactiveTree;
@@ -30,19 +34,18 @@ class LegalResourceProvider extends ChangeNotifier {
   List<LegalArticle> get unattachedArticles => _unattachedArticles;
   int? get selectedNodeId => _selectedNodeId;
 
-  Future<void> loadInteractiveDocument(int documentId) async {
+  Future<void> loadInteractiveDocument(LegalDocument document) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
-      final nodes = await _service.getInteractiveDocumentTree(documentId);
+      final nodes = await _service.getInteractiveDocumentTree(document.id);
       final allArticles =
-          await _service.getArticlesForDocument(documentId, size: 5000);
+          await _service.getArticlesForDocument(document.id, size: 5000);
 
       // Cache the raw data for offline use
-      final currentDoc = _documents.firstWhere((d) => d.id == documentId);
-      await OfflineService.cacheDocument(currentDoc, {
+      await OfflineService.cacheDocument(document, {
         'nodes': nodes.map((n) => n.toJson()).toList(),
         'articles': allArticles.map((a) => a.toJson()).toList(),
       });
@@ -50,7 +53,7 @@ class LegalResourceProvider extends ChangeNotifier {
       _applyInteractiveData(nodes, allArticles);
     } catch (e) {
       debugPrint("Network error, trying offline cache: $e");
-      final cached = await OfflineService.getCachedDocument(documentId);
+      final cached = await OfflineService.getCachedDocument(document.id);
       if (cached != null) {
         final List<StructureDocumentModel> nodes =
             (cached['structure']['nodes'] as List)

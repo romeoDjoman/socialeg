@@ -8,7 +8,9 @@ import '../../../core/models/tool_model.dart';
 import '../../../contexts/tools_provider.dart';
 import '../../../contexts/auth_provider.dart';
 import '../../../contexts/box_provider.dart';
+import '../../../core/models/bookmark_item.dart';
 import '../../components/premium_paywall.dart';
+import 'package:flutter/services.dart';
 
 class ToolDetailScreen extends StatelessWidget {
   final Tool tool;
@@ -55,21 +57,35 @@ class ToolDetailScreen extends StatelessWidget {
           leading: const BackButton(),
           actions: [
             Consumer<BoxStateProvider>(
-              builder: (context, box, _) {
-                final isInBox = box.isInBox(tool.id, 'tools');
+              builder: (context, boxProvider, _) {
+                final isBookmarked = boxProvider.isBookmarked(
+                  tool.id ?? 0,
+                  BookmarkType.tool,
+                );
                 return IconButton(
                   icon: Icon(
-                    isInBox ? LucideIcons.archive : LucideIcons.archive, 
-                    color: isInBox ? colors.primary : colors.onSurface, 
+                    isBookmarked ? LucideIcons.bookmark : LucideIcons.bookmark, 
+                    color: isBookmarked ? colors.primary : colors.onSurface, 
                   ),
                   onPressed: () {
-                    final msg = box.addItem(tool.toJson(), 'tools');
-                    if (msg == "Déjà dans la boîte") {
-                      box.removeItem(tool.id, 'tools');
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Retiré de la boîte')));
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-                    }
+                    HapticFeedback.lightImpact();
+                    boxProvider.toggleBookmark(
+                      BookmarkItem(
+                        itemId: tool.id ?? 0,
+                        type: BookmarkType.tool,
+                        title: tool.title,
+                        subtitle: tool.category,
+                      ),
+                    );
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(isBookmarked
+                            ? "Retiré de Ma Boîte"
+                            : "Ajouté à Ma Boîte"),
+                        behavior: SnackBarBehavior.floating,
+                        duration: const Duration(seconds: 2),
+                      ),
+                    );
                   },
                 );
               },
@@ -141,26 +157,40 @@ class ToolDetailScreen extends StatelessWidget {
             ),
             actions: [
               Consumer<BoxStateProvider>(
-                builder: (context, box, _) {
-                  final isInBox = box.isInBox(tool.id, 'tools');
+                builder: (context, boxProvider, _) {
+                  final isBookmarked = boxProvider.isBookmarked(
+                    tool.id ?? 0,
+                    BookmarkType.tool,
+                  );
                   return Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: CircleAvatar(
                       backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
                       child: IconButton(
                         icon: Icon(
-                          isInBox ? LucideIcons.archive : LucideIcons.archive, 
-                          color: isInBox ? colors.primary : colors.onSurface, 
+                          isBookmarked ? LucideIcons.bookmark : LucideIcons.bookmark, 
+                          color: isBookmarked ? colors.primary : colors.onSurface, 
                           size: 20
                         ),
                         onPressed: () {
-                          final msg = box.addItem(tool.toJson(), 'tools');
-                          if (msg == "Déjà dans la boîte") {
-                            box.removeItem(tool.id, 'tools');
-                            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Retiré de la boîte')));
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-                          }
+                          HapticFeedback.lightImpact();
+                          boxProvider.toggleBookmark(
+                            BookmarkItem(
+                              itemId: tool.id ?? 0,
+                              type: BookmarkType.tool,
+                              title: tool.title,
+                              subtitle: tool.category,
+                            ),
+                          );
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(isBookmarked
+                                  ? "Retiré de Ma Boîte"
+                                  : "Ajouté à Ma Boîte"),
+                              behavior: SnackBarBehavior.floating,
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
                         },
                       ),
                     ),

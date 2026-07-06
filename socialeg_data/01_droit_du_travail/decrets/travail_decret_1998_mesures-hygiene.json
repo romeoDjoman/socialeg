@@ -1,0 +1,112 @@
+{
+    "document": {
+        "title": "Décret n° 98-38 relatif aux mesures générales d'hygiène en milieu du travail",
+        "type": "DECREE",
+        "officialSource": "Décret n° 98-38 du 28 janvier 1998",
+        "domain_slug": "travail",
+        "description": "Ce décret fixe les obligations des employeurs en matière d'hygiène et de salubrité au sein des entreprises (nettoyage des locaux, ventilation, aménagement des installations sanitaires et vestiaires).",
+        "promulgationDate": "1998-01-28",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "CHAMP D'APPLICATION",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Est soumis aux dispositions du présent décret, tout établissement, tout service où sont employés des travailleurs au sens de l'article 2 du Code du Travail quelle qu'en soit la nature, qu'il soit public ou privé."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "HYGIENE DU MILIEU DU TRAVAIL",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Les locaux affectés au travail seront tenus en état constant de propreté.\n\nLe sol sera nettoyé complètement au moins une fois par jour. Dans les établissements ou parties d'établissements où le travail n'est pas organisé d'une façon ininterrompue de jour et de nuit ce nettoyage sera effectué avant l'ouverture ou après la clôture du travail, mais jamais pendant le travail.\n\nLe nettoyage sera fait; soit par aspiration, soit par tout autre procédé ne soulevant pas de poussière tels que le lavage, l'usage de brosse ou linges humides.\n\nLes murs et les plafonds feront l'objet de fréquents nettoyages.\n\nLes murs des locaux autres que ceux visés à l'article 3 ci-après seront recouverts, soit d'enduits, soit de peintures soit de lait de chaux."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Dans les locaux, où l'on travaille des matières insalubres ou altérables, le sol sera rendu imperméable et nivelé ; les murs seront recouverts d'un enduit permettant un lavage efficace.\n\nLe sol sera lavé quotidiennement et les murs lessivés au moins une fois par trimestre avec une solution désinfectante.\n\nLes résidus putrescibles ne devront pas demeurer dans les locaux affectés au travail et seront enlevés au fur et à mesure, à moins qu'ils ne soient déposés dans des récipients métalliques hermétiquement clos, vidés et lavés au moins une fois par jour."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Les poussières et les gaz incommodes, insalubres ou toxiques seront évacués directement en dehors des locaux de travail au fur et à mesure de leur production afin d'observer les concentrations maximales admissibles.\n\nPour les brouillards, vapeurs, gaz, poussières légères, il sera installé à la source de l'émission un système d'aspiration ou le cas échéant des hottes avec cheminée d'appel ou tout autre appareil d'élimination efficace.\n\nPour les poussières provoquées par les meules, les batteurs, les broyeurs et tout autre appareil mécanique, il sera installé également à la source de l'émission un dispositif efficace d'élimination des poussières.\n\nPour les gaz lourds, tels que les vapeurs de mercure, de sulfure de carbone, la ventilation aura lieu per descensum, les tables ou appareils de travail seront mis en communication directe avec le ventilateur.\n\nLa pulvérisation des matières irritantes et toxiques ou autres opérations, telle que le tamisage et l’embarillage de ces matières, se fera mécaniquement en appareils clos.\n\nDans les cas exceptionnels où l'exécution des mesures de protection contre les poussières, vapeurs ou gaz irritants ou toxiques, prescrites ci-dessus, serait reconnue impossible par le médecin-inspecteur du Travail ou l'inspecteur du Travail et des Lois sociales du ressort, des masques et dispositifs de protection appropriés, dont les travailleurs doivent disposer, devront être effectivement utilisés.\n\nLe chef d'entreprise devra prendre toutes mesures utiles pour que ces masques et dispositifs soient maintenus en bon état de fonctionnement et désinfectés avant d'être attribués à un nouveau titulaire."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Dans les locaux fermés affectés au travail, le cubage d'air par personne employée ne pourra être inférieur à **7 mètres cubes**.\n\nLe cubage d'air sera de **12 mètres cubes**, au moins, par personne employée dans les laboratoires, cuisines, caves ; il en sera de même dans les locaux exposant à l'inhalation de produits chimiques ou délétères et dans les magasins, boutiques et bureaux ouverts au public."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Les locaux fermés affectés au travail seront aérés. Ils seront munis de fenêtres ou autres ouvertures donnant directement sur l'extérieur et assurant une aération suffisante pour empêcher une élévation anormale de la température.\n\nDans les locaux situés en sous-sol, des mesures seront prises pour introduire de l'air neuf à raison de **30 mètres cubes**, au moins, par heure et par personne occupée et pour que le volume de l'air ainsi introduit ne soit, en aucun cas, inférieur par heure à deux fois le volume du local.\n\nCes mesures devront être telles que l'air introduit dans le sous-sol, si besoin est, soit préalablement épuré par filtration ou tout autre moyen efficace. L'air usé et vicié ne sera pas évacué par les passages et escaliers.\n\nPour l'application de ces dispositions, est considéré comme local situé en sous-sol tout local dont le plancher est situé à un niveau inférieur à celui du sol environnant, lorsqu'il n'est pas muni de fenêtre ou autres ouvertures donnant directement sur l'extérieur et permettant de renouveler l'air en quantité suffisante et le maintenir dans l'état de pureté nécessaire pour assurer la santé du personnel."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "INSTALLATIONS SANITAIRES",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Des mesures seront prises par le chef d'établissement pour que les travailleurs disposent d'eau potable pour la boisson, à raison d'un minimum de **six litres** par travailleur et par jour.\n\nSi cette eau ne provient pas d'une distribution publique qui la garantit potable, le médecin-inspecteur du Travail ou l'inspecteur du Travail et des Lois sociales du ressort pourra mettre l'employeur en demeure de faire effectuer à ses frais l'analyse de cette eau."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Les chefs d'établissement mettront des lavabos et des vestiaires à la disposition de leur personnel.\n\nLes lavabos devront être installés dans les locaux spéciaux isolés des locaux de travail, mais placés à leur proximité. L'installation des vestiaires sera soumise aux mêmes prescriptions dans les établissements occupant au moins **dix travailleurs**.\n\nLe sol et les parois de ces locaux spéciaux seront en matériaux imperméables.\n\nIls devront être bien aérés, éclairés, tenus en état constant de propreté et nettoyés au moins une fois par jour.\n\nLe sol sera recouvert de carreaux ou de granite de même que les parois, sur une hauteur d'au moins **deux mètres**.\n\nDans les établissements occupant un personnel mixte, les installations pour le personnel masculin et celles pour le personnel féminin seront séparées.\n\nL'obligation pour le chef d'établissement de mettre des vestiaires à la disposition de son personnel, existe lorsque tout ou partie de celui-ci est amené à modifier son habillement pour l'exécution de son travail.\n\nLes vestiaires seront pourvus d'armoires individuelles fermant à clef ou à cadenas. Ces armoires dont les portes seront perforées en haut et en bas, devront avoir une hauteur d'au moins **0,90 m** (pieds non compris) et comporter une tablette pour la coiffure. Elles seront munies d'une tringle porte-cintres et d'un nombre suffisant de cintres. Les parois ne devront comporter aucune aspérité.\n\nLorsque des vêtements de travail mouillés ou souillés de matières salissantes ou malodorantes devront être rangés de façon habituelle dans un vestiaire, les armoires de celui-ci devront présenter un compartiment réservé à ces vêtements et muni de deux patères. Des armoires identiques seront mises à la disposition du personnel appelé à manipuler des matières pulvérulentes, explosives ou inflammables.\n\nLes armoires seront complètement nettoyées au moins une fois par semaine.\n\nLes lavabos seront à eau courante, à raison d'un robinet ou orifice pour **dix personnes**.\n\nDu savon et des serviettes seront mis à la disposition des travailleurs."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "Dans les établissements où sont effectués certains travaux insalubres ou salissants dont la liste est fixée par arrêté, il sera installé des douches qui seront mises à la disposition du personnel.\n\nLe sol sera recouvert de carreaux ou de granito de même que les parois, sur une hauteur d'au moins **deux mètres**.\n\nLe local devra être tenu en état constant de propreté."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Les travailleurs, quel qu'en soit le nombre devront disposer de Water-closet (W.C.). Ces installations ne devront pas communiquer directement avec les locaux fermés où le personnel est appelé à séjourner. Elles seront aménagées et ventilées de manière à ne dégager aucune odeur. Un intercepteur hydraulique sera toujours installé entre la cabine et la fosse d'égout.\n\nElles seront couvertes d'une toiture fixée à demeure. Chaque cabine sera munie d'une porte pleine ayant au moins **1,50 m** de hauteur et pourvue de dispositifs permettant de la fermer aussi bien de l'intérieur que de l'extérieur.\n\nLorsque l'établissement est ou peut être branché sur une distribution publique d'eau, chaque cabine de Water-closet devra être munie d'une chasse d'eau qui sera maintenue en bon état de fonctionnement.\n\nLes Water-Closet seront convenablement éclairés. Les parois seront carrelées sur une hauteur d'au moins deux mètres. Le sol sera recouvert de carreaux ou de granito.\n\nIl y aura au moins un cabinet à siège et un urinoir pour **vingt-cinq hommes**, un cabinet à siège pour **quinze femmes**.\n\nDans les établissements ou parties d'établissements qui emploient un personnel mixte, les cabinets d'aisance seront nettement séparés pour le personnel masculin et le personnel féminin, à l'exception de ceux des bureaux.\n\nLes cabinets d'aisance et les urinoirs seront complètement nettoyés au moins une fois par jour.\n\nLes effluents seront, sauf dans le cas d'installations temporaires, telles que les chantiers, évacués soit dans les collecteurs d'égouts publics, soit dans des fosses d'un modèle agréé par le service local d'hygiène.\n\nL'emploi de puits absorbants sera interdit, sauf autorisation du médecin-inspecteur du Travail et des Lois sociales du ressort, dans le cas d'établissements isolés ou d'installations temporaires, telles que les chantiers.\n\nDans les établissements occupant au moins **100 travailleurs**, un personnel sera spécialement recruté et affecté au nettoyage des installations sanitaires."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "Un siège approprié, chaise, banc ou tabouret, sera mis à la disposition du travailleur à son poste de travail ou la nature du travail impose la station débout prolongée. Ces sièges seront distincts de ceux qui pourront être mis à la disposition du public.\n\nLes gardiens devront disposer d'un abri."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "DISPOSITIONS FINALES",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 12",
+                    "title": null,
+                    "content": "Les infractions aux dispositions du présent décret constituent des contraventions de la **deuxième classe** et sont punies comme telles."
+                },
+                {
+                    "number": "Article 13",
+                    "title": null,
+                    "content": "Sont abrogées toutes dispositions antérieures contraires au présent décret."
+                },
+                {
+                    "number": "Article 14",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 28 janvier 1998**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}
