@@ -12,12 +12,27 @@ import '../../../core/models/bookmark_item.dart';
 import '../../components/premium_paywall.dart';
 import 'package:flutter/services.dart';
 
-class ToolDetailScreen extends StatelessWidget {
+class ToolDetailScreen extends StatefulWidget {
   final Tool tool;
 
   const ToolDetailScreen({super.key, required this.tool});
 
+  @override
+  State<ToolDetailScreen> createState() => _ToolDetailScreenState();
+}
+
+class _ToolDetailScreenState extends State<ToolDetailScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  bool _isSearching = false;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   Future<void> _handleDownload(BuildContext context) async {
+    final tool = widget.tool;
     if (tool.fileUrl != null && tool.fileUrl!.isNotEmpty) {
       final uri = Uri.parse(tool.fileUrl!);
       if (await canLaunchUrl(uri)) {
@@ -40,6 +55,7 @@ class ToolDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tool = widget.tool;
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -47,7 +63,10 @@ class ToolDetailScreen extends StatelessWidget {
     final isSubscribed = auth.isSubscribed;
     final isLocked = tool.isPremium && !isSubscribed;
 
-    final hasContent = tool.description != null && tool.description!.isNotEmpty && tool.description != '<p><br></p>';
+    final hasContent = (tool.contentHtml != null && tool.contentHtml!.isNotEmpty) || (tool.description != null && tool.description!.isNotEmpty && tool.description != '<p><br></p>');
+    
+    final isFicheExpert = tool.category.toUpperCase() == 'FICHE D\'EXPERT' || tool.category.toUpperCase() == 'FICHES PRATIQUES';
+
 
     if (isLocked) {
       return Scaffold(
@@ -145,17 +164,51 @@ class ToolDetailScreen extends StatelessWidget {
             stretch: true,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             elevation: 0,
-            leading: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: CircleAvatar(
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
-                child: IconButton(
-                  icon: Icon(LucideIcons.arrowLeft, color: colors.onSurface, size: 20),
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ),
-            ),
+            leading: _isSearching
+                ? IconButton(
+                    icon: Icon(LucideIcons.arrowLeft, color: colors.onSurface),
+                    onPressed: () {
+                      setState(() {
+                        _isSearching = false;
+                        _searchController.clear();
+                      });
+                    })
+                : Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: CircleAvatar(
+                      backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
+                      child: IconButton(
+                        icon: Icon(LucideIcons.arrowLeft, color: colors.onSurface, size: 20),
+                        onPressed: () => Navigator.pop(context),
+                      ),
+                    ),
+                  ),
+            title: _isSearching
+                ? TextField(
+                    controller: _searchController,
+                    autofocus: true,
+                    style: TextStyle(color: colors.onSurface),
+                    decoration: InputDecoration(
+                        hintText: "Rechercher...",
+                        hintStyle: TextStyle(color: colors.onSurface.withOpacity(0.5)),
+                        border: InputBorder.none),
+                    onChanged: (val) => setState(() {}),
+                  )
+                : null,
             actions: [
+              if (!_isSearching)
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: CircleAvatar(
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
+                    child: IconButton(
+                      icon: Icon(LucideIcons.search, color: colors.onSurface, size: 20),
+                      onPressed: () {
+                        setState(() => _isSearching = true);
+                      },
+                    ),
+                  ),
+                ),
               Consumer<BoxStateProvider>(
                 builder: (context, boxProvider, _) {
                   final isBookmarked = boxProvider.isBookmarked(
@@ -322,26 +375,49 @@ class ToolDetailScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _buildMetaItem(
-                          context,
-                          LucideIcons.calendar,
-                          'Date',
-                          _formatDate(tool.publishedAt),
-                        ),
-                        Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
-                        _buildMetaItem(
-                          context,
-                          LucideIcons.hardDrive,
-                          'Taille',
-                          tool.fileSize ?? '-',
-                        ),
-                        Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
-                        _buildMetaItem(
-                          context,
-                          LucideIcons.download,
-                          'Téléchargements',
-                          '${tool.downloadCount}',
-                        ),
+                        if (isFicheExpert) ...[
+                          _buildMetaItem(
+                            context,
+                            LucideIcons.calendar,
+                            'Date de publication',
+                            _formatDate(tool.publishedAt),
+                          ),
+                          Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
+                          _buildMetaItem(
+                            context,
+                            LucideIcons.user,
+                            'Auteur',
+                            tool.author ?? 'Équipe Socialeg',
+                          ),
+                          Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
+                          _buildMetaItem(
+                            context,
+                            LucideIcons.clock,
+                            'Lecture',
+                            '5 min',
+                          ),
+                        ] else ...[
+                          _buildMetaItem(
+                            context,
+                            LucideIcons.calendar,
+                            'Date',
+                            _formatDate(tool.publishedAt),
+                          ),
+                          Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
+                          _buildMetaItem(
+                            context,
+                            LucideIcons.hardDrive,
+                            'Taille',
+                            tool.fileSize ?? '-',
+                          ),
+                          Container(width: 1, height: 40, color: colors.onSurface.withOpacity(0.1)),
+                          _buildMetaItem(
+                            context,
+                            LucideIcons.download,
+                            'Téléchargements',
+                            '${tool.downloadCount}',
+                          ),
+                        ]
                       ],
                     ),
                   ).animate().fadeIn(delay: 300.ms),
@@ -350,23 +426,30 @@ class ToolDetailScreen extends StatelessWidget {
                   
                   // Description
                   if (hasContent) ...[
-                    Text(
-                      'Détails de l\'outil',
-                      style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-                    ).animate().fadeIn(delay: 400.ms),
-                    const SizedBox(height: 16),
-                    Html(
-                      data: tool.description,
-                      style: {
-                        "body": Style(
-                          margin: Margins.zero,
-                          padding: HtmlPaddings.zero,
-                          fontSize: FontSize(16),
-                          lineHeight: const LineHeight(1.6),
-                          color: colors.onSurface.withOpacity(0.85),
-                        ),
-                      },
-                    ).animate().slideY(begin: 0.1, end: 0, duration: 500.ms).fadeIn(delay: 450.ms),
+                    Builder(
+                      builder: (context) {
+                        String htmlContent = tool.contentHtml ?? tool.description ?? '';
+                        final query = _searchController.text.trim();
+                        if (query.isNotEmpty && (query.length > 2 || int.tryParse(query) != null)) {
+                          final escapedQuery = RegExp.escape(query);
+                          htmlContent = htmlContent.replaceAllMapped(
+                              RegExp(escapedQuery, caseSensitive: false),
+                              (match) => '<span style="background-color: #FDE047; color: #000; padding: 2px 4px; border-radius: 4px;">${match.group(0)}</span>');
+                        }
+                        return Html(
+                          data: htmlContent,
+                          style: {
+                            "body": Style(
+                              margin: Margins.zero,
+                              padding: HtmlPaddings.zero,
+                              fontSize: FontSize(16),
+                              lineHeight: const LineHeight(1.6),
+                              color: colors.onSurface.withOpacity(0.85),
+                            ),
+                          },
+                        ).animate().slideY(begin: 0.1, end: 0, duration: 500.ms).fadeIn(delay: 450.ms);
+                      }
+                    ),
                   ],
                   
                   const SizedBox(height: 48),
@@ -401,6 +484,7 @@ class ToolDetailScreen extends StatelessWidget {
   }
 
   Widget _buildDocumentMockup(BuildContext context) {
+    final tool = widget.tool;
     final colors = Theme.of(context).colorScheme;
     
     return Container(

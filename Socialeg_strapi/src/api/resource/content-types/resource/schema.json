@@ -20,7 +20,7 @@
     "type": {
       "type": "enumeration",
       "enum": [
-        "Fiches Pratiques",
+        "Fiche d'Expert",
         "Modèles & Contrats",
         "Simulateurs"
       ]
@@ -43,6 +43,14 @@
       "relation": "manyToOne",
       "target": "api::legal-document.legal-document",
       "inversedBy": "resource"
+    },
+    "domain": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::domain.domain"
+    },
+    "content": {
+      "type": "blocks"
     }
   }
 }

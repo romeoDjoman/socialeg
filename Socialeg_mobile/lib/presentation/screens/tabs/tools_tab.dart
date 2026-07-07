@@ -7,7 +7,7 @@ import '../../../core/models/tool_model.dart';
 import '../../../core/models/bookmark_item.dart';
 import '../../components/bookmark_button.dart';
 import '../tools/tool_detail_screen.dart';
-import '../tools/fiche_pratique_reader_screen.dart';
+
 import '../../../contexts/auth_provider.dart';
 import '../../components/premium_paywall.dart';
 
@@ -22,7 +22,7 @@ class _ToolsTabState extends State<ToolsTab> {
   String _selectedCategory = 'TOUT';
   final List<String> _categories = [
     'TOUT',
-    'FICHES PRATIQUES',
+    'FICHE D\'EXPERT',
     'MODÈLES & CONTRATS',
     'SIMULATEURS'
   ];
@@ -57,11 +57,11 @@ class _ToolsTabState extends State<ToolsTab> {
   String _normalizeType(String? type) {
     if (type == null) return 'AUTRE';
     switch (type.toUpperCase()) {
-      case 'FICHES PRATIQUES':
+      case 'FICHE D\'EXPERT':
       case 'GUIDES PRATIQUES':
       case 'FICHE PRATIQUE':
       case 'GUIDE PRATIQUE':
-        return 'FICHES PRATIQUES';
+        return 'FICHE D\'EXPERT';
       case 'MODÈLES & CONTRATS':
       case 'CONTRATS':
       case 'MODÈLES':
@@ -72,6 +72,11 @@ class _ToolsTabState extends State<ToolsTab> {
       default:
         return type.toUpperCase();
     }
+  }
+
+  String _formatDate(DateTime? date) {
+    if (date == null) return '-';
+    return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
   }
 
   List<Tool> _getFilteredTools(List<Tool> docs) {
@@ -247,10 +252,10 @@ class _ToolsTabState extends State<ToolsTab> {
     final isLocked = tool.isPremium && !auth.isSubscribed;
     
     final normalizedType = _normalizeType(tool.category);
-    final isFichePratique = normalizedType == 'FICHES PRATIQUES';
+    final isFichePratique = normalizedType == 'FICHE D\'EXPERT';
 
-    final categoryColor = isFichePratique ? const Color(0xFF0C66E4) : colors.primary;
-    final iconData = isFichePratique ? LucideIcons.bookOpen : LucideIcons.fileText;
+    final categoryColor = colors.primary;
+    final iconData = LucideIcons.fileText;
 
     return GestureDetector(
       onTap: () {
@@ -269,25 +274,18 @@ class _ToolsTabState extends State<ToolsTab> {
             ),
           );
         } else {
-          if (isFichePratique) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => FichePratiqueReaderScreen(tool: tool)),
-            );
-          } else {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool)),
-            );
-          }
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool)),
+          );
         }
       },
       behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.04),
@@ -296,82 +294,138 @@ class _ToolsTabState extends State<ToolsTab> {
             ),
           ],
         ),
-        child: Row(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: isLocked ? colors.onSurface.withOpacity(0.05) : categoryColor.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                isLocked ? LucideIcons.lock : iconData, 
-                color: isLocked ? colors.onSurface.withOpacity(0.3) : categoryColor,
-                size: 24,
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: isLocked ? colors.onSurface.withOpacity(0.05) : categoryColor.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    isLocked ? LucideIcons.lock : iconData, 
+                    color: isLocked ? colors.onSurface.withOpacity(0.3) : categoryColor,
+                    size: 28,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: colors.onSurface.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              normalizedType,
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colors.onSurface.withOpacity(0.6),
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.5,
+                                fontSize: 9,
+                              ),
+                            ),
+                            if (tool.isPremium) ...[
+                              const SizedBox(width: 8),
+                              Icon(LucideIcons.crown, size: 14, color: colors.primary),
+                            ]
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        tool.title,
+                        style: textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          height: 1.2,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Icon(LucideIcons.chevronRight, color: colors.onSurface.withOpacity(0.2)),
+              ],
             ),
-            const SizedBox(width: 16),
-            Expanded(
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.only(top: 12),
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: colors.onSurface.withOpacity(0.06))),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: categoryColor.withOpacity(0.08),
-                          borderRadius: BorderRadius.circular(4),
+                  if (isFichePratique && tool.author != null)
+                    Row(
+                      children: [
+                        Icon(
+                          LucideIcons.user,
+                          size: 14,
+                          color: colors.onSurface.withOpacity(0.5),
                         ),
-                        child: Text(
-                          tool.category.toUpperCase(),
-                          style: textTheme.labelSmall?.copyWith(
-                            color: categoryColor,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.5,
-                            fontSize: 9,
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            'Auteur : ${tool.author}',
+                            style: textTheme.labelSmall?.copyWith(
+                              color: colors.onSurface.withOpacity(0.7),
+                              fontWeight: FontWeight.w600,
+                              fontSize: 11,
+                            ),
                           ),
                         ),
-                      ),
-                      if (tool.isPremium)
-                        Icon(LucideIcons.crown, size: 14, color: const Color(0xFFFACC15)),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    tool.title,
-                    style: textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      height: 1.2,
+                      ],
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 8),
+                  if (!isFichePratique && tool.fileFormat != null)
+                    Row(
+                      children: [
+                        Icon(
+                          tool.fileFormat?.toLowerCase() == 'pdf' ? LucideIcons.fileText : 
+                          tool.fileFormat?.toLowerCase() == 'excel' ? LucideIcons.sheet : LucideIcons.fileEdit,
+                          size: 14,
+                          color: colors.onSurface.withOpacity(0.5),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            'Format: ${tool.fileFormat!.toUpperCase()}  •  Taille: ${tool.fileSize ?? ""}',
+                            style: textTheme.labelSmall?.copyWith(
+                              color: colors.onSurface.withOpacity(0.7),
+                              fontWeight: FontWeight.w600,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  const SizedBox(height: 6),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          if (tool.fileFormat != null && !isFichePratique) ...[
-                            Text(
-                              tool.fileFormat!.toUpperCase(),
-                              style: textTheme.labelSmall?.copyWith(
-                                color: Colors.grey[800],
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              ' • ${tool.fileSize ?? ""}',
-                              style: textTheme.labelSmall?.copyWith(
-                                color: Colors.grey[800],
-                              ),
-                            ),
-                          ],
-                        ],
+                      Icon(LucideIcons.calendar, size: 14, color: colors.onSurface.withOpacity(0.5)),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          isFichePratique 
+                              ? 'Publié le ${_formatDate(tool.publishedAt)}'
+                              : 'Mis à jour le ${_formatDate(tool.publishedAt)}',
+                          style: textTheme.labelSmall?.copyWith(
+                            color: colors.onSurface.withOpacity(0.6),
+                            fontSize: 11,
+                          ),
+                        ),
                       ),
                       BookmarkButton(
                         itemId: tool.id ?? 0,
