@@ -284,7 +284,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
                             _buildNavItem(3, LucideIcons.feather, 'Analyses')),
                     Expanded(
                         child:
-                            _buildNavItem(4, LucideIcons.briefcase, 'Outils')),
+                            _buildNavItem(4, LucideIcons.briefcase, 'Pratique')),
                   ],
                 ),
               ),

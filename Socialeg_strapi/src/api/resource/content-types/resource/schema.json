@@ -20,9 +20,9 @@
     "type": {
       "type": "enumeration",
       "enum": [
-        "Contrats",
-        "Modèles",
-        "Guides pratiques"
+        "Fiches Pratiques",
+        "Modèles & Contrats",
+        "Simulateurs"
       ]
     },
     "accessType": {

@@ -429,7 +429,7 @@ class _HomeTabState extends State<HomeTab> {
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 40.0),
-            child: _buildOutilsSection(context),
+            child: _buildPratiqueSection(context),
           ),
         ),
       ],
@@ -688,7 +688,7 @@ class _HomeTabState extends State<HomeTab> {
     );
   }
 
-  Widget _buildOutilsSection(BuildContext context) {
+  Widget _buildPratiqueSection(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -728,7 +728,7 @@ class _HomeTabState extends State<HomeTab> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'OUTILS',
+                  'PRATIQUE',
                   style: textTheme.titleSmall?.copyWith(
                     color: colors.onSurface.withValues(alpha: 0.8),
                     fontWeight: FontWeight.w900,
@@ -740,7 +740,7 @@ class _HomeTabState extends State<HomeTab> {
             ),
             GestureDetector(
               onTap: () =>
-                  MainTabScreen.setTabIndex(4), // Redirige vers l'onglet Outils
+                  MainTabScreen.setTabIndex(4), // Redirige vers l'onglet Pratique
               child: Row(
                 children: [
                   Text(
@@ -825,7 +825,7 @@ class _HomeTabState extends State<HomeTab> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              "OUTILS",
+                              "PRATIQUE",
                               style: textTheme.labelSmall?.copyWith(
                                 color: colors.primary,
                                 fontWeight: FontWeight.w800,
@@ -917,7 +917,7 @@ class _HomeTabState extends State<HomeTab> {
                   children: [
                     Center(
                       child: Text(
-                        "🚀 Nouveau Code de l'Urbanisme : Les 5 points clés à retenir pour vos projets immobiliers dès ce mois-ci. • 📄 Nouveau modèle de contrat de travail disponible dans l'onglet Outils. • ⚖️ Analyse : Impact de la nouvelle loi sur le foncier rural.",
+                        "🚀 Nouveau Code de l'Urbanisme : Les 5 points clés à retenir pour vos projets immobiliers dès ce mois-ci. • 📄 Nouveau modèle de contrat de travail disponible dans l'onglet Pratique. • ⚖️ Analyse : Impact de la nouvelle loi sur le foncier rural.",
                         style: textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: colors.onSurface.withValues(alpha: 0.8),

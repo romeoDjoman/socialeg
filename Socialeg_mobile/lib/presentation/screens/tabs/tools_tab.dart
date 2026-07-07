@@ -6,8 +6,8 @@ import '../../../contexts/tools_provider.dart';
 import '../../../core/models/tool_model.dart';
 import '../../../core/models/bookmark_item.dart';
 import '../../components/bookmark_button.dart';
-import '../tools/tools_category_screen.dart';
 import '../tools/tool_detail_screen.dart';
+import '../tools/fiche_pratique_reader_screen.dart';
 import '../../../contexts/auth_provider.dart';
 import '../../components/premium_paywall.dart';
 
@@ -19,6 +19,14 @@ class ToolsTab extends StatefulWidget {
 }
 
 class _ToolsTabState extends State<ToolsTab> {
+  String _selectedCategory = 'TOUT';
+  final List<String> _categories = [
+    'TOUT',
+    'FICHES PRATIQUES',
+    'MODÈLES & CONTRATS',
+    'SIMULATEURS'
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -32,75 +40,58 @@ class _ToolsTabState extends State<ToolsTab> {
     final requestedName = provider.requestedCategoryName;
 
     if (requestedName != null) {
-      final categories = provider.categories.map((c) => _getCategoryData(context, c)).toList();
-      final category = categories.firstWhere(
-        (c) => c['title'] == requestedName,
-        orElse: () => {},
-      );
-
-      if (category.isNotEmpty) {
-        provider.clearRequestedCategory();
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => ToolsCategoryScreen(
-              categoryName: category['title'] as String,
-              categoryIcon: category['icon'] as IconData,
-            ),
-          ),
-        );
+      String normalized = requestedName.toUpperCase();
+      if (normalized == 'CONTRATS' || normalized == 'MODÈLES' || normalized == 'MODELES') {
+        normalized = 'MODÈLES & CONTRATS';
       }
+      
+      if (_categories.contains(normalized)) {
+        setState(() {
+          _selectedCategory = normalized;
+        });
+      }
+      provider.clearRequestedCategory();
     }
   }
 
-  Map<String, dynamic> _getCategoryData(BuildContext context, String category) {
-    final primary = Theme.of(context).primaryColor;
-    final normalized = category.toLowerCase().trim();
-    
-    if (normalized == 'contrats') {
-      return {
-        'title': 'Contrats',
-        'description': 'Modèles de contrats de travail (CDI, CDD, Intérim...)',
-        'icon': LucideIcons.fileSignature,
-        'color': primary,
-      };
-    } else if (normalized == 'modèles' || normalized == 'modeles') {
-      return {
-        'title': 'Modèles',
-        'description': 'Lettres de licenciement, convocations, attestations...',
-        'icon': LucideIcons.fileOutput,
-        'color': primary,
-      };
-    } else if (normalized.contains('guide')) {
-      return {
-        'title': category,
-        'description': 'Procédures CNPS, fiches de calcul, inspection du travail...',
-        'icon': LucideIcons.library,
-        'color': primary,
-      };
+  String _normalizeType(String? type) {
+    if (type == null) return 'AUTRE';
+    switch (type.toUpperCase()) {
+      case 'FICHES PRATIQUES':
+      case 'GUIDES PRATIQUES':
+      case 'FICHE PRATIQUE':
+      case 'GUIDE PRATIQUE':
+        return 'FICHES PRATIQUES';
+      case 'MODÈLES & CONTRATS':
+      case 'CONTRATS':
+      case 'MODÈLES':
+      case 'MODELES':
+        return 'MODÈLES & CONTRATS';
+      case 'SIMULATEURS':
+        return 'SIMULATEURS';
+      default:
+        return type.toUpperCase();
     }
-    
-    return {
-      'title': category,
-      'description': 'Ressources et documents de type $category.',
-      'icon': LucideIcons.fileStack,
-      'color': primary,
-    };
   }
 
-  List<Tool> _getRecentTools() {
-    final provider = context.watch<ToolsProvider>();
-    if (provider.tools.isEmpty) return [];
+  List<Tool> _getFilteredTools(List<Tool> docs) {
+    if (_selectedCategory == 'TOUT') {
+      return List<Tool>.from(docs)
+        ..sort((a, b) {
+          if (a.publishedAt != null && b.publishedAt != null) {
+            return b.publishedAt!.compareTo(a.publishedAt!);
+          }
+          return (b.id ?? 0).compareTo(a.id ?? 0);
+        });
+    }
     
-    final sortedTools = List<Tool>.from(provider.tools)
+    return docs.where((doc) => _normalizeType(doc.category) == _selectedCategory).toList()
       ..sort((a, b) {
         if (a.publishedAt != null && b.publishedAt != null) {
           return b.publishedAt!.compareTo(a.publishedAt!);
         }
         return (b.id ?? 0).compareTo(a.id ?? 0);
       });
-      
-    return sortedTools.take(5).toList();
   }
 
   @override
@@ -108,198 +99,158 @@ class _ToolsTabState extends State<ToolsTab> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final provider = context.watch<ToolsProvider>();
-    final toolsCategories = provider.categories.map((c) => _getCategoryData(context, c)).toList();
-    final recentTools = _getRecentTools();
+    final filteredTools = _getFilteredTools(provider.tools);
 
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
       slivers: [
-          // Header Modern
+        // Header Modern
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 0.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Pratique',
+                  style: textTheme.displayMedium?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.5,
+                  ),
+                ).animate().fadeIn(duration: 400.ms).slideX(begin: -0.1, end: 0),
+                const SizedBox(height: 8),
+                Text(
+                  'Votre bibliothèque de fiches, modèles et simulateurs.',
+                  style: textTheme.bodyLarge?.copyWith(
+                    color: Colors.grey[800],
+                    height: 1.4,
+                  ),
+                ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
+                const SizedBox(height: 24),
+              ],
+            ),
+          ),
+        ),
+
+        // Categories / Type de Contenu
+        SliverToBoxAdapter(
+          child: SizedBox(
+            height: 48,
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              scrollDirection: Axis.horizontal,
+              itemCount: _categories.length,
+              itemBuilder: (context, index) {
+                final cat = _categories[index];
+                return GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _selectedCategory = cat;
+                    });
+                  },
+                  child: _buildCategoryTag(
+                    context,
+                    cat,
+                    isSelected: _selectedCategory == cat,
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+
+        const SliverToBoxAdapter(child: SizedBox(height: 24)),
+
+        if (provider.isLoading)
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(48.0),
+              child: Center(child: CircularProgressIndicator()),
+            ),
+          )
+        else if (filteredTools.isEmpty)
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 0.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Outils',
-                    style: textTheme.displayMedium?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.5,
+              padding: const EdgeInsets.all(48.0),
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(LucideIcons.folderOpen,
+                        size: 64, color: colors.onSurface.withOpacity(0.2)),
+                    const SizedBox(height: 16),
+                    Text(
+                      _selectedCategory == 'TOUT' 
+                          ? "Aucun élément trouvé"
+                          : "Aucun élément pour cette catégorie",
+                      style: textTheme.bodyLarge?.copyWith(
+                        color: Colors.grey[800],
+                      ),
                     ),
-                  )
-                      .animate()
-                      .fadeIn(duration: 400.ms)
-                      .slideX(begin: -0.1, end: 0),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Votre bibliothèque de documents, RH et procédures.',
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: Colors.grey[800],
-                      height: 1.4,
-                    ),
-                  ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-
-          // Categories Section Header
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 12.0),
-              child: Text(
-                'Parcourir par catégorie',
-                style: textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ).animate().fadeIn(delay: 150.ms),
-            ),
-          ),
-
-          // Categories Grid/List
+          )
+        else
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
-                  final tool = toolsCategories[index];
+                  final tool = filteredTools[index];
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12.0),
-                    child: _buildCategoryCard(context, tool, index),
+                    child: _buildToolCard(context, tool, index),
                   );
                 },
-                childCount: toolsCategories.length,
+                childCount: filteredTools.length,
               ),
             ),
           ),
 
-          // Recent Tools Section Header
-          if (provider.isLoading)
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.all(48.0),
-                child: Center(child: CircularProgressIndicator()),
-              ),
-            )
-          else if (recentTools.isNotEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(24.0, 32.0, 24.0, 12.0),
-                child: Text(
-                  'Récemment ajoutés',
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ).animate().fadeIn(delay: 200.ms),
-              ),
-            ),
-
-          if (recentTools.isNotEmpty)
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final tool = recentTools[index];
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 12.0),
-                      child: _buildRecentToolCard(context, tool, index),
-                    );
-                  },
-                  childCount: recentTools.length,
-                ),
-              ),
-            ),
-
-          const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
-        ],
-      );
+        const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
+      ],
+    );
   }
 
-  Widget _buildCategoryCard(BuildContext context, Map<String, dynamic> tool, int index) {
+  Widget _buildCategoryTag(BuildContext context, String label, {bool isSelected = false}) {
     final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => ToolsCategoryScreen(
-              categoryName: tool['title'] as String,
-              categoryIcon: tool['icon'] as IconData,
-            ),
-          ),
-        );
-      },
-      child: Container(
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 20,
-              offset: const Offset(0, 10),
-            ),
-          ],
-        ),
-        padding: const EdgeInsets.all(20),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                color: (tool['color'] as Color).withOpacity(0.1),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              alignment: Alignment.center,
-              child: Icon(tool['icon'] as IconData, size: 26, color: tool['color'] as Color),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    tool['title'] as String,
-                    style: textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    tool['description'] as String,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: Colors.grey[800],
-                      height: 1.3,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            Icon(LucideIcons.chevronRight, color: colors.onSurface.withOpacity(0.2)),
-          ],
+    return Container(
+      margin: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: isSelected
+            ? colors.secondary
+            : colors.surfaceContainerHighest.withOpacity(0.5),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isSelected ? colors.secondary : colors.outlineVariant,
         ),
       ),
-    ).animate()
-     .fadeIn(delay: Duration(milliseconds: 150 + (index * 50)))
-     .slideY(begin: 0.1, end: 0);
+      alignment: Alignment.center,
+      child: Text(
+        label,
+        style: TextStyle(
+          color: isSelected ? colors.onSecondary : colors.onSurfaceVariant,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+          fontSize: 12,
+        ),
+      ),
+    );
   }
 
-  Widget _buildRecentToolCard(BuildContext context, Tool tool, int index) {
+  Widget _buildToolCard(BuildContext context, Tool tool, int index) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final auth = context.read<AuthStateProvider>();
     final isLocked = tool.isPremium && !auth.isSubscribed;
+    
+    final normalizedType = _normalizeType(tool.category);
+    final isFichePratique = normalizedType == 'FICHES PRATIQUES';
 
-    final categoryColor = colors.primary;
+    final categoryColor = isFichePratique ? const Color(0xFF0C66E4) : colors.primary;
+    final iconData = isFichePratique ? LucideIcons.bookOpen : LucideIcons.fileText;
 
     return GestureDetector(
       onTap: () {
@@ -318,10 +269,17 @@ class _ToolsTabState extends State<ToolsTab> {
             ),
           );
         } else {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool)),
-          );
+          if (isFichePratique) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => FichePratiqueReaderScreen(tool: tool)),
+            );
+          } else {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool)),
+            );
+          }
         }
       },
       behavior: HitTestBehavior.opaque,
@@ -349,7 +307,7 @@ class _ToolsTabState extends State<ToolsTab> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
-                isLocked ? LucideIcons.lock : LucideIcons.fileText, 
+                isLocked ? LucideIcons.lock : iconData, 
                 color: isLocked ? colors.onSurface.withOpacity(0.3) : categoryColor,
                 size: 24,
               ),
@@ -365,13 +323,13 @@ class _ToolsTabState extends State<ToolsTab> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: colors.onSurface.withOpacity(0.05),
+                          color: categoryColor.withOpacity(0.08),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
                           tool.category.toUpperCase(),
                           style: textTheme.labelSmall?.copyWith(
-                            color: Colors.grey[800],
+                            color: categoryColor,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.5,
                             fontSize: 9,
@@ -379,7 +337,7 @@ class _ToolsTabState extends State<ToolsTab> {
                         ),
                       ),
                       if (tool.isPremium)
-                        Icon(LucideIcons.crown, size: 14, color: colors.primary),
+                        Icon(LucideIcons.crown, size: 14, color: const Color(0xFFFACC15)),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -398,7 +356,7 @@ class _ToolsTabState extends State<ToolsTab> {
                     children: [
                       Row(
                         children: [
-                          if (tool.fileFormat != null) ...[
+                          if (tool.fileFormat != null && !isFichePratique) ...[
                             Text(
                               tool.fileFormat!.toUpperCase(),
                               style: textTheme.labelSmall?.copyWith(
@@ -430,6 +388,6 @@ class _ToolsTabState extends State<ToolsTab> {
           ],
         ),
       ),
-    ).animate().fadeIn(delay: Duration(milliseconds: 200 + (index * 50))).slideY(begin: 0.1, end: 0);
+    ).animate().fadeIn(delay: Duration(milliseconds: 100 + (index * 50))).slideY(begin: 0.1, end: 0);
   }
 }
