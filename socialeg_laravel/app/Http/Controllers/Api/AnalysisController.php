@@ -21,6 +21,14 @@ class AnalysisController extends Controller
             ->where('status', 'PUBLISHED')
             ->orderBy('published_at', 'desc');
 
+        if ($request->has('query')) {
+            $searchTerm = $request->input('query');
+            $query->where(function ($q) use ($searchTerm) {
+                $q->where('title', 'ilike', '%' . $searchTerm . '%')
+                  ->orWhere('content', 'ilike', '%' . $searchTerm . '%');
+            });
+        }
+
         return AnalysisResource::collection($query->get());
     }
 
