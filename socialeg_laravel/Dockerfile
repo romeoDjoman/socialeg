@@ -32,6 +32,10 @@ COPY --chown=www-data:www-data . .
 RUN composer run-script post-root-package-install || true
 RUN composer run-script post-create-project-cmd || true
 
+# Préparer le design de Filament et les images
+RUN php artisan filament:assets
+RUN php artisan storage:link
+
 # Assurer que les dossiers sensibles de Laravel ont les bonnes permissions
 RUN chmod -R 775 storage bootstrap/cache
 

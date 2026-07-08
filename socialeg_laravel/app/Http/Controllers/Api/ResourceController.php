@@ -28,6 +28,14 @@ class ResourceController extends Controller
             });
         }
 
+        if ($request->has('query')) {
+            $searchTerm = $request->input('query');
+            $query->where(function ($q) use ($searchTerm) {
+                $q->where('title', 'ilike', '%' . $searchTerm . '%')
+                  ->orWhere('description', 'ilike', '%' . $searchTerm . '%');
+            });
+        }
+
         return ResourceResource::collection($query->get());
     }
 
