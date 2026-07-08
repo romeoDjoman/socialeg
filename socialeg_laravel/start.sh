@@ -17,8 +17,12 @@ echo "-> Optimisation des vues et événements"
 php artisan view:cache
 php artisan event:cache
 
-echo "-> Optimisation de Filament"
+echo "-> Optimisation de Filament et publication des assets"
 php artisan filament:optimize
+php artisan filament:assets
+
+echo "-> Création du lien symbolique du stockage"
+php artisan storage:link || true
 
 # Exécuter les migrations de base de données
 echo "-> Exécution des migrations..."
