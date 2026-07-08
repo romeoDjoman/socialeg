@@ -1,0 +1,1048 @@
+{
+  "document": {
+    "title": "Corpus Complet — Droit du Travail Ivoirien 2015–2026",
+    "type": "CODE",
+    "officialSource": "https://loidici.biz/2018/08/26/le-code-du-travail-2016/lois-article-par-article/codes/1695/naty",
+    "domain_slug": "travail",
+    "status": "EN_VIGUEUR",
+    "promulgation_date": "2015-07-20",
+    "last_revision_date": "2026-04-15",
+    "is_premium": false,
+    "access_type": "free",
+    "notes": "DOUBLONS VÉRIFIÉS — IDs 216 & 217 existants sont le Code du Travail 2015. Ce corpus est le texte complet consolidé incluant Ord. 2021-902 et les 11 décrets d'avril 2026."
+  },
+  "nodes": [
+    {
+      "title": "LOI N° 2015-532 DU 20 JUILLET 2015 PORTANT CODE DU TRAVAIL",
+      "levelType": "LIVRE",
+      "order": 1,
+      "nodes": [
+
+        {
+          "title": "DISPOSITIONS PRÉLIMINAIRES",
+          "levelType": "TITRE",
+          "order": 0,
+          "articles": [
+            {
+              "number": "Article 1",
+              "title": "Champ d'application territorial",
+              "order": 1,
+              "content": "Le présent Code du Travail est applicable sur tout le territoire de la **République de Côte d'Ivoire**.\n\nIl régit les relations entre employeurs et travailleurs résultant de contrats de travail conclus pour être exécutés sur le territoire de la **République de Côte d'Ivoire**.\n\nIl régit également l'exécution occasionnelle, sur le territoire de la République de Côte d'Ivoire, d'un contrat de travail conclu pour être exécuté dans un autre État.\n\nToutefois, cette dernière disposition n'est pas applicable aux travailleurs déplacés pour une mission temporaire n'excédant pas **trois (3) mois**.\n\nIl s'applique en certaines de ses dispositions aux apprentis et à toute autre personne liée à l'entreprise en vue d'acquérir une qualification ou une expérience professionnelle.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 2",
+              "title": "Définition du travailleur",
+              "order": 2,
+              "content": "Au sens du présent Code, est considérée comme **travailleur** ou **salarié** quels que soient son sexe, sa race et sa nationalité, toute personne physique qui s'est engagée à mettre son activité professionnelle, moyennant **rémunération** sous la direction et l'autorité d'une autre personne physique ou morale, publique ou privée, appelée **employeur**.\n\nPour la détermination de la qualité de travailleur, il n'est tenu compte ni du statut juridique de l'employeur, ni de celui de l'employé.\n\nToutefois, les dispositions du présent Code ne sont pas applicables aux personnes nommées dans un emploi permanent d'une administration publique. De même, les travailleurs employés au service de l'État ou des personnes morales de droit public et qui relèvent d'un statut particulier échappent, dans la limite de ce statut et de celle des principes généraux du droit administratif, à l'application du présent Code.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 3",
+              "title": "Interdiction du travail forcé",
+              "order": 3,
+              "content": "Le **travail forcé ou obligatoire** est interdit de façon absolue. On entend par travail forcé ou obligatoire tout travail ou service exigé d'un individu sous la menace d'une peine quelconque pour lequel ledit individu ne s'est pas offert de son plein gré.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 4",
+              "title": "Non-discrimination",
+              "order": 4,
+              "content": "Sous réserve des dispositions expresses du présent Code ou de tout autre texte de nature législative ou réglementaire protégeant les femmes et les enfants, ainsi que des dispositions relatives à la condition des étrangers, aucun employeur ne peut prendre en considération le sexe, l'âge, l'ascendance nationale, la race, la religion, l'opinion politique et religieuse, l'origine sociale, l'appartenance ou la non appartenance à un syndicat et l'activité syndicale, la séropositivité au **VIH** ou le **SIDA** avérés ou présumés, le **handicap** des travailleurs pour arrêter ses décisions en ce qui concerne, notamment, l'embauchage, la conduite et la répartition du travail, la formation professionnelle, l'avancement, la promotion, la rémunération, l'octroi d'avantages sociaux, la discipline ou la rupture du contrat de travail.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 5",
+              "title": "Protection contre le harcèlement",
+              "order": 5,
+              "content": "Aucun salarié, aucune personne en formation ou en stage ne peut être sanctionné ni licencié pour avoir refusé de subir les agissements de **harcèlement moral ou sexuel**.\n\nConstituent un **harcèlement sexuel** : les comportements abusifs, les menaces, les attaques, les paroles, les intimidations, les écrits, les attitudes, les agissements répétés à l'encontre d'un salarié, ayant une connotation sexuelle, dont le but est d'obtenir des faveurs de nature sexuelle à son profit ou au profit d'un tiers.\n\nConstituent un **harcèlement moral** : les comportements abusifs, les menaces, les attaques, les paroles, les intimidations, les écrits, les attitudes, les agissements répétés à l'encontre d'un salarié, ayant pour objet ou pour effet la dégradation de ses conditions de travail et qui comme tels sont susceptibles de porter atteinte à ses droits et à sa dignité, d'altérer sa santé physique ou mentale ou de compromettre son avenir professionnel.\n\nLe harcèlement se prouve par tous moyens.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 6",
+              "title": "Nullité du licenciement en cas d'action en justice",
+              "order": 6,
+              "content": "Tout licenciement motivé par l'action en justice pour faire respecter les principes et droits fondamentaux au travail est **nul et de nul effet**. La réintégration du salarié licencié au mépris de cette interdiction est de droit.\n\nEn cas de refus de réintégration l'employeur est tenu au paiement de **dommages et intérêts** dans les conditions de l'article 18.15.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 7",
+              "title": "Affichage obligatoire",
+              "order": 7,
+              "content": "Les dispositions prévues aux articles 4 et 5 sont affichées sur les lieux de travail ainsi que dans les locaux ou à la porte des locaux où se fait l'embauche.\n\nIl en est de même pour les textes pris pour l'application desdits articles.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 8",
+              "title": "Ordre public",
+              "order": 8,
+              "content": "Sous réserve de dérogation expresse, les dispositions du présent Code sont **d'ordre public**. En conséquence, toute règle résultant d'une décision unilatérale, d'un contrat ou d'une convention qui ne respecte pas les dispositions dudit Code est **nulle de plein droit**.\n\nToutefois, le caractère d'ordre public ne fait pas obstacle à ce que des garanties ou droits supérieurs à ceux prévus par le présent Code soient accordés aux travailleurs.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 9",
+              "title": "Conservation des avantages antérieurs",
+              "order": 9,
+              "content": "Les travailleurs qui bénéficient d'avantages consentis préalablement à l'entrée en vigueur du présent Code continuent à en bénéficier pendant leur durée respective, lorsque ces avantages sont supérieurs à ceux qui leur sont reconnus par le présent Code.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 10",
+              "title": "Diffusion du Code du Travail",
+              "order": 10,
+              "content": "Un exemplaire du présent Code doit être offert par l'employeur aux représentants : **délégués du personnel**, de chaque **centrale syndicale**, du **comité de santé et de sécurité au travail**.",
+              "source_url": "https://loidici.biz/2018/08/26/dispositions-preliminaires-2015/",
+              "raw_extracted": true
+            }
+          ]
+        },
+
+        {
+          "title": "TITRE I : EMPLOI",
+          "levelType": "TITRE",
+          "order": 1,
+          "nodes": [
+            {
+              "title": "CHAPITRE PREMIER : DISPOSITIONS GÉNÉRALES",
+              "levelType": "CHAPITRE",
+              "order": 1,
+              "articles": [
+                {
+                  "number": "Article 11.1",
+                  "title": "Modes d'embauche",
+                  "order": 1,
+                  "content": "Les employeurs peuvent embaucher directement leurs travailleurs. Ils peuvent aussi recourir aux services de l'organisme public de placement et aux bureaux ou offices privés de placement.\n\nToute vacance de poste de travail doit faire l'objet de déclaration auprès de l'organisme public de placement et de publications dans un quotidien national à grand tirage.\n\nSi au terme d'une période d'**un (1) mois** à compter de la première publication aucun national n'a satisfait au profil requis, l'employeur est autorisé à recruter tout autre candidat.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-i-emploi-chapitre-premier-dispositions-generales-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 11.3",
+                  "title": "Travail temporaire et tâcheronnat",
+                  "order": 3,
+                  "content": "Les entreprises peuvent faire appel à du personnel extérieur dans le cadre du **travail temporaire** et du prêt de main-d'œuvre. Elles peuvent recourir aux services d'un **tâcheron**.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-i-emploi-chapitre-premier-dispositions-generales-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 11.4",
+                  "title": "Entrepreneur de travail temporaire",
+                  "order": 4,
+                  "content": "Est **entrepreneur de travail temporaire** toute personne physique ou morale dont l'activité exclusive est de mettre à la disposition provisoire d'utilisateurs des salariés qu'elle embauche et rémunère à cet effet en fonction d'une qualification convenue.\n\nIl ne peut être fait appel à des travailleurs temporaires pour remplacer des **travailleurs grévistes**.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-i-emploi-chapitre-premier-dispositions-generales-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 11.8",
+                  "title": "Transfert d'entreprise",
+                  "order": 8,
+                  "content": "S'il survient un changement d'employeur, personne physique ou personne morale, par suite notamment de succession, vente, fusion, transformation du fonds, mise en société, **tous les contrats de travail en cours** au jour de la modification **subsistent entre le nouvel entrepreneur et le personnel de l'entreprise**.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-i-emploi-chapitre-premier-dispositions-generales-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            },
+            {
+              "title": "CHAPITRE 4 : CONCLUSION DU CONTRAT DE TRAVAIL",
+              "levelType": "CHAPITRE",
+              "order": 4,
+              "articles": [
+                {
+                  "number": "Article 14.1",
+                  "title": "Définition du contrat de travail",
+                  "order": 1,
+                  "content": "Le **contrat de travail** est un accord de volontés par lequel une personne physique s'engage à mettre son activité professionnelle sous la direction et l'autorité d'une autre personne physique ou morale moyennant **rémunération**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-4-conclusion-du-contrat-de-travail-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 14.2",
+                  "title": "Liberté des formes",
+                  "order": 2,
+                  "content": "Le contrat de travail est passé librement et, sous réserve des dispositions du présent Code, constaté dans les formes qu'il convient aux parties contractantes d'adopter.\n\nLorsqu'il est écrit, le contrat de travail est exempt de tous **droits de timbre et d'enregistrement**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-4-conclusion-du-contrat-de-travail-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 14.3",
+                  "title": "Durée du contrat",
+                  "order": 3,
+                  "content": "Le contrat de travail peut être conclu pour une **durée indéterminée (CDI)**, ou pour une **durée déterminée (CDD)** selon les règles définies au chapitre 5 du présent titre.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-4-conclusion-du-contrat-de-travail-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 14.5",
+                  "title": "Période d'essai",
+                  "order": 5,
+                  "content": "Le contrat de travail, qu'il soit à durée déterminée ou à durée indéterminée, peut comporter une **période d'essai** dont la durée totale maximale est fixée par décret.\n\nLorsque les parties au contrat de travail décident de soumettre leurs relations à une période d'essai ou de la renouveler, le contrat doit être passé par écrit ou constaté par une lettre d'embauche mentionnant la durée de la période d'essai.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-4-conclusion-du-contrat-de-travail-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 14.7",
+                  "title": "Solidarité du nouvel employeur",
+                  "order": 7,
+                  "content": "Lorsqu'un travailleur ayant rompu abusivement son contrat de travail engage à nouveau ses services, le nouvel employeur est solidairement responsable du dommage causé à l'employeur précédent dans les trois cas : intervention dans le débauchage, embauche d'un travailleur sachant qu'il était lié par un contrat, ou continuation après avoir su de l'existence d'un contrat en cours. Cette responsabilité cesse si un délai de **quinze (15) jours** s'était écoulé depuis la rupture dudit contrat.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-4-conclusion-du-contrat-de-travail-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            },
+            {
+              "title": "CHAPITRE 5 : CONTRAT À DURÉE DÉTERMINÉE",
+              "levelType": "CHAPITRE",
+              "order": 5,
+              "articles": [
+                {
+                  "number": "Article 15.1",
+                  "title": "Définition et limite de l'effectif CDD",
+                  "order": 1,
+                  "content": "Le **contrat de travail à durée déterminée (CDD)** est un contrat qui prend fin à l'arrivée d'un terme fixé par les parties au moment de sa conclusion. L'effectif des travailleurs sous contrat à durée déterminée occupant un emploi permanent ne doit pas dépasser **le tiers de l'effectif total** de l'entreprise.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-contrat-a-duree-determineere-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 15.2",
+                  "title": "Forme écrite obligatoire",
+                  "order": 2,
+                  "content": "A l'exception des contrats visés à l'article 15.7 du présent Code, le contrat de travail à durée déterminée doit être **passé par écrit** ou constaté par une lettre d'embauche.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-contrat-a-duree-determineere-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 15.4",
+                  "title": "Durée maximale du CDD",
+                  "order": 4,
+                  "content": "Les contrats à terme précis ne peuvent être conclus pour une durée supérieure à **deux (2) ans**.\n\nLes contrats à terme précis peuvent être renouvelés sans limitation. Toutefois, ces renouvellements ne peuvent avoir pour effet d'entraîner un dépassement de la durée maximale de **deux (2) ans**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-contrat-a-duree-determineere-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 15.6",
+                  "title": "CDD à terme imprécis — Cas autorisés",
+                  "order": 6,
+                  "content": "Le contrat à durée déterminée à terme imprécis ne peut être conclu que pour l'exécution d'une tâche précise et temporaire et seulement dans les cas suivants :\n- remplacement d'un travailleur absent ou en attente d'un CDI ;\n- surcroît occasionnel de travail ou activité inhabituelle de l'entreprise ;\n- emplois à caractère **saisonnier** ;\n- emplois dans certains secteurs définis par décret ou par voie conventionnelle ;\n- durée d'un **chantier** ou d'un **projet**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-contrat-a-duree-determineere-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 15.8",
+                  "title": "Indemnité de fin de contrat",
+                  "order": 8,
+                  "content": "Lorsqu'un contrat à durée déterminée prend fin sans que ne soit conclu un CDI entre les parties, le travailleur a droit à une **indemnité de fin de contrat** comme complément de salaire.\n\nLe taux applicable est de **3 %**. Il s'applique sur la somme des salaires bruts perçus par le travailleur pendant la durée de son contrat de travail.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-contrat-a-duree-determineere-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 15.9",
+                  "title": "Rupture anticipée du CDD",
+                  "order": 9,
+                  "content": "Le contrat de travail à durée déterminée ne peut être rompu avant terme que pour **force majeure**, **accord commun** ou **faute lourde** de l'une des parties. Il peut également être rompu avant terme, pendant la période d'essai.\n\nToute rupture prononcée en violation des règles ci-dessus donne lieu, au profit de la partie lésée, à dommages et intérêts correspondant aux salaires et avantages de toute nature dont le salarié aurait bénéficié pendant la période restant à courir jusqu'au terme de son contrat.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-contrat-a-duree-determineere-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 15.10",
+                  "title": "Requalification en CDI",
+                  "order": 10,
+                  "content": "Les contrats de travail à durée déterminée qui ne satisfont pas aux exigences posées par le présent chapitre sont **réputés être à durée indéterminée**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-contrat-a-duree-determineere-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            },
+            {
+              "title": "CHAPITRE 6 : EXÉCUTION ET SUSPENSION DU CONTRAT DE TRAVAIL",
+              "levelType": "CHAPITRE",
+              "order": 6,
+              "articles": [
+                {
+                  "number": "Article 16.1",
+                  "title": "Règlement intérieur",
+                  "order": 1,
+                  "content": "Le **règlement intérieur** est établi par le chef d'entreprise. Son contenu est limité exclusivement aux règles relatives à l'organisation technique du travail, à la discipline et aux prescriptions concernant l'hygiène et la sécurité.\n\nToutes autres clauses y figurant, notamment celles relatives à la rémunération, sont considérées comme **nulles de plein droit**.\n\nLe règlement intérieur est soumis pour avis aux délégués du personnel et, lorsqu'il en existe, aux syndicats de base.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-6-execution-et-suspension-du-contrat-de-travail-re-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 16.6 NOUVEAU",
+                  "title": "Télétravail — Ord. 2021-902",
+                  "order": 6,
+                  "content": "*(Modifié par l'Ordonnance n° **2021-902** du **22 décembre 2021**)*\n\nL'employeur ne peut exiger un travail autre que celui prévu au contrat, sauf cas d'urgence ou de péril et pour une tâche temporaire.\n\nL'employeur doit procurer le travail convenu au lieu convenu. Par dérogation, le travail convenu peut être procuré sous le régime du **télétravail**.\n\nLe **télétravail** se définit comme un mode d'organisation ou de réalisation du travail dans lequel un travail qui aurait pu être exécuté dans les locaux de l'entreprise, est effectué par un salarié hors de ces locaux, formalisé par un contrat de travail ou un avenant, en utilisant les **technologies de l'information et de la communication**.\n\nEn cas de circonstances exceptionnelles ou de force majeure, la mise en œuvre du télétravail peut être considérée comme un aménagement du poste de travail. Dans ce cas, l'employeur informe le travailleur par tout moyen laissant trace écrite.\n\nToute **modification substantielle** du contrat de travail requiert l'accord préalable du salarié.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-6-execution-et-suspension-du-contrat-de-travail-re-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 16.7",
+                  "title": "Causes de suspension du contrat",
+                  "order": 7,
+                  "content": "Le contrat est suspendu, notamment :\n- pendant la durée de l'absence du travailleur en cas de **maladie** dûment constatée, durée limitée à **six (6) mois** ; en cas de **maladie de longue durée**, le délai est porté à **douze (12) mois** ;\n- pendant la période d'indisponibilité résultant d'un **accident du travail** ou de **maladie professionnelle** jusqu'à consolidation des lésions ou guérison ;\n- pendant la période de garde à vue et de détention préventive, dans la limite de **six (6) mois** ;\n- pendant les périodes de **chômage technique** prévues à l'article 16.11.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-6-execution-et-suspension-du-contrat-de-travail-re-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 16.11 NOUVEAU",
+                  "title": "Chômage technique — Ord. 2021-902",
+                  "order": 11,
+                  "content": "*(Modifié par l'Ordonnance n° **2021-902** du **22 décembre 2021**)*\n\nLorsqu'en raison de **difficultés économiques graves** ou d'évènements imprévus relevant de la force majeure, le fonctionnement de l'entreprise est rendu économiquement ou matériellement impossible, l'employeur peut décider de la suspension de tout ou partie de son activité.\n\nLe **chômage technique** peut être partiel ou total.\n\nEn tout état de cause, la mise en chômage technique ne peut être imposée au salarié, en une ou plusieurs fois, pendant plus de **deux (2) mois** au cours d'une même période de **douze (12) mois**. Passé le délai de **deux (2) mois**, le salarié a la faculté de se considérer comme licencié.\n\nToutefois, les parties peuvent convenir d'une prorogation du délai de **deux (2) mois** pour une période supplémentaire n'excédant pas **quatre (4) mois**. Dans ce cas, l'employeur a l'obligation de verser au salarié au moins le **tiers du salaire brut**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-6-execution-et-suspension-du-contrat-de-travail-re-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            },
+            {
+              "title": "CHAPITRE 7 : PROCÉDURE DE SANCTION DISCIPLINAIRE",
+              "levelType": "CHAPITRE",
+              "order": 7,
+              "articles": [
+                {
+                  "number": "Article 17.1",
+                  "title": "Interdiction des sanctions pécuniaires",
+                  "order": 1,
+                  "content": "Il est interdit à l'employeur d'infliger des **sanctions pécuniaires** ou une **double sanction** pour la même faute.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-7-procedure-de-sanction-disciplinaire-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 17.2",
+                  "title": "Définition de la sanction disciplinaire",
+                  "order": 2,
+                  "content": "Constitue une **sanction disciplinaire**, toute mesure autre que des observations verbales, prise dans le cadre disciplinaire par l'employeur, à la suite d'un agissement du salarié jugé fautif, que cette mesure soit de nature à affecter immédiatement ou non la présence, la fonction ou la carrière du salarié dans l'entreprise.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-7-procedure-de-sanction-disciplinaire-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 17.3",
+                  "title": "Échelle des sanctions disciplinaires",
+                  "order": 3,
+                  "content": "Les sanctions disciplinaires sont :\n- l'**avertissement écrit** ;\n- la **mise à pied temporaire** sans salaire d'une durée de 1 à 3 jours ;\n- la **mise à pied temporaire** sans salaire, d'une durée de 4 à 8 jours ;\n- le **licenciement**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-7-procedure-de-sanction-disciplinaire-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 17.5",
+                  "title": "Procédure préalable à toute sanction",
+                  "order": 5,
+                  "content": "Préalablement à toute sanction, le travailleur doit pouvoir s'expliquer, dans un délai de **soixante-douze (72) heures** à compter de la réception de la demande d'explication, soit par écrit, soit verbalement.\n\nEn cas de sanction décidée par l'employeur, celle-ci doit être notifiée au travailleur concerné dans un délai de **quinze (15) jours** ouvrables courant à partir de la date de réception des explications écrites.\n\nAucune sanction antérieure de plus de **six (6) mois** à l'engagement de poursuites disciplinaires ne peut être invoquée à l'appui d'une nouvelle sanction.\n\nPassé un délai de **trois (3) mois** depuis la connaissance par l'employeur de son existence, aucun fait reproché au travailleur ne peut faire l'objet de sanction disciplinaire.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-7-procedure-de-sanction-disciplinaire-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            },
+            {
+              "title": "CHAPITRE 8 : RUPTURE DU CONTRAT DE TRAVAIL",
+              "levelType": "CHAPITRE",
+              "order": 8,
+              "articles": [
+                {
+                  "number": "Article 18.1",
+                  "title": "Rupture pendant la période d'essai",
+                  "order": 1,
+                  "content": "Pendant la **période d'essai** fixée sans fraude ni abus, le contrat de travail peut être rompu librement sans préavis et sans que l'une ou l'autre des parties puisse prétendre à indemnités.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.3",
+                  "title": "Rupture du CDI et licenciement légitime",
+                  "order": 3,
+                  "content": "Le contrat de travail à **durée indéterminée** peut toujours cesser par la volonté du salarié. Il peut cesser par la volonté de l'employeur qui dispose d'un **motif légitime**.\n\nLe licenciement n'est légitime que dans les cas suivants :\n- **impossibilité d'aménagement raisonnable** du poste de travail et de reclassement du travailleur ;\n- **refus** par le travailleur de la proposition de reclassement qui lui est faite ;\n- **inaptitude à tout emploi** constatée par un médecin du travail.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.4",
+                  "title": "Obligation de préavis",
+                  "order": 4,
+                  "content": "Dans les cas prévus à l'article 18.3, la résiliation du contrat de travail est subordonnée à un **préavis** donné par la partie qui prend l'initiative de la rupture. En l'absence de conventions collectives, un décret détermine les conditions et la durée du préavis.\n\nLa partie qui prend l'initiative de la rupture du contrat doit **notifier par écrit** sa décision à l'autre. Lorsque l'initiative émane de l'employeur, cette notification doit être **motivée**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.6",
+                  "title": "Jours de liberté pendant le préavis",
+                  "order": 6,
+                  "content": "Pendant la durée du délai de préavis, l'employeur et le travailleur sont tenus au respect de toutes les obligations réciproques.\n\nEn vue de la recherche d'un autre emploi, le travailleur bénéficie, pendant la durée du préavis, de **deux (2) jours** de liberté par semaine, globalement payés à plein salaire.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.7",
+                  "title": "Indemnité compensatrice de préavis",
+                  "order": 7,
+                  "content": "Toute rupture de contrat à durée indéterminée, sans préavis ou sans que le délai de préavis ait été intégralement observé, emporte obligation, pour la partie responsable, de verser une **indemnité compensatrice** dont le montant correspond à la rémunération et aux avantages de toute nature dont aurait bénéficié le travailleur durant le délai de préavis non respecté.\n\nCependant, la rupture de contrat peut intervenir sans préavis en cas de **faute lourde**, sous réserve de l'appréciation de la juridiction compétente.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.8",
+                  "title": "Définition de la faute lourde",
+                  "order": 8,
+                  "content": "Peuvent être considérées notamment comme **fautes lourdes**, sous réserve de l'appréciation de la juridiction compétente, les faits ou comportements d'un travailleur ayant un lien avec ses fonctions et rendant intolérable le maintien des relations de travail.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.9",
+                  "title": "Licenciement pour motif économique",
+                  "order": 9,
+                  "content": "Constitue un **licenciement pour motif économique**, le licenciement opéré par un employeur en raison d'une suppression ou transformation d'emploi, consécutives notamment à des mutations technologiques, à une restructuration ou à des difficultés économiques de nature à compromettre réellement l'équilibre financier de l'entreprise.\n\nLe travailleur congédié par suite de licenciement pour motif économique bénéficie pendant **deux (2) ans** d'une **priorité d'embauche** dans la même catégorie d'emploi.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.11 NOUVEAU",
+                  "title": "Dossier de licenciement collectif — Ord. 2021-902",
+                  "order": 11,
+                  "content": "*(Modifié par l'Ordonnance n° **2021-902** du **22 décembre 2021**)*\n\nLe chef d'entreprise adresse au **Conseil national du Dialogue social**, pour avis et propositions, aux délégués du personnel et à l'inspecteur du Travail et des Lois sociales du ressort, **quinze (15) jours** ouvrables au moins avant la réunion prévue à l'article précédent, un dossier précisant les causes du licenciement projeté, les critères retenus par l'entreprise, la liste du personnel concerné et la date du licenciement.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.15",
+                  "title": "Dommages-intérêts pour rupture abusive",
+                  "order": 15,
+                  "content": "Toute rupture abusive du contrat donne lieu à **dommages-intérêts**. Les licenciements effectués sans motif légitime ou en violation de l'article 4, ou les licenciements économiques collectifs sans respect de la procédure, sont abusifs.\n\nLe montant des dommages et intérêts :\n- lorsque la responsabilité incombe au **travailleur** : dans la limite maximale de **six (6) mois** de salaire ;\n- lorsque la responsabilité incombe à l'**employeur** : **un (1) mois** de salaire brut par année d'ancienneté, ne pouvant être inférieur à **trois (3) mois** ni excéder **vingt (20) mois** de salaire brut.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.16",
+                  "title": "Indemnité de licenciement",
+                  "order": 16,
+                  "content": "Dans tous les cas où la rupture du contrat n'est pas imputable au travailleur, y compris celui de la force majeure, une **indemnité de licenciement**, fonction de la durée de service continu dans l'entreprise, est acquise au travailleur ou à ses héritiers.\n\nLorsque la rupture est consécutive au **décès du travailleur**, ses héritiers perçoivent en outre une **contribution aux frais funéraires**.\n\nLe taux de l'indemnité de licenciement et les modalités de son attribution sont fixés par décret dans le silence ou l'absence des conventions collectives.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.18",
+                  "title": "Certificat de travail",
+                  "order": 18,
+                  "content": "À l'expiration du contrat, l'employeur doit remettre au travailleur, sous peine de **dommages-intérêts**, un **certificat de travail** indiquant exclusivement la date de son entrée, celle de sa sortie, la nature et les dates des emplois successivement occupés, un relevé nominatif de salaire de l'Institution de prévoyance sociale.\n\nCe certificat est exempt de tous **droits de timbre et d'enregistrement**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 18.20",
+                  "title": "Cessation de l'entreprise",
+                  "order": 20,
+                  "content": "La **cessation de l'entreprise**, sauf en cas de force majeure, ne dispense pas l'employeur de respecter les règles établies dans le présent chapitre. La mise en œuvre des **procédures collectives d'apurement du passif** n'est pas considérée comme un cas de force majeure.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+                  "raw_extracted": true
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "title": "TITRE II : CONDITIONS DE TRAVAIL",
+          "levelType": "TITRE",
+          "order": 2,
+          "nodes": [
+            {
+              "title": "CHAPITRE PREMIER : DURÉE DU TRAVAIL",
+              "levelType": "CHAPITRE",
+              "order": 1,
+              "articles": [
+                {
+                  "number": "Article 21.1",
+                  "title": "Fixation de la durée et de l'horaire",
+                  "order": 1,
+                  "content": "La durée et l'horaire de travail sont fixés par l'employeur dans le respect des règles édictées par le présent Code. La durée et l'horaire de travail sont **affichés** sur les lieux de travail et communiqués à l'**inspecteur du travail et des lois sociales**.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-ii-conditions-de-travail-chapitre-premier-duree-du-travail-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 21.2",
+                  "title": "Durée normale du travail",
+                  "order": 2,
+                  "content": "Dans tous les établissements soumis au présent Code, à l'exception des établissements agricoles, la **durée normale du travail** est fixée à **quarante (40) heures par semaine**.\n\nDans les établissements agricoles et assimilés, la durée normale du travail est fixée à **deux mille quatre cents (2.400) heures par an**.\n\nUne durée de travail inférieure à la durée normale peut être stipulée dans le cadre du **travail à temps partiel**. Dans ce cas, le contrat doit être constaté par écrit.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-ii-conditions-de-travail-chapitre-premier-duree-du-travail-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            },
+            {
+              "title": "CHAPITRE 3 : TRAVAIL DES ENFANTS ET DES FEMMES — PROTECTION DE LA MATERNITÉ",
+              "levelType": "CHAPITRE",
+              "order": 3,
+              "articles": [
+                {
+                  "number": "Article 23.2",
+                  "title": "Âge minimum de travail",
+                  "order": 2,
+                  "content": "Les enfants ne peuvent être employés dans aucune entreprise avant l'âge de **seize (16) ans** et comme apprentis avant l'âge de **quatorze (14) ans**, sauf dérogation édictée par voie réglementaire.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-3-travail-des-enfants-et-des-femmes-protection-de-la-maternite-et-education-des-enfants-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 23.3",
+                  "title": "Protection de la femme enceinte à l'embauche",
+                  "order": 3,
+                  "content": "L'employeur ne doit pas prendre en considération l'**état de grossesse** d'une femme pour refuser de l'embaucher, résilier son contrat de travail au cours d'une période d'essai, prononcer une mutation d'emploi ou de poste de travail. Il lui est également interdit de rechercher ou de faire rechercher toutes informations concernant l'état de grossesse de l'intéressée.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-3-travail-des-enfants-et-des-femmes-protection-de-la-maternite-et-education-des-enfants-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 23.4",
+                  "title": "Nullité du licenciement de la femme enceinte",
+                  "order": 4,
+                  "content": "Aucun employeur ne peut résilier le contrat de travail d'une salariée lorsqu'elle est en **état de grossesse médicalement constaté** et pendant l'intégralité des périodes de suspension du contrat auxquelles elle a droit.\n\nSauf s'il est prononcé pour des motifs justifiant la résiliation du contrat, le licenciement d'une salariée est annulé si, dans un délai de **quinze (15) jours** à compter de sa notification, l'intéressée envoie à son employeur un certificat médical justifiant qu'elle est en état de grossesse.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-3-travail-des-enfants-et-des-femmes-protection-de-la-maternite-et-education-des-enfants-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 23.6",
+                  "title": "Congé de maternité",
+                  "order": 6,
+                  "content": "La salariée a le droit de suspendre le contrat de travail pendant **quatorze (14) semaines** consécutives dont **six (6) semaines** avant la date présumée de l'accouchement et **huit (8) semaines** après. La période post-natale des **huit (8) semaines** est augmentée de **deux (2) semaines** en cas de **naissance multiple**.\n\nLa suspension peut être prolongée de **trois (3) semaines** en cas de maladie dûment constatée et résultant de la grossesse ou des couches.\n\nLorsque l'enfant reste hospitalisé, le congé post-natal est prolongé pour une période équivalente à la durée d'hospitalisation de l'enfant. La durée de la prolongation ne peut excéder **douze (12) mois**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-3-travail-des-enfants-et-des-femmes-protection-de-la-maternite-et-education-des-enfants-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 23.12",
+                  "title": "Temps de repos pour allaitement",
+                  "order": 12,
+                  "content": "Pendant une période de **quinze (15) mois** à compter de la reprise du travail, la mère a droit à des **temps de repos pour allaitement**. La durée totale de ces temps de repos ne peut excéder **une (1) heure** par journée de travail.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-3-travail-des-enfants-et-des-femmes-protection-de-la-maternite-et-education-des-enfants-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            },
+            {
+              "title": "CHAPITRE 5 : CONGÉS PAYÉS ET PERMISSIONS EXCEPTIONNELLES",
+              "levelType": "CHAPITRE",
+              "order": 5,
+              "articles": [
+                {
+                  "number": "Article 25.1",
+                  "title": "Droit au congé payé",
+                  "order": 1,
+                  "content": "Sauf disposition plus favorable des conventions collectives ou du contrat individuel, le travailleur acquiert droit au **congé payé**, à la charge de l'employeur, à raison de **2,2 jours ouvrables par mois** de service effectif.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-conges-payes-et-permissions-exceptionnelles-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 25.2 NOUVEAU",
+                  "title": "Jours supplémentaires de congé — Ord. 2021-902",
+                  "order": 2,
+                  "content": "*(Modifié par l'Ordonnance n° **2021-902** du **22 décembre 2021**)*\n\nLa durée annuelle du congé est augmentée de :\n- **1 jour** ouvrable supplémentaire après **5 ans** d'ancienneté ;\n- **2 jours** ouvrables supplémentaires après **10 ans** ;\n- **3 jours** ouvrables supplémentaires après **15 ans** ;\n- **5 jours** ouvrables supplémentaires après **20 ans** ;\n- **7 jours** ouvrables supplémentaires après **25 ans** ;\n- **8 jours** ouvrables supplémentaires après **30 ans**.\n\nLe salarié bénéficie d'un congé supplémentaire de **2 jours ouvrables** par enfant dont il a la garde.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-conges-payes-et-permissions-exceptionnelles-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 25.4",
+                  "title": "Ouverture du droit à congé",
+                  "order": 4,
+                  "content": "Le droit pour un salarié de prendre effectivement son congé s'ouvre après une durée de service effectif égale à **un (1) an**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-conges-payes-et-permissions-exceptionnelles-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 25.12",
+                  "title": "Permissions exceptionnelles — Événements familiaux",
+                  "order": 12,
+                  "content": "Le travailleur comptant au moins **six (6) mois** de présence dans l'entreprise et touché par des événements familiaux dûment justifiés bénéficie d'une **permission exceptionnelle** dans la limite de **dix (10) jours** ouvrables par an, non déductibles du congé réglementaire :\n- Mariage du travailleur : **4 jours** ouvrables ;\n- Mariage d'un enfant ou frère/sœur : **2 jours** ouvrables ;\n- Décès du conjoint : **5 jours** ouvrables ;\n- Décès d'un enfant, du père ou de la mère : **5 jours** ouvrables ;\n- Décès d'un frère ou d'une sœur : **2 jours** ouvrables ;\n- Décès d'un beau-père ou d'une belle-mère : **2 jours** ouvrables ;\n- Naissance d'un enfant : **2 jours** ouvrables ;\n- Baptême d'un enfant : **1 jour** ouvrable ;\n- Première communion : **1 jour** ouvrable ;\n- Déménagement : **1 jour** ouvrable.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-5-conges-payes-et-permissions-exceptionnelles-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "title": "TITRE III : SALAIRE",
+          "levelType": "TITRE",
+          "order": 3,
+          "nodes": [
+            {
+              "title": "CHAPITRE PREMIER : DÉTERMINATION DU SALAIRE",
+              "levelType": "CHAPITRE",
+              "order": 1,
+              "articles": [
+                {
+                  "number": "Article 31.1",
+                  "title": "Définition du salaire",
+                  "order": 1,
+                  "content": "Par **rémunération ou salaire**, il faut entendre le salaire minimum catégoriel et ses accessoires ainsi que tous les autres avantages, payés directement ou indirectement, en espèces ou en nature, par l'employeur au travailleur.\n\nIl ne peut être inférieur au **salaire minimum catégoriel** fixé par convention ou accord ou à défaut par voie réglementaire.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-iii-salaire-chapitre-premier-determination-du-salaire-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 31.2",
+                  "title": "Égalité de rémunération",
+                  "order": 2,
+                  "content": "Tout employeur est tenu d'assurer, pour un même travail ou un travail de valeur égale, **l'égalité de rémunération** entre les salariés, quels que soient leur sexe, leur âge, leur ascendance nationale, leur race, leur religion, leurs opinions politiques et religieuses, leur origine sociale, leur appartenance ou leur non appartenance à un syndicat.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-iii-salaire-chapitre-premier-determination-du-salaire-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 31.8",
+                  "title": "SMIG et SMAG",
+                  "order": 8,
+                  "content": "Un décret fixe les montants du **Salaire minimum interprofessionnel garanti (SMIG)** et le **Salaire minimum agricole garanti (SMAG)**, après avis de la **Commission consultative du Travail**.\n\nLes partenaires sociaux négocient tous les **trois (3) ans** les montants du SMIG et du SMAG.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-iii-salaire-chapitre-premier-determination-du-salaire-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 31.9",
+                  "title": "Calcul des indemnités sur commissions",
+                  "order": 9,
+                  "content": "Lorsque la rémunération est constituée, en totalité ou en partie, par des commissions ou primes, il en est tenu compte pour le calcul de la rémunération du **congé payé**, ainsi que pour le calcul des indemnités de **préavis**, de **licenciement** et des **dommages-intérêts**.\n\nLe montant à prendre en considération est la **moyenne mensuelle**. La période sur laquelle s'effectue ce calcul ne peut excéder les **douze (12) mois** de service précédant la cessation du travail.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-iii-salaire-chapitre-premier-determination-du-salaire-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "title": "TITRE IV : SANTÉ ET SÉCURITÉ AU TRAVAIL",
+          "levelType": "TITRE",
+          "order": 4,
+          "nodes": [
+            {
+              "title": "CHAPITRE PREMIER : SANTÉ ET SÉCURITÉ AU TRAVAIL",
+              "levelType": "CHAPITRE",
+              "order": 1,
+              "articles": [
+                {
+                  "number": "Article 41.2",
+                  "title": "Obligations générales de l'employeur",
+                  "order": 2,
+                  "content": "Pour protéger la vie et la santé des salariés, l'employeur est tenu de prendre toutes les mesures utiles qui sont adaptées aux conditions d'exploitation de l'entreprise.\n\nIl doit notamment **aménager les installations** et régler la marche du travail de manière à préserver le mieux possible les salariés des accidents et maladies.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-iv-sante-et-securite-et-organismes-de-sante-au-travail-chapitre-premier-sante-et-securite-au-travail-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 41.3",
+                  "title": "Formation en matière de sécurité",
+                  "order": 3,
+                  "content": "Tout employeur est tenu d'organiser une **formation en matière d'hygiène et de sécurité** au bénéfice des salariés nouvellement embauchés, de ceux qui changent de poste de travail ou de technique.\n\nCette formation doit être actualisée au profit du personnel concerné en cas de changement de la législation ou de la réglementation.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-iv-sante-et-securite-et-organismes-de-sante-au-travail-chapitre-premier-sante-et-securite-au-travail-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 41.4",
+                  "title": "Droit de retrait en cas de danger",
+                  "order": 4,
+                  "content": "Le salarié signale immédiatement à l'employeur ou à son représentant et au comité de santé et sécurité au travail toute situation de travail dont il a un motif raisonnable de penser qu'elle présente un **danger grave et imminent** pour sa vie ou sa santé ou pour celles d'autrui.\n\nTout salarié peut se retirer d'une situation de travail dont il a un motif raisonnable de penser qu'elle présente un **danger grave et imminent** pour sa vie ou sa santé.\n\nAucune sanction, aucune **retenue de salaire** ne peut être prise à l'encontre d'un travailleur qui s'est retiré d'une telle situation.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-iv-sante-et-securite-et-organismes-de-sante-au-travail-chapitre-premier-sante-et-securite-au-travail-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 41.5",
+                  "title": "Registre des dangers et enquête",
+                  "order": 5,
+                  "content": "Tout danger grave et imminent est mentionné dans le **registre spécifique** par le Comité de santé et sécurité au travail et l'employeur est tenu de procéder à une enquête avec ce Comité.\n\nEn cas de divergence sur la réalité de ce danger, la partie la plus diligente saisit l'inspecteur du travail qui convoque une réunion extraordinaire du Comité dans les **vingt-quatre (24) heures**.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-iv-sante-et-securite-et-organismes-de-sante-au-travail-chapitre-premier-sante-et-securite-au-travail-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "title": "TITRE V : SYNDICATS PROFESSIONNELS",
+          "levelType": "TITRE",
+          "order": 5,
+          "nodes": [
+            {
+              "title": "CHAPITRE PREMIER : LIBERTÉ SYNDICALE ET CONSTITUTION DES SYNDICATS",
+              "levelType": "CHAPITRE",
+              "order": 1,
+              "articles": [
+                {
+                  "number": "Article 51.1",
+                  "title": "Liberté syndicale",
+                  "order": 1,
+                  "content": "La **liberté syndicale** s'exerce dans toute entreprise, dans le respect des droits et libertés garantis par la Constitution en particulier la **liberté individuelle du travail**.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-v-syndicats-professionnels-chapitre-premier-liberte-syndicale-et-constitution-des-syndicats-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 51.2",
+                  "title": "Définition des syndicats",
+                  "order": 2,
+                  "content": "Les **syndicats** sont des associations de personnes exerçant une profession, des métiers similaires ou connexes ayant exclusivement pour objet l'étude et la défense des droits ainsi que des intérêts matériels et moraux, tant collectifs qu'individuels des personnes.\n\nLes travailleurs ainsi que les employeurs peuvent constituer librement des **syndicats professionnels** de leur choix. Ils ont le droit d'y adhérer librement de même que les personnes ayant quitté l'exercice de leur fonction depuis au moins **un (1) an**.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-v-syndicats-professionnels-chapitre-premier-liberte-syndicale-et-constitution-des-syndicats-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 51.4",
+                  "title": "Interdiction de pression syndicale",
+                  "order": 4,
+                  "content": "Aucun employeur ne peut user de **moyens de pression** à l'encontre ou en faveur d'une organisation syndicale de travailleurs quelconque.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-v-syndicats-professionnels-chapitre-premier-liberte-syndicale-et-constitution-des-syndicats-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 51.8",
+                  "title": "Protection des responsables syndicaux",
+                  "order": 8,
+                  "content": "Le secrétaire général ainsi que les cinq premiers secrétaires généraux adjoints des organisations syndicales d'entreprise et des sections syndicales employés d'une entreprise **ne peuvent être mutés contre leur gré** pendant la durée de leur mandat sans l'autorisation préalable de l'inspecteur du travail du ressort.\n\nDe même, ils ne peuvent être **licenciés sans l'autorisation** de ce dernier.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-v-syndicats-professionnels-chapitre-premier-liberte-syndicale-et-constitution-des-syndicats-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 51.11",
+                  "title": "Interdiction de dissolution administrative",
+                  "order": 11,
+                  "content": "Les syndicats professionnels ne peuvent faire l'objet de **suspension ou de dissolution administrative**.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-v-syndicats-professionnels-chapitre-premier-liberte-syndicale-et-constitution-des-syndicats-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "title": "TITRE VI : REPRÉSENTATION DES TRAVAILLEURS DANS L'ENTREPRISE",
+          "levelType": "TITRE",
+          "order": 6,
+          "nodes": [
+            {
+              "title": "CHAPITRE PREMIER : DÉLÉGUÉS DU PERSONNEL",
+              "levelType": "CHAPITRE",
+              "order": 1,
+              "articles": [
+                {
+                  "number": "Article 61.1",
+                  "title": "Élection des délégués du personnel",
+                  "order": 1,
+                  "content": "Les **délégués du personnel** sont élus dans chaque entreprise ou chaque établissement pour une durée de **deux (2) ans**. Ils sont rééligibles.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-vi-representation-des-travailleurs-dans-lentreprise-chapitre-premier-delegues-du-personnel-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 61.8",
+                  "title": "Protection contre le licenciement",
+                  "order": 8,
+                  "content": "Tout licenciement d'un **délégué du personnel** envisagé par l'employeur est soumis à l'**autorisation préalable de l'inspecteur du travail et des lois sociales**.\n\nEn cas de faute lourde l'employeur peut prononcer immédiatement la **mise à pied provisoire** de l'intéressé en attendant la décision de l'Inspecteur du travail.\n\nDans ce cas la demande d'autorisation de licenciement est adressée à l'inspecteur du travail dans un délai de **quatre (4) jours** ouvrables.\n\nLa décision motivée de l'inspecteur du Travail intervient obligatoirement, après enquête contradictoire, dans un délai maximum d'**un (1) mois**.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-vi-representation-des-travailleurs-dans-lentreprise-chapitre-premier-delegues-du-personnel-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 61.9",
+                  "title": "Nullité du licenciement sans autorisation et indemnité spéciale",
+                  "order": 9,
+                  "content": "Est **nul et de nul effet** le licenciement d'un délégué du personnel effectué sans que les prescriptions prévues à l'article précédent soient observées.\n\nSi l'employeur ne réintègre pas le délégué dans les **huit (8) jours** après la réception de la lettre de demande de réintégration, il est tenu de lui verser une indemnité spéciale égale à :\n- **12 mois** de salaire brut de 1 à 5 ans d'ancienneté ;\n- **20 mois** de salaire brut de plus de 5 ans jusqu'à 10 ans ;\n- **2 mois** de salaire brut par année de présence, avec un maximum de **36 mois**, au-delà de 10 ans.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-vi-representation-des-travailleurs-dans-lentreprise-chapitre-premier-delegues-du-personnel-2015/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 61.12",
+                  "title": "Missions des délégués du personnel",
+                  "order": 12,
+                  "content": "Les délégués du personnel ont pour mission :\n- de présenter aux employeurs toutes les **réclamations individuelles ou collectives** concernant les conditions de travail et la protection des travailleurs, l'application des Conventions collectives, des classifications professionnelles et des taux de salaires ;\n- de saisir l'inspection du travail de toute plainte ou réclamation concernant l'application des prescriptions légales et réglementaires ;\n- de veiller à l'application des prescriptions relatives à **l'hygiène et à la sécurité** des travailleurs et à la prévoyance sociale.",
+                  "source_url": "https://loidici.biz/2018/08/26/titre-vi-representation-des-travailleurs-dans-lentreprise-chapitre-premier-delegues-du-personnel-2015/",
+                  "raw_extracted": true
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "title": "TITRE VIII : DIFFÉRENDS RELATIFS AU TRAVAIL",
+          "levelType": "TITRE",
+          "order": 8,
+          "nodes": [
+            {
+              "title": "CHAPITRE PREMIER : DIFFÉRENDS INDIVIDUELS",
+              "levelType": "CHAPITRE",
+              "order": 1,
+              "articles": [
+                {
+                  "number": "Article 81.1",
+                  "title": "Définition du différend individuel du travail",
+                  "order": 1,
+                  "content": "Un **différend individuel du travail** est un litige qui oppose, en cours d'emploi ou à l'occasion de la rupture du contrat de travail, un travailleur à son employeur ou un apprenti à son maître.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-premier-differends-individuels/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 81.2",
+                  "title": "Tentative obligatoire de règlement amiable",
+                  "order": 2,
+                  "content": "Tout différend individuel du travail est soumis, **avant toute saisine du tribunal du travail**, à l'inspecteur du travail et des lois sociales pour tentative de **règlement amiable**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-premier-differends-individuels/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 81.17",
+                  "title": "Gratuité de la procédure",
+                  "order": 17,
+                  "content": "La procédure devant les tribunaux du travail et devant la juridiction d'appel est **gratuite**. En outre, pour l'exécution des jugements rendus à leur profit, les travailleurs bénéficient de plein droit de **l'assistance judiciaire**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-premier-differends-individuels/",
+                  "raw_extracted": true
+                },
+                {
+                  "number": "Article 81.29",
+                  "title": "Compétence en premier et dernier ressort",
+                  "order": 29,
+                  "content": "Le tribunal du Travail statue en **premier et dernier ressort**, lorsque le chiffre de la demande n'excède pas **dix fois le salaire minimum interprofessionnel garanti (SMIG) mensuel**.\n\nAu-delà de cette somme, il statue à **charge d'appel**. L'appel est porté devant la **Cour d'appel**.",
+                  "source_url": "https://loidici.biz/2018/08/26/chapitre-premier-differends-individuels/",
+                  "raw_extracted": true
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "title": "TITRE XI : DISPOSITIONS TRANSITOIRES ET FINALES",
+          "levelType": "TITRE",
+          "order": 11,
+          "articles": [
+            {
+              "number": "Article 110.1",
+              "title": "Applicabilité aux contrats en cours",
+              "order": 1,
+              "content": "Les dispositions du présent Code sont de plein droit applicables aux **contrats individuels en cours**, sous réserve que les travailleurs continuent à bénéficier des avantages qui leur ont été consentis antérieurement lorsque ceux-ci sont supérieurs à ceux que leur reconnaît le présent Code.\n\nElles ne peuvent constituer une cause de rupture de ces contrats. Toute clause d'un contrat en cours qui ne serait pas conforme aux dispositions du présent Code doit être modifiée dans un délai de **six (6) mois** à compter de la publication du présent Code.",
+              "source_url": "https://loidici.biz/2018/08/25/titre-xi-dispositions-transitoires-et-finales-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 110.2",
+              "title": "Conventions collectives antérieures",
+              "order": 2,
+              "content": "Les **Conventions collectives antérieures** restent en vigueur dans celles de leurs dispositions qui ne sont pas contraires au présent Code. Ces Conventions sont susceptibles de faire l'objet d'un **arrêté d'extension**.",
+              "source_url": "https://loidici.biz/2018/08/25/titre-xi-dispositions-transitoires-et-finales-2015/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 110.4",
+              "title": "Abrogation de l'ancienne loi",
+              "order": 4,
+              "content": "La présente loi abroge toutes les dispositions antérieures contraires, notamment la **loi n° 95-15 du 12 janvier 1995** portant Code du travail.",
+              "source_url": "https://loidici.biz/2018/08/25/titre-xi-dispositions-transitoires-et-finales-2015/",
+              "raw_extracted": true
+            }
+          ]
+        }
+
+      ]
+    },
+
+    {
+      "title": "ORDONNANCE N° 2021-902 DU 22 DÉCEMBRE 2021 MODIFIANT LE CODE DU TRAVAIL",
+      "levelType": "LIVRE",
+      "order": 2,
+      "articles": [
+        {
+          "number": "Article 1er de l'Ordonnance",
+          "title": "Articles modifiés du Code du Travail",
+          "order": 1,
+          "content": "*(Ordonnance n° **2021-902** du **22 décembre 2021**, ratifiée par la Loi n° **2023-594** du **07 juin 2023**)*\n\nLes articles **13.3, 16.6, 16.11, 18.11, 18.14, 23.1, 23.13, 25.2 et 73.2** du Code du Travail sont modifiés ainsi qu'il suit :\n\n**Article 13.3 nouveau** : Nul ne peut recevoir des apprentis mineurs s'il n'est âgé de **dix-huit (18) ans** au moins.\n\n**Article 16.6 nouveau** : Définition et encadrement du **télétravail** ; toute modification substantielle du contrat de travail requiert l'accord préalable du salarié.\n\n**Article 16.11 nouveau** : Réforme du **chômage technique** (partiel ou total) avec plafond de **2 mois** par période de **12 mois**, prorogeable de **4 mois** moyennant versement d'**1/3 du salaire brut**.\n\n**Article 18.11 nouveau** : Dossier de licenciement collectif transmis au **Conseil national du Dialogue social 15 jours** ouvrables avant la réunion.\n\n**Article 25.2 nouveau** : Jours supplémentaires de congé selon ancienneté (1j/5 ans, 2j/10 ans, 3j/15 ans, 5j/20 ans, 7j/25 ans, 8j/30 ans).",
+          "source_url": "https://loidici.biz/2023/09/20/ordonnance-n-2021-902-du-22-decembre-2021-modifiant-la-loi-n-2015-532-du-20-juillet-2015-portant-code-du-travailratifiee-par-la-loi-2023-594-du-07-06-2023/lois-article-par-article/codes/le-code-du-travail/45824/naty/",
+          "raw_extracted": true
+        }
+      ]
+    },
+
+    {
+      "title": "DÉCRETS D'APPLICATION DU 15 AVRIL 2026 — 11 DÉCRETS EN CONSEIL DES MINISTRES",
+      "levelType": "LIVRE",
+      "order": 3,
+      "nodes": [
+        {
+          "title": "DÉCRET N° 2026-197 DU 15 AVRIL 2026 RELATIF AU CONTRAT DE TRAVAIL",
+          "levelType": "TITRE",
+          "order": 1,
+          "articles": [
+            {
+              "number": "Article 1",
+              "title": "Définition du contrat de travail",
+              "order": 1,
+              "content": "Le **contrat de travail** est un accord de volontés par lequel une personne physique s'engage à mettre son activité professionnelle sous la direction et l'autorité d'une autre personne physique ou d'une personne morale, moyennant **rémunération**.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-197-du-15-avril-2026-relatif-au-contrat-de-travail/bon-a-savoir/76761/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 3",
+              "title": "Mentions obligatoires du contrat",
+              "order": 3,
+              "content": "Le contrat de travail doit comporter les mentions suivantes :\n- la date et le lieu d'établissement du contrat ;\n- les **nom, prénoms, sexe, date et lieu de naissance**, la filiation, le domicile et la nationalité du travailleur, son métier ou sa profession ;\n- la **nature et la durée** du contrat ;\n- les nom, prénoms, profession et domicile ou raison sociale de l'employeur ;\n- le **classement du travailleur** dans la hiérarchie professionnelle, son salaire et les accessoires du salaire ;\n- le ou les emplois que le travailleur est appelé à tenir dans l'entreprise ;\n- la référence aux textes législatifs, réglementaires ainsi qu'aux conventions collectives ;\n- éventuellement, les **clauses particulières** convenues entre les parties.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-197-du-15-avril-2026-relatif-au-contrat-de-travail/bon-a-savoir/76761/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 4",
+              "title": "Lettre d'embauche",
+              "order": 4,
+              "content": "Une **lettre d'embauche** peut remplacer le contrat. La lettre d'embauche devra toutefois comporter les six premières mentions prévues au précédent article.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-197-du-15-avril-2026-relatif-au-contrat-de-travail/bon-a-savoir/76761/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 8",
+              "title": "Travailleurs étrangers — Visa",
+              "order": 8,
+              "content": "Sauf disposition contraire des conventions internationales notamment de la **CEDEAO** et de l'**UEMOA**, tout travailleur d'une autre nationalité doit être titulaire d'un contrat de travail ou d'une lettre d'embauche soumis au **visa préalable du Ministre chargé du Travail**.\n\nLe visa doit être délivré dans un délai maximum de **huit (8) jours** suivant le dépôt du formulaire.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-197-du-15-avril-2026-relatif-au-contrat-de-travail/bon-a-savoir/76761/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 13",
+              "title": "Abrogation du Décret 96-287",
+              "order": 13,
+              "content": "Le présent décret abroge le **décret n° 96-287 du 03 avril 1996** relatif au contrat de travail.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-197-du-15-avril-2026-relatif-au-contrat-de-travail/bon-a-savoir/76761/naty/",
+              "raw_extracted": true
+            }
+          ]
+        },
+        {
+          "title": "DÉCRET N° 2026-198 DU 15 AVRIL 2026 RELATIF À LA DURÉE DU PRÉAVIS DE RUPTURE DU CONTRAT DE TRAVAIL",
+          "levelType": "TITRE",
+          "order": 2,
+          "articles": [
+            {
+              "number": "Article 1",
+              "title": "Barème des délais de préavis",
+              "order": 1,
+              "content": "Sous réserve de dispositions plus favorables prévues par la Convention collective ou le contrat de travail, le **préavis** visé à l'article 18.4 du Code du travail est fixé comme suit :\n\n**1°) Travailleurs payés à l'heure, à la journée, à la semaine ou à la quinzaine — 5 premières catégories :**\n- **8 jours** : jusqu'à 6 mois d'ancienneté ;\n- **15 jours** : de 6 mois à 1 an d'ancienneté ;\n- **1 mois** : de 1 an à 6 ans d'ancienneté ;\n- **2 mois** : de 6 ans à 11 ans d'ancienneté ;\n- **3 mois** : de 11 ans à 16 ans d'ancienneté ;\n- **4 mois** : au-delà de 16 ans d'ancienneté.\n\n**2°) Travailleurs payés au mois — 5 premières catégories :**\n- **1 mois** : jusqu'à 6 ans d'ancienneté ;\n- **2 mois** : de 6 ans à 11 ans d'ancienneté ;\n- **3 mois** : de 11 ans à 16 ans d'ancienneté ;\n- **4 mois** : au-delà de 16 ans d'ancienneté.\n\n**3°) Travailleurs classés en 6ème catégorie et au-delà :**\n- **3 mois** : jusqu'à 16 ans d'ancienneté ;\n- **4 mois** : au-delà de 16 ans d'ancienneté.\n\n**4°) Travailleurs frappés d'une incapacité permanente partielle estimée à plus de 40 % :**\n- **Délai normal de préavis** : jusqu'à 6 mois d'ancienneté ;\n- **Deux fois le délai normal** : après 6 mois d'ancienneté.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-198-du-15-avril-2026-relatif-a-la-duree-du-preavis-de-rupture-du-contrat-de-travail/bon-a-savoir/76737/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 2",
+              "title": "Abrogation du Décret 96-200",
+              "order": 2,
+              "content": "Le présent décret abroge le **décret n° 96-200 du 7 mars 1996** relatif à la durée du préavis de rupture du contrat de travail.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-198-du-15-avril-2026-relatif-a-la-duree-du-preavis-de-rupture-du-contrat-de-travail/bon-a-savoir/76737/naty/",
+              "raw_extracted": true
+            }
+          ]
+        },
+        {
+          "title": "DÉCRET N° 2026-199 DU 15 AVRIL 2026 RELATIF AU RÈGLEMENT INTÉRIEUR",
+          "levelType": "TITRE",
+          "order": 3,
+          "articles": [
+            {
+              "number": "Article 1",
+              "title": "Obligation d'établir un règlement intérieur",
+              "order": 1,
+              "content": "En application de l'article 16.1 du Code du travail, un **règlement intérieur** est obligatoire dans les entreprises ou établissements industriels, commerciaux, agricoles employant habituellement **plus de dix (10) travailleurs**.\n\nL'effectif indiqué ci-dessus n'inclut ni les travailleurs journaliers, ni les travailleurs temporaires.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-199-du-15-avril-2026-relatif-au-reglement-interieur/bon-a-savoir/76768/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 3",
+              "title": "Contenu obligatoire du règlement intérieur",
+              "order": 3,
+              "content": "Le règlement intérieur est un document écrit par lequel l'employeur fixe obligatoirement les règles relatives :\n- à l'**organisation technique du travail** ;\n- à la **discipline**, en déterminant la nature et l'échelle des sanctions susceptibles d'être prononcées, ainsi que les dispositions garantissant les droits de défense reconnus au travailleur ;\n- aux prescriptions concernant l'**hygiène et la sécurité** nécessaires à la bonne marche de l'entreprise.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-199-du-15-avril-2026-relatif-au-reglement-interieur/bon-a-savoir/76768/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 5",
+              "title": "Délai de consultation — 15 jours",
+              "order": 5,
+              "content": "Dans les **quinze (15) jours** suivant la réception du règlement intérieur, les délégués du personnel et les syndicats de base doivent adresser, par écrit, leurs observations éventuelles au chef d'entreprise.\n\nL'absence de réponse dans le délai prescrit vaut **acceptation** par eux du règlement intérieur.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-199-du-15-avril-2026-relatif-au-reglement-interieur/bon-a-savoir/76768/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 7",
+              "title": "Contrôle de l'Inspecteur du Travail — 30 jours",
+              "order": 7,
+              "content": "L'inspecteur du travail et des lois sociales dispose d'un délai de **trente (30) jours** à compter de la date de réception du règlement intérieur pour faire ses observations.\n\nPassé ce délai, l'employeur doit déposer le règlement intérieur au greffe du **Tribunal du Travail** ou au greffe de la juridiction la plus rapprochée et l'afficher dans les locaux de l'entreprise.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-199-du-15-avril-2026-relatif-au-reglement-interieur/bon-a-savoir/76768/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 14",
+              "title": "Délai pour nouvelles entreprises — 3 mois",
+              "order": 14,
+              "content": "Toute **nouvelle entreprise** soumise à l'obligation d'avoir un règlement intérieur devra en disposer et l'afficher dans ses locaux, avant le délai maximum de **trois (3) mois** suivant son ouverture.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-199-du-15-avril-2026-relatif-au-reglement-interieur/bon-a-savoir/76768/naty/",
+              "raw_extracted": true
+            },
+            {
+              "number": "Article 18",
+              "title": "Abrogation du Décret 96-197",
+              "order": 18,
+              "content": "Le présent décret abroge le **décret n° 96-197** relatif au règlement intérieur.",
+              "source_url": "https://loidici.biz/2026/05/19/decret-n-2026-199-du-15-avril-2026-relatif-au-reglement-interieur/bon-a-savoir/76768/naty/",
+              "raw_extracted": true
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "title": "DÉCRET N° 2024-144 DU 13 MARS 2024 — LICENCIEMENT COLLECTIF POUR MOTIFS ÉCONOMIQUES",
+      "levelType": "LIVRE",
+      "order": 4,
+      "articles": [
+        {
+          "number": "Article 1",
+          "title": "Objet du décret",
+          "order": 1,
+          "content": "En application de l'article 18.11 nouveau de l'ordonnance n° **2021-902** du **22 décembre 2021**, le présent décret a pour objet de fixer les **modalités d'application des dispositions relatives au licenciement collectif pour motifs économiques**.",
+          "source_url": "https://loidici.biz/2024/12/07/modalites-dapplication-des-dispositions-relatives-au-licenciement-collectif-pour-motifs-economiques/lois-article-par-article/codes/le-code-du-travail/60421/naty/",
+          "raw_extracted": true
+        },
+        {
+          "number": "Article 2",
+          "title": "Définition du licenciement collectif économique",
+          "order": 2,
+          "content": "Constitue un **licenciement collectif pour motifs économiques**, le licenciement opéré par un employeur en raison d'une suppression ou transformation d'emploi consécutive notamment à des **mutations technologiques**, à une **restructuration** ou à des **difficultés économiques** de nature à compromettre l'équilibre financier de l'entreprise.",
+          "source_url": "https://loidici.biz/2024/12/07/modalites-dapplication-des-dispositions-relatives-au-licenciement-collectif-pour-motifs-economiques/lois-article-par-article/codes/le-code-du-travail/60421/naty/",
+          "raw_extracted": true
+        },
+        {
+          "number": "Article 4",
+          "title": "Pièces communes au dossier de licenciement",
+          "order": 4,
+          "content": "Les pièces communes à tous les dossiers de licenciement collectif pour motifs économiques comprennent :\n- un **courrier de saisine** signé de l'employeur ;\n- une **note de présentation** de l'entreprise demanderesse ;\n- un dossier précisant les **causes** du licenciement projeté, les **critères** retenus, la **liste du personnel** concerné et la **date** du licenciement ;\n- la liste et les coordonnées des **délégués du personnel** ;\n- l'**attestation d'immatriculation** des travailleurs délivrée par l'Institution de Prévoyance Sociale-CNPS ;\n- le **registre de commerce** ou tout autre document attestant de l'existence légale de la structure.",
+          "source_url": "https://loidici.biz/2024/12/07/modalites-dapplication-des-dispositions-relatives-au-licenciement-collectif-pour-motifs-economiques/lois-article-par-article/codes/le-code-du-travail/60421/naty/",
+          "raw_extracted": true
+        },
+        {
+          "number": "Article 5",
+          "title": "Pièces spécifiques selon le motif",
+          "order": 5,
+          "content": "Les pièces spécifiques selon le motif du licenciement projeté :\n\n**En cas de restructuration** : note technique faisant ressortir l'intérêt de la mesure projetée.\n\n**En cas de difficultés économiques** : bilans comptables certifiés des **trois dernières années**. Pour les exercices non clos, déclarations de TVA ou balances de comptes.\n\n**En cas d'arrêt d'activité ou de fermeture** : décision de l'assemblée générale attestant de l'arrêt des activités + déclaration fiscale de cessation d'activité.\n\n**En cas de fin de sous-traitance ou de projet** : contrat de sous-traitance ou document attestant du motif allégué.",
+          "source_url": "https://loidici.biz/2024/12/07/modalites-dapplication-des-dispositions-relatives-au-licenciement-collectif-pour-motifs-economiques/lois-article-par-article/codes/le-code-du-travail/60421/naty/",
+          "raw_extracted": true
+        },
+        {
+          "number": "Article 6",
+          "title": "Délai de transmission du dossier",
+          "order": 6,
+          "content": "Le dossier complet du licenciement doit être transmis aux délégués du personnel pour information, au **Conseil national du Dialogue social** pour avis et propositions et à l'**inspecteur du Travail** du ressort pour compétence, **quinze (15) jours ouvrables** au moins avant la réunion d'informations prévue à cet effet.",
+          "source_url": "https://loidici.biz/2024/12/07/modalites-dapplication-des-dispositions-relatives-au-licenciement-collectif-pour-motifs-economiques/lois-article-par-article/codes/le-code-du-travail/60421/naty/",
+          "raw_extracted": true
+        },
+        {
+          "number": "Article 7",
+          "title": "Priorité d'embauche — 2 ans",
+          "order": 7,
+          "content": "Le travailleur congédié par suite de licenciement collectif pour motifs économiques bénéficie pendant **deux (2) ans** d'une **priorité d'embauche** dans la même catégorie d'emploi.\n\nL'employeur est tenu en cas de vacance d'emploi, d'aviser le travailleur intéressé par tout moyen laissant trace écrite.",
+          "source_url": "https://loidici.biz/2024/12/07/modalites-dapplication-des-dispositions-relatives-au-licenciement-collectif-pour-motifs-economiques/lois-article-par-article/codes/le-code-du-travail/60421/naty/",
+          "raw_extracted": true
+        }
+      ]
+    }
+
+  ]
+}

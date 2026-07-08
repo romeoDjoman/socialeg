@@ -1,0 +1,46 @@
+{
+    "document": {
+        "title": "Arrêté n° 2015-855 portant application du barème des salaires minima catégoriels conventionnels de 2015",
+        "type": "ARRETE",
+        "officialSource": "Arrêté n° 2015-855 du 30 décembre 2015",
+        "domain_slug": "travail",
+        "description": "Cet arrêté fixe les taux de revalorisation applicables aux salaires minima dans les différents secteurs d'activité (Banque, Agriculture, Industrie, etc.) suite aux accords conventionnels de 2015.",
+        "promulgationDate": "2015-12-30",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu de l'Arrêté",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Le barème des salaires minima catégoriels conventionnels est revalorisé par secteur d'activité tel qu’il suit :\n\n- **1- Banque :** 11% (1er janvier 2015)\n- **2- Assurance :** 11% (1er janvier 2015)\n- **3- Agricole, Elevage et Forestier**, Haras, Entreprises de Marais Salants, d'Entretien et de mise en état des jardins : 6% (1er janvier 2015)\n- **4- Production agricole :** 8% (1er janvier 2015)\n- **5- Entreprises pétrolières de distribution :** 8,17% (1er janvier 2015)\n- **6- Entreprises pétrolières d'exploration-production :** 7% (1er janvier 2015)\n- **7- Industrie polygraphique :** 8% (1er janvier 2015)\n- **8- Industrie mécanique**-industries extractives et prospection minière-Industrie alimentaire, Industrie des corps gras, industrie chimique et autres, Transport : 8% (1er janvier 2015)\n- **9- Industrie du bois :** 8% (1er janvier 2015)\n- **10- Commerce, Distribution**, Négoce et Professions libérales : 9% (1er janvier 2015)\n- **11- Gens de maison :**\n  - 2ème catégorie : 10% pour tenir compte du niveau du SMIG\n  - 3ème catégorie à la 7ème catégorie : 9% (1er janvier 2015)\n- **12- Hôtellerie - Tourisme :** 9% (1er janvier 2015)\n- **13- Industrie textile :** 8% (1er janvier 2015)\n- **14- Dockers (SEMP/VBMQD) :** 13% (1er janvier 2015)\n- **15- Industrie de transformation de thon :** 8% (1er janvier 2015)\n- **16- Bâtiment, Travaux Publics** et activités connexes : 9% (1er janvier 2015)\n- **17- Groupement Interprofessionnel de l‘Automobile**, Matériels et Equipements (GIPAME) S'aligne sur les taux déjà obtenus par : Industrie mécanique (8%) - Commerce (9%) (1er janvier 2015)\n- **18- Sécurité privée :** 6% (1er janvier 2015)\n- **19- Industrie du sucre :** 9% (1er janvier 2015)\n- **20- instituts de recherche :** 8% (1er janvier 2015)\n- **21- Transport de fonds et valeurs :** 7% (1er janvier 2015)\n- **22- Auxiliaires du transport :** 8% (1er janvier 2015)\n- **23- Transport aérien :** 8% (1er janvier 2015)\n- **24- Nettoyage et salubrité :** 8% (1er janvier 2015)\n- **25- Secteur maritime :** Armement au commerce 5 % applicable au barème de l’entreprise Ivoirienne de Remorquage et de Sauvetage (IRES), étendu à l'ensemble des opérateurs du secteur (1er janvier 2015)\n- **26- Secteur maritime :** Pêche fraîche Confère nouveau barème (18 novembre 2015)."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Le taux de revalorisation obtenu dans chaque secteur d'activité est d’application uniforme pour toutes les catégories professionnelles concernées à l'exclusion de la 1ére catégorie (SMIG et SMAG)."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Les augmentations octroyées par les entreprises à l'ensemble de leurs salariés depuis 1998 ainsi que les « à valoirs » sur augmentations légales ou conventionnelles sont à prendre en compte dans l'application du nouveau barème."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Le champ d'application de ce barème des salaires s'étend aux secteurs non régis par la Convention Collective Interprofessionnelle du 20 juillet 1977."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Le présent arrêté sera enregistré, communiqué et publié dans le Journal Officiel de la République de Côte d’ivoire et partout où besoin sera."
+                }
+            ],
+            "children": []
+        }
+    ]
+}

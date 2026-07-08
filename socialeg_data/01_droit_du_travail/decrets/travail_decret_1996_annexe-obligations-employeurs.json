@@ -1,0 +1,31 @@
+{
+    "document": {
+        "title": "Annexe au Décret n° 96-209 relatif aux obligations des employeurs",
+        "type": "DECREE",
+        "officialSource": "Annexe au Décret n° 96-209 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Cette annexe fournit les modèles officiels de déclaration d'entreprise, à remplir par l'employeur selon que l'entreprise est constituée d'un seul ou de plusieurs établissements.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "MODÈLES DE DÉCLARATION D'ENTREPRISE",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Modèle N° 1",
+                    "title": "Entreprise constituée d'un seul établissement",
+                    "content": "- Nom ou raison sociale :\n- Forme juridique :\n  - Propriété individuelle\n  - Société (capital social) : montant libéré\n- Nom du chef de l'établissement :\n- Qualité du chef de l'établissement :\n  - Propriétaire\n  - Gérant salarié\n  - Gérant libre\n  - Directeur appointé\n  - Chef de chantier\n  - Autre (préciser)\n- Adresse de l'établissement :\n- Nature de l'établissement :\n  - Permanent\n  - Saisonniers\n- Activité principale réelle de l'établissement :\n- Activité (s) secondaire (s), le cas échéant :\n- Nombre total de travailleurs :\n  - Permanents (à temps plein / à temps partiel)\n  - Saisonniers\n  - Occasionnels (temporaires / autres)\n  - Etrangers par nationalité\n- Date d'ouverture de l'établissement :\n- Masse salariale annuelle versée ou prévue :\n- N° C.N.P.S :\n- N° ou Code fiscal :\n- Autres informations (préciser) :"
+                },
+                {
+                    "number": "Modèle N° 2",
+                    "title": "Entreprise comportant plusieurs établissements",
+                    "content": "- Nom de l'entrepreneur ou raison sociale de l'entreprise :\n- Forme juridique de l'entreprise :\n  - Individuelle\n  - Société (capital social) : montant libéré\n- Adresse du siège de l'entreprise :\n- Adresse du siège de l'établissement principal :\n- Activité principale réelle de l'entreprise :\n- Nombre d'établissements dans l'entreprise :\n- Adresse (s) :\n- Activité (s) :\n- Nombre total de travailleurs de l'entreprise et par établissement :\n  - Permanents (à temps plein / à temps partiel)\n  - Saisonniers\n  - Occasionnels (temporaires / autres)\n  - Etrangers, par nationalité\n- Date d'ouverture de l'entreprise :\n- Date d'ouverture de chaque établissement :\n- Masse salariale annuelle versée par l'entreprise ou prévue :\n- Masse salariale annuelle versée par établissement :\n- N° C.N.P.S. de chaque établissement :\n- N° ou Code fiscal de l'entreprise :\n- N° ou Code fiscal de chaque établissement :\n- Autres informations (préciser) :\n\n**FICHIER DES ETABLISSEMENTS**\n\n**I — IDENTIFICATION**\n**1°) Etablissement**\n- Sigle :\n- Raison sociale :\n- Localisation (avenue, rue, lot) :\n\n**2°) Entreprise mère**\n- Sigle :\n- Raison sociale :\n- Siège social :\n- Année de création de l'établissement :\n- Boîte postale :\n- Téléphone :\n- N° C.N.P.S. :\n- Registre de commerce n° :\n- Compte contribuable n° :\n- Branche d'activité de l'établissement (activité principale) :\n- Forme juridique :\n\n**II - EFFECTIF**\n**1°) Effectif et masse salariale**\n*(Tableau de répartition par nationalité : Ivoirien, Africain non ivoirien, Non Africain)*\n\n**2°) Effectif par catégories professionnelles**\n*(Direction, Cadres, Agents de maîtrise, Employés qualifiés, Employés non qualifiés, Ouvriers spécialisés, Manœuvres, Apprentis)*\n\n- 3° Chiffre d'Affaire :\n- 4° Valeur ajoutée :\n- 5° Charges sociales annuelles versées :"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

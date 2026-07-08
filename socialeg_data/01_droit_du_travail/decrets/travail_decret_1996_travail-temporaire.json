@@ -1,0 +1,236 @@
+{
+    "document": {
+        "title": "Décret n° 96-194 relatif au travail temporaire",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-194 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret régit le fonctionnement des agences d'intérim (entrepreneurs de travail temporaire) et fixe les droits, obligations et conditions d'exercice des travailleurs temporaires en Côte d'Ivoire.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Est entrepreneur de travail temporaire toute personne physique ou morale dont l'activité exclusive est de mettre à la disposition provisoire d'utilisateurs, personnes physiques ou morales, des salariés qu'en fonction d'une qualification convenue, elle embauche et rémunère à cet effet."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "La période pendant laquelle le travailleur temporaire est à la disposition de l'utilisateur est appelée mission.\n\nLa durée d'une mission ne peut être supérieure à **trois (3) mois**, elle est renouvelable par des périodes d'**un (1) mois** au maximum.\n\nUn accord conclu entre l'entrepreneur de travail temporaire et l'utilisateur détermine les conditions d'exécution de la mission."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Lorsque la durée de la mission du même travailleur excède la durée maximum prévue au précédent article, l'entrepreneur sera censé avoir fait le placement du travailleur concerné dans l'entreprise de l'utilisateur pour une durée indéterminée.\n\nDans ce cas le travailleur est réputé embauché par l'utilisateur, à compter de la date à laquelle la mission a commencé."
+                },
+                {
+                    "number": "Titre",
+                    "title": "CONDITIONS D'EXERCICE DE LA PROFESSION D'ENTREPRENEUR DE TRAVAIL TEMPORAIRE",
+                    "content": ""
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Toute personne physique qui souhaite exercer la profession d'entrepreneur de travail temporaire doit :\n\n- être majeur et jouir de ses droits civils ;\n- être de nationalité ivoirienne ou représentant d'une personne morale de droit ivoirien ;\n- n'avoir pas été condamné à une peine d'emprisonnement ferme pour délit contre l'honneur ou la probité ;\n- ne pas exercer de fonction rémunérée dans une Administration ou un Etablissement public.\n\nElle doit adresser au ministre chargé du Travail :\n\n- une demande d'autorisation d'exercice de la profession d'entrepreneur de travail temporaire ;\n- un extrait d'état civil ;\n- un extrait de casier judiciaire datant de moins de **trois (3) mois** ;\n- une attestation de l'Administration fiscale."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Toute personne morale qui souhaite exercer l'activité d'entrepreneur de travail temporaire doit adresser au ministre chargé du Travail, une demande à laquelle seront joints :\n\n- les statuts de la société ;\n- un certificat de position fiscale.\n\nOutre son casier judiciaire datant de moins de **trois (3) mois**, le représentant légal de la société doit remplir toutes les conditions prévues à l'article 4, alinéa premier ci-dessus."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Toute personne physique ou morale appartenant à un Etat accordant la réciprocité à la République de Côte d'Ivoire peut, si elle remplit les autres conditions prévues aux articles 4 ou 5 ci-dessus, être autorisée à exercer l'activité d'entrepreneur de travail temporaire."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Toute autorisation est accordée ou refusée dans les jours suivant la date de dépôt de la demande. Passé ce délai, sans réponse du ministre, l'autorisation est acquise.\n\nElle est accordée pour une période d'**un (1) an** renouvelable, compte tenu de critères préalablement déterminés par l'autorité compétente."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Après l'obtention de l'autorisation, toute personne physique ou morale concernée doit s'inscrire au registre du commerce préalablement à l'exercice de l'activité."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "Toute autorisation obtenue d'une manière frauduleuse ou sur la base de renseignements inexacts, fera l'objet d'un retrait sans préjudice de poursuites pénales.\n\nLe retrait de l'autorisation est notifié par écrit. Il produit effet à l'égard des tiers, **trente jours** après la date de la notification."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Tout contrat établi entre l'entrepreneur de travail temporaire et l'utilisateur ou le travailleur, avant que l'entrepreneur soit en possession de l'autorisation prescrite, est nul et de nul effet.\n\nEn l'absence d'autorisation, tout utilisateur devra assurer le paiement du salaire et des accessoires du salaire dus au travailleur pour la durée de la mission."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "L'entrepreneur de travail temporaire qui fait exécuter par les travailleurs des missions de durée généralement supérieure à celle prévue à l'article 2, alinéa 2, peut être frappé du retrait provisoire de l'autorisation pendant une durée qui ne peut excéder **un (1) mois**. Passé ce délai, il pourra être procédé au retrait définitif de l'autorisation."
+                },
+                {
+                    "number": "Titre",
+                    "title": "RELATIONS ENTRE L'ENTREPRENEUR DE TRAVAIL TEMPORAIRE ET LE TRAVAILLEUR TEMPORAIRE",
+                    "content": ""
+                },
+                {
+                    "number": "Article 12",
+                    "title": null,
+                    "content": "Tout candidat à un emploi de travailleur temporaire doit fournir, lors de son embauche par l'entrepreneur, un dossier comprenant :\n\n- le diplôme justifiant son niveau de formation générale ou sa qualification professionnelle ;\n- le cas échéant, un certificat de travail de son précédent employeur ;\n- pour certains emplois n'exigeant qu'une initiation de courte durée, ni le diplôme, ni le niveau de formation générale ne sera exigé ;\n- dans certains cas, une déclaration sur l'honneur sera demandée pour spécifier que le candidat n'a pas subi de condamnation à une peine d'emprisonnement ferme ou qu'il ne fait pas l'objet de poursuite ou d'information pénale."
+                },
+                {
+                    "number": "Article 13",
+                    "title": null,
+                    "content": "Toute déclaration inexacte du travailleur lors de son embauche entraîne la rupture de son contrat et le cas échéant, la réparation du préjudice causé à l'entrepreneur."
+                },
+                {
+                    "number": "Article 14",
+                    "title": null,
+                    "content": "Le contrat qui lie l'entrepreneur de travail temporaire à chacun de ses travailleurs doit être formulé par écrit et comporter les énonciations suivantes :\n\n- la raison sociale et l'adresse complète de l'entreprise et de l'entrepreneur ;\n- l'indication de l'autorisation d'exercer la profession d'entrepreneur de travail temporaire avec précision de la date d’obtention ;\n- les nom, prénoms, date, lieu de naissance, le domicile et l'adresse du travailleur ;\n- la nature de l'activité, à exercer par le travailleur ;\n- le début et la durée du contrat ;\n- le cas échéant, le délai de préavis pour la résiliation du contrat ;\n- le montant du salaire et des accessoires de salaire ;\n- le mode de rémunération du travailleur ainsi que la mention des avantages dont il bénéficie ;\n- la date et le lieu de conclusion du contrat."
+                },
+                {
+                    "number": "Article 15",
+                    "title": null,
+                    "content": "Le travailleur temporaire est sous l'autorité et la direction de l'entrepreneur.\n\nPendant sa mission, il est tenu de se conformer aux instructions et aux directives de l'utilisateur.\n\nIl est également tenu de ne pas révéler les procédés de fabrication dont il aurait connaissance."
+                },
+                {
+                    "number": "Article 16",
+                    "title": null,
+                    "content": "Le travailleur temporaire perçoit une rémunération à la charge de l'entrepreneur qui ne peut être inférieure au salaire de sa catégorie professionnelle."
+                },
+                {
+                    "number": "Article 17",
+                    "title": null,
+                    "content": "Lorsque l'entrepreneur n'a pas délivré de bulletin de paye au travailleur, les réclamations relatives à la rémunération seront satisfaites en tenant compte de l'emploi occupé."
+                },
+                {
+                    "number": "Article 18",
+                    "title": null,
+                    "content": "En cas d'inaptitude du travailleur temporaire constatée, par un médecin notamment à la suite d'un accident du travail ou d'une maladie professionnelle, son contrat est réputé rompu."
+                },
+                {
+                    "number": "Article 19",
+                    "title": null,
+                    "content": "Des sanctions disciplinaires peuvent être infligées par l'entrepreneur sur proposition motivée de l'utilisateur après les explications écrites du travailleur."
+                },
+                {
+                    "number": "Article 20",
+                    "title": null,
+                    "content": "Tout travailleur temporaire qui a démissionné de son emploi ou qui a été licencié, peut offrir ses services et être embauché par toute autre entreprise."
+                },
+                {
+                    "number": "Article 21",
+                    "title": null,
+                    "content": "L'entrepreneur de travail temporaire peut à la suite d'une diminution d'activité procéder à un arrêt provisoire ou définitif de son activité conformément aux textes en vigueur."
+                },
+                {
+                    "number": "Article 22",
+                    "title": null,
+                    "content": "Avant tout arrêt définitif de son activité l'entrepreneur de travail temporaire est tenu de régler tous les droits acquis par ses travailleurs."
+                },
+                {
+                    "number": "Titre",
+                    "title": "RELATIONS ENTRE L'ENTREPRENEUR DE TRAVAIL TEMPORAIRE ET L'UTILISATEUR",
+                    "content": ""
+                },
+                {
+                    "number": "Article 23",
+                    "title": null,
+                    "content": "La convention qui lie l'entrepreneur de travail temporaire à l'utilisateur est une convention de prestation de service.\n\nL'objet de cette convention est l'exécution d'une mission dont la durée est limitée à **trois (3) mois**, renouvelable trois fois par période d'**un (1) mois** au maximum."
+                },
+                {
+                    "number": "Article 24",
+                    "title": null,
+                    "content": "L'utilisateur peut recourir au service d'un travailleur notamment :\n\n- pendant la durée de l'absence ou le temps de suspension du contrat de travail du salarié, sauf en cas de conflit collectif (grève) ;\n- pour répondre à un surcroît occasionnel d'activité ou à la création d'activités nouvelles ;\n- pour des travaux urgents dont l'exécution immédiate est nécessaire pour prévenir des accidents imminents, organiser des mesures de sauvetage ou réparer des insuffisances du matériel."
+                },
+                {
+                    "number": "Article 25",
+                    "title": null,
+                    "content": "La convention de prestation de service conclue entre l'entrepreneur et l'utilisateur, doit être passée par écrit et préciser :\n\n- la durée de la mission ;\n- la nature du service à assurer ;\n- le motif précis justifiant le recours au travailleur temporaire ;\n- la qualification professionnelle du travailleur exécutant la mission ;\n- le lieu d'exécution de la mission, l'horaire et les caractéristiques particulières du travail à exécuter ;\n- les modalités de la prestation de service fournie à l'utilisateur (coût de la mission)."
+                },
+                {
+                    "number": "Article 26",
+                    "title": null,
+                    "content": "Les tarifs pratiqués par l'entrepreneur doivent être approuvés par le ministre chargé du Travail et le ministre chargé du Commerce."
+                },
+                {
+                    "number": "Article 27",
+                    "title": null,
+                    "content": "En cas de défaillance de l'entrepreneur pour la rémunération qu'il doit au travailleur, l'utilisateur lui est substitué, pour le paiement du salaire et des accessoires du salaire, pour la durée de la mission."
+                },
+                {
+                    "number": "Article 28",
+                    "title": null,
+                    "content": "L'entrepreneur de travail temporaire est tenu de fournir à de l'utilisateur une attestation indiquant sa situation relative au recouvrement des cotisations au titre de la Caisse nationale de Prévoyance sociale et au titre des impôts sur les salaires dus à l'Administration fiscale.\n\nEn cas de défaillance de l'entrepreneur, l'utilisateur lui est substitué pour les cotisations et les impôts concernant la durée de la mission."
+                },
+                {
+                    "number": "Article 29",
+                    "title": null,
+                    "content": "Le travailleur temporaire n'est pas tenu d'exercer son activité pendant la durée d'une grève dans l'entreprise de l'utilisateur. Il est en droit de suspendre la mission pour cette période, en accord avec l'entrepreneur."
+                },
+                {
+                    "number": "Article 30",
+                    "title": null,
+                    "content": "En cas de cessation définitive du contrat de travail le liant à l'entrepreneur, le travailleur temporaire peut être embauché par l'utilisateur."
+                },
+                {
+                    "number": "Titre",
+                    "title": "STATISTIQUES SUR L'ACTIVITE DES ENTREPRISES DE TRAVAIL TEMPORAIRE",
+                    "content": ""
+                },
+                {
+                    "number": "Article 31",
+                    "title": null,
+                    "content": "L'entrepreneur de travail temporaire est soumis à l'obligation de déclaration périodique de main d'œuvre portant sur :\n\n- le nombre de travailleurs mis à la disposition d'utilisateurs ventilés par sexe, catégorie professionnelle et nature de l'occupation exercée ;\n- le nombre de travailleurs placés en mission, répartis par branche ou secteur d'activité professionnelle ;\n- le nombre d'utilisateurs répartis par branche ou secteur d'activité professionnelle ;\n- le nombre et la durée des missions effectuées par chaque travailleur ;\n- la masse salariale annuelle."
+                },
+                {
+                    "number": "Article 32",
+                    "title": null,
+                    "content": "Les relevés statistiques doivent être conservés par l'entrepreneur pendant un délai minimum de **cinq (5) ans**, pour être présentés, le cas échéant à toute autorité investie du pouvoir de contrôle de l'entreprise."
+                },
+                {
+                    "number": "Titre",
+                    "title": "TRAVAUX POUR LESQUELS LE TRAVAIL TEMPORAIRE EST INTERDIT",
+                    "content": ""
+                },
+                {
+                    "number": "Article 33",
+                    "title": null,
+                    "content": "Le travail temporaire est interdit notamment pour :\n\n- les travaux souterrains (mines et chantiers souterrains) ;\n- la surveillance et l'entretien des installations électriques ;\n- les travaux de peinture ou vernissage par pulvérisation ;\n- les chantiers de travaux dans l'air comprimé ;\n- l'emploi des explosifs ;\n- les chantiers de carrières par galerie souterraine ;\n- la manipulation d'appareils exposant aux rayons X et radium."
+                },
+                {
+                    "number": "Article 34",
+                    "title": null,
+                    "content": "Par arrêté pris après avis du comité technique consultatif pour l'étude des questions intéressant l'hygiène et la sécurité des travailleurs, le ministre chargé du Travail pourra déterminer d'autres travaux pour lesquels le travail temporaire est interdit."
+                },
+                {
+                    "number": "Article 35",
+                    "title": null,
+                    "content": "Constituent des contraventions de la **troisième classe** et sont punies comme telles, les infractions aux dispositions prévues aux articles 31 et 32 du présent décret."
+                },
+                {
+                    "number": "Article 36",
+                    "title": null,
+                    "content": "Quiconque exerce la profession d'entrepreneur de travail temporaire sans autorisation ou qui donne des indications fausses pour obtenir ou tenter d'obtenir cette autorisation sera puni des peines prévues à l'article 308 du Code pénal."
+                },
+                {
+                    "number": "Article 37",
+                    "title": null,
+                    "content": "Les infractions prévues aux articles 16, 17, 26, 27 du présent décret seront sanctionnées des peines de contravention de **troisième classe**."
+                },
+                {
+                    "number": "Article 38",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

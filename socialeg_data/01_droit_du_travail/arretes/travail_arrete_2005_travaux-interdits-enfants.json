@@ -1,0 +1,36 @@
+{
+    "document": {
+        "title": "Arrêté n° 2250 portant détermination de la liste des travaux dangereux interdits aux enfants de moins de dix huit (18) ans",
+        "type": "ARRETE",
+        "officialSource": "Arrêté n° 2250 du 14 mars 2005",
+        "domain_slug": "travail",
+        "description": "Cet arrêté dresse la liste des travaux jugés dangereux et strictement interdits aux mineurs de moins de 18 ans dans les secteurs de l'agriculture, des mines, du commerce, de l'artisanat et des transports.",
+        "promulgationDate": "2005-03-14",
+        "status": "Modifié par l'Arrêté n° 009 de 2012",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu de l'Arrêté",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Sont qualifiés travaux dangereux interdits aux enfants de moins de **dix-huit (18) ans**, les travaux dont la liste suit et qui sont susceptibles de nuire à la santé, à la sécurité ou à la moralité de l'enfant :\n\n**DANS L’AGRICULTURE ET LA FORESTERIE :**\n- L'abattage des arbres ;\n- Le brûlage des champs ;\n- L'épandage de produits chimiques (insecticide, herbicide, fongicide, nematicide etc.) ;\n- L'épandage des engrais chimiques ;\n- Le traitement chimique des pépinières ;\n- Le port de charges lourdes.\n\n**DANS LES MINES :**\n- La fraction et les tirs de mine ;\n- Le transport des fragments ou des blocs de pierre ;\n- Le concassage ;\n- L'extraction de minerai à l'aide de produits chimiques tels que le cyanure de sodium, l'acide sulfurique, le dioxyde de soufre ;\n- Le travail dans les mines souterraines.\n\n**DANS LE COMMERCE ET LE SECTEUR URBAIN DOMESTIQUE :**\n- La vente de support à caractère pornographique ;\n- Le travail dans les débits de boisson ;\n- La récupération d'objet dans les décharges publiques.\n\n**DANS L'ARTISANAT :**\n- L'ajustage, le meulage, la vidange, l'affûtage, le fraisage, le laminage, la descente de moteur, la manipulation de batteries ;\n- La fabrication et la réparation d'armes à feu ;\n- La production de charbon de bois et le métier de bûcheron ;\n- Le ponçage motorisé de cuir et le tannage de la peau ;\n- La teinturerie et l'impression.\n\n**DANS LE TRANSPORT :**\n- L'activité d'apprenti de mini cars communément appelé **GBAKA**."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "La liste des types de travaux ci-dessus énumérés sera, au besoin, révisée chaque année."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Le présent arrêté qui prend effet à compter de sa date de signature sera publié au Journal Officiel de la République de Côte d'Ivoire."
+                }
+            ],
+            "children": []
+        }
+    ]
+}

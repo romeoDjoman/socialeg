@@ -1,0 +1,75 @@
+{
+    "document": {
+        "title": "Décret n° 98-40 relatif au comité technique consultatif pour l'étude des questions intéressant l'hygiène et la sécurité des travailleurs",
+        "type": "DECREE",
+        "officialSource": "Décret n° 98-40 du 28 janvier 1998",
+        "domain_slug": "travail",
+        "description": "Ce décret crée un comité tripartite (État, Employeurs, Travailleurs) chargé de conseiller le gouvernement sur les questions de santé et sécurité au travail.",
+        "promulgationDate": "1998-01-28",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "ATTRIBUTIONS DU COMITE",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Le Comité technique consultatif pour l'étude des questions intéressant l'Hygiène et la Sécurité des travailleurs institué à l'article 92-1 du Code de Travail a pour mission d'émettre des avis, de formuler des propositions et des résolutions sur toutes les questions concernant la santé et la sécurité des travailleurs."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "COMPOSITION DU COMITE",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Le Comité technique est composé en nombre égal :\n\n- de membres fonctionnaires ;\n- de représentants des travailleurs ;\n- de représentants des employeurs.\n\nSont membres fonctionnaires, outre le directeur de l'Inspection médicale du Travail, président du Comité, représentant le ministre chargé du Travail :\n\n- le représentant du ministre chargé de la Santé publique ;\n- le représentant du ministre chargé des Travaux publics ;\n- le représentant du ministre chargé de l'Agriculture ;\n- le représentant du ministre chargé de l'Enseignement technique et de la Formation professionnelle ;\n- le représentant du ministre chargé de l'Environnement ;\n- le représentant du ministre chargé de la Justice ;\n- le représentant du ministre chargé de l'Industrie ;\n- un administrateur du Travail et des Lois sociales.\n\nLes représentants des employeurs et les représentants des travailleurs sont nommés par arrêté du ministre chargé du Travail sur proposition des Organisations professionnelles les plus représentatives.\n\nLa durée du mandat des membres non fonctionnaires est de **deux ans**. Le mandat est renouvelable indéfiniment.\n\nIl est désigné, dans les mêmes conditions et simultanément, autant de membres suppléants que de membres titulaires employeurs et travailleurs.\n\nLes représentants des employeurs et des travailleurs qui perdent la qualité en raison de laquelle ils ont été nommés sont remplacés immédiatement pour la durée du mandat restant à couvrir.\n\nLorsqu'une vacance se produit parmi les membres titulaires du Comité, par suite de décès, démission ou déchéance, il est pourvu à la désignation d'un nouveau membre dans un délai maximum de **trois mois**. Le mandat des membres ainsi désignés prend fin à la date à laquelle aurait expiré le mandat des membres qu'ils remplacent.\n\nPeut être désigné comme membre du Comité en qualité de représentant d'une organisation d'employeurs ou de travailleurs tout citoyen jouissant de ses droits civils et politiques.\n\nLes fonctions de membre du Comité technique consultatif sont gratuites."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "FONCTIONNEMENT DU COMITE",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Le Comité technique consultatif se réunit au moins **une fois l'an** sur convocation et sous la présidence du directeur de l'Inspection médicale du Travail ou son représentant.\n\nLa convocation indique l'ordre du jour de la séance. Elle est accompagnée d'une documentation préparatoire.\n\nLe Comité se réunit également à la demande de la majorité de ses membres."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "A la demande du président ou de la majorité des membres du Comité, peuvent être convoqués, à titre consultatif, des fonctionnaires qualifiés ou des personnalités compétentes en matière de Santé et de Sécurité au travail. Ces experts et techniciens expriment leur avis sur les questions inscrites à l'ordre du jour, mais ne prennent pas part au vote.\n\nLe Comité peut, également demander aux Administrations compétentes ainsi qu'aux entreprises, par l'intermédiaire de son président, tous documents ou informations utiles à l'accomplissement de sa mission.\n\nLe Comité technique consultatif peut constituer des sous-comités chargés de procéder à l'étude des questions soumises à son avis. Ces sous-comités peuvent être complétés par des personnes ayant une compétence particulière sur les questions mises à l'étude et qui participent aux travaux avec voix délibérative."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Les avis que le Comité est appelé à fournir sont donnés soit en séance plénière, soit par un sous-comité, lorsque ce dernier a été expressément mandaté à cet effet.\n\nEn séance plénière, le Comité ne peut valablement émettre d'avis que lorsque la **moitié au moins de ses membres** est présente."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Le Secrétariat du Comité technique consultatif est assuré par un fonctionnaire de la direction de l'Inspection médicale du Travail.\n\nChaque séance du Comité ou de sous-comité donne lieu à l'établissement d'un procès-verbal.\n\nTout membre du Comité ou de sous-comité peut demander l'insertion au procès-verbal des déclarations faites par lui et l'annexion audit procès-verbal des notes établies et déposées avant la fin de la séance.\n\nLes procès-verbaux sont communiqués aux membres du Comité technique consultatifs dans un délai maximum d'un mois. Ces procès-verbaux sont conservés dans les archives de l'Inspection médicale du Travail."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Le présent décret abroge toutes dispositions antérieures contraires."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 28 janvier 1998**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

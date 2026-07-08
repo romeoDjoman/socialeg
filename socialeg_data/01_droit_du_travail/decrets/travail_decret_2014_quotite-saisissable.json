@@ -1,0 +1,61 @@
+{
+    "document": {
+        "title": "Décret n° 2014-370 relatif au régime de la quotité cessible et de la quotité saisissable",
+        "type": "DECREE",
+        "officialSource": "Décret n° 2014-370 du 18 juin 2014",
+        "domain_slug": "travail",
+        "description": "Ce décret fixe les règles de calcul et les pourcentages applicables pour la saisie ou la cession (prêts bancaires) des rémunérations et des pensions de retraite des travailleurs en Côte d'Ivoire.",
+        "promulgationDate": "2014-06-18",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Le présent décret a pour objet de fixer la quotité cessible et la quotité saisissable."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "L'assiette servant au calcul de la quotité cessible ou de la quotité saisissable de la rémunération est constituée par le traitement mensuel, la solde mensuelle ou le salaire mensuel brut, y compris les accessoires, déduction faite :\n\n- des taxes, impôts et prélèvements obligatoires retenus à la source ;\n- des indemnités représentatives de frais ;\n- des prestations, majorations et suppléments pour charge de famille ;\n- des indemnités déclarées insaisissables par les textes en vigueur."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Dans le cadre d’une saisie des rémunérations prévue par la législation en vigueur, le maximum de la quotité saisissable est égal à **33%** de l’assiette définie à l'article 2 du présent décret."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Dans le cadre d’un prêt consenti par une institution financière légalement agréée à sa clientèle ou d’une cession de rémunération d’un travailleur à son employeur, les quotités cessibles sont établies ainsi qu'il suit :\n\n- du SMIG ou S.MA.G à **200.000 FCFA**, le taux applicable est de **35%** ;\n- de **200.001 FCFA** à **400.000 FCFA**, le taux applicable est de **38%** ;\n- de **400.001 FCFA** à **600.000 FCFA**, le taux applicable est de **42%** ;\n- de **600.001 FCFA** à **800.000 FCFA**, le taux applicable est de **45%** ;\n- de **800.001 FCFA** à **1.000.000 FCFA**, le taux applicable est de **48%** ;\n- de **1.000.001 FCFA** à **1.500.000 FCFA**, le taux applicable est de **52%** ;\n- de **1.500.001 FCFA** à **2.000.000 FCFA**, le taux applicable est de **55%** ;\n- au-delà de **2.000.000 FCFA**, le taux applicable est de **57%**.\n\nLes tranches ci-dessus prévues ne sont pas cumulables."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "La saisie des pensions de retraite gérées par la **Caisse Nationale de Prévoyance Sociale** est soumise à un taux de **33 %** comme prévu à l’article 3 du présent décret.\n\nLes prêts consentis par les institutions financières à leurs clients retraités dont les pensions sont gérées par la Caisse Nationale de Prévoyance Sociale sont soumis aux mêmes taux que ceux mentionnés à l’article précédent."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "La procédure de cession des rémunérations demeure soumise à la législation en vigueur."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Le présent décret abroge toutes dispositions antérieures contraires, notamment le décret n° 67-73 du 9 février 1967 portant codification des dispositions réglementaires prises en application du titre IV « du salaire » de la loi n°64-290 du 1er août 1964 portant Code du Travail."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Le ministre auprès du Premier Ministre, chargé de l'Economie et des Finances, le Ministre d’Etat, Ministre de l'Emploi, des Affaires Sociales et de la Formation Professionnelle, le Ministre de la Justice, des Droits de l'Homme et des Libertés Publiques, le Ministre de la Fonction Publique et de la Réforme Administrative et le ministre auprès du Premier Ministre, chargé du Budget assurent, chacun en ce qui le concerne, l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire."
+                }
+            ],
+            "children": []
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "document": {
+        "title": "Décret n° 96-201 relatif à l'indemnité de licenciement",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-201 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret encadre les conditions d'attribution et le mode de calcul de l'indemnité de licenciement, de l'indemnité de départ à la retraite et de la participation aux frais funéraires en cas de décès du travailleur.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "La résiliation du contrat de travail du fait de l'employeur entraîne, pour le travailleur ayant accompli une durée de service effectif égale à **un (1) an** et qui n'a pas commis de faute lourde, le paiement d'une indemnité de licenciement distincte du préavis."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Le travailleur qui a atteint la durée de service prévue ci-dessus est admis au bénéfice de l'indemnité de licenciement à la suite de plusieurs embauches dans la même entreprise, si ses départs précédents ont été provoqués par une suppression d'emploi ou une compression d'effectifs.\n\nDans ce cas, le montant de l'indemnité est déterminé, déduction faite des sommes qui ont été versées à ce titre lors des licenciements antérieurs."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "L'indemnité est représentée pour chaque année de présence accomplie dans l'entreprise par un pourcentage déterminé du salaire global mensuel des **douze (12) mois** d'activité qui ont précédé la date de licenciement.\n\nLe salaire global comprend toutes les prestations constituant une contrepartie du travail à l'exclusion de celles présentant le caractère d'un remboursement de frais.\n\nLe pourcentage est fixé en fonction de l'ancienneté du travailleur à :\n\n- **30 %** jusqu'à la cinquième année comprise ;\n- **35 %** pour la période allant de la sixième à la dixième année comprise ;\n- **40 %** pour la période s'étendant au-delà de la dixième année.\n\nLes fractions d'année arrondies au mois inférieur sont prises en considération pour le calcul de l'indemnité de licenciement."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Lorsque le travailleur cesse définitivement son service pour entrer en jouissance de l'allocation de retraite prévue par la loi n° 60-314 du 21 septembre 1960 portant institution d'une caisse de retraite des travailleurs salariés, il sera versé au travailleur, une indemnité spéciale dite de départ à la retraite calculée sur les mêmes bases et suivant les mêmes règles que celles visées à l'article précédent."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Conformément aux dispositions de l'article 32.7, alinéa premier du Code du Travail, l'indemnité de licenciement et l'indemnité de départ à la retraite sont payées dès la cessation de service.\n\nCes indemnités sont acquises dans les mêmes conditions aux héritiers du travailleur."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Toutes dispositions antérieures contraires à celles prévues par le présent décret sont abrogées."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Le ministre de l’Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

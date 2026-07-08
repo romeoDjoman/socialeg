@@ -1,0 +1,95 @@
+{
+    "document": {
+        "title": "Décret n° 96-209 relatif aux obligations des employeurs",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-209 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret détaille les formalités administratives incombant aux employeurs ivoiriens : déclaration d'ouverture d'entreprise, tenue du registre d'employeur, et déclaration périodique de la situation de la main-d'œuvre.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "DECLARATION D'ENTREPRISE",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Hormis les services à caractère purement administratif et les personnes morales de droit public relevant d'une réglementation particulière, est soumis aux dispositions prévues par le présent décret, toute entreprise ou tout établissement quelles qu'en soient la forme juridique et l'activité, occupant des travailleurs au sens défini à l'article 2 du Code du Travail."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Toute personne physique ou morale qui exploite ou qui se propose de créer et d'ouvrir une entreprise ou un établissement employant des travailleurs soumis aux dispositions du Code du Travail, doit en faire la déclaration à l'inspecteur du Travail et des Lois sociales de son ressort avec toutes les indications portées sur un imprimé dont le modèle est prescrit par le ministre chargé du Travail."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Lorsqu'ils n'emploient pas de personnel salarié, sont dispensés de la déclaration d'entreprise :\n\n- les associations de toute nature ;\n- les syndicats professionnels ;\n- les établissements publics ou privés de bienfaisance.\n\nLorsqu'ils emploient du personnel salarié, les organisations et les établissements visés au précédent alinéa sont soumis à une déclaration sommaire comportant les indications suivantes :\n\n- les nom et adresse de l'employeur ;\n- la nature et le siège de l'activité ;\n- le nombre de salariés utilisé."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Les personnes employant exclusivement du personnel domestique ou gens de maison, sont tenues d'en faire la déclaration à la Caisse nationale de Prévoyance sociale."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Une déclaration particulière doit être faite à l'inspecteur du Travail et des Lois sociales territorialement compétent dans les cas suivants :\n\n- cessation partielle ou complète de l'activité de l'entreprise qu'elle qu'en soit la durée et reprise de l'activité ;\n- cessation définitive de l'entreprise ou de l'établissement ;\n- changement de son statut juridique ;\n- transfert de son emplacement ;\n- changement d'activité.\n\nLa déclaration doit être faite préalablement à l'événement qui l'a motivée et au plus tard **huit jours** après."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Les différentes déclarations prescrites sont expédiées ou remises à l'inspecteur du Travail et des Lois sociales, par tous moyens susceptibles de preuve."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "DECLARATION PERIODIQUE DE LA SITUATION DE LA MAIN-D'ŒUVRE",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Tout chef d'entreprise ou d'établissement soumis à la déclaration d'entreprise prévue à l'article 2, doit également fournir avant le **31 janvier** de chaque année, une déclaration de la situation de la main-d'œuvre qu'il utilise.\n\nLa déclaration couvre la période comprise entre le 1er janvier et le 31 décembre de l'année précédente."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "La déclaration relative à la situation de la main-d'œuvre est établie en double exemplaire dont l'un est destiné à l'inspecteur du Travail et des Lois sociales et l'autre à l'Agence d'Etudes et de Promotion d'Emploi.\n\nElle doit comporter toutes les indications prévues sur l'imprimé dont le modèle est établi par le ministre chargé du Travail."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "La déclaration est expédiée ou remise aux autorités administratives mentionnées au précédent article, par tous moyens susceptibles de preuve."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "REGISTRE D'EMPLOYEUR",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Demeurent en vigueur toutes les dispositions antérieures concernant le registre d'employeur."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "Constituent des contraventions de la **troisième classe**, et punies comme telles les infractions aux dispositions prévues aux articles 2 et 7 du présent décret ainsi qu'aux dispositions antérieurement prescrites concernant le registre d'employeur."
+                },
+                {
+                    "number": "Article 12",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

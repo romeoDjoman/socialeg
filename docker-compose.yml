@@ -4,12 +4,12 @@ services:
   strapi:
     container_name: strapi_socialeg
     build:
-      context: ./backend-strapi
+      context: ./Socialeg_strapi
       dockerfile: Dockerfile
     image: socialeg_strapi:latest
     restart: unless-stopped
     env_file:
-      - ./backend-strapi/.env
+      - ./Socialeg_strapi/.env
     environment:
       DATABASE_CLIENT: postgres
       DATABASE_HOST: postgresDB
@@ -19,10 +19,10 @@ services:
       DATABASE_PASSWORD: postgres
       NODE_ENV: development
     volumes:
-      - ./backend-strapi/config:/opt/app/config
-      - ./backend-strapi/src:/opt/app/src
-      - ./backend-strapi/package.json:/opt/app/package.json
-      - ./backend-strapi/public/uploads:/opt/app/public/uploads
+      - ./Socialeg_strapi/config:/opt/app/config
+      - ./Socialeg_strapi/src:/opt/app/src
+      - ./Socialeg_strapi/package.json:/opt/app/package.json
+      - ./Socialeg_strapi/public/uploads:/opt/app/public/uploads
     ports:
       - "1337:1337"
     depends_on:

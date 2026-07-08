@@ -1,0 +1,101 @@
+{
+    "document": {
+        "title": "Décret n° 96-198 relatif aux conditions de suspension du contrat pour maladie du travailleur",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-198 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret encadre la suspension du contrat de travail en cas de maladie non professionnelle du salarié. Il fixe les délais de carence, les obligations d'information de l'employeur, les conditions d'indemnisation et le droit de contre-visite médicale.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Conformément à l'article 15.8, alinéa c) du Code du Travail et, sauf dispositions conventionnelles plus favorables, le contrat du travailleur malade est suspendu pour une durée limitée à **six mois** par année civile quelle que soit l'ancienneté du travailleur."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Par maladie du travailleur, il faut entendre l'inaptitude de celui-ci à assumer les obligations nées de son contrat de travail, pour motif de santé ne résultant ni d'un accident du travail, ni d'une maladie professionnelle."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "La durée de suspension du contrat du travailleur malade, peut exceptionnellement être prorogée au-delà de **six mois** jusqu' au remplacement de l'intéressé."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Tout travailleur malade a l'obligation d'informer son employeur immédiatement ou dans un délai maximum de **quarante-huit heures** à compter de la date de début de son absence pour motif de santé."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "La constatation de la maladie par le médecin de l'entreprise ne dispense pas le travailleur d'aviser son employeur de son indisponibilité et de son absence imputable à son état de santé.\n\nL'information de l'employeur est faite soit par l'intéressé, soit par le médecin de l'entreprise, soit par l'intermédiaire des représentants du personnel, informés par le travailleur concerné ou par sa famille."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Lorsqu'il n'existe pas de service médical dans l’entreprise, et que la maladie du travailleur a été constatée en dehors de celle-ci, le délai d'information de l'employeur, prescrit à l'article 4, est porté à **soixante-douze heures** ou **trois jours ouvrables**, à compter de la date de début de l'absence de l'intéressé."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Sauf dans le cas où la maladie a été constatée par le médecin de l'entreprise, le travailleur doit envoyer à l'employeur ou lui remettre un certificat médical, dans le délai maximum prévu à l'article 6, à compter de la date de début de son absence.\n\nLe certificat médical doit être délivré par un médecin agréé."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Outre le médecin de l'entreprise, sont agréés, pour constater et délivrer un certificat médical au travailleur malade :\n\n- le médecin inscrit à l'Ordre des Médecins, exerçant en clientèle privée ;\n- le médecin exerçant dans un établissement hospitalier ou médico-social privé, autorisé par l'Etat ;\n- le médecin relevant d'un établissement hospitalier ou médico-social public."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "Toute maladie qui n'est pas justifiée par un certificat médical délivré par un médecin agréé et produit à l'employeur dans le délai prescrit, ne peut être retenue comme motif de suspension du contrat du travail au bénéfice du travailleur qui l'invoque.\n\nL'absence qui en résulte peut être une cause légitime de licenciement du travailleur concerné."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Pendant toute la période de suspension de son contrat de travail, le travailleur malade est soumis à la justification de son état de santé.\n\nL'employeur ou son mandataire peut notamment prescrire, pendant cette période, une contre-visite médicale pour l'appréciation de l'état de santé du travailleur concerné.\n\nEn cas de divergence sur l'état de santé du travailleur, l'avis du médecin de l'inspection médicale du Travail sera retenu."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "Sous réserve de dispositions conventionnelles favorables, l'employeur est tenu de verser au travailleur, pendant la période de suspension de son contrat pour maladie, en lieu et place de la rémunération, une allocation équivalent à l'indemnité compensatrice de préavis.\n\nCette allocation est valable pour toute la période de suspension du contrat telle que prévue à l'article premier."
+                },
+                {
+                    "number": "Article 12",
+                    "title": null,
+                    "content": "Lorsque le contrat du travailleur malade est à durée déterminée, la limite du préavis à prendre en considération est fixée, dans les mêmes conditions que celles prévues pour le contrat à durée indéterminée."
+                },
+                {
+                    "number": "Article 13",
+                    "title": null,
+                    "content": "L'employeur a l'obligation de recevoir le travailleur dont le contrat a été suspendu pour cause de maladie dès qu'il se présente pour reprendre son service.\n\nSauf dispositions contractuelles ou conventionnelles plus favorables, l'employeur n'est pas tenu de réintégrer dans son emploi, le travailleur précédemment malade, lorsqu'il a dû procéder à son remplacement après l'expiration du délai prévu à l'article premier et la prorogation éventuelle de ce délai.\n\nLorsque le travailleur a été remplacé dans les conditions prévues à l'alinéa précédent, l'employeur est en droit de le licencier."
+                },
+                {
+                    "number": "Article 14",
+                    "title": null,
+                    "content": "La durée de l'absence pour maladie du travailleur est prise en compte pour la détermination de tous les droits qui lui sont dus au titre de l'ancienneté, des congés payés et le cas échéant, de l'indemnité de licenciement."
+                },
+                {
+                    "number": "Article 15",
+                    "title": null,
+                    "content": "Sont abrogées toutes dispositions antérieures contraires à celles du présent décret."
+                },
+                {
+                    "number": "Article 16",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

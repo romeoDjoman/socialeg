@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "resources",
+  "info": {
+    "singularName": "resource",
+    "pluralName": "resources",
+    "displayName": "Outil-1 Ressource Pratique"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "Fiche d'Expert",
+        "Modèles & Contrats",
+        "Simulateurs"
+      ]
+    },
+    "accessType": {
+      "type": "enumeration",
+      "enum": [
+        "free",
+        "premium"
+      ]
+    },
+    "pages": {
+      "type": "integer"
+    },
+    "author": {
+      "type": "string"
+    },
+    "reader_document": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::legal-document.legal-document",
+      "inversedBy": "resource"
+    },
+    "domain": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::domain.domain"
+    },
+    "content": {
+      "type": "blocks"
+    }
+  }
+}

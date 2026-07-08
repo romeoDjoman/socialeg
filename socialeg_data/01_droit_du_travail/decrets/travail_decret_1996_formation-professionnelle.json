@@ -1,0 +1,71 @@
+{
+    "document": {
+        "title": "Décret n° 96-285 relatif à la formation professionnelle",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-285 du 3 avril 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret régit le droit à la formation professionnelle continue et au perfectionnement des travailleurs. Il précise les obligations financières de l'employeur et les conséquences de la rupture du contrat pendant une formation.",
+        "promulgationDate": "1996-04-03",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Dans un but de promotion sociale et d'adaptation à l'évolution économique et technologique, le travailleur est en droit de bénéficier de la formation professionnelle continue et du perfectionnement professionnel.\n\nLa formation professionnelle continue et le perfectionnement professionnel peuvent être entrepris, à l'initiative de l'employeur ou à la demande du travailleur.\n\nLa formation professionnelle continue et le perfectionnement professionnel concernent tous les travailleurs, quels que soient les types de contrat qui les lient à l'employeur."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "L'employeur, en liaison avec les organismes de Formation professionnelle continue, détermine les critères d'admission des travailleurs à la formation ou au perfectionnement."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Le coût de la formation professionnelle continue ou du perfectionnement du travailleur, est à la charge de l'employeur, sous réserve de la réglementation en vigueur concernant l'organisation, le financement et les modalités d'intervention des structures et organismes compétents dans le domaine de la formation professionnelle."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Pendant la période de formation, le travailleur devra bénéficier du temps de liberté nécessaire qui sera déterminé en fonction du programme de formation ou de perfectionnement."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "L'employeur doit par tous moyens déterminer les actions de formation, de perfectionnement ou le cas échéant de reconversion professionnelle de ses travailleurs.\n\nA cet effet, l'employeur peut solliciter l’intervention des structures et organismes de formation compétents."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Tout travailleur dont le contrat de travail a été rompu, peut bénéficier d'une formation complémentaire, d'un perfectionnement ou d'une reconversion professionnelle dans les conditions qui seront déterminées par le ministre chargé de l'Emploi et le ministre chargé de la Formation professionnelle, compte tenu des besoins en main-d’œuvre."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "En cas de rupture sans motif légitime du contrat de travail à l'initiative du travailleur pendant la formation, le perfectionnement ou la reconversion professionnelle, l'employeur est en droit d'obtenir la réparation du préjudice qu'il subit.\n\nLe travailleur pourra notamment, être tenu au remboursement total ou partiel du coût de la formation, du perfectionnement ou de la reconversion professionnelle dont il a bénéficié."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Tout employeur reconnu complice de la rupture travailleur, pendant la durée de la formation est astreint, sous réserve de dommages et intérêts, au remboursement des frais de formation engagés par le précédent employeur.\n\nLorsque la rupture intervient moins de **deux ans** après la formation, l'employeur reconnu coupable encourt les mêmes peines."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "L'employeur et le travailleur peuvent fixer un délai après lequel, postérieurement à la formation, au perfectionnement ou à la reconversion professionnelle, le contrat de travail pourra être rompu, à l'initiative de chacune des parties intéressées."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale et le ministre de l'Enseignement technique et de la Formation professionnelle sont chargés, chacun en ce qui le concerne, de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 3 avril 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

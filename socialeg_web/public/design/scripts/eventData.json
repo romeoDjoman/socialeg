@@ -1,0 +1,49 @@
+{
+  "events": [
+    {
+      "id": "event-1",
+      "startDate": "2026-07-15T09:00:00-07:00",
+      "endDate": "2026-07-15T12:00:00-07:00",
+      "localizations": {
+        "en": { "name": "App Design Workshop: visionOS" },
+        "jp": { "name": "App設計ワークショップ：visionOS" },
+        "cn": { "name": "App 设计工作坊：visionOS" },
+        "kr": { "name": "App 디자인 워크숍: visionOS" }
+      },
+      "deliveryLanguage": "en",
+      "conferenceTypes": ["inperson"],
+      "contents": [{ "type": "session" }],
+      "location": { "name": "Apple Developer Center", "city": "Cupertino" }
+    },
+    {
+      "id": "event-2",
+      "startDate": "2026-07-20T10:00:00-07:00",
+      "endDate": "2026-07-20T11:00:00-07:00",
+      "localizations": {
+        "en": { "name": "SwiftUI Essentials Consultation" },
+        "jp": { "name": "SwiftUIの基本相談会" },
+        "cn": { "name": "SwiftUI 基础咨询" },
+        "kr": { "name": "SwiftUI 핵심 상담" }
+      },
+      "deliveryLanguage": "en",
+      "conferenceTypes": ["webex"],
+      "contents": [{ "type": "consultation" }],
+      "location": { "name": "Online", "city": "" }
+    },
+    {
+      "id": "event-3",
+      "startDate": "2026-07-25T14:00:00-07:00",
+      "endDate": "2026-07-25T16:00:00-07:00",
+      "localizations": {
+        "en": { "name": "App Store Distribution Q&A" },
+        "jp": { "name": "App Store配信Q&A" },
+        "cn": { "name": "App Store 分发问答" },
+        "kr": { "name": "App Store 배포 Q&A" }
+      },
+      "deliveryLanguage": "en",
+      "conferenceTypes": ["webex"],
+      "contents": [{ "type": "session" }],
+      "location": { "name": "Online", "city": "" }
+    }
+  ]
+}

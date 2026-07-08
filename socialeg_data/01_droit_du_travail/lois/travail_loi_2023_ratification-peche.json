@@ -1,0 +1,26 @@
+{
+    "document": {
+        "title": "Loi n° 2023-582 autorisant le Président à ratifier la Convention concernant le travail dans le secteur de la pêche (Convention n°188)",
+        "type": "LAW",
+        "officialSource": "Loi n° 2023-582 du 7 juin 2023",
+        "domain_slug": "travail",
+        "description": "Loi d'autorisation parlementaire permettant la ratification par la Côte d'Ivoire de la Convention n°188 de l'Organisation Internationale du Travail (OIT) sur le travail dans la pêche.",
+        "promulgationDate": "2023-06-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu de la Loi",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article unique",
+                    "title": null,
+                    "content": "Le Président de la République est autorisé à ratifier la Convention concernant le travail dans le secteur de la pêche (Convention n°188) de l'Organisation Internationale du Travail."
+                }
+            ],
+            "children": []
+        }
+    ]
+}

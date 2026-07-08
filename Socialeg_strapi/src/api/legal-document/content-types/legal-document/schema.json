@@ -1,0 +1,76 @@
+{
+  "kind": "collectionType",
+  "collectionName": "legal_documents",
+  "info": {
+    "singularName": "legal-document",
+    "pluralName": "legal-documents",
+    "displayName": "Res-3 Texte de Référence"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "adminTitle": {
+      "type": "string",
+      "configurable": false
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "CODE",
+        "LAW",
+        "DECREE",
+        "ARRETE",
+        "CONVENTION"
+      ]
+    },
+    "officialSource": {
+      "type": "string"
+    },
+    "promulgationDate": {
+      "type": "date"
+    },
+    "lastRevisionDate": {
+      "type": "date"
+    },
+    "status": {
+      "type": "string"
+    },
+    "isPremium": {
+      "type": "boolean",
+      "default": false
+    },
+    "domain": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::domain.domain",
+      "inversedBy": "legal_documents"
+    },
+    "document_nodes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::document-node.document-node",
+      "mappedBy": "legal_document"
+    },
+    "legal_articles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::legal-article.legal-article",
+      "mappedBy": "legal_document"
+    },
+    "resource": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::resource.resource",
+      "mappedBy": "reader_document"
+    }
+  }
+}

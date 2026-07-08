@@ -1,0 +1,91 @@
+{
+    "document": {
+        "title": "Décret n° 96-208 relatif à la procédure de conciliation concernant le différend collectif du travail",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-208 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret régit la phase préalable et obligatoire de conciliation en cas de conflit collectif du travail (grève). Il précise le rôle de l'Inspecteur du Travail, les délais de réponse et les sanctions en cas de non-respect de la procédure.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu du Décret",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Le différend collectif ou conflit collectif du travail est un désaccord entre les travailleurs organisés ou non en syndicat (s) et, leur (s) employeur (s) appartenant ou non à un groupement patronal, portant sur une ou plusieurs questions mettant en jeu l'intérêt collectif des travailleurs sur leur lieu de travail."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Tout différend collectif du travail doit être notifié par la partie la plus diligente au préfet qui en informe immédiatement par tous moyens, le ministre chargé du Travail et déclenche la procédure de conciliation prévue à l'article 82.6 du Code du Travail.\n\nLa date de notification du différend au préfet sera la seule retenue notamment comme date de commencement du différend et comme point de départ pour le décompte de tout délai mentionné dans le présent décret.\n\nLes différentes phases de la procédure de conciliation sont déterminées aux articles 2, 3, 4, 5, 6, 7, 8 et 9 du présent décret."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Dès que le différend collectif lui est notifié, le préfet charge l'inspecteur du Travail et des Lois sociales de son ressort, d'entreprendre une tentative de conciliation des parties pour le règlement du différend."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "La durée maximum de la tentative de conciliation devant l'inspecteur du Travail et des Lois sociales ne peut excéder **cinq jours ouvrables** à compter de la date de notification du différend collectif au préfet et de saisine par celui-ci, de l'inspecteur du Travail et des Lois sociales du ressort."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Lorsque l'une des parties ne répond pas à la convocation de l'inspecteur du Travail et des Lois sociales à la date indiquée, une seconde convocation lui est adressée immédiatement."
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Si la partie concernée ne donne pas suite à la deuxième convocation, au terme du délai indiqué à l'article 4, l'inspecteur du Travail et des Lois sociales dresse un procès-verbal de carence.\n\nLe procès-verbal de carence doit préciser les éléments détaillés du différend. Il vaut procès-verbal de non conciliation."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Le procès-verbal de carence ou le procès-verbal d'échec total ou partiel de la tentative de conciliation est adressé par tous moyens, au plus tard le jour suivant l'expiration du délai mentionné à l'article 4, à chacune des parties en conflit et au ministre chargé du Travail."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Lorsque les circonstances le justifient ou lorsque les intérêts mis en jeu dépassent le cadre de l'entreprise dans laquelle le différend collectif est né, le ministre peut décider une deuxième tentative de conciliation des parties, sur l'ensemble du différend ou sur les points qui n'ont pu être réglés ou qui l'ont été de manière insuffisante, devant l'inspecteur du Travail et des Lois sociales.\n\nToutes initiatives doivent être prises à ce niveau pour un règlement effectif du différend ou des points encore litigieux."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "En aucun cas, la durée totale de la procédure de conciliation ne peut excéder **dix jours ouvrables** à compter de la date de notification du différend au préfet et de commencement de la première tentative de conciliation, même lorsque le ministre décide une deuxième conciliation des parties."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "En cas d'échec de la tentative de conciliation des parties ou de conciliation partielle de celles-ci, le différend est soumis à l'une des procédures prévues à l'article 82.7 du Code du Travail."
+                },
+                {
+                    "number": "Article 11",
+                    "title": null,
+                    "content": "Est interdite toute grève avant épuisement de la procédure de conciliation et du délai de **six jours ouvrables** suivant la notification du procès-verbal de non conciliation ou de conciliation partielle des parties, avant épuisement de la procédure d'arbitrage prévue aux sections III et V, chapitre II, titre VIII du Code du Travail, ou en violation des dispositions d'un accord de conciliation, d'une sentence arbitrale ou d'une recommandation ayant acquis force exécutoire."
+                },
+                {
+                    "number": "Article 12",
+                    "title": null,
+                    "content": "Toute grève engagée ou continuée en contravention des dispositions prévues à l'article 82.16 du Code du Travail et en contravention de celles mentionnées aux articles 2, 3, 4, 5, 6, 7, 8 et 9 du présent décret, peut entraîner pour les travailleurs, la perte du droit à l'indemnité de préavis, à l'indemnité de licenciement le cas échéant, et aux dommages-intérêts pour rupture du contrat."
+                },
+                {
+                    "number": "Article 13",
+                    "title": null,
+                    "content": "Sont abrogées toutes dispositions antérieures contraires à celles prévues par le présent décret."
+                },
+                {
+                    "number": "Article 14",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}

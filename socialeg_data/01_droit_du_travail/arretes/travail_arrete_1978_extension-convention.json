@@ -1,0 +1,31 @@
+{
+    "document": {
+        "title": "Arrêté n° 1 MTIC/CAB portant extension des dispositions de la Convention collective interprofessionnelle",
+        "type": "ARRETE",
+        "officialSource": "Arrêté n° 1 MTIC/CAB du 3 janvier 1978",
+        "domain_slug": "travail",
+        "description": "Cet arrêté rend obligatoires les dispositions de la Convention Collective de 1977 pour tous les employeurs et travailleurs des secteurs listés (Industrie, Commerce, Bâtiment, etc.), même ceux qui ne l'ont pas signée.",
+        "promulgationDate": "1978-01-03",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "Contenu de l'Arrêté",
+            "levelType": "ROOT",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Les dispositions de la Convention collective interprofessionnelle de la République de Côte d'Ivoire du 19 juillet 1977, fixant les règles générales d'emploi des travailleurs des branches ci-après :\n\n- Industries et commerces de toute nature,\n- Mécanique générale,\n- Bâtiment, travaux publics et entreprises connexes,\n- Entreprises de distribution de produits pétroliers,\n- Auxiliaires de transports (mer, terre, air),\n- Transports urbains et interurbains,\n- Transports routiers,\n- Entreprises du secteur automobile,\n- Transports maritime, aérien et lagunaire, sauf pour le personnel relevant du code de la Marine marchande,\n- Banques, assurances, crédits, affaires immobilières,\n- Hôtellerie,\n- Electricité, gaz, eau, service sanitaire, ainsi que les organisations connexes nécessaires à leur fonctionnement, à la préparation, à l'évacuation de leurs produits,\n\nsont rendues obligatoires pour tous les employeurs et tous les travailleurs des professions et branches d'activité ci-dessus citées."
+                },
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Elles sont applicables aux employeurs et aux travailleurs des secteurs d'activité précités non signataires de la Convention collective interprofessionnelle pour compter de la publication au présent arrêté."
+                }
+            ],
+            "children": []
+        }
+    ]
+}

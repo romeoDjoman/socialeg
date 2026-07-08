@@ -1,0 +1,78 @@
+{
+    "document": {
+        "title": "Décret n° 96-205 déterminant la liste et le régime des jours fériés",
+        "type": "DECREE",
+        "officialSource": "Décret n° 96-205 du 7 mars 1996",
+        "domain_slug": "travail",
+        "description": "Ce décret fixe la liste officielle des jours fériés civils et religieux en Côte d'Ivoire. Il détaille également les obligations de l'employeur concernant la rémunération et le repos des travailleurs lors de ces journées, qu'elles soient chômées ou travaillées.",
+        "promulgationDate": "1996-03-07",
+        "status": "En vigueur",
+        "lastRevisionDate": null
+    },
+    "nodes": [
+        {
+            "title": "JOURS FERIES ET CHOMES ET PAYES",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 1",
+                    "title": null,
+                    "content": "Conformément à l'article 24.2 du Code du Travail, le jour de la Fête nationale et le 1er mai, Fête du Travail sont jours fériés chômés et payés."
+                }
+            ],
+            "children": []
+        },
+        {
+            "title": "JOURS FERIES ET CHOMES",
+            "levelType": "TITRE",
+            "articles": [
+                {
+                    "number": "Article 2",
+                    "title": null,
+                    "content": "Sauf dispositions conventionnelles plus favorables, sont fériés et chômés les jours de fêtes civiles ou religieuses dont la liste est établie ci-après :\n\n- le 1er janvier ;\n- le lundi de Pâques ;\n- le jour de l'Ascension ;\n- le lundi de la Pentecôte ;\n- la fête de fin du Ramadan (Aïd-El-Fitr) ;\n- la fête de la Tabaski (Aîd-El-Kébir) ;\n- le 15 août, fête de l'Assomption ;\n- le 1er novembre, fête de la Toussaint ;\n- le 15 novembre, Journée nationale de la Paix ;\n- le 25 décembre, fête de Noël ;\n- le lendemain de la Nuit du Destin (Lailatou-Kadr) ;\n- le lendemain de l'Anniversaire de la naissance du Prophète Mahomet (Maouloud) ;\n- le lendemain de la Fête nationale ou de la fête du Travail chaque fois que ladite fête tombe un dimanche ;\n- le 7 décembre, jour anniversaire du décès du Président Félix Houphouët-Boigny, premier Président de la République de Côte d'Ivoire, pendant la période allant de la date de signature, du présent décret au 7 décembre de l'an 2 000 inclus."
+                },
+                {
+                    "number": "Article 3",
+                    "title": null,
+                    "content": "Le régime des jours fériés chômés et payés comporte les obligations suivantes :\n\n**1° la suspension de travail :**\nLe chômage est obligatoire pendant les jours fériés chômés et payés pour l'ensemble du personnel occupé dans les établissements de toute nature : agricoles, industriels et commerciaux ; à l'exception toutefois des établissements ou service qui, en raison de la nature de leur activité ne peuvent interrompre le travail.\n\n**2° le paiement de la rémunération :**\n- le chômage des jours fériés chômés et payés ne peut être une cause de réduction des traitements et salaires mensuels ou hebdomadaires ;\n- les salariés rémunérés à l'heure, à la journée ou au rendement ont droit à une indemnité égale au salaire qu'ils ont perdu du fait de ce chômage ;\n- dans les établissements ou services qui, en raison de la nature de leur activité ne peuvent interrompre le travail, les salariés occupés pendant les jours fériés chômés et payés, ont droit, en plus du salaire correspondant au travail effectué ce jour, à une indemnité égale au montant dudit salaire."
+                },
+                {
+                    "number": "Article 4",
+                    "title": null,
+                    "content": "Le régime des jours fériés mentionnés aux articles 2 et 3 implique l'observation des règles suivantes, en ce qui concerne la rémunération des travailleurs :\n\n**si le jour férié a été effectivement chômé :**\n- les travailleurs rémunérés à l'heure ou à la journée n'ont droit à aucun salaire ;\n- les travailleurs rémunérés au mois ont droit à leur salaire normal qui ne peut subir aucune modification à la baisse en raison du chômage du jour férié.\n\n**si le jour férié n'a pas été chômé :**\n- les travailleurs rémunérés à l’heure ou à la journée ont droit au salaire correspondant à l'horaire de travail et à la répartition de la durée hebdomadaire du travail pratiquée dans l'établissement ;\n- les travailleurs rémunérés au mois ont droit à leur salaire normal qui ne peut subir aucune modification à la hausse en raison du travail effectué le jour férié."
+                },
+                {
+                    "number": "Article 5",
+                    "title": null,
+                    "content": "Les dispositions communes ci-après s'appliquent aux jours fériés quel qu'en soit le régime.\n\n**1° la récupération des heures perdues :**\nLa récupération des heures de travail perdues en raison du chômage des jours fériés pourra se faire dans les conditions fixées par la réglementation concernant la durée légale du travail ;\nLes heures de travail effectuées pour la récupération sont rémunérées comme des heures normales de travail ;\n\n**2° l'interdiction d'emploi de certains travailleurs.**"
+                },
+                {
+                    "number": "Article 6",
+                    "title": null,
+                    "content": "Est interdit tout travail des enfants de moins de **18 ans**, les jours fériés indiqués aux articles premier, 2 et 3 du présent décret."
+                },
+                {
+                    "number": "Article 7",
+                    "title": null,
+                    "content": "Sauf accord des intéressés et sous réserve des dispositions prévues à l'article 3 alinéa premier, le travail des femmes est interdit les jours fériés mentionnés aux articles premier, 2 et 3 du présent décret."
+                },
+                {
+                    "number": "Article 8",
+                    "title": null,
+                    "content": "Sont abrogées toutes dispositions antérieures contraires à celles prévues par le présent décret."
+                },
+                {
+                    "number": "Article 9",
+                    "title": null,
+                    "content": "Constituent des contraventions de la **première classe** et sont punies comme telles les infractions aux dispositions du présent décret, à l'exception de celles commise en matière de rémunération qui constituent des contraventions de la **deuxième classe**."
+                },
+                {
+                    "number": "Article 10",
+                    "title": null,
+                    "content": "Le ministre de l'Emploi, de la Fonction publique et de la Prévoyance sociale est chargé de l'exécution du présent décret qui sera publié au Journal officiel de la République de Côte d'Ivoire.\n\n**Fait à Abidjan, le 7 mars 1996**\n\n**Henri Konan BEDIE**"
+                }
+            ],
+            "children": []
+        }
+    ]
+}
