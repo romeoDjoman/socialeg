@@ -28,7 +28,7 @@ class NewsProvider extends ChangeNotifier {
 
     try {
       final response = await _apiClient.get(
-        Uri.parse('${ApiConstants.newsEndpoint}?populate=*'),
+        Uri.parse(ApiConstants.newsEndpoint),
       );
 
       if (response.statusCode == 200) {

@@ -137,9 +137,7 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final pColor = _getColor(domain['color']);
-    final iconData = _getIconData(domain['icon']);
-
-    return GestureDetector(
+    final iconData = _getIconData(domain['icon']);    return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
@@ -168,11 +166,11 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                color: pColor.withOpacity(0.1),
+                color: colors.primary.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(16),
               ),
               alignment: Alignment.center,
-              child: Icon(iconData, size: 26, color: pColor),
+              child: Icon(iconData, size: 26, color: colors.primary),
             ),
             const SizedBox(width: 16),
             Expanded(

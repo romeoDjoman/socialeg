@@ -327,6 +327,18 @@ class NewsTab extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
+                if (news['excerpt'] != null || news['content'] != null) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    news['excerpt'] ?? news['content'] ?? '',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: Colors.grey[800],
+                      height: 1.4,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
                 const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

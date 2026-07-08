@@ -146,7 +146,7 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
     final textTheme = Theme.of(context).textTheme;
     final provider = context.watch<LegalResourceProvider>();
 
-    final domainColor = _getColor(widget.domain['color']);
+    final domainColor = colors.primary;
     final domainIcon = _getIconData(widget.domain['icon']);
     final domainName = widget.domain['name'] ?? 'Domaine';
 

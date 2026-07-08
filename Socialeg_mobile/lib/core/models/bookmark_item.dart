@@ -6,7 +6,8 @@ enum BookmarkType {
   document,
   news,
   analysis,
-  tool
+  tool,
+  magazine
 }
 
 class BookmarkItem {

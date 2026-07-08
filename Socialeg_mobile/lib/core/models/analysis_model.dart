@@ -83,6 +83,7 @@ class Analysis {
   final Expert? expert;
   final AnalysisCategory? category;
   final bool isPremium;
+  final String? imageUrl;
 
   Analysis({
     required this.id,
@@ -97,6 +98,7 @@ class Analysis {
     this.expert,
     this.category,
     this.isPremium = false,
+    this.imageUrl,
   });
 
   factory Analysis.fromJson(Map<String, dynamic> json) {
@@ -127,9 +129,14 @@ class Analysis {
           : DateTime.now(),
       viewCount: json['viewCount'] ?? 0,
       readingTimeMinutes: json['readingTimeMinutes'] ?? 0,
-      expert: expertData != null ? Expert.fromJson(expertData) : null,
-      category: categoryData != null ? AnalysisCategory.fromJson(categoryData) : null,
+      expert: (expertData != null && expertData is Map<String, dynamic>) 
+          ? Expert.fromJson(expertData) 
+          : null,
+      category: (categoryData != null && categoryData is Map<String, dynamic>) 
+          ? AnalysisCategory.fromJson(categoryData) 
+          : null,
       isPremium: json['isPremium'] ?? false,
+      imageUrl: json['imageUrl'],
     );
   }
 
@@ -147,6 +154,7 @@ class Analysis {
       'expert': expert?.toJson(),
       'category': category?.toJson(),
       'isPremium': isPremium,
+      'imageUrl': imageUrl,
     };
   }
 }

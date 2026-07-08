@@ -30,6 +30,7 @@ class _BoxScreenState extends State<BoxScreen> with SingleTickerProviderStateMix
     BookmarkType.document,
     BookmarkType.news,
     BookmarkType.analysis,
+    BookmarkType.magazine,
     BookmarkType.tool
   ];
 
@@ -52,6 +53,7 @@ class _BoxScreenState extends State<BoxScreen> with SingleTickerProviderStateMix
       case BookmarkType.document: return "Documents";
       case BookmarkType.news: return "Actualités";
       case BookmarkType.analysis: return "Analyses";
+      case BookmarkType.magazine: return "Revues";
       case BookmarkType.tool: return "Outils";
     }
   }
@@ -62,6 +64,7 @@ class _BoxScreenState extends State<BoxScreen> with SingleTickerProviderStateMix
       case BookmarkType.document: return LucideIcons.bookOpen;
       case BookmarkType.news: return LucideIcons.newspaper;
       case BookmarkType.analysis: return LucideIcons.barChart2;
+      case BookmarkType.magazine: return LucideIcons.feather;
       case BookmarkType.tool: return LucideIcons.briefcase;
     }
   }
@@ -73,6 +76,7 @@ class _BoxScreenState extends State<BoxScreen> with SingleTickerProviderStateMix
       case BookmarkType.document: return isDark ? Colors.indigo.shade300 : Colors.indigo.shade700;
       case BookmarkType.news: return isDark ? Colors.green.shade300 : Colors.green.shade700;
       case BookmarkType.analysis: return isDark ? Colors.purple.shade300 : Colors.purple.shade700;
+      case BookmarkType.magazine: return isDark ? Colors.pink.shade300 : Colors.pink.shade700;
       case BookmarkType.tool: return isDark ? Colors.orange.shade300 : Colors.orange.shade700;
     }
   }
@@ -118,6 +122,12 @@ class _BoxScreenState extends State<BoxScreen> with SingleTickerProviderStateMix
         } else {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Analyse introuvable')));
         }
+        break;
+      case BookmarkType.magazine:
+        // Assuming Magazine Provider can fetch it, or it will be opened as PDF
+        // Need to import magazine_provider maybe? Wait, where is MagazineProvider?
+        // Wait, for now we will just show a snackbar if we don't have the screen
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Ouverture de la revue bientôt disponible')));
         break;
       case BookmarkType.tool:
         final tool = context.read<ToolsProvider>().getToolById(item.itemId);

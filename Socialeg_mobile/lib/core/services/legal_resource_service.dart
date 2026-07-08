@@ -10,13 +10,13 @@ class LegalResourceService {
 
   Future<List<ResourceModel>> getResources(
       {int? categoryId, String? domainSlug, int? documentId}) async {
-    String url = '$baseUrl/resources?populate=*&sort=id:asc';
+    String url = '$baseUrl/resources?dummy=1';
     if (documentId != null) {
-      url += '&filters[reader_document][id][\$eq]=$documentId';
+      url += '&documentId=$documentId';
     } else if (categoryId != null) {
-      url += '&filters[category][id][\$eq]=$categoryId';
+      url += '&categoryId=$categoryId';
     } else if (domainSlug != null) {
-      url += '&filters[category][domain][slugId][\$eq]=$domainSlug';
+      url += '&domainSlug=$domainSlug';
     }
 
     final response = await _apiClient.get(Uri.parse(url));
@@ -30,9 +30,9 @@ class LegalResourceService {
   }
 
   Future<List<LegalDocument>> getDocuments({String? domainSlug}) async {
-    String url = '$baseUrl/legal-documents?populate=*&sort=id:asc';
+    String url = '$baseUrl/legal-documents?dummy=1';
     if (domainSlug != null) {
-      url += '&filters[domain][slugId][\$eq]=$domainSlug';
+      url += '&domainSlug=$domainSlug';
     }
 
     final response = await _apiClient.get(Uri.parse(url));
@@ -47,7 +47,7 @@ class LegalResourceService {
 
   Future<LegalDocument?> getDocumentById(int id) async {
     final response = await _apiClient
-        .get(Uri.parse('$baseUrl/legal-documents/$id?populate=*'));
+        .get(Uri.parse('$baseUrl/legal-documents/$id'));
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =
           jsonDecode(utf8.decode(response.bodyBytes));
@@ -59,7 +59,7 @@ class LegalResourceService {
   Future<List<DocumentNode>> getTableOfContents(int documentId) async {
     // Strapi 5 Filter: find nodes where legal_document.id == documentId
     final response = await _apiClient.get(Uri.parse(
-        '$baseUrl/document-nodes?filters[legal_document][id][\$eq]=$documentId&sort=orderIndex:asc&populate[0]=parent&populate[1]=legal_document&pagination[pageSize]=1000'));
+        '$baseUrl/document-nodes?documentId=$documentId'));
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =
           jsonDecode(utf8.decode(response.bodyBytes));
@@ -81,7 +81,7 @@ class LegalResourceService {
 
   Future<List<DocumentNode>> getInteractiveDocumentTree(int documentId) async {
     final response = await _apiClient.get(Uri.parse(
-        '$baseUrl/document-nodes?filters[legal_document][id][\$eq]=$documentId&sort=orderIndex:asc&populate[0]=parent&populate[1]=legal_document&pagination[pageSize]=1000'));
+        '$baseUrl/document-nodes?documentId=$documentId'));
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =
           jsonDecode(utf8.decode(response.bodyBytes));
@@ -102,7 +102,7 @@ class LegalResourceService {
   Future<List<LegalArticle>> getArticlesInNode(int nodeId) async {
     // Strapi 5 Filter: find articles where document_node.id == nodeId
     final response = await _apiClient.get(Uri.parse(
-        '$baseUrl/legal-articles?filters[document_node][id][\$eq]=$nodeId&populate=*&pagination[pageSize]=1000'));
+        '$baseUrl/legal-articles?nodeId=$nodeId'));
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =
           jsonDecode(utf8.decode(response.bodyBytes));
@@ -123,10 +123,8 @@ class LegalResourceService {
 
   Future<List<LegalArticle>> getArticlesForDocument(int documentId,
       {int page = 0, int size = 20}) async {
-    // Strapi 5 uses 1-based paging
-    final int strapiPage = page + 1;
     final response = await _apiClient.get(Uri.parse(
-        '$baseUrl/legal-articles?filters[legal_document][id][\$eq]=$documentId&sort[0]=document_node.orderIndex:asc&sort[1]=id:asc&pagination[page]=$strapiPage&pagination[pageSize]=$size&populate=*'));
+        '$baseUrl/legal-articles?documentId=$documentId&page=$page'));
 
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =
@@ -146,11 +144,8 @@ class LegalResourceService {
   }
 
   Future<List<LegalArticle>> searchArticles(String query) async {
-    // Strapi 5 Filter: search in title OR content
     final response = await _apiClient.get(Uri.parse('$baseUrl/legal-articles?'
-        'filters[\$or][0][title][\$containsi]=${Uri.encodeComponent(query)}&'
-        'filters[\$or][1][content][\$containsi]=${Uri.encodeComponent(query)}&'
-        'populate=*'));
+        'query=${Uri.encodeComponent(query)}'));
 
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =

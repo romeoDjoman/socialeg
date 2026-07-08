@@ -277,11 +277,11 @@ class _MainTabScreenState extends State<MainTabScreen> {
                             0, LucideIcons.newspaper, 'Actualités')),
                     Expanded(
                         child:
-                            _buildNavItem(1, LucideIcons.scale, 'Ressources')),
+                            _buildNavItem(1, LucideIcons.scale, 'Textes officiels')),
                     Expanded(child: _buildCenterNavButton('Accueil')),
                     Expanded(
                         child:
-                            _buildNavItem(3, LucideIcons.feather, 'Analyses')),
+                            _buildNavItem(3, LucideIcons.feather, 'Revues')),
                     Expanded(
                         child:
                             _buildNavItem(4, LucideIcons.briefcase, 'Pratique')),

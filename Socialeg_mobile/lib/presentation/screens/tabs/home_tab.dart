@@ -297,7 +297,7 @@ class _HomeTabState extends State<HomeTab> {
                   delegate: SliverChildBuilderDelegate(
                     (context, index) {
                       final domain = domains[index];
-                      final Color pColor = _getColor(domain['color']);
+                      final Color pColor = Theme.of(context).colorScheme.primary;
                       final IconData pIcon = _getIconData(domain['icon']);
 
                       return Padding(

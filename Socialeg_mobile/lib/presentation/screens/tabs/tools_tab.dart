@@ -27,12 +27,23 @@ class _ToolsTabState extends State<ToolsTab> {
     'SIMULATEURS'
   ];
 
+  String _searchQuery = '';
+  final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _checkRequestedCategory();
     });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _searchFocusNode.dispose();
+    super.dispose();
   }
 
   void _checkRequestedCategory() {
@@ -80,17 +91,24 @@ class _ToolsTabState extends State<ToolsTab> {
   }
 
   List<Tool> _getFilteredTools(List<Tool> docs) {
+    List<Tool> categoryFiltered;
     if (_selectedCategory == 'TOUT') {
-      return List<Tool>.from(docs)
-        ..sort((a, b) {
-          if (a.publishedAt != null && b.publishedAt != null) {
-            return b.publishedAt!.compareTo(a.publishedAt!);
-          }
-          return (b.id ?? 0).compareTo(a.id ?? 0);
-        });
+      categoryFiltered = List<Tool>.from(docs);
+    } else {
+      categoryFiltered = docs.where((doc) => _normalizeType(doc.category) == _selectedCategory).toList();
     }
     
-    return docs.where((doc) => _normalizeType(doc.category) == _selectedCategory).toList()
+    if (_searchQuery.isNotEmpty) {
+      final query = _searchQuery.toLowerCase();
+      categoryFiltered = categoryFiltered.where((doc) {
+        final titleMatch = doc.title.toLowerCase().contains(query);
+        final categoryMatch = doc.category?.toLowerCase().contains(query) ?? false;
+        final descriptionMatch = doc.description?.toLowerCase().contains(query) ?? false;
+        return titleMatch || categoryMatch || descriptionMatch;
+      }).toList();
+    }
+
+    return categoryFiltered
       ..sort((a, b) {
         if (a.publishedAt != null && b.publishedAt != null) {
           return b.publishedAt!.compareTo(a.publishedAt!);
@@ -131,6 +149,48 @@ class _ToolsTabState extends State<ToolsTab> {
                     height: 1.4,
                   ),
                 ).animate().fadeIn(delay: 100.ms).slideX(begin: -0.1, end: 0),
+                const SizedBox(height: 24),
+                // Search Bar
+                Container(
+                  decoration: BoxDecoration(
+                    color: colors.onSurface.withValues(alpha: 0.04),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                        color: colors.onSurface.withValues(alpha: 0.08),
+                        width: 1.5),
+                  ),
+                  child: TextField(
+                    controller: _searchController,
+                    focusNode: _searchFocusNode,
+                    onChanged: (value) {
+                      setState(() {
+                        _searchQuery = value;
+                      });
+                    },
+                    decoration: InputDecoration(
+                      hintText: 'Rechercher un modèle ou une fiche...',
+                      hintStyle: textTheme.bodyLarge?.copyWith(
+                        color: colors.onSurface.withValues(alpha: 0.5),
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      prefixIcon: Icon(LucideIcons.search, color: colors.onSurface.withValues(alpha: 0.4), size: 20),
+                      suffixIcon: _searchQuery.isNotEmpty
+                          ? IconButton(
+                              icon: Icon(LucideIcons.x, color: colors.onSurface.withValues(alpha: 0.5), size: 20),
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() {
+                                  _searchQuery = '';
+                                });
+                              },
+                            )
+                          : null,
+                      border: InputBorder.none,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    ),
+                  ),
+                ).animate().fadeIn(delay: 150.ms).slideX(begin: -0.1, end: 0),
                 const SizedBox(height: 24),
               ],
             ),
@@ -352,6 +412,18 @@ class _ToolsTabState extends State<ToolsTab> {
                           height: 1.2,
                         ),
                       ),
+                      if (tool.description != null && tool.description!.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          tool.description!,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colors.onSurface.withOpacity(0.6),
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),

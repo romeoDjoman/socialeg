@@ -46,8 +46,13 @@ class Tool {
 
   static String? _parseStrapiBlocks(dynamic contentObj) {
     if (contentObj == null) return null;
-    // If it's already a string (fallback), just return it
-    if (contentObj is String) return contentObj;
+    // If it's already a string (fallback), just return it (or parse basic markdown)
+    if (contentObj is String) {
+      if (!contentObj.contains('<p>') && !contentObj.contains('<br>') && !contentObj.contains('<h1>')) {
+        return _convertMarkdownToHtml(contentObj);
+      }
+      return contentObj;
+    }
     if (contentObj is! List) return null;
 
     StringBuffer html = StringBuffer();
@@ -105,6 +110,22 @@ class Tool {
       text = '<u>$text</u>';
     }
     return text;
+  }
+
+  static String _convertMarkdownToHtml(String text) {
+    String html = text.replaceAll('\r\n', '\n');
+    
+    html = html.replaceAllMapped(RegExp(r'\*\*(.*?)\*\*'), (match) => '<strong>${match[1]}</strong>');
+    
+    html = html.replaceAllMapped(RegExp(r'^### (.*?)$', multiLine: true), (match) => '<h3>${match[1]}</h3>');
+    html = html.replaceAllMapped(RegExp(r'^## (.*?)$', multiLine: true), (match) => '<h2>${match[1]}</h2>');
+    html = html.replaceAllMapped(RegExp(r'^# (.*?)$', multiLine: true), (match) => '<h1>${match[1]}</h1>');
+    
+    html = html.replaceAllMapped(RegExp(r'^- (.*?)$', multiLine: true), (match) => '<li>${match[1]}</li>');
+    
+    html = html.replaceAll('\n', '<br/>');
+    
+    return html;
   }
 
   static String _escapeHtml(String text) {

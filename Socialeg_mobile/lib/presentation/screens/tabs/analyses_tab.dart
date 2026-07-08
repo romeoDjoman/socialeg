@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/models/analysis_model.dart';
 import '../../../core/models/bookmark_item.dart';
 import '../../../contexts/analysis_provider.dart';
+import '../../../contexts/magazine_provider.dart';
 import '../../../contexts/auth_provider.dart';
 import '../../components/premium_paywall.dart';
 import '../../components/bookmark_button.dart';
@@ -19,11 +20,15 @@ class AnalysesTab extends StatefulWidget {
 }
 
 class _AnalysesTabState extends State<AnalysesTab> {
+  String _selectedCategory = 'TOUT';
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<AnalysisProvider>().loadAnalyses();
+      context.read<MagazineProvider>().fetchMagazines();
     });
   }
 
@@ -49,20 +54,21 @@ class _AnalysesTabState extends State<AnalysesTab> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final provider = context.watch<AnalysisProvider>();
-    final analyses = provider.analyses;
+    final magazineProvider = context.watch<MagazineProvider>();
 
-    return CustomScrollView(
-      physics: const BouncingScrollPhysics(),
-      slivers: [
-        // Header Modern
-        SliverToBoxAdapter(
-          child: Padding(
+    return DefaultTabController(
+      length: 2,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header Modern
+          Padding(
             padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Analyses & Revues',
+                  'Revues',
                   style: textTheme.displayMedium?.copyWith(
                     fontWeight: FontWeight.w900,
                     letterSpacing: -0.5,
@@ -83,6 +89,90 @@ class _AnalysesTabState extends State<AnalysesTab> {
               ],
             ),
           ),
+          
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: TabBar(
+              labelColor: colors.primary,
+              unselectedLabelColor: colors.onSurface.withOpacity(0.5),
+              indicatorColor: colors.primary,
+              indicatorWeight: 2.0,
+              indicatorSize: TabBarIndicatorSize.label,
+              dividerColor: Colors.transparent,
+              labelStyle: const TextStyle(fontWeight: FontWeight.bold),
+              tabs: const [
+                Tab(text: 'Analyses'),
+                Tab(text: 'Revues'),
+              ],
+            ),
+          ),
+          
+          Expanded(
+            child: TabBarView(
+              children: [
+                _buildAnalysesView(context, provider),
+                _buildMagazinesView(context, magazineProvider),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAnalysesView(BuildContext context, AnalysisProvider provider) {
+    final colors = Theme.of(context).colorScheme;
+    var analyses = provider.analyses;
+
+    if (_selectedCategory != 'TOUT') {
+      analyses = analyses.where((a) => a.category?.name.toUpperCase() == _selectedCategory).toList();
+    }
+    
+    if (_searchQuery.isNotEmpty) {
+      final q = _searchQuery.toLowerCase();
+      analyses = analyses.where((a) => 
+        a.title.toLowerCase().contains(q) || 
+        (a.excerpt?.toLowerCase().contains(q) ?? false)
+      ).toList();
+    }
+
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
+        const SliverToBoxAdapter(child: SizedBox(height: 16)),
+        
+        // Search Bar
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+            child: Container(
+              decoration: BoxDecoration(
+                color: colors.onSurface.withValues(alpha: 0.04),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                    color: colors.onSurface.withValues(alpha: 0.08),
+                    width: 1.5),
+              ),
+              child: TextField(
+                onChanged: (val) {
+                  setState(() {
+                    _searchQuery = val;
+                  });
+                },
+                decoration: InputDecoration(
+                  hintText: 'Rechercher une analyse...',
+                  hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: colors.onSurface.withValues(alpha: 0.5),
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  prefixIcon: Icon(LucideIcons.search, color: colors.onSurface.withValues(alpha: 0.4), size: 20),
+                  border: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                ),
+              ),
+            ),
+          ),
         ),
 
         // Categories / Type de Contenu
@@ -93,18 +183,17 @@ class _AnalysesTabState extends State<AnalysesTab> {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               scrollDirection: Axis.horizontal,
               children: [
-                _buildCategoryTag(context, 'TOUT', isSelected: true),
-                _buildCategoryTag(context, 'DOCTRINE'),
-                _buildCategoryTag(context, 'JURISPRUDENCE'),
-                _buildCategoryTag(context, 'CONSEILS'),
+                _buildCategoryTag(context, 'TOUT', isSelected: _selectedCategory == 'TOUT'),
+                _buildCategoryTag(context, 'DOCTRINE', isSelected: _selectedCategory == 'DOCTRINE'),
+                _buildCategoryTag(context, 'JURISPRUDENCE', isSelected: _selectedCategory == 'JURISPRUDENCE'),
+                _buildCategoryTag(context, 'CONSEILS', isSelected: _selectedCategory == 'CONSEILS'),
               ],
             ),
           ),
         ),
-
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
 
-        if (provider.isLoading && analyses.isEmpty)
+        if (provider.isLoading && provider.analyses.isEmpty)
           const SliverFillRemaining(
             child: SocialegLoading(message: "Chargement des analyses..."),
           )
@@ -124,8 +213,7 @@ class _AnalysesTabState extends State<AnalysesTab> {
           )
         else
           SliverPadding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
@@ -142,8 +230,7 @@ class _AnalysesTabState extends State<AnalysesTab> {
                     padding: const EdgeInsets.only(top: 24.0),
                     child: _buildStandardAnalysisCard(context, analysis)
                         .animate()
-                        .fadeIn(
-                            delay: Duration(milliseconds: 150 + (index * 50)))
+                        .fadeIn(delay: Duration(milliseconds: 150 + (index * 50)))
                         .slideY(begin: 0.1, end: 0),
                   );
                 },
@@ -154,6 +241,131 @@ class _AnalysesTabState extends State<AnalysesTab> {
 
         const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
       ],
+    );
+  }
+
+  Widget _buildMagazinesView(BuildContext context, MagazineProvider provider) {
+    final magazines = provider.magazines;
+
+    if (provider.isLoading && magazines.isEmpty) {
+      return const Center(child: SocialegLoading(message: "Chargement des revues..."));
+    }
+    
+    if (provider.error != null && magazines.isEmpty) {
+      return Center(child: Text("Erreur: ${provider.error}"));
+    }
+    
+    if (magazines.isEmpty) {
+      return Center(
+        child: SocialegEmptyState(
+          title: "Aucune revue",
+          message: "Découvrez bientôt notre collection de revues juridiques.",
+          icon: LucideIcons.bookOpen,
+          actionLabel: "Actualiser",
+          onAction: () => provider.fetchMagazines(),
+        ),
+      );
+    }
+
+    return GridView.builder(
+      padding: const EdgeInsets.all(24.0),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        childAspectRatio: 0.7,
+        crossAxisSpacing: 16.0,
+        mainAxisSpacing: 24.0,
+      ),
+      physics: const BouncingScrollPhysics(),
+      itemCount: magazines.length,
+      itemBuilder: (context, index) {
+        final magazine = magazines[index];
+        final textTheme = Theme.of(context).textTheme;
+        final isLocked = magazine.isPremium && !context.read<AuthStateProvider>().isSubscribed;
+
+        return GestureDetector(
+          onTap: () {
+            if (isLocked) {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (context) => Container(
+                  height: MediaQuery.of(context).size.height * 0.7,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).scaffoldBackgroundColor,
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+                  ),
+                  child: const PremiumPaywall(),
+                ),
+              );
+            } else {
+              // Open Magazine PDF viewer or details
+            }
+          },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: Theme.of(context).colorScheme.secondaryContainer.withOpacity(0.3),
+                    image: magazine.coverImageUrl != null
+                        ? DecorationImage(
+                            image: NetworkImage(magazine.coverImageUrl!),
+                            fit: BoxFit.cover,
+                          )
+                        : null,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 10,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  child: magazine.coverImageUrl == null
+                      ? Center(child: Icon(LucideIcons.bookOpen, size: 40, color: Theme.of(context).colorScheme.primary.withOpacity(0.5)))
+                      : null,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                magazine.title,
+                style: textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'serif',
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  Text(
+                    magazine.issueNumber ?? '',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: Colors.grey[600],
+                    ),
+                  ),
+                  const Spacer(),
+                  if (magazine.isPremium) ...[
+                    Icon(LucideIcons.crown, size: 14, color: Theme.of(context).colorScheme.primary),
+                    const SizedBox(width: 8),
+                  ],
+                  BookmarkButton(
+                    itemId: magazine.id ?? 0,
+                    type: BookmarkType.magazine,
+                    title: magazine.title,
+                    subtitle: 'Revue',
+                    size: 16,
+                  ),
+                ],
+              )
+            ],
+          ).animate().fadeIn(delay: Duration(milliseconds: 100 + (index * 50))).slideY(begin: 0.1, end: 0),
+        );
+      },
     );
   }
 
@@ -206,11 +418,21 @@ class _AnalysesTabState extends State<AnalysesTab> {
               child: Stack(
                 children: [
                   Container(
-                    color: colors.primaryContainer.withOpacity(0.3),
-                    child: Center(
-                      child: Icon(LucideIcons.bookOpen,
-                          size: 64, color: colors.primary.withOpacity(0.5)),
+                    decoration: BoxDecoration(
+                      color: colors.primaryContainer.withOpacity(0.3),
+                      image: analysis.imageUrl != null
+                          ? DecorationImage(
+                              image: NetworkImage(analysis.imageUrl!),
+                              fit: BoxFit.cover,
+                            )
+                          : null,
                     ),
+                    child: analysis.imageUrl == null
+                        ? Center(
+                            child: Icon(LucideIcons.bookOpen,
+                                size: 64, color: colors.primary.withOpacity(0.5)),
+                          )
+                        : null,
                   ),
                   if (isLocked)
                     Container(
@@ -385,15 +607,24 @@ class _AnalysesTabState extends State<AnalysesTab> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               color: colors.secondaryContainer.withOpacity(0.3),
+              image: analysis.imageUrl != null
+                  ? DecorationImage(
+                      image: NetworkImage(analysis.imageUrl!),
+                      fit: BoxFit.cover,
+                    )
+                  : null,
             ),
             clipBehavior: Clip.antiAlias,
-            child: Center(
-              child: Icon(isLocked ? LucideIcons.lock : LucideIcons.fileText,
-                  size: 32,
-                  color: isLocked
-                      ? colors.onSurface.withOpacity(0.3)
-                      : colors.primary.withOpacity(0.6)),
-            ),
+            child: analysis.imageUrl == null
+                ? Center(
+                    child: Icon(
+                        isLocked ? LucideIcons.lock : LucideIcons.fileText,
+                        size: 32,
+                        color: isLocked
+                            ? colors.error.withOpacity(0.7)
+                            : colors.secondary.withOpacity(0.5)),
+                  )
+                : null,
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -436,6 +667,18 @@ class _AnalysesTabState extends State<AnalysesTab> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
+                if (analysis.excerpt.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    analysis.excerpt,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: Colors.grey[800],
+                      height: 1.4,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
                 const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -482,23 +725,30 @@ class _AnalysesTabState extends State<AnalysesTab> {
 
   Widget _buildCategoryTag(BuildContext context, String label, {bool isSelected = false}) {
     final colors = Theme.of(context).colorScheme;
-    return Container(
-      margin: const EdgeInsets.only(right: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: isSelected ? colors.primary : colors.surfaceContainerHighest.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isSelected ? colors.primary : colors.outlineVariant,
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _selectedCategory = label;
+        });
+      },
+      child: Container(
+        margin: const EdgeInsets.only(right: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: isSelected ? colors.secondary : colors.surfaceContainerHighest.withOpacity(0.5),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: isSelected ? colors.secondary : colors.outlineVariant,
+          ),
         ),
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        label,
-        style: TextStyle(
-          color: isSelected ? colors.onPrimary : colors.onSurfaceVariant,
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-          fontSize: 12,
+        alignment: Alignment.center,
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? colors.onSecondary : colors.onSurfaceVariant,
+            fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+            fontSize: 12,
+          ),
         ),
       ),
     );
