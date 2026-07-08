@@ -1,5 +1,5 @@
 # Utilisation de l'image optimisée pour Laravel (PHP FPM + Nginx)
-FROM serversideup/php:8.2-fpm-nginx
+FROM serversideup/php:8.4-fpm-nginx
 
 # Passer en utilisateur root pour installer des extensions et gérer les permissions système
 USER root
