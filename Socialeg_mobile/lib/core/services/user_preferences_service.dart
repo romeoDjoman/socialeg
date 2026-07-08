@@ -71,16 +71,17 @@ class UserPreferencesService extends ChangeNotifier {
         .toSet();
 
     final historyStr = _prefs!.getString('reading_history') ?? '[]';
-    _history = List<Map<String, dynamic>>.from(jsonDecode(historyStr));
+    final List<dynamic> decodedHistory = jsonDecode(historyStr);
+    _history = decodedHistory.map((e) => Map<String, dynamic>.from(e as Map)).toList();
 
     final notesStr = _prefs!.getString('reader_notes') ?? '{}';
-    _notes = Map<int, String>.from(
-        jsonDecode(notesStr).map((k, v) => MapEntry(int.parse(k), v)));
+    final Map<dynamic, dynamic> decodedNotes = jsonDecode(notesStr);
+    _notes = decodedNotes.map((k, v) => MapEntry(int.parse(k.toString()), v.toString()));
 
     final highlightsStr = _prefs!.getString('reader_highlights') ?? '{}';
-    _highlights = Map<int, List<Map<String, dynamic>>>.from(
-        jsonDecode(highlightsStr).map((k, v) =>
-            MapEntry(int.parse(k), List<Map<String, dynamic>>.from(v))));
+    final Map<dynamic, dynamic> decodedHighlights = jsonDecode(highlightsStr);
+    _highlights = decodedHighlights.map((k, v) =>
+        MapEntry(int.parse(k.toString()), List<Map<String, dynamic>>.from((v as List).map((e) => Map<String, dynamic>.from(e as Map)))));
 
     _userRole = _prefs!.getString('user_role') ?? 'Particulier';
     _successfulConsultations = _prefs!.getInt('successful_consultations') ?? 0;

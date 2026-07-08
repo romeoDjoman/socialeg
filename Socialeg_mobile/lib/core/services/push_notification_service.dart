@@ -3,7 +3,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'dart:io' show Platform;
 
 import '../../contexts/auth_provider.dart';
 
@@ -25,7 +24,9 @@ class PushNotificationService {
     try {
       await Firebase.initializeApp();
       
-      FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+      if (!kIsWeb) {
+        FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+      }
 
       // Request permissions (especially required on iOS)
       NotificationSettings settings = await _fcm.requestPermission(
@@ -52,13 +53,13 @@ class PushNotificationService {
 
         print("FCM Token: $token");
 
-        if (token != null && authProvider.isAuthenticated) {
+        if (token != null && authProvider.token != null) {
           await _sendTokenToServer(token, authProvider.token!);
         }
 
         // Listen to token changes
         _fcm.onTokenRefresh.listen((newToken) {
-          if (authProvider.isAuthenticated) {
+          if (authProvider.token != null) {
             _sendTokenToServer(newToken, authProvider.token!);
           }
         });
@@ -82,7 +83,7 @@ class PushNotificationService {
   Future<void> _sendTokenToServer(String token, String authToken) async {
     try {
       // Replace with your actual API URL
-      final baseUrl = kIsWeb ? 'http://127.0.0.1:8000/api' : (Platform.isAndroid ? 'http://10.0.2.2:8000/api' : 'http://127.0.0.1:8000/api');
+      final baseUrl = kIsWeb ? 'http://127.0.0.1:8000/api' : (defaultTargetPlatform == TargetPlatform.android ? 'http://10.0.2.2:8000/api' : 'http://127.0.0.1:8000/api');
       
       final response = await http.post(
         Uri.parse('$baseUrl/fcm-token'),

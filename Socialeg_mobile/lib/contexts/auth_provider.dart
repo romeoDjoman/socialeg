@@ -49,7 +49,7 @@ class AuthStateProvider extends ChangeNotifier {
         _token = tokenStr;
         if (userStr != null) {
           try {
-            _currentUser = jsonDecode(userStr);
+            _currentUser = Map<String, dynamic>.from(jsonDecode(userStr) as Map);
           } catch (e) {
             debugPrint('Error decoding user data: $e');
           }
@@ -77,7 +77,7 @@ class AuthStateProvider extends ChangeNotifier {
           .timeout(const Duration(seconds: 5));
 
       if (response.statusCode == 200) {
-        _currentUser = jsonDecode(response.body);
+        _currentUser = Map<String, dynamic>.from(jsonDecode(response.body) as Map);
         final prefs = await SharedPreferences.getInstance();
         final userJson = jsonEncode(_currentUser);
         await _secureStorage.write(key: 'current_user_secure', value: userJson);
@@ -110,7 +110,7 @@ class AuthStateProvider extends ChangeNotifier {
       debugPrint('🔄 refreshSubscriptionStatus → HTTP ${response.statusCode}');
 
       if (response.statusCode == 200) {
-        _currentUser = jsonDecode(response.body);
+        _currentUser = Map<String, dynamic>.from(jsonDecode(response.body) as Map);
         final status = _currentUser?['subscriptionStatus'];
         debugPrint(
             '📋 subscriptionStatus from Strapi: "$status" | isSubscribed=$isSubscribed');
@@ -360,7 +360,8 @@ class AuthStateProvider extends ChangeNotifier {
         );
 
         if (refreshResponse.statusCode == 200) {
-          _currentUser = jsonDecode(refreshResponse.body);
+          _currentUser = Map<String, dynamic>.from(jsonDecode(refreshResponse.body) as Map);
+        
           final prefs = await SharedPreferences.getInstance();
           final userJson = jsonEncode(_currentUser);
           await _secureStorage.write(

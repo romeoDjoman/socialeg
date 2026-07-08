@@ -22,7 +22,6 @@ import 'contexts/lexicon_provider.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'core/services/user_preferences_service.dart';
 
-import 'core/services/push_notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,44 +40,33 @@ void main() async {
   runApp(SocialegApp(prefsService: prefsService));
 }
 
-class SocialegApp extends StatefulWidget {
+class SocialegApp extends StatelessWidget {
   final UserPreferencesService prefsService;
+  
   const SocialegApp({super.key, required this.prefsService});
-
-  @override
-  State<SocialegApp> createState() => _SocialegAppState();
-}
-
-class _SocialegAppState extends State<SocialegApp> {
-  final PushNotificationService _pushService = PushNotificationService();
-  bool _initializedPush = false;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AuthStateProvider()),
-        ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
-        ChangeNotifierProvider(create: (_) => BoxStateProvider()),
-        ChangeNotifierProvider(create: (_) => NotificationsStateProvider()),
-        ChangeNotifierProvider(create: (_) => ResourceProvider()),
-        ChangeNotifierProvider(create: (_) => NewsProvider()),
-        ChangeNotifierProvider(create: (_) => ArticleProvider()),
-        ChangeNotifierProvider(create: (_) => LegalResourceProvider()),
-        ChangeNotifierProvider(create: (_) => AnalysisProvider()),
-        ChangeNotifierProvider(create: (_) => MagazineProvider()),
-        ChangeNotifierProvider(create: (_) => ExpertProvider()),
-        ChangeNotifierProvider(create: (_) => ToolsProvider()),
-        ChangeNotifierProvider(create: (_) => GlobalSearchProvider()),
-        ChangeNotifierProvider(create: (_) => LexiconProvider()),
-        ChangeNotifierProvider.value(value: prefsService),
+        ChangeNotifierProvider<AuthStateProvider>(create: (_) => AuthStateProvider()),
+        ChangeNotifierProvider<SubscriptionProvider>(create: (_) => SubscriptionProvider()),
+        ChangeNotifierProvider<BoxStateProvider>(create: (_) => BoxStateProvider()),
+        ChangeNotifierProvider<NotificationsStateProvider>(create: (_) => NotificationsStateProvider()),
+        ChangeNotifierProvider<ResourceProvider>(create: (_) => ResourceProvider()),
+        ChangeNotifierProvider<NewsProvider>(create: (_) => NewsProvider()),
+        ChangeNotifierProvider<ArticleProvider>(create: (_) => ArticleProvider()),
+        ChangeNotifierProvider<LegalResourceProvider>(create: (_) => LegalResourceProvider()),
+        ChangeNotifierProvider<AnalysisProvider>(create: (_) => AnalysisProvider()),
+        ChangeNotifierProvider<MagazineProvider>(create: (_) => MagazineProvider()),
+        ChangeNotifierProvider<ExpertProvider>(create: (_) => ExpertProvider()),
+        ChangeNotifierProvider<ToolsProvider>(create: (_) => ToolsProvider()),
+        ChangeNotifierProvider<GlobalSearchProvider>(create: (_) => GlobalSearchProvider()),
+        ChangeNotifierProvider<LexiconProvider>(create: (_) => LexiconProvider()),
+        ChangeNotifierProvider<UserPreferencesService>.value(value: prefsService),
       ],
       child: Consumer2<UserPreferencesService, AuthStateProvider>(
         builder: (context, prefs, auth, _) {
-          if (!_initializedPush) {
-            _initializedPush = true;
-            _pushService.init(auth);
-          }
           return MaterialApp.router(
             title: 'Socialeg',
             debugShowCheckedModeBanner: false,
