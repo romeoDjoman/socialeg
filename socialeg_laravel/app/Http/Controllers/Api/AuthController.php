@@ -125,12 +125,31 @@ class AuthController extends Controller
             $user->save();
 
             return response()->json([
-                'message' => 'Avatar uploaded successfully',
-                'url' => asset('storage/' . $path)
+                'success' => true,
+                'message' => 'Avatar updated successfully',
+                'user' => $this->formatUser($user)
             ]);
         }
 
-        return response()->json(['error' => 'File not found'], 400);
+        return response()->json(['error' => 'No image uploaded'], 400);
+    }
+
+    public function deleteAccount(Request $request)
+    {
+        $user = $request->user();
+
+        if (!$user) {
+            return response()->json(['error' => 'User not found'], 404);
+        }
+
+        // Hard delete: remove tokens and then delete user
+        $user->tokens()->delete();
+        $user->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Account permanently deleted'
+        ]);
     }
 
     public function changePassword(Request $request)

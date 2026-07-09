@@ -31,10 +31,17 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/users/me', [AuthController::class, 'me']);
     Route::put('/users/me', [AuthController::class, 'me']);
     Route::post('/users/me', [AuthController::class, 'me']); // Just in case Strapi uses POST
+    Route::delete('/users/me', [AuthController::class, 'deleteAccount']);
     
     Route::post('/auth/change-password', [AuthController::class, 'changePassword']);
     Route::post('/upload', [AuthController::class, 'uploadAvatar']);
+    
+    // Stripe Subscription
+    Route::post('/subscription/checkout', [\App\Http\Controllers\Api\SubscriptionController::class, 'createCheckoutSession']);
 });
+
+// Stripe Webhook (Public)
+Route::post('/stripe/webhook', [\App\Http\Controllers\Api\SubscriptionController::class, 'webhook']);
 
 // Routes Publiques
 Route::get('/domains', [DomainController::class, 'index']);
@@ -42,6 +49,9 @@ Route::get('/domains/{domain}', [DomainController::class, 'show']);
 
 Route::get('/news', [NewsController::class, 'index']);
 Route::get('/news/{news}', [NewsController::class, 'show']);
+
+// Settings (Public)
+Route::get('/settings', [\App\Http\Controllers\Api\SettingController::class, 'index']);
 
 Route::get('/experts', [ExpertController::class, 'index']);
 Route::get('/experts/{expert}', [ExpertController::class, 'show']);
