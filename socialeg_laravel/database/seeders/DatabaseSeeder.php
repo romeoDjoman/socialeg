@@ -28,6 +28,16 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $this->call(LegalDataSeeder::class);
+
+        $this->call(CategoriesTableSeeder::class);
+        $this->call(DomainsTableSeeder::class);
+        $this->call(ExpertsTableSeeder::class);
+        $this->call(LegalDocumentsTableSeeder::class);
+        $this->call(DocumentNodesTableSeeder::class);
+        $this->call(LegalArticlesTableSeeder::class);
+        $this->call(ResourcesTableSeeder::class);
+        $this->call(AnalysesTableSeeder::class);
+        $this->call(MagazinesTableSeeder::class);
+        $this->call(NewsTableSeeder::class);
     }
 }
