@@ -29,7 +29,7 @@ echo "-> Exécution des migrations..."
 php artisan migrate --force
 
 echo "-> Génération des permissions Filament Shield..."
-php artisan shield:generate --all --ignore-existing-policies
+php artisan shield:generate --all --ignore-existing-policies --panel=admin
 
 echo "-> Initialisation de la base de données (Seeders)..."
 php artisan db:seed --force
