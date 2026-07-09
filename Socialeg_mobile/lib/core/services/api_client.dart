@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -18,32 +20,52 @@ class ApiClient {
   }
 
   Future<http.Response> get(Uri url) async {
-    final headers = await _getHeaders();
-    final response = await _client.get(url, headers: headers);
-    _handleResponse(response);
-    return response;
+    try {
+      final headers = await _getHeaders();
+      final response = await _client.get(url, headers: headers).timeout(
+        const Duration(seconds: 15),
+      );
+      _handleResponse(response);
+      return response;
+    } on TimeoutException {
+      throw Exception('Le serveur met trop de temps à répondre. Vérifiez votre connexion.');
+    } on SocketException {
+      throw Exception('Aucune connexion Internet.');
+    }
   }
 
   Future<http.Response> post(Uri url, {dynamic body}) async {
-    final headers = await _getHeaders();
-    final response = await _client.post(
-      url,
-      headers: headers,
-      body: body != null ? jsonEncode(body) : null,
-    );
-    _handleResponse(response);
-    return response;
+    try {
+      final headers = await _getHeaders();
+      final response = await _client.post(
+        url,
+        headers: headers,
+        body: body != null ? jsonEncode(body) : null,
+      ).timeout(const Duration(seconds: 15));
+      _handleResponse(response);
+      return response;
+    } on TimeoutException {
+      throw Exception('Le serveur met trop de temps à répondre. Vérifiez votre connexion.');
+    } on SocketException {
+      throw Exception('Aucune connexion Internet.');
+    }
   }
 
   Future<http.Response> put(Uri url, {dynamic body}) async {
-    final headers = await _getHeaders();
-    final response = await _client.put(
-      url,
-      headers: headers,
-      body: body != null ? jsonEncode(body) : null,
-    );
-    _handleResponse(response);
-    return response;
+    try {
+      final headers = await _getHeaders();
+      final response = await _client.put(
+        url,
+        headers: headers,
+        body: body != null ? jsonEncode(body) : null,
+      ).timeout(const Duration(seconds: 15));
+      _handleResponse(response);
+      return response;
+    } on TimeoutException {
+      throw Exception('Le serveur met trop de temps à répondre. Vérifiez votre connexion.');
+    } on SocketException {
+      throw Exception('Aucune connexion Internet.');
+    }
   }
 
   void _handleResponse(http.Response response) {
