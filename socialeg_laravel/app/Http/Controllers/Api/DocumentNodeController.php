@@ -11,13 +11,19 @@ class DocumentNodeController extends Controller
 {
     public function index(Request $request)
     {
-        $query = DocumentNode::with(['parent', 'legalDocument'])->orderBy('order_index', 'asc');
+        $documentId = $request->get('documentId', 'all');
+        
+        $nodes = \Illuminate\Support\Facades\Cache::remember("document_nodes_{$documentId}", 3600, function () use ($request) {
+            $query = DocumentNode::with(['parent', 'legalDocument'])->orderBy('order_index', 'asc');
 
-        if ($request->has('documentId')) {
-            $query->where('legal_document_id', $request->documentId);
-        }
+            if ($request->has('documentId')) {
+                $query->where('legal_document_id', $request->documentId);
+            }
 
-        return DocumentNodeResource::collection($query->get());
+            return $query->get();
+        });
+
+        return DocumentNodeResource::collection($nodes);
     }
 
     public function show(DocumentNode $documentNode)

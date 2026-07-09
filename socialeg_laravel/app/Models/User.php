@@ -57,9 +57,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        // Pour l'instant, on autorise tout le monde à accéder au panel pour résoudre le bug.
-        // On pourra restreindre plus tard.
-        return true;
+        return $this->hasRole('super_admin');
     }
 
     public function subscriptions()
