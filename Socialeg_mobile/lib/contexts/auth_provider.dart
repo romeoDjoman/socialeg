@@ -235,7 +235,19 @@ class AuthStateProvider extends ChangeNotifier {
           rethrow;
         }
       } else {
-        // Specific error parsing for Strapi
+        // Laravel validation errors (422)
+        if (response.statusCode == 422 && data['errors'] != null) {
+          final Map<String, dynamic> errors = data['errors'];
+          final firstError = errors.values.first[0];
+          throw firstError.toString();
+        }
+        
+        // General Laravel errors
+        if (data['message'] != null) {
+          throw data['message'].toString();
+        }
+
+        // Specific error parsing for Strapi (fallback just in case)
         if (data['error'] != null && data['error']['message'] != null) {
           final String msg = data['error']['message'];
           if (msg.contains('Email or Username are already taken')) {
@@ -243,7 +255,8 @@ class AuthStateProvider extends ChangeNotifier {
           }
           throw msg;
         }
-        throw 'Erreur lors de la création du compte.';
+        
+        throw 'Erreur lors de la création du compte. Code: ${response.statusCode}';
       }
     } catch (e) {
       debugPrint('Register error: $e');
