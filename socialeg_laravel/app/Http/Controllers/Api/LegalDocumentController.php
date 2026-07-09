@@ -11,16 +11,21 @@ class LegalDocumentController extends Controller
 {
     public function index(Request $request)
     {
+        $validated = $request->validate([
+            'query' => 'nullable|string|max:255',
+            'domainSlug' => 'nullable|string|max:255',
+        ]);
+
         $query = LegalDocument::with('domain')->orderBy('id');
 
-        if ($request->has('domainSlug')) {
-            $query->whereHas('domain', function ($q) use ($request) {
-                $q->where('slug', $request->domainSlug);
+        if (!empty($validated['domainSlug'])) {
+            $query->whereHas('domain', function ($q) use ($validated) {
+                $q->where('slug', $validated['domainSlug']);
             });
         }
 
-        if ($request->has('query')) {
-            $searchTerm = $request->input('query');
+        if (!empty($validated['query'])) {
+            $searchTerm = $validated['query'];
             $query->where(function ($q) use ($searchTerm) {
                 $q->where('title', 'ilike', '%' . $searchTerm . '%')
                   ->orWhere('description', 'ilike', '%' . $searchTerm . '%');

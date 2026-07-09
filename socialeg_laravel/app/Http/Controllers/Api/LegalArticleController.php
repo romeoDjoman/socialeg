@@ -11,26 +11,32 @@ class LegalArticleController extends Controller
 {
     public function index(Request $request)
     {
+        $validated = $request->validate([
+            'query' => 'nullable|string|max:255',
+            'documentId' => 'nullable|integer',
+            'nodeId' => 'nullable|integer',
+            'size' => 'nullable|integer|min:1|max:500',
+        ]);
+
         $query = LegalArticle::query();
 
-        if ($request->has('nodeId')) {
-            $query->where('document_node_id', $request->nodeId);
+        if (!empty($validated['nodeId'])) {
+            $query->where('document_node_id', $validated['nodeId']);
         }
         
-        if ($request->has('documentId')) {
-            $query->where('legal_document_id', $request->documentId);
+        if (!empty($validated['documentId'])) {
+            $query->where('legal_document_id', $validated['documentId']);
         }
 
-        if ($request->has('query')) {
-            $searchTerm = $request->input('query');
+        if (!empty($validated['query'])) {
+            $searchTerm = $validated['query'];
             $query->where(function ($q) use ($searchTerm) {
                 $q->where('title', 'ilike', '%' . $searchTerm . '%')
                   ->orWhere('content', 'ilike', '%' . $searchTerm . '%');
             });
         }
 
-        // Keep it simple and return max 1000 items to avoid overloading
-        return LegalArticleResource::collection($query->limit(1000)->get());
+        return LegalArticleResource::collection($query->paginate($validated['size'] ?? 20));
     }
 
     public function show(LegalArticle $legalArticle)
