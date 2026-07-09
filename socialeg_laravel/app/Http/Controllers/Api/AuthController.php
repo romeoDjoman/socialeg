@@ -35,6 +35,7 @@ class AuthController extends Controller
         $request->validate([
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6',
+            'phone' => 'required|phone:AUTO',
             'firstName' => 'nullable|string',
             'lastName' => 'nullable|string',
             'profileType' => 'nullable|string',
@@ -43,6 +44,7 @@ class AuthController extends Controller
         $user = User::create([
             'name' => trim($request->firstName . ' ' . $request->lastName),
             'email' => $request->email,
+            'phone' => $request->phone,
             'password' => Hash::make($request->password),
             'first_name' => $request->firstName,
             'last_name' => $request->lastName,
