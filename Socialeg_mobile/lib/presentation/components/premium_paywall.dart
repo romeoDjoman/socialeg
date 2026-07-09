@@ -65,7 +65,7 @@ class PremiumPaywall extends StatelessWidget {
                 onPressed: () async {
                   await context.push('/subscription');
                   if (context.mounted) {
-                    context.read<AuthProvider>().refreshSubscriptionStatus();
+                    context.read<AuthStateProvider>().refreshSubscriptionStatus();
                   }
                 },
                 style: ElevatedButton.styleFrom(
