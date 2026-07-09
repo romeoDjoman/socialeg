@@ -158,9 +158,12 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                                   borderRadius: const BorderRadius.vertical(
                                       top: Radius.circular(32)),
                                 ),
-                                child: const PremiumPaywall(),
                               ),
-                            );
+                            ).then((_) {
+                              if (context.mounted) {
+                                context.read<AuthProvider>().refreshSubscriptionStatus();
+                              }
+                            });
                           } else {
                             Navigator.push(
                               context,
