@@ -8,7 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
-
+use Illuminate\Support\Facades\Password;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Support\Str;
 class AuthController extends Controller
 {
     private function formatUser($user)
@@ -156,13 +158,43 @@ class AuthController extends Controller
 
     public function forgotPassword(Request $request)
     {
-        // To be implemented with Laravel Password Broker
-        return response()->json(['message' => 'Email de réinitialisation envoyé.']);
+        $request->validate(['email' => 'required|email']);
+
+        $status = Password::broker()->sendResetLink(
+            $request->only('email')
+        );
+
+        if ($status === Password::RESET_LINK_SENT) {
+            return response()->json(['message' => 'Lien de réinitialisation envoyé à votre adresse email.']);
+        }
+
+        return response()->json(['error' => 'Impossible d\'envoyer le lien de réinitialisation.'], 400);
     }
 
     public function resetPassword(Request $request)
     {
-        // To be implemented
-        return response()->json(['message' => 'Mot de passe réinitialisé.']);
+        $request->validate([
+            'email' => 'required|email',
+            'token' => 'required',
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        $status = Password::broker()->reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function ($user, $password) {
+                $user->forceFill([
+                    'password' => Hash::make($password)
+                ])->setRememberToken(Str::random(60));
+                
+                $user->save();
+                event(new PasswordReset($user));
+            }
+        );
+
+        if ($status === Password::PASSWORD_RESET) {
+            return response()->json(['message' => 'Mot de passe réinitialisé avec succès.']);
+        }
+
+        return response()->json(['error' => 'Jeton invalide ou expiré.'], 400);
     }
 }
