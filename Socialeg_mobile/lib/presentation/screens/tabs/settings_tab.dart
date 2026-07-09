@@ -9,6 +9,17 @@ import 'dart:convert';
 import '../../../contexts/auth_provider.dart';
 import '../../../core/api_constants.dart';
 
+import '../../screens/settings/profile_edit_screen.dart';
+import '../../screens/settings/security_settings_screen.dart';
+import '../../screens/settings/language_settings_screen.dart';
+import '../../screens/settings/theme_settings_screen.dart';
+import '../../screens/settings/notification_settings_screen.dart';
+import '../../screens/settings/payment_settings_screen.dart';
+import '../../screens/settings/subscription_settings_screen.dart';
+import '../../screens/settings/help_center_screen.dart';
+import '../../screens/settings/contact_form_screen.dart';
+import '../../screens/settings/about_settings_screen.dart';
+
 class SettingsTab extends StatefulWidget {
   const SettingsTab({super.key});
 
@@ -117,13 +128,15 @@ class _SettingsTabState extends State<SettingsTab> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Annuler'),
+            child: const Text('Annuler', style: TextStyle(color: Colors.grey)),
           ),
           ElevatedButton(
-            onPressed: () {
+            onPressed: () async {
               Navigator.pop(dialogContext);
-              context.read<AuthStateProvider>().logout();
-              context.go('/auth/login');
+              await context.read<AuthStateProvider>().logout();
+              if (mounted) {
+                 context.go('/auth/login');
+              }
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.primary,
@@ -240,11 +253,70 @@ class _SettingsTabState extends State<SettingsTab> {
     final isPremium = auth.isSubscribed;
     final userId = user?['id']?.toString() ?? 'unknown';
 
+    final settingsGroups = [
+      {
+        'title': 'Compte',
+        'items': [
+          {
+            'id': 'profile',
+            'icon': LucideIcons.user,
+            'label': 'Profil',
+            'description': 'Gérer vos informations'
+          },
+          {
+            'id': 'security',
+            'icon': LucideIcons.shield,
+            'label': 'Sécurité',
+            'description': 'Mot de passe et authentification'
+          },
+        ]
+      },
+      {
+        'title': 'Préférences',
+        'items': [
+          {
+            'id': 'notifications',
+            'icon': LucideIcons.bell,
+            'label': 'Notifications',
+            'description': 'Gérer les alertes'
+          },
+          {
+            'id': 'language',
+            'icon': LucideIcons.globe,
+            'label': 'Langue',
+            'description': 'Français'
+          },
+        ]
+      },
+      {
+        'title': 'Thème',
+        'items': [
+          {
+            'id': 'theme',
+            'icon': LucideIcons.palette,
+            'label': 'Thème',
+            'description': "Personnaliser l'apparence"
+          },
+        ]
+      },
+      {
+        'title': 'À propos',
+        'items': [
+          {
+            'id': 'about',
+            'icon': LucideIcons.info,
+            'label': 'À propos',
+            'description': "Informations sur l'application"
+          },
+        ]
+      },
+    ];
+
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: AppBar(
-        title: const Text('Paramètres'),
-        centerTitle: false,
+        title: const Text('Paramètres', style: TextStyle(fontWeight: FontWeight.bold)),
+        centerTitle: true,
         backgroundColor: colors.surface,
         elevation: 0,
       ),
@@ -256,15 +328,38 @@ class _SettingsTabState extends State<SettingsTab> {
           // En-tête Profil
           Row(
             children: [
-              CircleAvatar(
-                radius: 40,
-                backgroundColor: colors.primary.withOpacity(0.1),
-                child: Text(
-                  firstName.isNotEmpty ? firstName[0].toUpperCase() : 'U',
-                  style: textTheme.headlineMedium?.copyWith(
-                    color: colors.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
+              Container(
+                width: 70,
+                height: 70,
+                decoration: BoxDecoration(
+                  color: colors.primary.withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: ClipOval(
+                  child: user?['avatar'] != null
+                      ? Image.network(
+                          ApiConstants.getFullUrl(user!['avatar']['url']),
+                          fit: BoxFit.cover,
+                          width: 70,
+                          height: 70,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Text(
+                                firstName.isNotEmpty ? firstName[0].toUpperCase() : 'U',
+                                style: textTheme.headlineMedium?.copyWith(
+                                  color: colors.primary,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                        )
+                      : Center(
+                        child: Text(
+                            firstName.isNotEmpty ? firstName[0].toUpperCase() : 'U',
+                            style: textTheme.headlineMedium?.copyWith(
+                              color: colors.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                      ),
                 ),
               ),
               const SizedBox(width: 16),
@@ -323,7 +418,7 @@ class _SettingsTabState extends State<SettingsTab> {
               ),
               child: ListTile(
                 title: const Text(
-                  'Passer à la version Premium',
+                  'Gérer mon abonnement',
                   style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                 ),
                 subtitle: const Text(
@@ -334,7 +429,29 @@ class _SettingsTabState extends State<SettingsTab> {
                 onTap: () async {
                   final url = await context.read<AuthStateProvider>().createCheckoutSession();
                   if (url != null) {
-                    await _launchURL('paywall_url', url); // We use fallback for the dynamic url since it's from authprovider
+                    await _launchURL('paywall_url', url); 
+                  }
+                },
+              ),
+            ),
+            const SizedBox(height: 24),
+          ] else ...[
+            Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFFB8860B).withOpacity(0.1),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFFB8860B).withOpacity(0.3)),
+              ),
+              child: ListTile(
+                title: const Text(
+                  'Gérer mon abonnement',
+                  style: TextStyle(color: Color(0xFFB8860B), fontWeight: FontWeight.bold),
+                ),
+                trailing: const Icon(LucideIcons.crown, color: Color(0xFFB8860B)),
+                onTap: () async {
+                  final url = await context.read<AuthStateProvider>().createCheckoutSession();
+                  if (url != null) {
+                    await _launchURL('paywall_url', url); 
                   }
                 },
               ),
@@ -342,8 +459,60 @@ class _SettingsTabState extends State<SettingsTab> {
             const SizedBox(height: 24),
           ],
 
+          // Old settings groups mapping
+          ...settingsGroups.map((group) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    group['title'].toString().toUpperCase(),
+                    style: textTheme.labelMedium?.copyWith(
+                      color: Colors.grey[600],
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  ...((group['items'] as List).map((item) => _buildListTile(
+                        icon: item['icon'] as IconData,
+                        title: item['label'] as String,
+                        subtitle: item['description'] as String,
+                        onTap: () {
+                          Widget? targetScreen;
+                          switch (item['id']) {
+                            case 'profile':
+                              targetScreen = const ProfileEditScreen();
+                              break;
+                            case 'security':
+                              targetScreen = const SecuritySettingsScreen();
+                              break;
+                            case 'notifications':
+                              targetScreen = const NotificationSettingsScreen();
+                              break;
+                            case 'language':
+                              targetScreen = const LanguageSettingsScreen();
+                              break;
+                            case 'theme':
+                              targetScreen = const ThemeSettingsScreen();
+                              break;
+                            case 'about':
+                              targetScreen = const AboutSettingsScreen();
+                              break;
+                          }
+
+                          if (targetScreen != null) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => targetScreen!),
+                            );
+                          }
+                        },
+                      ))),
+                  const SizedBox(height: 16),
+                ],
+              )),
+
           const Divider(),
-          const SizedBox(height: 8),
+          const SizedBox(height: 16),
           Text(
             'LÉGAL & RGPD',
             style: textTheme.labelMedium?.copyWith(
@@ -375,7 +544,7 @@ class _SettingsTabState extends State<SettingsTab> {
           
           const SizedBox(height: 16),
           const Divider(),
-          const SizedBox(height: 8),
+          const SizedBox(height: 16),
           Text(
             'SUPPORT',
             style: textTheme.labelMedium?.copyWith(
@@ -387,6 +556,18 @@ class _SettingsTabState extends State<SettingsTab> {
           const SizedBox(height: 8),
 
           _buildListTile(
+            icon: LucideIcons.helpCircle,
+            title: 'Centre d\'aide',
+            subtitle: 'FAQ et guides',
+            iconColor: Colors.purple,
+            onTap: () {
+               Navigator.push(
+                 context,
+                 MaterialPageRoute(builder: (context) => const HelpCenterScreen()),
+               );
+            },
+          ),
+          _buildListTile(
             icon: LucideIcons.mail,
             title: 'Nous contacter',
             subtitle: 'Besoin d\'aide ?',
@@ -396,7 +577,7 @@ class _SettingsTabState extends State<SettingsTab> {
 
           const SizedBox(height: 32),
           const Divider(),
-          const SizedBox(height: 8),
+          const SizedBox(height: 16),
           Text(
             'DANGER ZONE',
             style: textTheme.labelMedium?.copyWith(
