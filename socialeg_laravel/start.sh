@@ -28,6 +28,9 @@ php artisan storage:link || true
 echo "-> Exécution des migrations..."
 php artisan migrate --force
 
+echo "-> Génération des permissions Filament Shield..."
+php artisan shield:generate --all --ignore-existing-policies
+
 echo "-> Initialisation de la base de données (Seeders)..."
 php artisan db:seed --force
 

@@ -28,6 +28,8 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        $this->call(RolesAndPermissionsSeeder::class);
+
 
         $this->call(CategoriesTableSeeder::class);
         $this->call(DomainsTableSeeder::class);
