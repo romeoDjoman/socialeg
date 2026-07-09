@@ -359,6 +359,7 @@ class _RegisterViewState extends State<_RegisterView> {
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
   final _phoneController = TextEditingController();
+  String _fullPhoneNumber = '';
 
   // Profile specific fields
   final _universityController = TextEditingController();
@@ -441,9 +442,10 @@ class _RegisterViewState extends State<_RegisterView> {
 
   void _nextPage() {
     bool isValid = true;
+    final bool hasProfessionalStep = _selectedProfile != 'individual';
     if (_currentPage == 1) {
       isValid = _formKeyStep2.currentState?.validate() ?? false;
-    } else if (_currentPage == 2) {
+    } else if (_currentPage == 2 && hasProfessionalStep) {
       isValid = _formKeyStep3.currentState?.validate() ?? false;
     }
     
@@ -477,7 +479,7 @@ class _RegisterViewState extends State<_RegisterView> {
       if (!mounted) return;
       
       final extraData = <String, dynamic>{
-        'phone': _phoneController.text.trim(),
+        'phone': _fullPhoneNumber.isNotEmpty ? _fullPhoneNumber : _phoneController.text.trim(),
       };
 
       if (_selectedProfile == 'student') {
@@ -841,6 +843,9 @@ class _RegisterViewState extends State<_RegisterView> {
                   languageCode: "fr",
                   dropdownIconPosition: IconPosition.trailing,
                   flagsButtonPadding: const EdgeInsets.symmetric(horizontal: 8),
+                  onChanged: (phone) {
+                    _fullPhoneNumber = phone.completeNumber;
+                  },
                 ),
                 _buildStepActions(false),
               ],
@@ -1083,6 +1088,7 @@ class _RegisterViewState extends State<_RegisterView> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final hasProfessionalStep = _selectedProfile != 'individual';
     return Column(
       children: [
         SafeArea(
@@ -1099,7 +1105,7 @@ class _RegisterViewState extends State<_RegisterView> {
                   child: _currentPage > 0
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: List.generate(3, (index) {
+                          children: List.generate(hasProfessionalStep ? 3 : 2, (index) {
                             final stepIndex = index + 1; // 1, 2, 3
                             final isActive = _currentPage >= stepIndex;
                             return Expanded(
@@ -1134,7 +1140,7 @@ class _RegisterViewState extends State<_RegisterView> {
               _buildProfileSelection(),
               if (_selectedProfile != null) ...[
                 _buildPersonalDetailsStep(),
-                _buildProfessionalDetailsStep(),
+                if (hasProfessionalStep) _buildProfessionalDetailsStep(),
                 _buildSecurityStep(),
               ],
             ],
