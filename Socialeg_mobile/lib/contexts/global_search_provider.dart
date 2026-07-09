@@ -67,16 +67,11 @@ class GlobalSearchProvider extends ChangeNotifier {
       final String q = query.trim();
       final encodedQ = Uri.encodeComponent(q);
 
-      final articlesUrl = Uri.parse(
-          '${ApiConstants.searchArticlesEndpoint}?filters[\$or][0][content][\$containsi]=$encodedQ&filters[\$or][1][number][\$containsi]=$encodedQ&populate=legal_document');
-      final docsUrl = Uri.parse(
-          '${ApiConstants.searchDocumentsEndpoint}?filters[\$or][0][title][\$containsi]=$encodedQ&filters[\$or][1][description][\$containsi]=$encodedQ&populate=*');
-      final newsUrl = Uri.parse(
-          '${ApiConstants.searchNewsEndpoint}?filters[\$or][0][title][\$containsi]=$encodedQ&filters[\$or][1][content][\$containsi]=$encodedQ&populate=*');
-      final anaUrl = Uri.parse(
-          '${ApiConstants.searchAnalysesEndpoint}?filters[\$or][0][title][\$containsi]=$encodedQ&populate=*');
-      final toolsUrl = Uri.parse(
-          '${ApiConstants.toolsEndpoint}?filters[\$or][0][title][\$containsi]=$encodedQ&filters[\$or][1][description][\$containsi]=$encodedQ&populate=*');
+      final articlesUrl = Uri.parse('${ApiConstants.searchArticlesEndpoint}?query=$encodedQ');
+      final docsUrl = Uri.parse('${ApiConstants.searchDocumentsEndpoint}?query=$encodedQ');
+      final newsUrl = Uri.parse('${ApiConstants.searchNewsEndpoint}?query=$encodedQ');
+      final anaUrl = Uri.parse('${ApiConstants.searchAnalysesEndpoint}?query=$encodedQ');
+      final toolsUrl = Uri.parse('${ApiConstants.toolsEndpoint}?query=$encodedQ');
 
       final responses = await Future.wait([
         _apiClient.get(articlesUrl),

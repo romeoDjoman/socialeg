@@ -133,14 +133,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         String? targetArticleId;
         if (rawDoc['legal_document'] != null) {
           targetArticleId = rawDoc['id'].toString();
-          // Extract the parent document data properly
-          final docData = rawDoc['legal_document'];
-          // Handle Strapi v4 wrapper if present
-          final docAttributes = docData['data'] != null ? docData['data']['attributes'] ?? docData['data'] : docData;
-          if (docAttributes['id'] == null && docData['data'] != null) {
-            docAttributes['id'] = docData['data']['id'];
-          }
-          rawDoc = docAttributes;
+          rawDoc = rawDoc['legal_document'];
         }
 
         final LegalDocument doc = LegalDocument.fromJson(rawDoc);
