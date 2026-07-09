@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const String serverUrl = 'http://127.0.0.1:8000';
+  static const String serverUrl = 'https://socialeg-backend-laravel.onrender.com';
   static const String baseUrl = '$serverUrl/api';
 
   // Auth endpoints (Strapi Users & Permissions)
