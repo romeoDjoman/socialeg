@@ -28,6 +28,9 @@ php artisan storage:link || true
 echo "-> Exécution des migrations..."
 php artisan migrate --force
 
+echo "-> Initialisation de la base de données (Seeders)..."
+php artisan db:seed --force
+
 echo "==============================================="
 echo "Initialisation terminée. Lancement du serveur."
 echo "==============================================="
