@@ -411,9 +411,7 @@ class _SettingsTabState extends State<SettingsTab> {
           if (!isPremium) ...[
             Container(
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFB8860B), Color(0xFFFFD700)],
-                ),
+                color: colors.secondary,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: ListTile(
@@ -426,11 +424,11 @@ class _SettingsTabState extends State<SettingsTab> {
                   style: TextStyle(color: Colors.white70),
                 ),
                 trailing: const Icon(LucideIcons.crown, color: Colors.white),
-                onTap: () async {
-                  final url = await context.read<AuthStateProvider>().createCheckoutSession();
-                  if (url != null) {
-                    await _launchURL('paywall_url', url); 
-                  }
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const SubscriptionSettingsScreen()),
+                  );
                 },
               ),
             ),
@@ -438,21 +436,21 @@ class _SettingsTabState extends State<SettingsTab> {
           ] else ...[
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFFB8860B).withOpacity(0.1),
+                color: colors.secondary.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFB8860B).withOpacity(0.3)),
+                border: Border.all(color: colors.secondary.withOpacity(0.3)),
               ),
               child: ListTile(
-                title: const Text(
+                title: Text(
                   'Gérer mon abonnement',
-                  style: TextStyle(color: Color(0xFFB8860B), fontWeight: FontWeight.bold),
+                  style: TextStyle(color: colors.secondary, fontWeight: FontWeight.bold),
                 ),
-                trailing: const Icon(LucideIcons.crown, color: Color(0xFFB8860B)),
-                onTap: () async {
-                  final url = await context.read<AuthStateProvider>().createCheckoutSession();
-                  if (url != null) {
-                    await _launchURL('paywall_url', url); 
-                  }
+                trailing: Icon(LucideIcons.crown, color: colors.secondary),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const SubscriptionSettingsScreen()),
+                  );
                 },
               ),
             ),
@@ -511,7 +509,6 @@ class _SettingsTabState extends State<SettingsTab> {
                 ],
               )),
 
-          const Divider(),
           const SizedBox(height: 16),
           Text(
             'LÉGAL & RGPD',
@@ -526,24 +523,23 @@ class _SettingsTabState extends State<SettingsTab> {
           _buildListTile(
             icon: LucideIcons.shieldCheck,
             title: 'Politique de confidentialité',
-            iconColor: Colors.blue,
+            iconColor: colors.secondary,
             onTap: () => _launchURL('privacy_url', 'https://socialeg-ci.com/privacy'),
           ),
           _buildListTile(
             icon: LucideIcons.fileText,
             title: 'Conditions d\'utilisation',
-            iconColor: Colors.blue,
+            iconColor: colors.secondary,
             onTap: () => _launchURL('terms_url', 'https://socialeg-ci.com/terms'),
           ),
           _buildListTile(
             icon: LucideIcons.cookie,
             title: 'Gérer les cookies',
-            iconColor: Colors.orange,
+            iconColor: colors.secondary,
             onTap: _showCookieManager,
           ),
           
           const SizedBox(height: 16),
-          const Divider(),
           const SizedBox(height: 16),
           Text(
             'SUPPORT',
@@ -559,7 +555,7 @@ class _SettingsTabState extends State<SettingsTab> {
             icon: LucideIcons.helpCircle,
             title: 'Centre d\'aide',
             subtitle: 'FAQ et guides',
-            iconColor: Colors.purple,
+            iconColor: colors.secondary,
             onTap: () {
                Navigator.push(
                  context,
@@ -571,12 +567,12 @@ class _SettingsTabState extends State<SettingsTab> {
             icon: LucideIcons.mail,
             title: 'Nous contacter',
             subtitle: 'Besoin d\'aide ?',
-            iconColor: Colors.green,
+            iconColor: colors.secondary,
             onTap: () => _contactSupport(userId),
           ),
 
           const SizedBox(height: 32),
-          const Divider(),
+          Divider(color: Colors.grey.withOpacity(0.2)),
           const SizedBox(height: 16),
           Text(
             'DANGER ZONE',

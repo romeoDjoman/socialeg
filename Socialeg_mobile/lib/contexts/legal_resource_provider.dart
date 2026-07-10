@@ -42,7 +42,7 @@ class LegalResourceProvider extends ChangeNotifier {
     try {
       final nodes = await _service.getInteractiveDocumentTree(document.id);
       final List<LegalArticle> allArticles = [];
-      int page = 0;
+      int page = 1;
       int size = 500;
       while (true) {
         final chunk = await _service.getArticlesForDocument(document.id, page: page, size: size);

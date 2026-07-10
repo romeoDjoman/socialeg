@@ -58,6 +58,8 @@ Route::get('/experts/{expert}', [ExpertController::class, 'show']);
 
 Route::get('/legal-documents', [LegalDocumentController::class, 'index']);
 Route::get('/legal-documents/{legalDocument}', [LegalDocumentController::class, 'show']);
+Route::get('/legal-documents/{id}/export/pdf', [\App\Http\Controllers\Api\ExportController::class, 'exportPdf'])->middleware('auth:sanctum');
+Route::get('/legal-documents/{id}/export/docx', [\App\Http\Controllers\Api\ExportController::class, 'exportDocx'])->middleware('auth:sanctum');
 
 Route::get('/document-nodes', [DocumentNodeController::class, 'index']);
 Route::get('/document-nodes/{documentNode}', [DocumentNodeController::class, 'show']);
