@@ -41,15 +41,8 @@ class LegalResourceProvider extends ChangeNotifier {
 
     try {
       final nodes = await _service.getInteractiveDocumentTree(document.id);
-      final List<LegalArticle> allArticles = [];
-      int page = 1;
-      int size = 500;
-      while (true) {
-        final chunk = await _service.getArticlesForDocument(document.id, page: page, size: size);
-        allArticles.addAll(chunk);
-        if (chunk.length < size) break;
-        page++;
-      }
+      final allArticles =
+          await _service.getArticlesForDocument(document.id, size: 5000);
 
       // Cache the raw data for offline use
       await OfflineService.cacheDocument(document, {

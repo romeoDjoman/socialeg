@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+
+import '../../core/theme/app_design_system.dart';
 import '../../core/models/legal_models.dart';
 import '../../core/models/bookmark_item.dart';
 import '../../contexts/auth_provider.dart';
@@ -14,11 +16,11 @@ class LegalDocumentCard extends StatelessWidget {
   final Color docColor;
 
   const LegalDocumentCard({
-    Key? key,
+    super.key,
     required this.doc,
     required this.index,
     required this.docColor,
-  }) : super(key: key);
+  });
 
   String _normalizeType(String type) {
     if (type.isEmpty) return 'DOCUMENT';
@@ -54,7 +56,7 @@ class LegalDocumentCard extends StatelessWidget {
     final auth = context.read<AuthStateProvider>();
     final isLocked = doc.isPremium && !auth.isSubscribed;
 
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         Navigator.push(
           context,
@@ -63,19 +65,14 @@ class LegalDocumentCard extends StatelessWidget {
           ),
         );
       },
-      behavior: HitTestBehavior.opaque,
+      borderRadius: AppRadius.borderLg,
       child: Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 15,
-              offset: const Offset(0, 8),
-            ),
-          ],
+          borderRadius: AppRadius.borderLg,
+          border: Border.all(color: colors.onSurface.withValues(alpha: 0.08)),
+          boxShadow: AppShadows.soft(context),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,11 +81,11 @@ class LegalDocumentCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  width: 56,
-                  height: 56,
+                  width: 48,
+                  height: 48,
                   decoration: BoxDecoration(
-                    color: docColor.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(16),
+                    color: docColor.withValues(alpha: 0.12),
+                    borderRadius: AppRadius.borderMd,
                   ),
                   alignment: Alignment.center,
                   child: Icon(
@@ -97,22 +94,22 @@ class LegalDocumentCard extends StatelessWidget {
                         : (doc.type == 'CODE'
                             ? LucideIcons.bookOpen
                             : LucideIcons.fileText),
-                    size: 28,
+                    size: 24,
                     color: isLocked
-                        ? colors.onSurface.withOpacity(0.3)
+                        ? colors.onSurface.withValues(alpha: 0.4)
                         : docColor,
                   ),
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 2),
                         decoration: BoxDecoration(
-                          color: colors.onSurface.withOpacity(0.05),
-                          borderRadius: BorderRadius.circular(6),
+                          color: colors.onSurface.withValues(alpha: 0.06),
+                          borderRadius: AppRadius.borderXs,
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -121,95 +118,77 @@ class LegalDocumentCard extends StatelessWidget {
                             Text(
                               _normalizeType(doc.type),
                               style: textTheme.labelSmall?.copyWith(
-                                color: colors.onSurface.withOpacity(0.6),
-                                fontWeight: FontWeight.w800,
+                                color: colors.onSurface.withValues(alpha: 0.7),
+                                fontWeight: FontWeight.bold,
                                 letterSpacing: 0.5,
-                                fontSize: 9,
+                                fontSize: 10,
                               ),
                             ),
                             if (doc.isPremium) ...[
-                              const SizedBox(width: 8),
+                              const SizedBox(width: AppSpacing.xs),
                               Icon(LucideIcons.crown, size: 14, color: colors.primary),
                             ]
                           ],
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSpacing.xs),
                       Text(
                         doc.title,
                         style: textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.bold,
                           height: 1.2,
                         ),
-                        maxLines: 3,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                Icon(LucideIcons.chevronRight, color: colors.onSurface.withOpacity(0.2)),
+                const SizedBox(width: AppSpacing.xs),
+                Icon(
+                  LucideIcons.chevronRight,
+                  color: colors.onSurface.withValues(alpha: 0.3),
+                  size: 20,
+                ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.md),
             Container(
-              padding: const EdgeInsets.only(top: 12),
+              padding: const EdgeInsets.only(top: AppSpacing.sm),
               decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: colors.onSurface.withOpacity(0.06))),
+                border: Border(
+                  top: BorderSide(color: colors.onSurface.withValues(alpha: 0.06)),
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      Icon(
-                        doc.status.toLowerCase().contains('vigueur')
-                            ? LucideIcons.checkCircle2
-                            : LucideIcons.info,
-                        size: 14,
-                        color: doc.status.toLowerCase().contains('vigueur')
-                            ? Colors.green[600]
-                            : colors.onSurface.withOpacity(0.5),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          doc.status.isNotEmpty ? doc.status : 'Statut inconnu',
-                          style: textTheme.labelSmall?.copyWith(
-                            color: doc.status.toLowerCase().contains('vigueur')
-                                ? Colors.green[600]
-                                : colors.onSurface.withOpacity(0.7),
-                            fontWeight: doc.status.toLowerCase().contains('vigueur')
-                                ? FontWeight.w700
-                                : FontWeight.w600,
-                            fontSize: 11,
-                          ),
-                        ),
-                      ),
-                    ],
+                  Icon(
+                    doc.status.toLowerCase().contains('vigueur')
+                        ? LucideIcons.checkCircle2
+                        : LucideIcons.info,
+                    size: 14,
+                    color: doc.status.toLowerCase().contains('vigueur')
+                        ? Colors.green[600]
+                        : colors.onSurface.withValues(alpha: 0.5),
                   ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Icon(LucideIcons.calendar, size: 14, color: colors.onSurface.withOpacity(0.5)),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          'Promulgué le ${_formatDate(doc.promulgationDate)}  •  Mis à jour le ${_formatDate(doc.lastRevisionDate)}',
-                          style: textTheme.labelSmall?.copyWith(
-                            color: colors.onSurface.withOpacity(0.6),
-                            fontSize: 11,
-                          ),
-                        ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                    child: Text(
+                      '${doc.status.isNotEmpty ? doc.status : "Statut inconnu"} • Promulgué le ${_formatDate(doc.promulgationDate)}',
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colors.onSurface.withValues(alpha: 0.6),
+                        fontSize: 11,
                       ),
-                      BookmarkButton(
-                        itemId: doc.id,
-                        type: BookmarkType.document,
-                        title: doc.title,
-                        subtitle: doc.type,
-                        size: 18,
-                      ),
-                    ],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  BookmarkButton(
+                    itemId: doc.id,
+                    type: BookmarkType.document,
+                    title: doc.title,
+                    subtitle: doc.type,
+                    size: 18,
                   ),
                 ],
               ),
@@ -217,6 +196,6 @@ class LegalDocumentCard extends StatelessWidget {
           ],
         ),
       ),
-    ).animate().fadeIn(delay: Duration(milliseconds: 100 + (index * 50))).slideY(begin: 0.1, end: 0);
+    ).animate().fadeIn(delay: Duration(milliseconds: 50 * index)).slideY(begin: 0.05, end: 0);
   }
 }

@@ -11,8 +11,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../../contexts/legal_resource_provider.dart';
 import '../../../core/models/legal_models.dart';
 import '../../../core/services/user_preferences_service.dart';
+import '../../../core/services/pdf_service.dart';
 import '../../../core/services/analytics_service.dart';
-import '../../../core/services/legal_resource_service.dart';
 import '../../../contexts/box_provider.dart';
 import '../../../core/models/bookmark_item.dart';
 import '../../components/reader_settings_sheet.dart';
@@ -165,38 +165,6 @@ class _InteractiveDocumentReaderScreenState
 
     if (shouldScroll && results.isNotEmpty) {
       _jumpToSearchResult(0);
-    }
-  }
-
-  Future<void> _exportDocument(String format) async {
-    final scaffoldMessenger = ScaffoldMessenger.of(context);
-    scaffoldMessenger.showSnackBar(
-      SnackBar(
-        content: Text("Génération du ${format.toUpperCase()} en cours..."),
-        duration: const Duration(seconds: 3),
-      ),
-    );
-
-    try {
-      final service = LegalResourceService();
-      final filePath = await service.exportDocument(widget.document.id, format);
-      
-      scaffoldMessenger.showSnackBar(
-        SnackBar(
-          content: Text("${format.toUpperCase()} généré avec succès !"),
-          backgroundColor: Colors.green,
-          duration: const Duration(seconds: 2),
-        ),
-      );
-      
-      await Share.shareXFiles([XFile(filePath)], text: "Voici le document ${widget.document.title}");
-    } catch (e) {
-      scaffoldMessenger.showSnackBar(
-        SnackBar(
-          content: Text("Erreur lors de l'exportation: ${e.toString()}"),
-          backgroundColor: Colors.red,
-        ),
-      );
     }
   }
 
@@ -397,28 +365,11 @@ class _InteractiveDocumentReaderScreenState
             );
           },
         ),
-        PopupMenuButton<String>(
+        IconButton(
           icon: const Icon(LucideIcons.fileOutput),
-          tooltip: "Exporter le document",
-          onSelected: _exportDocument,
-          itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-            const PopupMenuItem<String>(
-              value: 'pdf',
-              child: ListTile(
-                leading: Icon(LucideIcons.fileText),
-                title: Text('Exporter en PDF'),
-                contentPadding: EdgeInsets.zero,
-              ),
-            ),
-            const PopupMenuItem<String>(
-              value: 'docx',
-              child: ListTile(
-                leading: Icon(LucideIcons.fileType2),
-                title: Text('Exporter en DOCX'),
-                contentPadding: EdgeInsets.zero,
-              ),
-            ),
-          ],
+          tooltip: "Exporter en PDF",
+          onPressed: () => PdfService.generateAndShareDocument(
+              widget.document.title, provider.flattenedDocument),
         ),
         IconButton(
             icon: const Icon(LucideIcons.settings2),
@@ -492,12 +443,12 @@ class _InteractiveDocumentReaderScreenState
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              _formatNodeTitle(_currentNode!.title),
+              _currentNode!.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                   fontSize: 12,
-                  color: Colors.grey[800],
+                  color: accentColor,
                   fontWeight: FontWeight.w500),
             ),
           ),
@@ -561,33 +512,19 @@ class _InteractiveDocumentReaderScreenState
     );
   }
 
-  String _formatNodeTitle(String title) {
-    if (title.isEmpty) return title;
-    final lower = title.toLowerCase();
-    final parts = lower.split(' : ');
-    if (parts.length > 1) {
-      final prefix = parts[0];
-      final content = parts.sublist(1).join(' : ');
-      final capPrefix = prefix.isNotEmpty ? prefix[0].toUpperCase() + prefix.substring(1) : '';
-      final capContent = content.isNotEmpty ? content[0].toUpperCase() + content.substring(1) : '';
-      return '$capPrefix : $capContent';
-    }
-    return lower[0].toUpperCase() + lower.substring(1);
-  }
-
   Widget _buildToCArticle(LegalArticle article, Color textColor,
       Color accentColor, int depth) {
     return ListTile(
       dense: true,
-      contentPadding: EdgeInsets.only(left: 16.0 + (depth * 20), right: 12),
+      contentPadding: EdgeInsets.only(left: 12.0 + (depth * 20), right: 12),
       leading:
-          Icon(LucideIcons.fileText, size: 18, color: Colors.grey[400]),
+          Icon(LucideIcons.fileText, size: 14, color: textColor.withOpacity(0.3)),
       title: Text(article.number,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-              color: Colors.grey[700],
-              fontSize: 14,
+              color: Colors.grey[800],
+              fontSize: 12,
               fontWeight: FontWeight.w500)),
       onTap: () {
         _jumpToArticle(article.number);
@@ -608,17 +545,15 @@ class _InteractiveDocumentReaderScreenState
     final bool hasStructureChildren = node.children.isNotEmpty;
     final bool hasArticles = node.articles.isNotEmpty;
 
-    final String displayTitle = _formatNodeTitle(node.title);
-
     if (!hasStructureChildren && !hasArticles) {
       return ListTile(
         dense: true,
-        contentPadding: EdgeInsets.only(left: 16.0 + (depth * 20), right: 12),
-        title: Text(displayTitle,
+        contentPadding: EdgeInsets.only(left: 12.0 + (depth * 16)),
+        title: Text(node.title,
             style: TextStyle(
                 color: Colors.grey[800],
-                fontSize: 15,
-                fontWeight: isCurrent ? FontWeight.bold : FontWeight.w600)),
+                fontSize: 13,
+                fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal)),
         onTap: () => _onNodeSelected(node),
       );
     }
@@ -626,17 +561,19 @@ class _InteractiveDocumentReaderScreenState
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
-        tilePadding: EdgeInsets.only(left: 16.0 + (depth * 20), right: 12),
+        tilePadding: EdgeInsets.only(left: 12.0 + (depth * 16), right: 12),
         initiallyExpanded: depth == 0 || isCurrent,
-        iconColor: Colors.grey[600],
-        collapsedIconColor: Colors.grey[400],
+        iconColor: accentColor,
+        collapsedIconColor: textColor.withOpacity(0.3),
         title: GestureDetector(
           onTap: () => _onNodeSelected(node),
-          child: Text(displayTitle,
+          child: Text(node.title,
               style: TextStyle(
-                  color: Colors.grey[800],
-                  fontSize: 15,
-                  fontWeight: isCurrent ? FontWeight.bold : FontWeight.w600)),
+                  color: isCurrent ? accentColor : textColor,
+                  fontSize: 13 + (depth > 1 ? 0 : 1),
+                  fontWeight: isCurrent || depth < 2
+                      ? FontWeight.bold
+                      : FontWeight.w600)),
         ),
         children: [
           ...node.children.map((child) => _buildToCNode(
@@ -680,7 +617,7 @@ class _InteractiveDocumentReaderScreenState
 
   Widget _buildNodeHeader(
       StructureDocumentModel node, Color textColor, Color accentColor, String fontFamily) {
-    double size = 16;
+    double size = 14;
     double topPadding = 16;
     double bottomPadding = 6;
     FontWeight weight = FontWeight.w600;
@@ -715,15 +652,21 @@ class _InteractiveDocumentReaderScreenState
             Divider(
                 height: 48, color: textColor.withOpacity(0.08), thickness: 1),
           Text(
-            _formatNodeTitle(node.title),
+            node.title.toUpperCase(),
             style: _getUnifiedStyle(
               fontFamily: fontFamily,
               fontSize: size,
               fontWeight: weight,
-              color: Colors.grey[800],
+              color: node.levelType == 'LIVRE' ? accentColor : textColor.withOpacity(0.9),
               letterSpacing: letterSpacing,
             ),
           ),
+          const SizedBox(height: 8),
+          Container(
+              width: 40,
+              height: 3,
+              decoration: BoxDecoration(
+                  color: accentColor.withOpacity(0.7), borderRadius: BorderRadius.circular(2))),
         ],
       ),
     );

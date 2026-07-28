@@ -34,7 +34,7 @@ class PremiumPaywall extends StatelessWidget {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: accentColor.withOpacity(0.1),
+                color: accentColor.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -117,5 +117,3 @@ class PremiumPaywall extends StatelessWidget {
     );
   }
 }
-
-

@@ -8,7 +8,7 @@ class UserPreferencesService extends ChangeNotifier {
   // Reading Options
   double _fontSize = 16.0;
   double _lineHeight = 1.6;
-  String _fontFamily = 'Lexend Deca';
+  String _fontFamily = 'Lora';
   bool _isDarkMode = false;
   String _readerThemeMode = 'light'; // 'light', 'sepia', 'dark'
   String _language = 'fr';
@@ -59,7 +59,7 @@ class UserPreferencesService extends ChangeNotifier {
 
     _fontSize = _prefs!.getDouble('reader_font_size') ?? 16.0;
     _lineHeight = _prefs!.getDouble('reader_line_height') ?? 1.6;
-    _fontFamily = _prefs!.getString('reader_font_family') ?? 'Lexend Deca';
+    _fontFamily = _prefs!.getString('reader_font_family') ?? 'Lora';
     _isDarkMode = _prefs!.getBool('reader_dark_mode') ?? false;
     _readerThemeMode = _prefs!.getString('reader_theme_mode') ?? 'light';
     _language = _prefs!.getString('app_language') ?? 'fr';
