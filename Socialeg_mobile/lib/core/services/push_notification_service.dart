@@ -1,7 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import '../api_constants.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
@@ -84,7 +83,7 @@ class PushNotificationService {
   Future<void> _sendTokenToServer(String token, String authToken) async {
     try {
       // Replace with your actual API URL
-      final baseUrl = ApiConstants.baseUrl;
+      final baseUrl = kIsWeb ? 'http://127.0.0.1:8000/api' : (defaultTargetPlatform == TargetPlatform.android ? 'http://10.0.2.2:8000/api' : 'http://127.0.0.1:8000/api');
       
       final response = await http.post(
         Uri.parse('$baseUrl/fcm-token'),

@@ -3,8 +3,6 @@ import '../api_constants.dart';
 import 'api_client.dart';
 import '../models/legal_models.dart';
 import '../models/resource_model.dart';
-import 'package:path_provider/path_provider.dart';
-import 'dart:io';
 
 class LegalResourceService {
   final String baseUrl = ApiConstants.baseUrl;
@@ -124,9 +122,9 @@ class LegalResourceService {
   }
 
   Future<List<LegalArticle>> getArticlesForDocument(int documentId,
-      {int page = 1, int size = 20}) async {
+      {int page = 0, int size = 20}) async {
     final response = await _apiClient.get(Uri.parse(
-        '$baseUrl/legal-articles?documentId=$documentId&page=$page&size=$size'));
+        '$baseUrl/legal-articles?documentId=$documentId&page=$page'));
 
     if (response.statusCode == 200) {
       final Map<String, dynamic> body =
@@ -156,18 +154,5 @@ class LegalResourceService {
       return data.map((json) => LegalArticle.fromJson(json)).toList();
     }
     throw Exception('Search failed on Strapi');
-  }
-
-  Future<String> exportDocument(int documentId, String format) async {
-    final response = await _apiClient.get(
-        Uri.parse('$baseUrl/legal-documents/$documentId/export/$format'));
-
-    if (response.statusCode == 200) {
-      final dir = await getApplicationDocumentsDirectory();
-      final file = File('${dir.path}/document_$documentId.$format');
-      await file.writeAsBytes(response.bodyBytes);
-      return file.path;
-    }
-    throw Exception('Failed to export document');
   }
 }

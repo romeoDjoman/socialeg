@@ -10,37 +10,33 @@ class SplashScreen extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF17453B), // Exact background color of the logo
+      backgroundColor: colors.primary, // Socialeg Dark Green
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Image.asset(
-                'assets/images/socialeg_logo.png',
-                width: 250,
-                fit: BoxFit.contain,
+            // Centered Logo with rounded corners container
+            Container(
+              width: 140,
+              height: 140,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(
+                    alpha: 0.05), // Subtle background for the logo area
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.1),
+                  width: 1,
+                ),
               ),
+              padding: const EdgeInsets.all(24),
+              child: const SocialegLogo(size: 48, color: Colors.white),
             )
                 .animate()
                 .scale(
                   duration: 800.ms,
                   curve: Curves.easeOutBack,
                 )
-                .fadeIn(duration: 600.ms)
-                .shimmer(
-                  delay: 600.ms, // Starts right after fade-in
-                  duration: 1200.ms,
-                  color: Colors.white.withOpacity(0.4), // Bright reflection
-                  angle: 1.0, // Left-to-right
-                )
-                .then() // Wait for first shimmer
-                .shimmer(
-                  duration: 1200.ms,
-                  color: Colors.white.withOpacity(0.4),
-                  angle: 2.4, // Right-to-left
-                ),
+                .fadeIn(duration: 600.ms),
           ],
         ),
       ),
