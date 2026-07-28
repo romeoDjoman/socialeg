@@ -161,7 +161,7 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                               ),
                             ).then((_) {
                               if (context.mounted) {
-                                context.read<AuthProvider>().refreshSubscriptionStatus();
+                                context.read<AuthStateProvider>().refreshSubscriptionStatus();
                               }
                             });
                           } else {
