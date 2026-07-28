@@ -68,6 +68,23 @@ class ApiClient {
     }
   }
 
+  Future<http.Response> delete(Uri url, {dynamic body}) async {
+    try {
+      final headers = await _getHeaders();
+      final response = await _client.delete(
+        url,
+        headers: headers,
+        body: body != null ? jsonEncode(body) : null,
+      ).timeout(const Duration(seconds: 15));
+      _handleResponse(response);
+      return response;
+    } on TimeoutException {
+      throw Exception('Le serveur met trop de temps à répondre. Vérifiez votre connexion.');
+    } on SocketException {
+      throw Exception('Aucune connexion Internet.');
+    }
+  }
+
   void _handleResponse(http.Response response) {
     if (response.statusCode == 401) {
       debugPrint('Unauthorized access - potential token expiration');

@@ -142,6 +142,24 @@ class AuthStateProvider extends ChangeNotifier {
     notifyListeners(); // All context.watch<AuthStateProvider>() widgets rebuild
   }
 
+  Future<String?> createCheckoutSession() async {
+    if (_token == null) return null;
+    try {
+      final response = await _apiClient.post(
+        Uri.parse('${ApiConstants.baseUrl}/subscription/checkout'),
+      );
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['url'] as String?;
+      } else {
+        debugPrint('❌ createCheckoutSession failed: HTTP ${response.statusCode} | body: ${response.body}');
+      }
+    } catch (e) {
+      debugPrint('❌ createCheckoutSession exception: $e');
+    }
+    return null;
+  }
+
   Future<void> completeOnboarding() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('has_seen_onboarding', true);
@@ -235,7 +253,19 @@ class AuthStateProvider extends ChangeNotifier {
           rethrow;
         }
       } else {
-        // Specific error parsing for Strapi
+        // Laravel validation errors (422)
+        if (response.statusCode == 422 && data['errors'] != null) {
+          final Map<String, dynamic> errors = data['errors'];
+          final firstError = errors.values.first[0];
+          throw firstError.toString();
+        }
+        
+        // General Laravel errors
+        if (data['message'] != null) {
+          throw data['message'].toString();
+        }
+
+        // Specific error parsing for Strapi (fallback just in case)
         if (data['error'] != null && data['error']['message'] != null) {
           final String msg = data['error']['message'];
           if (msg.contains('Email or Username are already taken')) {
@@ -243,7 +273,8 @@ class AuthStateProvider extends ChangeNotifier {
           }
           throw msg;
         }
-        throw 'Erreur lors de la création du compte.';
+        
+        throw 'Erreur lors de la création du compte. Code: ${response.statusCode}';
       }
     } catch (e) {
       debugPrint('Register error: $e');
@@ -281,6 +312,32 @@ class AuthStateProvider extends ChangeNotifier {
     await _secureStorage.delete(key: 'current_user_secure');
     await prefs.remove('current_user');
     notifyListeners();
+  }
+
+  Future<bool> deleteAccount() async {
+    if (_token == null) return false;
+
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final response = await _apiClient.delete(
+        Uri.parse(ApiConstants.updateMeEndpoint),
+      );
+
+      if (response.statusCode == 200) {
+        await logout();
+        return true;
+      } else {
+        debugPrint('❌ deleteAccount failed: HTTP ${response.statusCode} | body: ${response.body}');
+      }
+    } catch (e) {
+      debugPrint('❌ deleteAccount exception: $e');
+    }
+
+    _isLoading = false;
+    notifyListeners();
+    return false;
   }
 
   Future<bool> updateProfile(Map<String, dynamic> data) async {

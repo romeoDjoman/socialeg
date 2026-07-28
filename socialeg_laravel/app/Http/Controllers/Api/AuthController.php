@@ -35,6 +35,7 @@ class AuthController extends Controller
         $request->validate([
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6',
+            'phone' => 'required|phone:AUTO',
             'firstName' => 'nullable|string',
             'lastName' => 'nullable|string',
             'profileType' => 'nullable|string',
@@ -43,6 +44,7 @@ class AuthController extends Controller
         $user = User::create([
             'name' => trim($request->firstName . ' ' . $request->lastName),
             'email' => $request->email,
+            'phone' => $request->phone,
             'password' => Hash::make($request->password),
             'first_name' => $request->firstName,
             'last_name' => $request->lastName,
@@ -123,12 +125,31 @@ class AuthController extends Controller
             $user->save();
 
             return response()->json([
-                'message' => 'Avatar uploaded successfully',
-                'url' => asset('storage/' . $path)
+                'success' => true,
+                'message' => 'Avatar updated successfully',
+                'user' => $this->formatUser($user)
             ]);
         }
 
-        return response()->json(['error' => 'File not found'], 400);
+        return response()->json(['error' => 'No image uploaded'], 400);
+    }
+
+    public function deleteAccount(Request $request)
+    {
+        $user = $request->user();
+
+        if (!$user) {
+            return response()->json(['error' => 'User not found'], 404);
+        }
+
+        // Hard delete: remove tokens and then delete user
+        $user->tokens()->delete();
+        $user->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Account permanently deleted'
+        ]);
     }
 
     public function changePassword(Request $request)

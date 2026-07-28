@@ -3,6 +3,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../contexts/auth_provider.dart';
+
 class PremiumPaywall extends StatelessWidget {
   final String title;
   final String message;
@@ -10,9 +11,9 @@ class PremiumPaywall extends StatelessWidget {
 
   const PremiumPaywall({
     super.key,
-    this.title = 'Contenu Premium',
+    this.title = 'Contenu Réservé aux Abonnés',
     this.message =
-        'Abonnez-vous pour accéder à l\'intégralité de nos ressources juridiques et outils exclusifs.',
+        'Ce contenu est réservé aux membres abonnés Socialeg. Veuillez vous connecter avec votre compte pour accéder à l\'intégralité des ressources.',
     this.color,
   });
 
@@ -21,6 +22,8 @@ class PremiumPaywall extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final accentColor = color ?? colors.primary;
+    final authState = context.watch<AuthStateProvider>();
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32.0),
@@ -54,44 +57,57 @@ class PremiumPaywall extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: textTheme.bodyLarge?.copyWith(
-                color: Colors.grey[800],
+                color: Colors.grey[700],
               ),
             ),
             const SizedBox(height: 32),
             SizedBox(
               width: double.infinity,
               height: 56,
-              child: ElevatedButton(
-                onPressed: () async {
-                  await context.push('/subscription');
-                  if (context.mounted) {
-                    context.read<AuthProvider>().refreshSubscriptionStatus();
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  if (authState.isAuthenticated) {
+                    context.go('/profile');
+                  } else {
+                    context.go('/login');
                   }
                 },
+                icon: Icon(
+                  authState.isAuthenticated ? LucideIcons.user : LucideIcons.logIn,
+                  color: Colors.white,
+                ),
+                label: Text(
+                  authState.isAuthenticated
+                      ? 'Gérer mon compte'
+                      : 'Se connecter à mon compte',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: accentColor,
-                  foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),
                   elevation: 0,
                 ),
-                child: const Text(
-                  'Voir les abonnements',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
               ),
             ),
             const SizedBox(height: 16),
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                if (Navigator.canPop(context)) {
+                  Navigator.pop(context);
+                } else {
+                  context.go('/');
+                }
+              },
               child: Text(
-                'Plus tard',
+                'Retour à l\'accueil',
                 style: TextStyle(
-                  color: Colors.grey[800],
+                  color: Colors.grey[700],
                 ),
               ),
             ),
@@ -101,3 +117,5 @@ class PremiumPaywall extends StatelessWidget {
     );
   }
 }
+
+

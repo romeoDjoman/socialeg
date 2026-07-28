@@ -8,8 +8,9 @@ class UserPreferencesService extends ChangeNotifier {
   // Reading Options
   double _fontSize = 16.0;
   double _lineHeight = 1.6;
-  String _fontFamily = 'Lora';
+  String _fontFamily = 'Lexend Deca';
   bool _isDarkMode = false;
+  String _readerThemeMode = 'light'; // 'light', 'sepia', 'dark'
   String _language = 'fr';
   bool _pushNotificationsEnabled = true;
   bool _emailNotificationsEnabled = true;
@@ -38,6 +39,7 @@ class UserPreferencesService extends ChangeNotifier {
   double get lineHeight => _lineHeight;
   String get fontFamily => _fontFamily;
   bool get isDarkMode => _isDarkMode;
+  String get readerThemeMode => _readerThemeMode;
   String get language => _language;
   bool get pushNotificationsEnabled => _pushNotificationsEnabled;
   bool get emailNotificationsEnabled => _emailNotificationsEnabled;
@@ -57,8 +59,9 @@ class UserPreferencesService extends ChangeNotifier {
 
     _fontSize = _prefs!.getDouble('reader_font_size') ?? 16.0;
     _lineHeight = _prefs!.getDouble('reader_line_height') ?? 1.6;
-    _fontFamily = _prefs!.getString('reader_font_family') ?? 'Lora';
+    _fontFamily = _prefs!.getString('reader_font_family') ?? 'Lexend Deca';
     _isDarkMode = _prefs!.getBool('reader_dark_mode') ?? false;
+    _readerThemeMode = _prefs!.getString('reader_theme_mode') ?? 'light';
     _language = _prefs!.getString('app_language') ?? 'fr';
     _pushNotificationsEnabled = _prefs!.getBool('push_notifications') ?? true;
     _emailNotificationsEnabled = _prefs!.getBool('email_notifications') ?? true;
@@ -116,9 +119,20 @@ class UserPreferencesService extends ChangeNotifier {
 
   void toggleDarkMode() {
     _isDarkMode = !_isDarkMode;
+    _readerThemeMode = _isDarkMode ? 'dark' : 'light';
+    _prefs?.setBool('reader_dark_mode', _isDarkMode);
+    _prefs?.setString('reader_theme_mode', _readerThemeMode);
+    notifyListeners();
+  }
+
+  void setReaderThemeMode(String mode) {
+    _readerThemeMode = mode;
+    _isDarkMode = (mode == 'dark');
+    _prefs?.setString('reader_theme_mode', mode);
     _prefs?.setBool('reader_dark_mode', _isDarkMode);
     notifyListeners();
   }
+
 
   void setLanguage(String lang) {
     _language = lang;

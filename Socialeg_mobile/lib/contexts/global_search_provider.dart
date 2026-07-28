@@ -65,6 +65,23 @@ class GlobalSearchProvider extends ChangeNotifier {
 
     try {
       final String q = query.trim();
+
+      // 0. Perform instant local SQLite FTS5 search (<15ms execution)
+      try {
+        final ftsResults = await OfflineService.searchFTS(q);
+        for (var fts in ftsResults) {
+          newResults.add(SearchResultItem(
+            title: 'Art. ${fts['article_number'] ?? ''} - ${fts['document_title'] ?? ''}',
+            subtitle: 'Résultat Local (SQLite FTS5)',
+            type: SearchResultType.article,
+            originalObject: fts,
+            excerpt: fts['snippet']?.toString().replaceAll(RegExp(r'<[^>]*>'), ''),
+          ));
+        }
+      } catch (ftsError) {
+        debugPrint('Local FTS search warning: $ftsError');
+      }
+
       final encodedQ = Uri.encodeComponent(q);
 
       final articlesUrl = Uri.parse('${ApiConstants.searchArticlesEndpoint}?query=$encodedQ');
@@ -79,108 +96,110 @@ class GlobalSearchProvider extends ChangeNotifier {
         _apiClient.get(newsUrl),
         _apiClient.get(anaUrl),
         _apiClient.get(toolsUrl),
-      ]);
+      ]).timeout(const Duration(seconds: 4), onTimeout: () => []);
 
-      // 1. Articles
-      if (responses[0].statusCode == 200) {
-        final body = jsonDecode(utf8.decode(responses[0].bodyBytes));
-        final List<dynamic> data = body['data'] ?? [];
-        for (var item in data) {
-          final content = _extractTextFromBlocks(item['content']);
-          final legalDoc = item['legal_document'];
-          String subtitle = 'Article de Loi';
-          if (legalDoc != null) {
-            final docType = _mapDocumentType(legalDoc['type']?.toString());
-            final docTitle = legalDoc['title']?.toString() ?? '';
-            subtitle = docTitle.isNotEmpty ? '$docType - $docTitle' : docType;
+      if (responses.isNotEmpty) {
+        // 1. Articles
+        if (responses[0].statusCode == 200) {
+          final body = jsonDecode(utf8.decode(responses[0].bodyBytes));
+          final List<dynamic> data = body['data'] ?? [];
+          for (var item in data) {
+            final content = _extractTextFromBlocks(item['content']);
+            final legalDoc = item['legal_document'];
+            String subtitle = 'Article de Loi';
+            if (legalDoc != null) {
+              final docType = _mapDocumentType(legalDoc['type']?.toString());
+              final docTitle = legalDoc['title']?.toString() ?? '';
+              subtitle = docTitle.isNotEmpty ? '$docType - $docTitle' : docType;
+            }
+
+            newResults.add(SearchResultItem(
+              title: item['number']?.toString() ?? 'Article',
+              subtitle: subtitle,
+              type: SearchResultType.article,
+              originalObject: item,
+              excerpt: _getExcerpt(content, q),
+            ));
           }
-
-          newResults.add(SearchResultItem(
-            title: item['number']?.toString() ?? 'Article',
-            subtitle: subtitle,
-            type: SearchResultType.article,
-            originalObject: item,
-            excerpt: _getExcerpt(content, q),
-          ));
         }
-      }
 
-      // 2. Documents (Textes de référence)
-      if (responses[1].statusCode == 200) {
-        final body = jsonDecode(utf8.decode(responses[1].bodyBytes));
-        final List<dynamic> data = body['data'] ?? [];
-        for (var item in data) {
-          final desc = _extractTextFromBlocks(item['description']);
-          final docType = _mapDocumentType(item['type']?.toString());
-          final docTitle = item['title']?.toString() ?? '';
+        // 2. Documents (Textes de référence)
+        if (responses[1].statusCode == 200) {
+          final body = jsonDecode(utf8.decode(responses[1].bodyBytes));
+          final List<dynamic> data = body['data'] ?? [];
+          for (var item in data) {
+            final desc = _extractTextFromBlocks(item['description']);
+            final docType = _mapDocumentType(item['type']?.toString());
+            final docTitle = item['title']?.toString() ?? '';
 
-          newResults.add(SearchResultItem(
-            title: docTitle.isNotEmpty ? docTitle : 'Texte Juridique',
-            subtitle: docType,
-            type: SearchResultType.legalDocument, // Group with legal docs
-            originalObject: item,
-            excerpt: _getExcerpt(desc, q),
-          ));
-        }
-      }
-
-      // 3. News
-      if (responses[2].statusCode == 200) {
-        final body = jsonDecode(utf8.decode(responses[2].bodyBytes));
-        final List<dynamic> data = body['data'] ?? [];
-        for (var item in data) {
-          final content = _extractTextFromBlocks(item['content']);
-          final categoryStr = _extractCategoryName(item['category']);
-          final subtitle = categoryStr.isNotEmpty ? 'Actualité - $categoryStr' : 'Actualité';
-
-          newResults.add(SearchResultItem(
-            title: (item['title'] ?? item['titre'] ?? 'Actualité').toString(),
-            subtitle: subtitle,
-            type: SearchResultType.news,
-            originalObject: item,
-            excerpt: _getExcerpt(content, q),
-          ));
-        }
-      }
-
-      // 4. Analyses
-      if (responses[3].statusCode == 200) {
-        final body = jsonDecode(utf8.decode(responses[3].bodyBytes));
-        final List<dynamic> data = body['data'] ?? [];
-        for (var item in data) {
-          final content = _extractTextFromBlocks(item['content']);
-          
-          String themeStr = _extractCategoryName(item['theme']);
-          if (themeStr.isEmpty) {
-            themeStr = _extractCategoryName(item['category']);
+            newResults.add(SearchResultItem(
+              title: docTitle.isNotEmpty ? docTitle : 'Texte Juridique',
+              subtitle: docType,
+              type: SearchResultType.legalDocument,
+              originalObject: item,
+              excerpt: _getExcerpt(desc, q),
+            ));
           }
-
-          final subtitle = themeStr.isNotEmpty ? 'Analyse - $themeStr' : 'Analyse & Expertise';
-          newResults.add(SearchResultItem(
-            title: item['title']?.toString() ?? 'Analyse',
-            subtitle: subtitle,
-            type: SearchResultType.analysis,
-            originalObject: item,
-            excerpt: _getExcerpt(content, q),
-          ));
         }
-      }
 
-      // 5. Tools
-      if (responses[4].statusCode == 200) {
-        final body = jsonDecode(utf8.decode(responses[4].bodyBytes));
-        final List<dynamic> data = body['data'] ?? [];
-        for (var item in data) {
-          final desc = _extractTextFromBlocks(item['description']);
-          final categoryStr = _extractCategoryName(item['category']);
-          final subtitle = categoryStr.isNotEmpty ? 'Outil - $categoryStr' : 'Outils & Ressources';
-          newResults.add(SearchResultItem(
-            title: item['title']?.toString() ?? 'Outil',
-            subtitle: subtitle,
-            type: SearchResultType.tool,
-            originalObject: item,
-            excerpt: _getExcerpt(desc, q),
-          ));
+        // 3. News
+        if (responses[2].statusCode == 200) {
+          final body = jsonDecode(utf8.decode(responses[2].bodyBytes));
+          final List<dynamic> data = body['data'] ?? [];
+          for (var item in data) {
+            final content = _extractTextFromBlocks(item['content']);
+            final categoryStr = _extractCategoryName(item['category']);
+            final subtitle = categoryStr.isNotEmpty ? 'Actualité - $categoryStr' : 'Actualité';
+
+            newResults.add(SearchResultItem(
+              title: (item['title'] ?? item['titre'] ?? 'Actualité').toString(),
+              subtitle: subtitle,
+              type: SearchResultType.news,
+              originalObject: item,
+              excerpt: _getExcerpt(content, q),
+            ));
+          }
+        }
+
+        // 4. Analyses
+        if (responses[3].statusCode == 200) {
+          final body = jsonDecode(utf8.decode(responses[3].bodyBytes));
+          final List<dynamic> data = body['data'] ?? [];
+          for (var item in data) {
+            final content = _extractTextFromBlocks(item['content']);
+            
+            String themeStr = _extractCategoryName(item['theme']);
+            if (themeStr.isEmpty) {
+              themeStr = _extractCategoryName(item['category']);
+            }
+
+            final subtitle = themeStr.isNotEmpty ? 'Analyse - $themeStr' : 'Analyse & Expertise';
+            newResults.add(SearchResultItem(
+              title: item['title']?.toString() ?? 'Analyse',
+              subtitle: subtitle,
+              type: SearchResultType.analysis,
+              originalObject: item,
+              excerpt: _getExcerpt(content, q),
+            ));
+          }
+        }
+
+        // 5. Tools
+        if (responses[4].statusCode == 200) {
+          final body = jsonDecode(utf8.decode(responses[4].bodyBytes));
+          final List<dynamic> data = body['data'] ?? [];
+          for (var item in data) {
+            final desc = _extractTextFromBlocks(item['description']);
+            final categoryStr = _extractCategoryName(item['category']);
+            final subtitle = categoryStr.isNotEmpty ? 'Outil - $categoryStr' : 'Outils & Ressources';
+            newResults.add(SearchResultItem(
+              title: item['title']?.toString() ?? 'Outil',
+              subtitle: subtitle,
+              type: SearchResultType.tool,
+              originalObject: item,
+              excerpt: _getExcerpt(desc, q),
+            ));
+          }
         }
       }
     } catch (e) {

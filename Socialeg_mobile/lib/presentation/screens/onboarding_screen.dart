@@ -17,19 +17,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final List<Map<String, dynamic>> _slides = [
     {
-      'icon': LucideIcons.gavel,
+      'image': 'assets/images/onboarding_laws.png',
       'title': 'Le droit à votre portée',
       'description':
           "Accédez instantanément aux textes de lois, codes et analyses juridiques de Côte d'Ivoire. Simple, rapide et partout avec vous.",
     },
     {
-      'icon': LucideIcons.shieldCheck,
+      'image': 'assets/images/onboarding_security.png',
       'title': 'Confiance & Sérénité',
       'description':
           'Protégez vos activités et vos proches avec un accompagnement juridique fiable et transparent, sans frais cachés.',
     },
     {
-      'icon': LucideIcons.briefcase,
+      'image': 'assets/images/onboarding_business.png',
       'title': 'Partenaire des Pros',
       'description':
           'Entrepreneurs, PME ou indépendants : sécurisez vos contrats et démarches administratives pour faire grandir votre business.',
@@ -71,23 +71,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          width: 128,
-                          height: 128,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .primary
-                                .withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(24),
-                          ),
-                          alignment: Alignment.center,
-                          child: Icon(
-                            slide['icon'] as IconData,
-                            size: 64,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                        ).animate(key: ValueKey(index)).scale(
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.85,
+                            height: MediaQuery.of(context).size.width * 0.85,
+                            constraints: const BoxConstraints(
+                              maxHeight: 350,
+                              maxWidth: 350,
+                            ),
+                            alignment: Alignment.center,
+                            child: Image.asset(
+                              slide['image'] as String,
+                              fit: BoxFit.contain,
+                            ),
+                          ).animate(key: ValueKey(index)).scale(
                               duration: 400.ms,
                               curve: Curves.easeOutBack,
                             ),
@@ -115,6 +111,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             .animate(key: ValueKey('desc_$index'))
                             .fadeIn(delay: 200.ms)
                             .slideY(begin: 0.1, end: 0),
+                        const SizedBox(height: 80), // pushes content up
                       ],
                     ),
                   );
@@ -146,39 +143,73 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             const SizedBox(height: 32),
 
-            // Next Button
+            // Navigation Buttons
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-              child: SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: _handleNext,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).colorScheme.primary,
-                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    elevation: 0,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        _currentSlide < _slides.length - 1
-                            ? 'Suivant'
-                            : 'Commencer',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (_currentSlide > 0) ...[
+                    SizedBox(
+                      height: 48,
+                      child: OutlinedButton(
+                        onPressed: () {
+                          _pageController.previousPage(
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeInOut,
+                          );
+                        },
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          foregroundColor: Theme.of(context).colorScheme.primary,
+                          side: BorderSide(color: Theme.of(context).colorScheme.primary),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Text(
+                          'Retour',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      const Icon(LucideIcons.chevronRight, size: 20),
-                    ],
+                    ),
+                    const SizedBox(width: 16),
+                  ],
+                  SizedBox(
+                    height: 48,
+                    child: ElevatedButton(
+                      onPressed: _handleNext,
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 32),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        elevation: 0,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            _currentSlide < _slides.length - 1
+                                ? 'Suivant'
+                                : 'Commencer',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          const Icon(LucideIcons.chevronRight, size: 20),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
             ),
           ],

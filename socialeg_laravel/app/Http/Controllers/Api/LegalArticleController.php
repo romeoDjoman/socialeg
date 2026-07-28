@@ -15,7 +15,7 @@ class LegalArticleController extends Controller
             'query' => 'nullable|string|max:255',
             'documentId' => 'nullable|integer',
             'nodeId' => 'nullable|integer',
-            'size' => 'nullable|integer|min:1|max:500',
+            'size' => 'nullable|integer|min:1|max:5000',
         ]);
 
         $query = LegalArticle::query();
