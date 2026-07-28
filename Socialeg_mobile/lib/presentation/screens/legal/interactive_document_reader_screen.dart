@@ -15,6 +15,8 @@ import '../../../core/services/analytics_service.dart';
 import '../../../core/services/legal_resource_service.dart';
 import '../../../contexts/box_provider.dart';
 import '../../../core/models/bookmark_item.dart';
+import '../../components/reader_settings_sheet.dart';
+import '../../components/offline_download_button.dart';
 
 class InteractiveDocumentReaderScreen extends StatefulWidget {
   final LegalDocument document;
@@ -232,9 +234,12 @@ class _InteractiveDocumentReaderScreenState
     final prefs = context.watch<UserPreferencesService>();
     final isLargeScreen = MediaQuery.of(context).size.width >= 1000;
 
-    final bgColor = prefs.isDarkMode ? const Color(0xFF0F172A) : Colors.white;
-    final textColor =
-        prefs.isDarkMode ? const Color(0xFFF1F5F9) : const Color(0xFF1E293B);
+    final bgColor = prefs.readerThemeMode == 'sepia'
+        ? const Color(0xFFFBF0D9)
+        : (prefs.isDarkMode ? const Color(0xFF0F172A) : Colors.white);
+    final textColor = prefs.readerThemeMode == 'sepia'
+        ? const Color(0xFF5F4B32)
+        : (prefs.isDarkMode ? const Color(0xFFF1F5F9) : const Color(0xFF1E293B));
     final accentColor = Theme.of(context).primaryColor;
 
     return Scaffold(
@@ -338,11 +343,17 @@ class _InteractiveDocumentReaderScreenState
                         fontWeight: FontWeight.bold)),
                 Text(widget.document.officialSource ?? "Texte officiel",
                     style: TextStyle(
-                        color: Colors.grey[800], fontSize: 11)),
+                        color: Colors.grey[600], fontSize: 11)),
               ],
             ),
       actions: [
-        if (!_isSearching)
+        if (!_isSearching) ...[
+          OfflineDownloadButton(document: widget.document),
+          IconButton(
+            icon: const Icon(LucideIcons.type),
+            tooltip: 'Options de lecture',
+            onPressed: () => ReaderSettingsSheet.show(context),
+          ),
           IconButton(
               icon: const Icon(LucideIcons.search),
               onPressed: () {
@@ -350,6 +361,8 @@ class _InteractiveDocumentReaderScreenState
                 _handleSearch('', shouldScroll: false);
                 setState(() => _isSearching = true);
               }),
+        ],
+
         Consumer<BoxStateProvider>(
           builder: (context, boxProvider, child) {
             final isBookmarked = boxProvider.isBookmarked(
