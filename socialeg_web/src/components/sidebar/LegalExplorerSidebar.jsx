@@ -194,10 +194,10 @@ export default function LegalExplorerSidebar() {
                   {dom.description}
                 </p>
 
-                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                  <span style={{ fontSize: '10.5px', fontWeight: 600, color: dom.color }}>
-                    {dom.documentsCount} Documents →
-                  </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
+                  <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>DOMAINE</span>
+                  <span>•</span>
+                  <span>{dom.documentsCount} Documents</span>
                 </div>
               </div>
             ))}

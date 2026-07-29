@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Filter, Newspaper, Tag, Calendar } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function NewsSidebar() {
@@ -35,19 +35,20 @@ export default function NewsSidebar() {
       </div>
 
       {/* Filtres de catégories */}
-      <div style={{ padding: '4px 12px 12px 12px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+      <div style={{ padding: '4px 12px 12px 12px', display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setNewsCategoryFilter(cat)}
-            className={`profile-top-btn ${newsCategoryFilter === cat ? 'active' : ''}`}
             style={{
-              padding: '3px 8px',
-              fontSize: '11px',
+              padding: '3px 7px',
+              fontSize: '10.5px',
+              fontWeight: newsCategoryFilter === cat ? 700 : 500,
               borderRadius: '12px',
               backgroundColor: newsCategoryFilter === cat ? 'var(--accent-color)' : 'var(--bg-card-subtle)',
               color: newsCategoryFilter === cat ? 'white' : 'var(--text-secondary)',
-              border: '1px solid var(--border-color)'
+              border: '1px solid var(--border-color)',
+              cursor: 'pointer'
             }}
           >
             {cat}
@@ -55,41 +56,40 @@ export default function NewsSidebar() {
         ))}
       </div>
 
-      {/* Liste des actualités */}
-      <div className="explorer-tree" style={{ padding: '0 8px' }}>
+      {/* Liste des cartes d'actualités unifiées */}
+      <div className="sidebar-content" style={{ padding: '0 8px', flex: 1, overflowY: 'auto' }}>
         {filteredArticles.map((art) => {
           const isActive = activeNewsId === art.id;
           return (
             <div
               key={art.id}
               onClick={() => setActiveNewsId(art.id)}
-              className={`settings-card ${isActive ? 'active' : ''}`}
+              className={`sidebar-item ${isActive ? 'active' : ''}`}
               style={{
-                padding: '10px 12px',
-                marginBottom: '8px',
-                cursor: 'pointer',
-                borderColor: isActive ? 'var(--accent-color)' : 'var(--border-color)',
-                backgroundColor: isActive ? 'var(--bg-card-hover)' : 'var(--bg-card)'
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                padding: '8px 10px',
+                marginBottom: '6px',
+                borderRadius: '6px',
+                border: 'none',
+                cursor: 'pointer'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
-                <span style={{
-                  fontSize: '10.5px',
-                  fontWeight: 700,
-                  color: 'var(--accent-color)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.3px'
-                }}>
-                  {art.category}
+              <div style={{ width: '100%', marginBottom: '2px' }}>
+                <span style={{ fontWeight: 600, fontSize: '13px', color: isActive ? 'var(--text-primary)' : 'var(--accent-color)' }}>
+                  {art.title}
                 </span>
-                <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>{art.date}</span>
               </div>
-              <h4 style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.3, marginBottom: '4px' }}>
-                {art.title}
-              </h4>
-              <p style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+
+              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: '1.4', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                 {art.excerpt}
-              </p>
+              </span>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
+                <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>{art.category}</span>
+                <span>•</span>
+                <span>{art.date}</span>
+              </div>
             </div>
           );
         })}

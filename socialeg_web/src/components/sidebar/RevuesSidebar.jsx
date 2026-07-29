@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Library, FileText, ChevronRight } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function RevuesSidebar() {
@@ -25,33 +25,37 @@ export default function RevuesSidebar() {
         />
       </div>
 
-      <div className="explorer-tree" style={{ padding: '0 8px' }}>
+      <div className="sidebar-content" style={{ padding: '0 8px', flex: 1, overflowY: 'auto' }}>
         {revuesArticles.map((rev) => {
           const isActive = activeRevueId === rev.id;
           return (
             <div
               key={rev.id}
               onClick={() => setActiveRevueId(rev.id)}
-              className={`settings-card ${isActive ? 'active' : ''}`}
+              className={`sidebar-item ${isActive ? 'active' : ''}`}
               style={{
-                padding: '10px 12px',
-                marginBottom: '8px',
-                cursor: 'pointer',
-                borderColor: isActive ? 'var(--accent-color)' : 'var(--border-color)',
-                backgroundColor: isActive ? 'var(--bg-card-hover)' : 'var(--bg-card)'
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                padding: '8px 10px',
+                marginBottom: '6px',
+                borderRadius: '6px',
+                border: 'none',
+                cursor: 'pointer'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                <Library size={13} color="var(--accent-color)" />
-                <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--accent-color)' }}>
-                  {rev.domain}
+              <div style={{ width: '100%', marginBottom: '2px' }}>
+                <span style={{ fontWeight: 600, fontSize: '13px', color: isActive ? 'var(--text-primary)' : 'var(--accent-color)' }}>
+                  {rev.title}
                 </span>
               </div>
-              <h4 style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.3, marginBottom: '4px' }}>
-                {rev.title}
-              </h4>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10.5px', color: 'var(--text-muted)' }}>
-                <span>Par {rev.author}</span>
+
+              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
+                {rev.summary || `Analyse juridique complète par ${rev.author}.`}
+              </span>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
+                <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>{rev.domain}</span>
+                <span>•</span>
                 <span>{rev.readTime}</span>
               </div>
             </div>
