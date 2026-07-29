@@ -64,8 +64,9 @@ graph TD
 ```
 
 ### 1. ActivityBar (`ActivityBar.jsx`)
-- **Largeur fixe** : `48px` (min-width `48px`).
-- **Comportement** : Boutons d'activités avec icônes `lucide-react` (`BookOpen`, `Sparkles`, `Calculator`, `BookMarked`, `Bookmark`, `Grid`, `Settings`).
+- **Largeur extensible** : Compacte à `48px` (icônes seules) ou dépliée à `170px` (avec libellés textuels).
+- **Toggle d'expansion** : Bouton d'action à icône `PanelLeftOpen` / `PanelLeftClose` contrôlant `isActivityBarExpanded`.
+- **Comportement** : Boutons d'activités avec icônes `lucide-react` et libellés textuels réactifs (`Explorateur`, `Assistant IA`, `Outils RH`, `Lexique`, `Ma Box`, `Plugins`, `Paramètres`).
 - **Indicateur actif** : Barre bleue verticale de `3px` positionnée sur le bord gauche via pseudo-élément `.activity-icon-btn.active::before`.
 
 ### 2. Barre Latérale Redimensionnable (`MainSidebar.jsx`, `LegalExplorerSidebar.jsx`, etc.)
