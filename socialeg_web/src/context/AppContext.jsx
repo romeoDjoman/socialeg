@@ -88,21 +88,39 @@ export const initialRevuesArticles = [
     domain: 'Conventions Collectives',
     author: 'Collège des Experts Socialeg',
     readTime: '6 min',
-    summary: 'Analyse comparative des durées de période d\'essai par catégorie professionnelle selon la Convention Collective Interprofessionnelle de Côte d\'Ivoire.',
-    content: `La Convention Collective Interprofessionnelle Interprofessionnelle de Côte d'Ivoire (CCIB) fixe des durées maximales d'essai strictes :
+    content: `La Convention Collective Interprofessionnelle de Côte d'Ivoire (CCIB) fixe des durées maximales d'essai strictes :
     - Ouvriers et employés : 8 jours à 1 mois.
-    - Agents de maîtrise et techniciens : 2 mois.
-    - Cadres et assimilés : 3 mois renouvelables une fois par accord écrit.`
+    - Cadres et assimilés : 3 mois renouvelables.`
   }
 ];
 
 export const initialLegalArticles = [
   {
     id: 'art-l1234-9',
-    name: 'Art. L1234-9 - Indemnité de licenciement',
+    name: 'Code du Travail - Art. L1234-9',
     code: 'Code du Travail',
-    section: 'Partie 1 > Livre II > Titre III > Chapitre IV',
+    section: 'Livre I > Titre III > Chapitre IV',
     path: 'Code du Travail > Licenciement > Indemnité légale',
+    treeNodes: [
+      {
+        title: 'Livre I : Des Contrats de Travail',
+        children: [
+          {
+            title: 'Titre III : Rupture du contrat à durée indéterminée',
+            children: [
+              { title: 'Chapitre I : Du préavis de licenciement' },
+              { title: 'Chapitre IV : De l\'indemnité légale de licenciement (Art. L1234-9)' }
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Livre II : Des Salaires et de la Rémunération',
+        children: [
+          { title: 'Titre I : Du Salaire Minimum Interprofessionnel Garanti (SMIG)' }
+        ]
+      }
+    ],
     content: `Article L1234-9 du Code du travail :
     
 1. Le salarié titulaire d'un contrat de travail à durée indéterminée, licencié alors qu'il compte au moins huit mois d'ancienneté ininterrompue au service du même employeur, a droit, sauf en cas de faute grave ou lourde, à une indemnité de licenciement.
@@ -115,10 +133,24 @@ export const initialLegalArticles = [
   },
   {
     id: 'art-l1237-13',
-    name: 'Art. L1237-13 - Rupture conventionnelle',
+    name: 'Rupture conventionnelle - Art. L1237-13',
     code: 'Code du Travail',
-    section: 'Partie 1 > Livre II > Titre III > Chapitre VII',
+    section: 'Livre I > Titre III > Chapitre VII',
     path: 'Code du Travail > Rupture conventionnelle > Homologation',
+    treeNodes: [
+      {
+        title: 'Livre I : Des Contrats de Travail',
+        children: [
+          {
+            title: 'Titre III : Rupture du contrat à durée indéterminée',
+            children: [
+              { title: 'Chapitre VII : De la Rupture Conventionnelle' },
+              { title: 'Art. L1237-13 : Procédure et homologation ministérielle' }
+            ]
+          }
+        ]
+      }
+    ],
     content: `Article L1237-13 du Code du travail :
 
 1. La convention de rupture fixe le montant de l'indemnité spécifique de rupture conventionnelle qui ne peut pas être inférieur à celui de l'indemnité légale de licenciement prévue à l'article L. 1234-9.
@@ -129,13 +161,28 @@ export const initialLegalArticles = [
   },
   {
     id: 'conv-syntec',
-    name: 'Convention Collective SYNTEC - Préavis',
+    name: 'CCIB - Convention Collective Interprofessionnelle',
     code: 'Conventions Collectives',
-    section: 'Brochure 3018 > Article 4.2',
-    path: 'Conventions Collectives > SYNTEC > Démission & Préavis',
-    content: `Convention Collective Nationale SYNTEC (Article 4.2 - Préavis) :
+    section: 'Convention Nationale > Article 4.2',
+    path: 'Conventions Collectives > CCIB > Démission & Préavis',
+    treeNodes: [
+      {
+        title: 'Titre I : Dispositions Générales & Champ d\'application',
+        children: [
+          { title: 'Article 1.1 : Adhésions et révisions' }
+        ]
+      },
+      {
+        title: 'Titre IV : Exécution du Contrat de Travail',
+        children: [
+          { title: 'Article 4.1 : Période d\'essai' },
+          { title: 'Article 4.2 : Préavis de licenciement et de démission' }
+        ]
+      }
+    ],
+    content: `Convention Collective Interprofessionnelle de Côte d'Ivoire (Article 4.2 - Préavis) :
 
-1. Pour les salariés cadres (Position 1.1 à 3.3) :
+1. Pour les salariés cadres :
    - La durée du préavis de démission ou de licenciement est fixée à 3 mois révolus.
 
 2. Pour les salariés ETAM (Employés, Techniciens, Agents de Maîtrise) :
@@ -143,6 +190,91 @@ export const initialLegalArticles = [
    - Plus de 2 ans d’ancienneté : 2 mois de préavis.
 
 3. Des heures pour recherche d’emploi (2 heures par jour ouvré) sont accordées pendant la période de préavis.`
+  },
+  {
+    id: 'decret-duree-travail',
+    name: 'Décret n° 2026-104 - Durée du Travail',
+    code: 'Décrets',
+    section: 'Décret réglementaire > Titre II',
+    path: 'Décrets > Durée du Travail & Repos',
+    treeNodes: [
+      {
+        title: 'Titre I : Durée légale hebdomadaire de 40 heures',
+        children: [
+          { title: 'Article 1 : Répartition des heures de travail' },
+          { title: 'Article 4 : Régime des heures supplémentaires' }
+        ]
+      }
+    ],
+    content: `Décret n° 2026-104 fixant les modalités d'application du temps de travail en Côte d'Ivoire :
+
+1. La durée légale du travail dans les établissements non agricoles est fixée à 40 heures par semaine.
+2. Les heures effectuées au-delà de la durée légale donnent lieu à une majoration de salaire conformément au barème réglementaire.`
+  },
+  {
+    id: 'cnps-retraite',
+    name: 'Code de Prévoyance Sociale - CNPS',
+    code: 'Prévoyance Sociale',
+    section: 'Loi n° 99-477 > Titre II',
+    path: 'Prévoyance Sociale > CNPS > Retraite Général',
+    treeNodes: [
+      {
+        title: 'Titre I : Organisation de la Caisse Nationale de Prévoyance Sociale',
+        children: [
+          { title: 'Article 3 : Organes d\'administration' }
+        ]
+      },
+      {
+        title: 'Titre II : Régime Général de Retraite',
+        children: [
+          { title: 'Article 12 : Conditions d\'ouverture de droits à pension' },
+          { title: 'Article 15 : Taux et assiette de cotisations CNPS' }
+        ]
+      }
+    ],
+    content: `Code de Prévoyance Sociale (Loi n° 99-477 modifiée) :
+
+1. Le régime de retraite géré par la CNPS assure le versement de pensions d'ancienneté et d'invalidité aux travailleurs du secteur privé.
+2. L'âge légal d'ouverture des droits à la pension de retraite est fixé à 60 ans avec un minimum de 15 années de cotisations effectives.`
+  },
+  {
+    id: 'decret-cotisations',
+    name: 'Décret Cotisations CNPS & BRC',
+    code: 'Prévoyance Sociale',
+    section: 'Décret > Cotisations & Téléservices',
+    path: 'Prévoyance Sociale > Déclarations BRC',
+    treeNodes: [
+      {
+        title: 'Titre I : Déclaration électronique obligatoire',
+        children: [
+          { title: 'Article 1 : Déploiement e-CNPS' },
+          { title: 'Article 5 : Pénalités de retard' }
+        ]
+      }
+    ],
+    content: `Décret sur le plafonnement des cotisations sociales CNPS :
+
+1. Les cotisations sont calculées sur la base des rémunérations brutes perçues par les salariés, sous réserve du plafond réglementaire.
+2. La télédéclaration via e-CNPS est obligatoire pour tout employeur comptant au moins un salarié.`
+  },
+  {
+    id: 'arrete-accidents',
+    name: 'Arrêté Tarification Accidents du Travail',
+    code: 'Prévoyance Sociale',
+    section: 'Arrêté Ministériel > Risques Pro',
+    path: 'Prévoyance Sociale > Accidents du Travail',
+    treeNodes: [
+      {
+        title: 'Titre I : Prévention et tarification des risques professionnels',
+        children: [
+          { title: 'Article 2 : Taux de cotisation par secteur d\'activité' }
+        ]
+      }
+    ],
+    content: `Arrêté portant tarification des cotisations dues au titre des accidents du travail et des maladies professionnelles :
+
+1. Les taux de cotisation varient en fonction du risque propre à chaque secteur d'activité économique.
+2. Les déclarations d'accident du travail doivent être souscrites dans un délai de 48 heures.`
   }
 ];
 
@@ -239,6 +371,32 @@ export const AppProvider = ({ children }) => {
     }
   }, [theme]);
 
+  const openArticleInTab = (artIdOrDoc) => {
+    let docToOpen = typeof artIdOrDoc === 'string'
+      ? initialLegalArticles.find(a => a.id === artIdOrDoc)
+      : artIdOrDoc;
+
+    if (!docToOpen) {
+      docToOpen = {
+        id: typeof artIdOrDoc === 'string' ? artIdOrDoc : `doc-${Date.now()}`,
+        name: 'Document Officiel',
+        code: 'Textes Officiels',
+        path: 'Textes Officiels > Document',
+        treeNodes: [{ title: 'Structure du document', children: [{ title: 'Dispositions générales' }] }],
+        content: 'Contenu du texte officiel sélectionné.'
+      };
+    }
+
+    setOpenArticles(prev => {
+      const exists = prev.some(a => a.id === docToOpen.id);
+      if (exists) return prev;
+      if (prev.length >= 50) return prev; // Maximum 50 onglets
+      return [...prev, docToOpen];
+    });
+
+    setActiveArticleId(docToOpen.id);
+  };
+
   const updateSetting = (key, value) => {
     setSettings(prev => ({ ...prev, [key]: value }));
   };
@@ -316,6 +474,7 @@ export const AppProvider = ({ children }) => {
         activeRevueId,
         setActiveRevueId,
         openArticles,
+        openArticleInTab,
         activeArticleId,
         setActiveArticleId,
         closeArticle,

@@ -1,9 +1,23 @@
 import React from 'react';
-import { ChevronRight, Bookmark, Download, Copy, Sparkles, FileText, X } from 'lucide-react';
+import { ChevronRight, Bookmark, Download, Sparkles, FileText, X, BookOpen } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function LegalReaderView() {
   const { openArticles, activeArticleId, setActiveArticleId, closeArticle, savedBookmarks, toggleBookmark, setActiveActivity } = useApp();
+
+  if (openArticles.length === 0) {
+    return (
+      <div className="code-editor-container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', padding: '40px', textAlign: 'center' }}>
+        <BookOpen size={48} color="var(--accent-color)" style={{ opacity: 0.5, marginBottom: '16px' }} />
+        <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px' }}>
+          Aucun texte officiel ouvert
+        </h2>
+        <p style={{ fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '420px', lineHeight: 1.5 }}>
+          Sélectionnez un domaine juridique dans le panneau gauche puis cliquez (ou double-cliquez) sur un texte pour l'ouvrir dans un onglet (jusqu'à 50 onglets).
+        </p>
+      </div>
+    );
+  }
 
   const activeArticle = openArticles.find(a => a.id === activeArticleId) || openArticles[0];
   const lines = activeArticle ? activeArticle.content.split('\n') : [];
@@ -11,7 +25,7 @@ export default function LegalReaderView() {
 
   return (
     <div className="code-editor-container">
-      {/* Tab bar for opened legal articles */}
+      {/* Barre d'onglets pour les textes officiels ouverts */}
       <div className="editor-tabs-bar">
         <div className="editor-tabs-scroll">
           {openArticles.map(art => (
@@ -30,7 +44,7 @@ export default function LegalReaderView() {
                   e.stopPropagation();
                   closeArticle(art.id);
                 }}
-                title="Fermer"
+                title="Fermer cet onglet"
               >
                 <X size={12} />
               </button>
@@ -39,7 +53,7 @@ export default function LegalReaderView() {
         </div>
       </div>
 
-      {/* Breadcrumbs & Action Bar */}
+      {/* Fil d'Ariane & Actions */}
       <div className="breadcrumbs-bar">
         <span className="crumb-root">{activeArticle?.code}</span>
         <ChevronRight size={12} className="crumb-sep" />
@@ -71,7 +85,7 @@ export default function LegalReaderView() {
         </div>
       </div>
 
-      {/* Legal Text Reader with Line Numbers */}
+      {/* Zone de lecture du texte avec numération de lignes */}
       <div className="editor-main-body">
         <div className="line-numbers-column">
           {lines.map((_, idx) => (

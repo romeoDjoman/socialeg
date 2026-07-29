@@ -108,8 +108,8 @@ export default function App() {
             {currentView === 'main' ? renderMainViewContent() : renderSettingsContent()}
           </div>
 
-          {/* Panneau latéral droit pour l'arborescence du texte officiel */}
-          {currentView === 'main' && activeActivity === 'explorer' && <LegalTreeRightSidebar />}
+          {/* Panneau latéral droit pour l'arborescence du texte officiel sélectionné */}
+          {currentView === 'main' && activeActivity === 'explorer' && openArticles.length > 0 && activeArticleId && <LegalTreeRightSidebar />}
         </div>
       </div>
     </div>

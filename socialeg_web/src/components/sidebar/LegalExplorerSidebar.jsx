@@ -10,6 +10,7 @@ export default function LegalExplorerSidebar() {
     selectedCategory,
     setSelectedCategory,
     openArticles,
+    openArticleInTab,
     activeArticleId,
     setActiveArticleId,
     sidebarWidth
@@ -246,7 +247,8 @@ export default function LegalExplorerSidebar() {
               return (
                 <div
                   key={doc.id}
-                  onClick={() => setActiveArticleId(doc.id)}
+                  onClick={() => openArticleInTab(doc.id)}
+                  onDoubleClick={() => openArticleInTab(doc.id)}
                   className={`settings-card ${isActive ? 'active' : ''}`}
                   style={{
                     padding: '12px',
