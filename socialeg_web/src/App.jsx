@@ -30,7 +30,7 @@ import AppshotsSettings from './components/settings/AppshotsSettings';
 import PlaceholderSettings from './components/settings/PlaceholderSettings';
 
 export default function App() {
-  const { currentView, activeActivity, mainTab, settingsTab } = useApp();
+  const { currentView, activeActivity, mainTab, settingsTab, openArticles, activeArticleId } = useApp();
 
   const renderMainViewContent = () => {
     switch (activeActivity) {
