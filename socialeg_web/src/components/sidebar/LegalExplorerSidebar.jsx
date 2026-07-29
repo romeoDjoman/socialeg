@@ -276,22 +276,9 @@ export default function LegalExplorerSidebar() {
                     cursor: 'pointer'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginBottom: '2px' }}>
+                  <div style={{ width: '100%', marginBottom: '2px' }}>
                     <span style={{ fontWeight: 600, fontSize: '13px', color: isActive ? 'var(--text-primary)' : 'var(--accent-color)' }}>
                       {doc.title}
-                    </span>
-                    <span style={{
-                      fontSize: '9.5px',
-                      fontWeight: 700,
-                      padding: '2px 5px',
-                      borderRadius: '4px',
-                      backgroundColor: 'var(--bg-card-subtle)',
-                      color: doc.badgeColor,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.3px',
-                      border: '1px solid var(--border-color)'
-                    }}>
-                      {doc.type}
                     </span>
                   </div>
 
@@ -299,7 +286,9 @@ export default function LegalExplorerSidebar() {
                     {doc.subtitle}
                   </span>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px', fontSize: '10.5px', color: 'var(--text-muted)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
+                    <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>{doc.type}</span>
+                    <span>•</span>
                     <span>{doc.count}</span>
                   </div>
                 </div>

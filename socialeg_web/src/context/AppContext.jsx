@@ -389,15 +389,25 @@ export const AppProvider = ({ children }) => {
     }
 
     setOpenArticles(prev => {
-      // Si le texte est déjà ouvert dans un onglet, on ne remplace pas
+      // Si le texte est déjà ouvert dans un onglet, on ne le duplique pas
       const exists = prev.some(a => a.id === docToOpen.id);
       if (exists) return prev;
       
       // Si aucun onglet n'est ouvert, on l'ajoute
       if (prev.length === 0) return [docToOpen];
 
-      // Sinon, on remplace l'onglet actif par ce nouveau document
-      return prev.map(a => a.id === activeArticleId ? docToOpen : a);
+      // Trouver l'index de l'onglet actuellement affiché et actif à l'écran
+      const activeIdx = prev.findIndex(a => a.id === activeArticleId);
+      if (activeIdx !== -1) {
+        const updated = [...prev];
+        updated[activeIdx] = docToOpen;
+        return updated;
+      }
+
+      // En dernier recours, remplacer le dernier onglet
+      const updated = [...prev];
+      updated[updated.length - 1] = docToOpen;
+      return updated;
     });
 
     setActiveArticleId(docToOpen.id);
