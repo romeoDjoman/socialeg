@@ -1,8 +1,10 @@
 import React from 'react';
 import {
-  BookOpen,
+  Newspaper,
+  Scale,
+  Library,
+  Wrench,
   Sparkles,
-  Calculator,
   BookMarked,
   Bookmark,
   Grid,
@@ -30,13 +32,20 @@ export default function ActivityBar() {
     }
   };
 
-  const navItems = [
-    { id: 'explorer', label: 'Explorateur', icon: BookOpen, title: 'Explorateur Juridique (Code du Travail, Conventions)' },
+  // Main navigation tabs identical to Socialeg Mobile
+  const mainTabs = [
+    { id: 'news', label: 'Actualités', icon: Newspaper, title: 'Actualités Juridiques & Sociales Côte d\'Ivoire' },
+    { id: 'explorer', label: 'Textes officiels', icon: Scale, title: 'Textes Officiels, Code du Travail & Conventions' },
+    { id: 'revues', label: 'Revues', icon: Library, title: 'Revues, Doctrine & Analyses d\'experts' },
+    { id: 'tools', label: 'Outils Pratiques', icon: Wrench, title: 'Outils Pratiques & Simulateurs RH' }
+  ];
+
+  // Secondary tools & AI helpers
+  const secondaryTabs = [
     { id: 'task', label: 'Assistant IA', icon: Sparkles, title: 'Assistant IA Socialeg (Analyse & Rédaction)' },
-    { id: 'tools', label: 'Outils RH', icon: Calculator, title: 'Outils & Calculateurs RH' },
     { id: 'lexicon', label: 'Lexique', icon: BookMarked, title: 'Lexique & Dictionnaire Juridique' },
     { id: 'box', label: 'Ma Box', icon: Bookmark, title: 'Ma Box (Favoris & Téléchargements)' },
-    { id: 'plugins', label: 'Plugins', icon: Grid, title: 'Boutique de Plugins' },
+    { id: 'plugins', label: 'Plugins', icon: Grid, title: 'Boutique de Plugins' }
   ];
 
   return (
@@ -53,7 +62,27 @@ export default function ActivityBar() {
 
         <div className="activity-divider" />
 
-        {navItems.map((item) => {
+        {/* Section 1: Onglets Principaux Mobile */}
+        {mainTabs.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeActivity === item.id;
+          return (
+            <button
+              key={item.id}
+              className={`activity-icon-btn ${isActive ? 'active' : ''}`}
+              onClick={() => handleNav(item.id)}
+              title={item.title}
+            >
+              <Icon size={20} className="activity-btn-icon" />
+              {isActivityBarExpanded && <span className="activity-label">{item.label}</span>}
+            </button>
+          );
+        })}
+
+        <div className="activity-divider" style={{ margin: '6px 0' }} />
+
+        {/* Section 2: Outils & Assistant IA */}
+        {secondaryTabs.map((item) => {
           const Icon = item.icon;
           const isActive = activeActivity === item.id;
           return (

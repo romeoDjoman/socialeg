@@ -1,0 +1,116 @@
+import React from 'react';
+import { useApp } from './context/AppContext';
+import ActivityBar from './components/layout/ActivityBar';
+import MainSidebar from './components/layout/MainSidebar';
+import SettingsSidebar from './components/layout/SettingsSidebar';
+
+import NewsSidebar from './components/sidebar/NewsSidebar';
+import LegalExplorerSidebar from './components/sidebar/LegalExplorerSidebar';
+import RevuesSidebar from './components/sidebar/RevuesSidebar';
+import ToolsSidebar from './components/sidebar/ToolsSidebar';
+import LexiconSidebar from './components/sidebar/LexiconSidebar';
+import BoxSidebar from './components/sidebar/BoxSidebar';
+import { SidebarResizeHandle } from './components/ui/ResizeHandle';
+
+import NewsView from './components/main/NewsView';
+import LegalReaderView from './components/main/LegalReaderView';
+import RevuesView from './components/main/RevuesView';
+import LegalCalculatorView from './components/main/LegalCalculatorView';
+import PluginsView from './components/main/PluginsView';
+import SkillsView from './components/main/SkillsView';
+import TaskChatPanel from './components/editor/TaskChatPanel';
+import BottomTerminalPanel from './components/editor/BottomTerminalPanel';
+
+import GeneralSettings from './components/settings/GeneralSettings';
+import ProfileSettings from './components/settings/ProfileSettings';
+import ThemeSettings from './components/settings/ThemeSettings';
+import VoiceSettings from './components/settings/VoiceSettings';
+import CustomizationSettings from './components/settings/CustomizationSettings';
+import AppshotsSettings from './components/settings/AppshotsSettings';
+import PlaceholderSettings from './components/settings/PlaceholderSettings';
+
+export default function App() {
+  const { currentView, activeActivity, mainTab, settingsTab } = useApp();
+
+  const renderMainViewContent = () => {
+    switch (activeActivity) {
+      case 'news':
+        return <NewsView />;
+      case 'explorer':
+      case 'lexicon':
+      case 'box':
+        return <LegalReaderView />;
+      case 'revues':
+        return <RevuesView />;
+      case 'tools':
+        return <LegalCalculatorView />;
+      case 'task':
+        return <TaskChatPanel />;
+      case 'plugins':
+        return mainTab === 'plugins' ? <PluginsView /> : <SkillsView />;
+      default:
+        return <NewsView />;
+    }
+  };
+
+  const renderSettingsContent = () => {
+    switch (settingsTab) {
+      case 'general':
+        return <GeneralSettings />;
+      case 'profile':
+        return <ProfileSettings />;
+      case 'theme':
+        return <ThemeSettings />;
+      case 'voice':
+        return <VoiceSettings />;
+      case 'customization':
+        return <CustomizationSettings />;
+      case 'appshots':
+        return <AppshotsSettings />;
+      default:
+        return <PlaceholderSettings tabId={settingsTab} />;
+    }
+  };
+
+  const renderLeftSidebar = () => {
+    if (currentView === 'settings') {
+      return <SettingsSidebar />;
+    }
+    switch (activeActivity) {
+      case 'news':
+        return <NewsSidebar />;
+      case 'explorer':
+        return <LegalExplorerSidebar />;
+      case 'revues':
+        return <RevuesSidebar />;
+      case 'tools':
+        return <ToolsSidebar />;
+      case 'lexicon':
+        return <LexiconSidebar />;
+      case 'box':
+        return <BoxSidebar />;
+      default:
+        return <MainSidebar />;
+    }
+  };
+
+  return (
+    <div className="vscode-root-layout">
+      <div className="vscode-main-body">
+        <ActivityBar />
+        
+        {renderLeftSidebar()}
+
+        <SidebarResizeHandle />
+
+        <div className="vscode-workspace-area">
+          <div className="workspace-editor-viewport">
+            {currentView === 'main' ? renderMainViewContent() : renderSettingsContent()}
+          </div>
+
+          {currentView === 'main' && <BottomTerminalPanel />}
+        </div>
+      </div>
+    </div>
+  );
+}

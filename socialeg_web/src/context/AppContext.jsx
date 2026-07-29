@@ -3,6 +3,78 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const AppContext = createContext();
 
 // Sample Legal Data for Socialeg
+export const initialNewsArticles = [
+  {
+    id: 'news-smig-2026',
+    title: 'Revalorisation du SMIG en Côte d\'Ivoire : Nouveaux montants et impact paie',
+    category: 'LÉGISLATION',
+    date: '28 Juillet 2026',
+    excerpt: 'Le Décret portant revalorisation du Salaire Minimum Interprofessionnel Garanti entre en vigueur avec un réajustement des grilles salariales du secteur privé.',
+    content: `La Commission Mixte Paritaire et le Ministère de l'Emploi et de la Protection Sociale de Côte d'Ivoire ont officialisé le réajustement des grilles salariales relatives au SMIG.
+
+    Points majeurs de la réforme :
+    - Augmentation du seuil plancher à 75 000 FCFA pour l'ensemble des secteurs d'activité du secteur privé.
+    - Application immédiate sur les bulletins de paie du mois en cours.
+    - Obligation pour les employeurs de réviser les éléments variables indexés sur le SMIG.
+    
+    Les inspecteurs du travail intensifieront les contrôles de conformité dans les zones industrielles d'Abidjan, San-Pédro et Bouaké.`,
+    officialSource: 'https://socialeg.ci/official/decree-smig-2026'
+  },
+  {
+    id: 'news-cnps-regime',
+    title: 'Réforme CNPS : Nouveau barème des cotisations et retraite complémentaire',
+    category: 'ÉCONOMIE & SOCIAL',
+    date: '22 Juillet 2026',
+    excerpt: 'La Caisse Nationale de Prévoyance Sociale (CNPS) déploie son nouveau portail de déclaration et ajuste le plafond des cotisations sociales.',
+    content: `La CNPS introduit des ajustements majeurs sur le régime général de retraite et les prestations familiales.
+    
+    Principales dispositions :
+    - Relèvement du plafond de cotisation pour le régime des accidents du travail et des maladies professionnelles.
+    - Généralisation du téléservice e-CNPS pour les bordereaux récapitulatifs de cotisations (BRC).
+    - Mise en place de pénalités automatiques pour les déclarations hors délais à compter du 1er du mois.`,
+    officialSource: 'https://cnps.ci/actu-reglementation-2026'
+  },
+  {
+    id: 'news-teletravail-ci',
+    title: 'Encadrement du Télétravail : Guide juridique de l\'Inspection du Travail',
+    category: 'ADMINISTRATION',
+    date: '15 Juillet 2026',
+    excerpt: 'Clarification des règles relatives aux heures supplémentaires et au droit à la déconnexion pour les salariés en télétravail.',
+    content: `L'Inspection Générale du Travail a publié son guide pratique destiné aux DRH et juristes d'entreprise sur la gestion du travail hybride.
+    
+    Ce document fixe les garanties applicables en matière de temps de travail, d'indemnité d'occupation du domicile et d'équipement de travail mis à disposition par l'employeur.`,
+    officialSource: 'https://travail.gouv.ci/guide-teletravail'
+  }
+];
+
+export const initialRevuesArticles = [
+  {
+    id: 'rev-rupture-conv',
+    title: 'La Rupture Conventionnelle en Droit Ivoirien : Modalités & Pièges RH',
+    domain: 'Droit du Travail',
+    author: 'Cabinet LegalTech Socialeg',
+    readTime: '8 min',
+    summary: 'Étude détaillée sur les conditions d\'homologation et le calcul de l\'indemnité légale de rupture dans les entreprises privées.',
+    content: `1. Procédure et consentement des parties
+    La rupture conventionnelle doit résulter d'un accord libre et non équivoque entre l'employeur et le salarié. Tout vice du consentement (pression, harcèlement) entraîne la nullité de la convention et sa requalification en licenciement sans cause réelle et sérieuse.
+    
+    2. Indemnité spécifique de rupture
+    Le montant ne peut être inférieur à l'indemnité légale de licenciement prévue au Code du travail ivoirien. Les clauses prévoyant un montant inférieur sont réputées non écrites.`
+  },
+  {
+    id: 'rev-clauses-essai',
+    title: 'Période d\'essai & Renouvellement selon la CCIB',
+    domain: 'Conventions Collectives',
+    author: 'Collège des Experts Socialeg',
+    readTime: '6 min',
+    summary: 'Analyse comparative des durées de période d\'essai par catégorie professionnelle selon la Convention Collective Interprofessionnelle de Côte d\'Ivoire.',
+    content: `La Convention Collective Interprofessionnelle Interprofessionnelle de Côte d'Ivoire (CCIB) fixe des durées maximales d'essai strictes :
+    - Ouvriers et employés : 8 jours à 1 mois.
+    - Agents de maîtrise et techniciens : 2 mois.
+    - Cadres et assimilés : 3 mois renouvelables une fois par accord écrit.`
+  }
+];
+
 export const initialLegalArticles = [
   {
     id: 'art-l1234-9',
@@ -80,6 +152,13 @@ export const AppProvider = ({ children }) => {
   const toggleActivityBar = () => setIsActivityBarExpanded(prev => !prev);
 
   // Socialeg Data States
+  const [newsArticles, setNewsArticles] = useState(initialNewsArticles);
+  const [activeNewsId, setActiveNewsId] = useState('news-smig-2026');
+  const [newsCategoryFilter, setNewsCategoryFilter] = useState('TOUS');
+
+  const [revuesArticles, setRevuesArticles] = useState(initialRevuesArticles);
+  const [activeRevueId, setActiveRevueId] = useState('rev-rupture-conv');
+
   const [openArticles, setOpenArticles] = useState(initialLegalArticles);
   const [activeArticleId, setActiveArticleId] = useState('art-l1234-9');
   const [savedBookmarks, setSavedBookmarks] = useState(['art-l1234-9', 'art-l1237-13']);
@@ -195,6 +274,16 @@ export const AppProvider = ({ children }) => {
         isActivityBarExpanded,
         setIsActivityBarExpanded,
         toggleActivityBar,
+        newsArticles,
+        setNewsArticles,
+        activeNewsId,
+        setActiveNewsId,
+        newsCategoryFilter,
+        setNewsCategoryFilter,
+        revuesArticles,
+        setRevuesArticles,
+        activeRevueId,
+        setActiveRevueId,
         openArticles,
         activeArticleId,
         setActiveArticleId,

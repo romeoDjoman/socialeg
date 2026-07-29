@@ -66,7 +66,12 @@ graph TD
 ### 1. ActivityBar (`ActivityBar.jsx`)
 - **Largeur extensible** : Compacte à `48px` (icônes seules) ou dépliée à `170px` (avec libellés textuels).
 - **Toggle d'expansion** : Bouton d'action à icône `PanelLeftOpen` / `PanelLeftClose` contrôlant `isActivityBarExpanded`.
-- **Comportement** : Boutons d'activités avec icônes `lucide-react` et libellés textuels réactifs (`Explorateur`, `Assistant IA`, `Outils RH`, `Lexique`, `Ma Box`, `Plugins`, `Paramètres`).
+- **4 Onglets Principaux (Alignés Mobile Socialeg)** :
+  1. 📰 **Actualités** (`news` / `NewsView` / `NewsSidebar`) : Fil d'actualité juridique ivoirien, réformes, SMIG, CNPS, arrêtés.
+  2. 📜 **Textes officiels** (`explorer` / `LegalReaderView` / `LegalExplorerSidebar`) : Code du travail, Conventions collectives, Décrets.
+  3. 📑 **Revues** (`revues` / `RevuesView` / `RevuesSidebar`) : Articles de doctrine juridique, revues, fiches de synthèse.
+  4. 🧮 **Outils Pratiques** (`tools` / `LegalCalculatorView` / `ToolsSidebar`) : Simulateurs d'indemnité, calculatrices RH.
+- **Outils Secondaires & IA** : Assistant IA (`task`), Lexique (`lexicon`), Ma Box (`box`), Plugins (`plugins`), Paramètres (`settings`).
 - **Indicateur actif** : Barre bleue verticale de `3px` positionnée sur le bord gauche via pseudo-élément `.activity-icon-btn.active::before`.
 
 ### 2. Barre Latérale Redimensionnable (`MainSidebar.jsx`, `LegalExplorerSidebar.jsx`, etc.)
