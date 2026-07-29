@@ -55,12 +55,11 @@ Le layout principal s'articule en 4 blocs majeurs disposés en Flexbox :
 ```mermaid
 graph TD
     Root[vscode-root-layout] --> Body[vscode-main-body]
-    Body --> ActBar[ActivityBar - 48px]
+    Body --> ActBar[ActivityBar - 48px / 170px]
     Body --> Sidebar[Left Sidebar - Resizable]
     Body --> HandleV[SidebarResizeHandle]
     Body --> Workspace[vscode-workspace-area]
     Workspace --> Viewport[workspace-editor-viewport]
-    Workspace --> Terminal[BottomTerminalPanel - Resizable]
 ```
 
 ### 1. ActivityBar (`ActivityBar.jsx`)

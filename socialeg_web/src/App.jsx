@@ -19,7 +19,6 @@ import LegalCalculatorView from './components/main/LegalCalculatorView';
 import PluginsView from './components/main/PluginsView';
 import SkillsView from './components/main/SkillsView';
 import TaskChatPanel from './components/editor/TaskChatPanel';
-import BottomTerminalPanel from './components/editor/BottomTerminalPanel';
 
 import GeneralSettings from './components/settings/GeneralSettings';
 import ProfileSettings from './components/settings/ProfileSettings';
@@ -107,8 +106,6 @@ export default function App() {
           <div className="workspace-editor-viewport">
             {currentView === 'main' ? renderMainViewContent() : renderSettingsContent()}
           </div>
-
-          {currentView === 'main' && <BottomTerminalPanel />}
         </div>
       </div>
     </div>
