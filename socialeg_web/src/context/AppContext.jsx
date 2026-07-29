@@ -316,8 +316,8 @@ export const AppProvider = ({ children }) => {
   const [revuesArticles, setRevuesArticles] = useState(initialRevuesArticles);
   const [activeRevueId, setActiveRevueId] = useState('rev-rupture-conv');
 
-  const [openArticles, setOpenArticles] = useState(initialLegalArticles);
-  const [activeArticleId, setActiveArticleId] = useState('art-l1234-9');
+  const [openArticles, setOpenArticles] = useState([]);
+  const [activeArticleId, setActiveArticleId] = useState(null);
   const [savedBookmarks, setSavedBookmarks] = useState(['art-l1234-9', 'art-l1237-13']);
 
   // Calculators State

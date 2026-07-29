@@ -258,29 +258,32 @@ export default function LegalExplorerSidebar() {
             ))}
           </div>
 
-          {/* Liste des cartes de textes officiels */}
-          <div className="explorer-tree" style={{ padding: '0 8px', flex: 1, overflowY: 'auto' }}>
+          {/* Liste des cartes de textes officiels (Style identique à l'onglet Lexique Juridique) */}
+          <div className="sidebar-content" style={{ padding: '0 8px', flex: 1, overflowY: 'auto' }}>
             {filteredDocs.map((doc) => {
               const isActive = activeArticleId === doc.id;
               return (
                 <div
                   key={doc.id}
                   onClick={() => handleCardClick(doc.id)}
-                  className={`settings-card ${isActive ? 'active' : ''}`}
+                  className={`sidebar-item ${isActive ? 'active' : ''}`}
                   style={{
-                    padding: '12px',
-                    marginBottom: '8px',
-                    cursor: 'pointer',
-                    borderColor: isActive ? 'var(--accent-color)' : 'var(--border-color)',
-                    backgroundColor: isActive ? 'var(--bg-card-hover)' : 'var(--bg-card)',
-                    transition: 'all 0.15s ease'
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    padding: '8px 10px',
+                    marginBottom: '6px',
+                    borderRadius: '6px',
+                    cursor: 'pointer'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginBottom: '2px' }}>
+                    <span style={{ fontWeight: 600, fontSize: '13px', color: isActive ? 'var(--text-primary)' : 'var(--accent-color)' }}>
+                      {doc.title}
+                    </span>
                     <span style={{
-                      fontSize: '10px',
+                      fontSize: '9.5px',
                       fontWeight: 700,
-                      padding: '2px 6px',
+                      padding: '2px 5px',
                       borderRadius: '4px',
                       backgroundColor: 'var(--bg-card-subtle)',
                       color: doc.badgeColor,
@@ -290,16 +293,15 @@ export default function LegalExplorerSidebar() {
                     }}>
                       {doc.type}
                     </span>
-                    <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>{doc.count}</span>
                   </div>
 
-                  <h4 style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.3, marginBottom: '4px' }}>
-                    {doc.title}
-                  </h4>
-
-                  <p style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: 1.3 }}>
+                  <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
                     {doc.subtitle}
-                  </p>
+                  </span>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px', fontSize: '10.5px', color: 'var(--text-muted)' }}>
+                    <span>{doc.count}</span>
+                  </div>
                 </div>
               );
             })}
