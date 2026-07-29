@@ -155,14 +155,15 @@ export default function LegalExplorerSidebar() {
                   setSelectedDomain(dom.id);
                   setSelectedCategory('TOUT');
                 }}
-                className="settings-card"
+                className="sidebar-item"
                 style={{
-                  padding: '14px',
-                  marginBottom: '10px',
-                  cursor: 'pointer',
-                  backgroundColor: 'var(--bg-card)',
-                  borderColor: 'var(--border-color)',
-                  transition: 'all 0.15s ease'
+                  flexDirection: 'column',
+                  alignItems: 'stretch',
+                  padding: '12px',
+                  marginBottom: '8px',
+                  border: 'none',
+                  borderRadius: '6px',
+                  cursor: 'pointer'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>

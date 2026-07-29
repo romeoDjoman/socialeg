@@ -11,7 +11,7 @@ import ToolsSidebar from './components/sidebar/ToolsSidebar';
 import LexiconSidebar from './components/sidebar/LexiconSidebar';
 import BoxSidebar from './components/sidebar/BoxSidebar';
 import LegalTreeRightSidebar from './components/sidebar/LegalTreeRightSidebar';
-import { SidebarResizeHandle } from './components/ui/ResizeHandle';
+import { SidebarResizeHandle, RightSidebarResizeHandle } from './components/ui/ResizeHandle';
 
 import NewsView from './components/main/NewsView';
 import LegalReaderView from './components/main/LegalReaderView';
@@ -108,8 +108,13 @@ export default function App() {
             {currentView === 'main' ? renderMainViewContent() : renderSettingsContent()}
           </div>
 
-          {/* Panneau latéral droit pour l'arborescence du texte officiel sélectionné */}
-          {currentView === 'main' && activeActivity === 'explorer' && openArticles.length > 0 && activeArticleId && <LegalTreeRightSidebar />}
+          {/* Panneau latéral droit pour l'arborescence et sa poignée d'étirement */}
+          {currentView === 'main' && activeActivity === 'explorer' && openArticles.length > 0 && activeArticleId && (
+            <>
+              <RightSidebarResizeHandle />
+              <LegalTreeRightSidebar />
+            </>
+          )}
         </div>
       </div>
     </div>

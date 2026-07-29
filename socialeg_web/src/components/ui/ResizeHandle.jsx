@@ -47,6 +47,52 @@ export function SidebarResizeHandle() {
   );
 }
 
+export function RightSidebarResizeHandle() {
+  const { rightSidebarWidth, setRightSidebarWidth } = useApp();
+  const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (!isDragging) return;
+      // Glissement vers la gauche augmente la largeur, vers la droite diminue la largeur
+      const newWidth = Math.max(180, Math.min(550, window.innerWidth - e.clientX));
+      setRightSidebarWidth(newWidth);
+    };
+
+    const handleMouseUp = () => {
+      setIsDragging(false);
+    };
+
+    if (isDragging) {
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+    } else {
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    }
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    };
+  }, [isDragging, setRightSidebarWidth]);
+
+  return (
+    <div
+      className={`resize-handle-vertical ${isDragging ? 'dragging' : ''}`}
+      onMouseDown={(e) => {
+        e.preventDefault();
+        setIsDragging(true);
+      }}
+      title="Glissez pour redimensionner le panneau latéral droit"
+    />
+  );
+}
+
 export function TerminalResizeHandle() {
   const { setTerminalHeight } = useApp();
   const [isDragging, setIsDragging] = useState(false);

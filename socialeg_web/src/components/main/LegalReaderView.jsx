@@ -93,12 +93,14 @@ export default function LegalReaderView() {
           ))}
         </div>
 
-        <div className="editor-code-area" style={{ padding: '16px 20px', overflowY: 'auto' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '12px', color: 'var(--text-primary)' }}>
-            {activeArticle?.name}
-          </h2>
-          <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.7, fontSize: '13.5px', color: 'var(--text-primary)', fontFamily: 'Inter, sans-serif' }}>
-            {activeArticle?.content}
+        <div className="editor-code-area" style={{ padding: '24px 32px', overflowY: 'auto', flex: 1 }}>
+          <div style={{ maxWidth: '720px', margin: '0 auto' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-primary)' }}>
+              {activeArticle?.name}
+            </h2>
+            <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.75, fontSize: '13.5px', color: 'var(--text-primary)', fontFamily: 'Inter, sans-serif' }}>
+              {activeArticle?.content}
+            </div>
           </div>
         </div>
       </div>

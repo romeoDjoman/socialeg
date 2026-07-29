@@ -3,7 +3,7 @@ import { ChevronDown, ChevronRight, FolderOpen, FileText, ListTree, X } from 'lu
 import { useApp } from '../../context/AppContext';
 
 export default function LegalTreeRightSidebar() {
-  const { openArticles, activeArticleId, setActiveArticleId } = useApp();
+  const { openArticles, activeArticleId, setActiveArticleId, rightSidebarWidth } = useApp();
   const [isOpen, setIsOpen] = useState(true);
 
   // Find active document open in tabs
@@ -40,8 +40,8 @@ export default function LegalTreeRightSidebar() {
     <div
       className="right-tree-sidebar"
       style={{
-        width: '260px',
-        minWidth: '260px',
+        width: `${rightSidebarWidth}px`,
+        minWidth: `${rightSidebarWidth}px`,
         backgroundColor: 'var(--bg-sidebar)',
         borderLeft: '1px solid var(--border-color)',
         display: 'flex',

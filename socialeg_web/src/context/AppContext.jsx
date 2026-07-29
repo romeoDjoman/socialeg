@@ -298,6 +298,7 @@ export const AppProvider = ({ children }) => {
 
   // Sidebar & Terminal Resizable Dimensions
   const [sidebarWidth, setSidebarWidth] = useState(260);
+  const [rightSidebarWidth, setRightSidebarWidth] = useState(270);
   const [terminalHeight, setTerminalHeight] = useState(200);
 
   // ActivityBar Expansion State
@@ -495,6 +496,8 @@ export const AppProvider = ({ children }) => {
         setActiveActivity,
         sidebarWidth,
         setSidebarWidth,
+        rightSidebarWidth,
+        setRightSidebarWidth,
         terminalHeight,
         setTerminalHeight,
         isActivityBarExpanded,
