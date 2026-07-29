@@ -3,6 +3,27 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const AppContext = createContext();
 
 // Sample Legal Data for Socialeg
+export const initialLegalDomains = [
+  {
+    id: 'travail',
+    slugId: 'travail',
+    name: 'Droit du travail',
+    description: 'Réglementation du travail, contrat, licenciement, salaire, santé & sécurité.',
+    icon: 'briefcase',
+    color: '#339CFF',
+    documentsCount: 45
+  },
+  {
+    id: 'prevoyance',
+    slugId: 'prevoyance',
+    name: 'Droit de prévoyance',
+    description: 'Sécurité sociale, régime CNPS, retraite, prestations familiales & risques pro.',
+    icon: 'shield',
+    color: '#10B981',
+    documentsCount: 28
+  }
+];
+
 export const initialNewsArticles = [
   {
     id: 'news-smig-2026',
@@ -152,6 +173,10 @@ export const AppProvider = ({ children }) => {
   const toggleActivityBar = () => setIsActivityBarExpanded(prev => !prev);
 
   // Socialeg Data States
+  const [legalDomains, setLegalDomains] = useState(initialLegalDomains);
+  const [selectedDomain, setSelectedDomain] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState('TOUT');
+
   const [newsArticles, setNewsArticles] = useState(initialNewsArticles);
   const [activeNewsId, setActiveNewsId] = useState('news-smig-2026');
   const [newsCategoryFilter, setNewsCategoryFilter] = useState('TOUS');
@@ -274,6 +299,12 @@ export const AppProvider = ({ children }) => {
         isActivityBarExpanded,
         setIsActivityBarExpanded,
         toggleActivityBar,
+        legalDomains,
+        setLegalDomains,
+        selectedDomain,
+        setSelectedDomain,
+        selectedCategory,
+        setSelectedCategory,
         newsArticles,
         setNewsArticles,
         activeNewsId,
