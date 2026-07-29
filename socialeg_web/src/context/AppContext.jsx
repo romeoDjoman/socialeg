@@ -371,7 +371,40 @@ export const AppProvider = ({ children }) => {
     }
   }, [theme]);
 
-  const openArticleInTab = (artIdOrDoc) => {
+  // Clic simple : remplace le contenu de l'onglet actif (ou active le document s'il est déjà ouvert)
+  const openOrReplaceArticleInTab = (artIdOrDoc) => {
+    let docToOpen = typeof artIdOrDoc === 'string'
+      ? initialLegalArticles.find(a => a.id === artIdOrDoc)
+      : artIdOrDoc;
+
+    if (!docToOpen) {
+      docToOpen = {
+        id: typeof artIdOrDoc === 'string' ? artIdOrDoc : `doc-${Date.now()}`,
+        name: 'Document Officiel',
+        code: 'Textes Officiels',
+        path: 'Textes Officiels > Document',
+        treeNodes: [{ title: 'Structure du document', children: [{ title: 'Dispositions générales' }] }],
+        content: 'Contenu du texte officiel sélectionné.'
+      };
+    }
+
+    setOpenArticles(prev => {
+      // Si le texte est déjà ouvert dans un onglet, on ne remplace pas
+      const exists = prev.some(a => a.id === docToOpen.id);
+      if (exists) return prev;
+      
+      // Si aucun onglet n'est ouvert, on l'ajoute
+      if (prev.length === 0) return [docToOpen];
+
+      // Sinon, on remplace l'onglet actif par ce nouveau document
+      return prev.map(a => a.id === activeArticleId ? docToOpen : a);
+    });
+
+    setActiveArticleId(docToOpen.id);
+  };
+
+  // Double clic : ouvre un NOUVEL onglet (épinglé) jusqu'à 50 onglets max
+  const openNewArticleTab = (artIdOrDoc) => {
     let docToOpen = typeof artIdOrDoc === 'string'
       ? initialLegalArticles.find(a => a.id === artIdOrDoc)
       : artIdOrDoc;
@@ -390,7 +423,7 @@ export const AppProvider = ({ children }) => {
     setOpenArticles(prev => {
       const exists = prev.some(a => a.id === docToOpen.id);
       if (exists) return prev;
-      if (prev.length >= 50) return prev; // Maximum 50 onglets
+      if (prev.length >= 50) return prev; // Limite de 50 onglets
       return [...prev, docToOpen];
     });
 
@@ -474,7 +507,8 @@ export const AppProvider = ({ children }) => {
         activeRevueId,
         setActiveRevueId,
         openArticles,
-        openArticleInTab,
+        openOrReplaceArticleInTab,
+        openNewArticleTab,
         activeArticleId,
         setActiveArticleId,
         closeArticle,

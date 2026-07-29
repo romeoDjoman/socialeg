@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Search, Briefcase, Shield, ArrowLeft, ChevronRight, Scale, BookOpen, FileText } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
@@ -10,11 +10,29 @@ export default function LegalExplorerSidebar() {
     selectedCategory,
     setSelectedCategory,
     openArticles,
-    openArticleInTab,
+    openOrReplaceArticleInTab,
+    openNewArticleTab,
     activeArticleId,
     setActiveArticleId,
     sidebarWidth
   } = useApp();
+
+  const clickTimeoutRef = useRef(null);
+
+  const handleCardClick = (docId) => {
+    if (clickTimeoutRef.current) {
+      clearTimeout(clickTimeoutRef.current);
+      clickTimeoutRef.current = null;
+      // Double clic : Ouvre un NOUVEL onglet épinglé
+      openNewArticleTab(docId);
+    } else {
+      clickTimeoutRef.current = setTimeout(() => {
+        clickTimeoutRef.current = null;
+        // Clic simple : Remplace le contenu de l'onglet ACTIF
+        openOrReplaceArticleInTab(docId);
+      }, 230);
+    }
+  };
 
   const domainObj = legalDomains.find(d => d.id === selectedDomain);
 
@@ -247,8 +265,7 @@ export default function LegalExplorerSidebar() {
               return (
                 <div
                   key={doc.id}
-                  onClick={() => openArticleInTab(doc.id)}
-                  onDoubleClick={() => openArticleInTab(doc.id)}
+                  onClick={() => handleCardClick(doc.id)}
                   className={`settings-card ${isActive ? 'active' : ''}`}
                   style={{
                     padding: '12px',
