@@ -10,6 +10,7 @@ import RevuesSidebar from './components/sidebar/RevuesSidebar';
 import ToolsSidebar from './components/sidebar/ToolsSidebar';
 import LexiconSidebar from './components/sidebar/LexiconSidebar';
 import BoxSidebar from './components/sidebar/BoxSidebar';
+import LegalTreeRightSidebar from './components/sidebar/LegalTreeRightSidebar';
 import { SidebarResizeHandle } from './components/ui/ResizeHandle';
 
 import NewsView from './components/main/NewsView';
@@ -102,10 +103,13 @@ export default function App() {
 
         <SidebarResizeHandle />
 
-        <div className="vscode-workspace-area">
-          <div className="workspace-editor-viewport">
+        <div className="vscode-workspace-area" style={{ display: 'flex', flexDirection: 'row' }}>
+          <div className="workspace-editor-viewport" style={{ flex: 1 }}>
             {currentView === 'main' ? renderMainViewContent() : renderSettingsContent()}
           </div>
+
+          {/* Panneau latéral droit pour l'arborescence du texte officiel */}
+          {currentView === 'main' && activeActivity === 'explorer' && <LegalTreeRightSidebar />}
         </div>
       </div>
     </div>

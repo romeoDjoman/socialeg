@@ -67,7 +67,7 @@ graph TD
 - **Toggle d'expansion** : Bouton d'action à icône `PanelLeftOpen` / `PanelLeftClose` contrôlant `isActivityBarExpanded`.
 - **4 Onglets Principaux (Alignés Mobile Socialeg)** :
   1. 📰 **Actualités** (`news` / `NewsView` / `NewsSidebar`) : Fil d'actualité juridique ivoirien, réformes, SMIG, CNPS, arrêtés.
-  2. 📜 **Textes officiels** (`explorer` / `LegalReaderView` / `LegalExplorerSidebar`) : Code du travail, Conventions collectives, Décrets.
+  2. 📜 **Textes officiels** (`explorer` / `LegalReaderView` / `LegalExplorerSidebar` / `LegalTreeRightSidebar`) : Cartes des textes juridiques dans le sous-panneau gauche et arborescence interactive du texte dans le panneau latéral droit.
   3. 📑 **Revues** (`revues` / `RevuesView` / `RevuesSidebar`) : Articles de doctrine juridique, revues, fiches de synthèse.
   4. 🧮 **Outils Pratiques** (`tools` / `LegalCalculatorView` / `ToolsSidebar`) : Simulateurs d'indemnité, calculatrices RH.
 - **Outils Secondaires & IA** : Assistant IA (`task`), Lexique (`lexicon`), Ma Box (`box`), Plugins (`plugins`), Paramètres (`settings`).
