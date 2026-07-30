@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, Bookmark, Download, Sparkles, FileText, X, BookOpen } from 'lucide-react';
+import { ChevronRight, Bookmark, Download, Sparkles, FileText, X, BookOpen, Share2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function LegalReaderView() {
@@ -20,11 +20,26 @@ export default function LegalReaderView() {
   }
 
   const activeArticle = openArticles.find(a => a.id === activeArticleId) || openArticles[0];
-  const lines = activeArticle ? activeArticle.content.split('\n') : [];
   const isBookmarked = activeArticle ? savedBookmarks.includes(activeArticle.id) : false;
 
+  // 1. Construction Propre du Fil d'Ariane (Sans Répétition)
+  // Format : 1) Domaine Principal -> 2) Nom du Texte -> 3) Rubriques/Sous-chemins
+  const domainName = activeArticle?.domainName || (activeArticle?.domainId === 'prevoyance' ? 'Droit de prévoyance' : 'Droit du travail');
+  const textCode = activeArticle?.code || 'Texte Officiel';
+
+  let rawPath = activeArticle?.path || '';
+  if (rawPath.toLowerCase().startsWith(textCode.toLowerCase())) {
+    rawPath = rawPath.substring(textCode.length).replace(/^[\s>]+/, '');
+  }
+
+  const breadcrumbSegments = [
+    domainName,
+    textCode,
+    ...(rawPath ? rawPath.split('>').map(s => s.trim()).filter(Boolean) : [])
+  ];
+
   return (
-    <div className="code-editor-container">
+    <div className="code-editor-container" style={{ position: 'relative', overflow: 'hidden' }}>
       {/* Barre d'onglets pour les textes officiels ouverts */}
       <div className="editor-tabs-bar">
         <div className="editor-tabs-scroll">
@@ -34,7 +49,7 @@ export default function LegalReaderView() {
               className={`editor-tab-item ${activeArticleId === art.id ? 'active' : ''}`}
               onClick={() => setActiveArticleId(art.id)}
             >
-              <FileText size={14} className="tab-file-icon" color="#339CFF" />
+              <FileText size={14} className="tab-file-icon" color="var(--accent-color)" />
               <span className="tab-file-name" style={{ maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {art.name}
               </span>
@@ -53,56 +68,107 @@ export default function LegalReaderView() {
         </div>
       </div>
 
-      {/* Fil d'Ariane & Actions */}
-      <div className="breadcrumbs-bar">
-        <span className="crumb-root">{activeArticle?.code}</span>
-        <ChevronRight size={12} className="crumb-sep" />
-        <span className="crumb-path">{activeArticle?.path}</span>
+      {/* Fil d'Ariane Propre sans Répétition */}
+      <div className="breadcrumbs-bar" style={{ padding: '0 16px', display: 'flex', alignItems: 'center', gap: '6px', overflowX: 'auto' }}>
+        {breadcrumbSegments.map((segment, idx) => (
+          <React.Fragment key={idx}>
+            {idx > 0 && <ChevronRight size={12} className="crumb-sep" color="var(--text-muted)" style={{ flexShrink: 0 }} />}
+            <span
+              className={idx === 0 ? "crumb-root" : "crumb-path"}
+              style={{
+                fontSize: '12px',
+                fontWeight: idx === 0 ? 600 : 400,
+                color: idx === breadcrumbSegments.length - 1 ? 'var(--text-primary)' : 'var(--text-secondary)',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              {segment}
+            </span>
+          </React.Fragment>
+        ))}
+      </div>
 
-        <div className="editor-header-actions" style={{ gap: '8px' }}>
-          <button
-            className="profile-top-btn"
-            onClick={() => activeArticle && toggleBookmark(activeArticle.id)}
-            title="Sauvegarder dans Ma Box"
-          >
-            <Bookmark size={13} fill={isBookmarked ? '#339CFF' : 'none'} color={isBookmarked ? '#339CFF' : 'currentColor'} />
-            <span>{isBookmarked ? 'Sauvegardé' : 'Mettre en favori'}</span>
-          </button>
-
-          <button className="profile-top-btn" title="Télécharger PDF">
-            <Download size={13} />
-            <span>PDF</span>
-          </button>
-
-          <button
-            className="profile-top-btn"
-            style={{ backgroundColor: 'var(--accent-color)', color: 'white', border: 'none' }}
-            onClick={() => setActiveActivity('task')}
-          >
-            <Sparkles size={13} />
-            <span>Analyser avec IA</span>
-          </button>
+      {/* Zone de lecture du texte (Sans numérotation de ligne) */}
+      <div className="editor-main-body" style={{ flex: 1, overflowY: 'auto', padding: '32px 24px 80px 24px' }}>
+        <div style={{ maxWidth: '720px', margin: '0 auto', width: '100%' }}>
+          <h1 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '20px', color: 'var(--text-primary)', lineHeight: 1.35 }}>
+            {activeArticle?.name}
+          </h1>
+          <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.8, fontSize: '14px', color: 'var(--text-primary)', fontFamily: 'Inter, -apple-system, sans-serif' }}>
+            {activeArticle?.content}
+          </div>
         </div>
       </div>
 
-      {/* Zone de lecture du texte avec numération de lignes */}
-      <div className="editor-main-body">
-        <div className="line-numbers-column">
-          {lines.map((_, idx) => (
-            <div key={idx} className="line-number">{idx + 1}</div>
-          ))}
-        </div>
+      {/* Boîte à Outils Flottante Ancrée en Bas de la Fenêtre (Style Dock / Jeu) */}
+      <div style={{
+        position: 'absolute',
+        bottom: '24px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        zIndex: 30,
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6px',
+        padding: '6px 12px',
+        backgroundColor: 'var(--bg-card)',
+        border: '1px solid var(--border-color)',
+        borderRadius: '30px',
+        boxShadow: 'var(--shadow-md)',
+        backdropFilter: 'blur(12px)'
+      }}>
+        <button
+          className="profile-top-btn"
+          onClick={() => activeArticle && toggleBookmark(activeArticle.id)}
+          title="Sauvegarder dans Ma Box"
+          style={{ borderRadius: '20px', padding: '6px 12px', fontSize: '12px', gap: '6px' }}
+        >
+          <Bookmark size={14} fill={isBookmarked ? 'var(--accent-color)' : 'none'} color={isBookmarked ? 'var(--accent-color)' : 'currentColor'} />
+          <span>{isBookmarked ? 'Favori' : 'Mettre en favori'}</span>
+        </button>
 
-        <div className="editor-code-area" style={{ padding: '24px 32px', overflowY: 'auto', flex: 1 }}>
-          <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-            <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-primary)' }}>
-              {activeArticle?.name}
-            </h2>
-            <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.75, fontSize: '13.5px', color: 'var(--text-primary)', fontFamily: 'Inter, sans-serif' }}>
-              {activeArticle?.content}
-            </div>
-          </div>
-        </div>
+        <div style={{ width: '1px', height: '18px', backgroundColor: 'var(--border-color)' }} />
+
+        <button
+          className="profile-top-btn"
+          title="Télécharger en PDF"
+          style={{ borderRadius: '20px', padding: '6px 12px', fontSize: '12px', gap: '6px' }}
+        >
+          <Download size={14} />
+          <span>Exporter PDF</span>
+        </button>
+
+        <div style={{ width: '1px', height: '18px', backgroundColor: 'var(--border-color)' }} />
+
+        <button
+          className="profile-top-btn"
+          title="Partager cet article"
+          style={{ borderRadius: '20px', padding: '6px 12px', fontSize: '12px', gap: '6px' }}
+        >
+          <Share2 size={14} />
+          <span>Partager</span>
+        </button>
+
+        <div style={{ width: '1px', height: '18px', backgroundColor: 'var(--border-color)' }} />
+
+        <button
+          className="profile-top-btn"
+          style={{
+            backgroundColor: 'var(--accent-color)',
+            color: 'white',
+            border: 'none',
+            borderRadius: '20px',
+            padding: '6px 14px',
+            fontSize: '12px',
+            fontWeight: 600,
+            boxShadow: '0 2px 8px rgba(37, 99, 235, 0.25)'
+          }}
+          onClick={() => setActiveActivity('task')}
+          title="Analyser cet article avec l'Assistant IA"
+        >
+          <Sparkles size={14} />
+          <span>Analyser avec IA</span>
+        </button>
       </div>
     </div>
   );

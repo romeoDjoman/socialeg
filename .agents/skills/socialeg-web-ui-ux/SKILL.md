@@ -67,7 +67,7 @@ graph TD
 - **Toggle d'expansion** : Bouton d'action à icône `PanelLeftOpen` / `PanelLeftClose` contrôlant `isActivityBarExpanded`.
 - **4 Onglets Principaux (Alignés Mobile Socialeg)** :
   1. 📰 **Actualités** (`news` / `NewsView` / `NewsSidebar`) : Fil d'actualité juridique ivoirien, réformes, SMIG, CNPS, arrêtés.
-  2. 📜 **Textes officiels** (`explorer` / `LegalReaderView` / `LegalExplorerSidebar` / `LegalTreeRightSidebar`) : 2 domaines légaux ("Droit du travail" & "Droit de prévoyance") avec transition glissée. **Unification des cartes (Level 1, Level 2, Actualités, Revues)** : classe `sidebar-item` avec fines démarcations (`border: 1px solid var(--border-color-subtle)`), rayon de 6px, survol/actif identique au Lexique Juridique et ligne de métadonnées uniforme (`CATEGORY • META`). Zone centrale de lecture ajustée (`720px`) et centrée. Panneau latéral droit étirable.
+  2. 📜 **Textes officiels** (`explorer` / `LegalReaderView` / `LegalExplorerSidebar` / `LegalTreeRightSidebar`) : 2 domaines légaux ("Droit du travail" & "Droit de prévoyance") avec transition glissée. **Lecteur Juridique Ergonomique** : Fil d'Ariane propre sans duplication (Domaine > Nom du texte > Rubrique), suppression de la numérotation de ligne, et Boîte à Outils flottante en bas de fenêtre (Floating Action Dock avec Favori, Export PDF, Partage et Analyse IA).
   3. 📑 **Revues** (`revues` / `RevuesView` / `RevuesSidebar`) : Articles de doctrine juridique, revues, fiches de synthèse.
   4. 🧮 **Outils Pratiques** (`tools` / `LegalCalculatorView` / `ToolsSidebar`) : Simulateurs d'indemnité, calculatrices RH.
 - **Outils Secondaires & IA** : Assistant IA (`task`), Lexique (`lexicon`), Ma Box (`box`), Plugins (`plugins`), Paramètres (`settings`).
