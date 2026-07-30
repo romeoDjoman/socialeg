@@ -10,7 +10,9 @@ import {
   Grid,
   Settings,
   PanelLeftOpen,
-  PanelLeftClose
+  PanelLeftClose,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
@@ -20,7 +22,9 @@ export default function ActivityBar() {
     setActiveActivity,
     setCurrentView,
     isActivityBarExpanded,
-    toggleActivityBar
+    toggleActivityBar,
+    setTheme,
+    effectiveTheme
   } = useApp();
 
   const handleNav = (id) => {
@@ -100,6 +104,15 @@ export default function ActivityBar() {
       </div>
 
       <div className="activity-bottom-group">
+        <button
+          className="activity-icon-btn"
+          onClick={() => setTheme(effectiveTheme === 'dark' ? 'light' : 'dark')}
+          title={effectiveTheme === 'dark' ? "Passer en Mode Clair" : "Passer en Mode Sombre"}
+        >
+          {effectiveTheme === 'dark' ? <Sun size={20} className="activity-btn-icon" color="#F59E0B" /> : <Moon size={20} className="activity-btn-icon" color="#2563EB" />}
+          {isActivityBarExpanded && <span className="activity-label">{effectiveTheme === 'dark' ? 'Mode Clair' : 'Mode Sombre'}</span>}
+        </button>
+
         <button
           className="activity-icon-btn"
           onClick={() => handleNav('settings')}

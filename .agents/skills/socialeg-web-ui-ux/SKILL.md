@@ -29,22 +29,22 @@ Toutes les couleurs, bordures et ombres doivent **impérativement** utiliser les
 
 | Variable CSS | Usage / Rôle | Thème Clair (`light`) | Thème Sombre (`dark`) |
 | :--- | :--- | :--- | :--- |
-| `--bg-app` | Fond principal de l'application | `#FFFFFF` | `#151617` |
-| `--bg-sidebar` | Fond des barres latérales et de l'ActivityBar | `#ECECEC` | `#1E1F21` |
-| `--bg-sidebar-hover` | État survol éléments sidebar | `#E2E2E2` | `#2A2B2E` |
-| `--bg-sidebar-active` | État actif éléments sidebar | `#D8D8D8` | `#343538` |
+| `--bg-app` | Fond principal de l'application | `#F8FAFC` | `#151617` |
+| `--bg-sidebar` | Fond des barres latérales et de l'ActivityBar | `#F1F5F9` | `#1E1F21` |
+| `--bg-sidebar-hover` | État survol éléments sidebar | `#E2E8F0` | `#2A2B2E` |
+| `--bg-sidebar-active` | État actif éléments sidebar | `#CBD5E1` | `#343538` |
 | `--bg-card` | Fond des cartes & conteneurs | `#FFFFFF` | `#1E1F21` |
-| `--bg-card-subtle` | Fond secondaire atténué | `#F6F6F6` | `#26272A` |
-| `--bg-card-hover` | Fond au survol des cartes | `#F0F0F0` | `#2D2E32` |
+| `--bg-card-subtle` | Fond secondaire atténué | `#F8FAFC` | `#26272A` |
+| `--bg-card-hover` | Fond au survol des cartes | `#F1F5F9` | `#2D2E32` |
 | `--bg-input` | Fond des champs de saisie | `#FFFFFF` | `#191A1C` |
-| `--border-color` | Bordures principales | `#E2E2E2` | `#2E3033` |
-| `--border-color-subtle` | Bordures secondaires | `#EBEBEB` | `#25272A` |
-| `--text-primary` | Texte principal | `#111827` | `#EDEDED` |
-| `--text-secondary` | Texte secondaire | `#6B7280` | `#9DA3AE` |
-| `--text-muted` | Texte estompé / légendes | `#9CA3AF` | `#6C72F` |
-| `--accent-color` | Couleur d'accentuation (Bleu Socialeg) | `#339CFF` | `#339CFF` |
-| `--accent-hover` | Survol de la couleur d'accent | `#2582E0` | `#52AAFF` |
-| `--accent-light` | Fond léger d'accentuation | `#EBF5FF` | `rgba(51, 156, 255, 0.15)` |
+| `--border-color` | Bordures principales | `#E2E8F0` | `#2E3033` |
+| `--border-color-subtle` | Bordures secondaires | `#F1F5F9` | `#25272A` |
+| `--text-primary` | Texte principal | `#0F172A` | `#EDEDED` |
+| `--text-secondary` | Texte secondaire | `#475569` | `#9DA3AE` |
+| `--text-muted` | Texte estompé / légendes | `#94A3B8` | `#6C72F` |
+| `--accent-color` | Couleur d'accentuation (Bleu Royal) | `#2563EB` | `#339CFF` |
+| `--accent-hover` | Survol de la couleur d'accent | `#1D4ED8` | `#52AAFF` |
+| `--accent-light` | Fond léger d'accentuation | `#EFF6FF` | `rgba(51, 156, 255, 0.15)` |
 
 ---
 
