@@ -1,6 +1,7 @@
 import React from 'react';
 import { Newspaper, Calendar, ExternalLink, Sparkles, Bookmark, Share2, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import Breadcrumb from '../ui/Breadcrumb';
 
 export default function NewsView() {
   const { newsArticles, activeNewsId, setActiveActivity } = useApp();
@@ -8,7 +9,9 @@ export default function NewsView() {
   const activeNews = newsArticles.find(n => n.id === activeNewsId) || newsArticles[0];
 
   return (
-    <div className="view-scroll-container" style={{ padding: '32px 48px', overflowY: 'auto', height: '100%' }}>
+    <div className="view-scroll-container" style={{ padding: '24px 48px', overflowY: 'auto', height: '100%' }}>
+      {/* Fil d'Ariane Dynamique (Actualités > Catégorie > Titre) */}
+      <Breadcrumb style={{ marginBottom: '16px', padding: '0 0 12px 0', borderBottom: '1px solid var(--border-color-subtle)' }} />
       {/* Header de l'actualité sélectionnée */}
       <div className="page-header" style={{ marginBottom: '24px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>

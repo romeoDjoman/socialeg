@@ -1,6 +1,7 @@
 import React from 'react';
-import { ChevronRight, Bookmark, Download, Sparkles, FileText, X, BookOpen, Share2 } from 'lucide-react';
+import { Bookmark, Download, Sparkles, FileText, X, BookOpen, Share2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import Breadcrumb from '../ui/Breadcrumb';
 
 export default function LegalReaderView() {
   const { openArticles, activeArticleId, setActiveArticleId, closeArticle, savedBookmarks, toggleBookmark, setActiveActivity } = useApp();
@@ -21,22 +22,6 @@ export default function LegalReaderView() {
 
   const activeArticle = openArticles.find(a => a.id === activeArticleId) || openArticles[0];
   const isBookmarked = activeArticle ? savedBookmarks.includes(activeArticle.id) : false;
-
-  // 1. Construction Propre du Fil d'Ariane (Sans Répétition)
-  // Format : 1) Domaine Principal -> 2) Nom du Texte -> 3) Rubriques/Sous-chemins
-  const domainName = activeArticle?.domainName || (activeArticle?.domainId === 'prevoyance' ? 'Droit de prévoyance' : 'Droit du travail');
-  const textCode = activeArticle?.code || 'Texte Officiel';
-
-  let rawPath = activeArticle?.path || '';
-  if (rawPath.toLowerCase().startsWith(textCode.toLowerCase())) {
-    rawPath = rawPath.substring(textCode.length).replace(/^[\s>]+/, '');
-  }
-
-  const breadcrumbSegments = [
-    domainName,
-    textCode,
-    ...(rawPath ? rawPath.split('>').map(s => s.trim()).filter(Boolean) : [])
-  ];
 
   return (
     <div className="code-editor-container" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -68,25 +53,8 @@ export default function LegalReaderView() {
         </div>
       </div>
 
-      {/* Fil d'Ariane Propre sans Répétition */}
-      <div className="breadcrumbs-bar" style={{ padding: '0 16px', display: 'flex', alignItems: 'center', gap: '6px', overflowX: 'auto' }}>
-        {breadcrumbSegments.map((segment, idx) => (
-          <React.Fragment key={idx}>
-            {idx > 0 && <ChevronRight size={12} className="crumb-sep" color="var(--text-muted)" style={{ flexShrink: 0 }} />}
-            <span
-              className={idx === 0 ? "crumb-root" : "crumb-path"}
-              style={{
-                fontSize: '12px',
-                fontWeight: idx === 0 ? 600 : 400,
-                color: idx === breadcrumbSegments.length - 1 ? 'var(--text-primary)' : 'var(--text-secondary)',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              {segment}
-            </span>
-          </React.Fragment>
-        ))}
-      </div>
+      {/* Fil d'Ariane Dynamique (Niveau 0 -> Niveau 1 -> Niveau 2 -> Niveau 3) */}
+      <Breadcrumb />
 
       {/* Zone de lecture du texte (Sans numérotation de ligne) */}
       <div className="editor-main-body" style={{ flex: 1, overflowY: 'auto', padding: '32px 24px 80px 24px' }}>
