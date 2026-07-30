@@ -231,6 +231,42 @@ a.link-text:hover {
   border-radius: 0 2px 2px 0;
 }
 
+.activity-icon-btn {
+  position: relative;
+}
+
+.activity-tooltip {
+  display: none;
+}
+
+/* Floating Tooltip au survol en version réduite */
+.activity-bar:not(.expanded) .activity-tooltip {
+  display: block;
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 10px;
+  padding: 4px 10px;
+  background-color: var(--text-primary);
+  color: var(--bg-app);
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 1000;
+  box-shadow: var(--shadow-md);
+}
+
+.activity-bar:not(.expanded) .activity-icon-btn:hover .activity-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
 /* Primary Sidebar Styles */
 .sidebar {
   width: 250px;

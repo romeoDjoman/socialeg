@@ -36,7 +36,7 @@ export default function ActivityBar() {
     }
   };
 
-  // Main navigation tabs identical to Socialeg Mobile
+  // Onglets Principaux (Alignés sur l'expérience Mobile Socialeg)
   const mainTabs = [
     { id: 'news', label: 'Actualités', icon: Newspaper, title: 'Actualités Juridiques & Sociales Côte d\'Ivoire' },
     { id: 'explorer', label: 'Textes officiels', icon: Scale, title: 'Textes Officiels, Code du Travail & Conventions' },
@@ -44,7 +44,7 @@ export default function ActivityBar() {
     { id: 'tools', label: 'Outils Pratiques', icon: Wrench, title: 'Outils Pratiques & Simulateurs RH' }
   ];
 
-  // Secondary tools & AI helpers
+  // Outils Secondaires & Assistant IA
   const secondaryTabs = [
     { id: 'task', label: 'Assistant IA', icon: Sparkles, title: 'Assistant IA Socialeg (Analyse & Rédaction)' },
     { id: 'lexicon', label: 'Lexique', icon: BookMarked, title: 'Lexique & Dictionnaire Juridique' },
@@ -58,10 +58,11 @@ export default function ActivityBar() {
         <button
           className="activity-icon-btn activity-toggle-btn"
           onClick={toggleActivityBar}
-          title={isActivityBarExpanded ? "Réduire la barre latérale" : "Agrandir la barre latérale (afficher les noms)"}
+          title={isActivityBarExpanded ? "Réduire la barre latérale" : "Agrandir la barre latérale"}
         >
           {isActivityBarExpanded ? <PanelLeftClose size={20} /> : <PanelLeftOpen size={20} />}
           {isActivityBarExpanded && <span className="activity-label activity-toggle-label">Réduire</span>}
+          <span className="activity-tooltip">{isActivityBarExpanded ? "Réduire" : "Déployer la barre"}</span>
         </button>
 
         <div className="activity-divider" />
@@ -79,6 +80,7 @@ export default function ActivityBar() {
             >
               <Icon size={20} className="activity-btn-icon" />
               {isActivityBarExpanded && <span className="activity-label">{item.label}</span>}
+              <span className="activity-tooltip">{item.label}</span>
             </button>
           );
         })}
@@ -98,6 +100,7 @@ export default function ActivityBar() {
             >
               <Icon size={20} className="activity-btn-icon" />
               {isActivityBarExpanded && <span className="activity-label">{item.label}</span>}
+              <span className="activity-tooltip">{item.label}</span>
             </button>
           );
         })}
@@ -111,6 +114,7 @@ export default function ActivityBar() {
         >
           {effectiveTheme === 'dark' ? <Sun size={20} className="activity-btn-icon" color="#F59E0B" /> : <Moon size={20} className="activity-btn-icon" color="#2563EB" />}
           {isActivityBarExpanded && <span className="activity-label">{effectiveTheme === 'dark' ? 'Mode Clair' : 'Mode Sombre'}</span>}
+          <span className="activity-tooltip">{effectiveTheme === 'dark' ? 'Mode Clair' : 'Mode Sombre'}</span>
         </button>
 
         <button
@@ -120,6 +124,7 @@ export default function ActivityBar() {
         >
           <Settings size={20} className="activity-btn-icon" />
           {isActivityBarExpanded && <span className="activity-label">Paramètres</span>}
+          <span className="activity-tooltip">Paramètres</span>
         </button>
       </div>
     </div>

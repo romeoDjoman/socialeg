@@ -301,8 +301,8 @@ export const AppProvider = ({ children }) => {
   const [rightSidebarWidth, setRightSidebarWidth] = useState(270);
   const [terminalHeight, setTerminalHeight] = useState(200);
 
-  // ActivityBar Expansion State
-  const [isActivityBarExpanded, setIsActivityBarExpanded] = useState(false);
+  // ActivityBar Expansion State (Déployé par défaut)
+  const [isActivityBarExpanded, setIsActivityBarExpanded] = useState(true);
   const toggleActivityBar = () => setIsActivityBarExpanded(prev => !prev);
 
   // Socialeg Data States

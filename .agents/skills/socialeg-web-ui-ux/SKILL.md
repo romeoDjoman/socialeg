@@ -63,7 +63,7 @@ graph TD
 ```
 
 ### 1. ActivityBar (`ActivityBar.jsx`)
-- **Largeur extensible** : Compacte à `48px` (icônes seules) ou dépliée à `170px` (avec libellés textuels).
+- **Largeur extensible & Déployée par défaut** : Déployée à `170px` par défaut (`isActivityBarExpanded = true`). En version réduite (`48px`), un tooltip d'infobulle flottant (`.activity-tooltip`) s'affiche au survol de chaque icône pour indiquer le nom de l'onglet.
 - **Toggle d'expansion** : Bouton d'action à icône `PanelLeftOpen` / `PanelLeftClose` contrôlant `isActivityBarExpanded`.
 - **4 Onglets Principaux (Alignés Mobile Socialeg)** :
   1. 📰 **Actualités** (`news` / `NewsView` / `NewsSidebar`) : Fil d'actualité juridique ivoirien, réformes, SMIG, CNPS, arrêtés.
