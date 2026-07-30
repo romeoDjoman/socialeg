@@ -71,7 +71,7 @@ export default function NewsSidebar() {
                 padding: '8px 10px',
                 marginBottom: '6px',
                 borderRadius: '6px',
-                border: 'none',
+                border: '1px solid var(--border-color-subtle)',
                 cursor: 'pointer'
               }}
             >

@@ -274,6 +274,7 @@ export default function LegalExplorerSidebar() {
                     padding: '8px 10px',
                     marginBottom: '6px',
                     borderRadius: '6px',
+                    border: '1px solid var(--border-color-subtle)',
                     cursor: 'pointer'
                   }}
                 >
