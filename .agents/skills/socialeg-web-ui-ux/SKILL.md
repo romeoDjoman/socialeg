@@ -67,11 +67,10 @@ graph TD
 - **Toggle d'expansion** : Bouton d'action à icône `PanelLeftOpen` / `PanelLeftClose` contrôlant `isActivityBarExpanded`.
 - **4 Onglets Principaux (Alignés Mobile Socialeg)** :
   1. 📰 **Actualités** (`news` / `NewsView` / `NewsSidebar`) : Fil d'actualité juridique ivoirien, réformes, SMIG, CNPS, arrêtés.
-  2. 📜 **Textes officiels** (`explorer` / `LegalReaderView` / `LegalExplorerSidebar` / `LegalTreeRightSidebar`) : 2 domaines légaux ("Droit du travail" & "Droit de prévoyance") avec transition glissée. **Navigation & Fil d'Ariane à 4 Niveaux Strict (Hook `useBreadcrumb()`)** :
-     - **Niveau 0 (Root)** : Module principal (`Textes officiels`)
-     - **Niveau 1 (Domaine)** : Dérivé STRICTEMENT du document actif (`Droit du travail` OU `Droit de prévoyance`)
-     - **Niveau 2 (Code/Texte)** : Nom du Texte (`Code du Travail Ivoirien`, `Code de Prévoyance Sociale`)
-     - **Niveau 3 (Document)** : Nom de l'Article (`Article L1234-9`)
+  2. 📜 **Textes officiels** (`explorer` / `LegalReaderView` / `LegalExplorerSidebar` / `LegalTreeRightSidebar`) : 2 domaines légaux ("Droit du travail" & "Droit de prévoyance"). **Single Source of Truth & Architecture d'État (Document Niveau 2)** :
+     - **Règle 1 (Breadcrumb)** : Limite stricte au Niveau 2 (`[Module Niveau 0] > [Domaine Niveau 1] > [Titre Document Niveau 2]`). Jamais d'article dans le fil d'Ariane !
+     - **Règle 2 (Onglets Tabs)** : Portent le titre exact du document Niveau 2 (`📄 Code du Travail Ivoirien`) avec `text-ellipsis`.
+     - **Règle 3 (Right Sidebar TOC)** : Table des matières (Sommaire) du document Niveau 2. Le clic sur une section effectue un défilement fluide (`scrollToSection`) vers la section dans la vue principale sans altérer ni le Breadcrumb ni l'Onglet !
   3. 📑 **Revues** (`revues` / `RevuesView` / `RevuesSidebar`) : Articles de doctrine juridique, revues, fiches de synthèse.
   4. 🧮 **Outils Pratiques** (`tools` / `LegalCalculatorView` / `ToolsSidebar`) : Simulateurs d'indemnité, calculatrices RH.
 - **Outils Secondaires & IA** : Assistant IA (`task`), Lexique (`lexicon`), Ma Box (`box`), Plugins (`plugins`), Paramètres (`settings`).

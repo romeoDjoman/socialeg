@@ -2,15 +2,14 @@ import { useApp } from '../context/AppContext';
 
 /**
  * Custom Hook: useBreadcrumb()
- * Dérive STRICTEMENT et dynamiquement la hiérarchie du Fil d'Ariane à partir de :
+ * Dérive STRICTEMENT et dynamiquement la hiérarchie du Fil d'Ariane :
  * 1) Niveau 0 (Main Sidebar - ActivityBar) : Le module actif (ex: Textes officiels, Actualités, Revues)
- * 2) Les métadonnées du document actuellement ouvert dans l'onglet (Tab) actif.
+ * 2) Niveau 1 (Domaine Principal) : Dérivé du document actif (ex: Droit du travail OU Droit de prévoyance)
+ * 3) Niveau 2 (Document Global) : Le titre du document Niveau 2 actif (ex: Code du Travail Ivoirien)
  *
- * RÈGLE D'ARBORESCENCE ABSOLUE :
- * Niveau 0 : Module principal (ex: "Textes officiels")
- * Niveau 1 : Domaine principal (ex: "Droit du travail" OU "Droit de prévoyance")
- * Niveau 2 : Texte / Code choisi (ex: "Code du Travail Ivoirien", "Code de Prévoyance Sociale")
- * Niveau 3 : Article ou Chapitre lu (ex: "Article L1234-9")
+ * RÈGLE STRICTE PRODUIT :
+ * Le Fil d'Ariane s'arrête au Niveau 2. Il ne contient JAMAIS le nom de l'article ou de la section lue !
+ * Exemple exact : Textes officiels > Droit du travail > Code du Travail Ivoirien
  */
 export function useBreadcrumb() {
   const {
@@ -47,31 +46,28 @@ export function useBreadcrumb() {
       ];
     }
 
-    // Récupération STRICTE du document actuellement actif dans les onglets
+    // Récupération STRICTE du document actuellement actif dans les onglets (Single Source of Truth)
     const activeDoc = openArticles.find(doc => doc.id === activeArticleId) || openArticles[0];
 
-    // Niveau 1 : Domaine du document actif
+    // Niveau 1 : Domaine du document actif (Droit du travail OU Droit de prévoyance)
     const domainLabel = activeDoc.domainName || (activeDoc.domainId === 'prevoyance' ? 'Droit de prévoyance' : 'Droit du travail');
 
-    // Niveau 2 : Code ou Type de Texte
-    const codeLabel = activeDoc.code || 'Texte Officiel';
+    // Niveau 2 : Titre exact du document de Niveau 2 (ex: Code du Travail Ivoirien)
+    const documentTitle = activeDoc.title || activeDoc.code || activeDoc.name;
 
-    // Niveau 3 : Nom de l'Article ou du Chapitre
-    const articleLabel = activeDoc.name || activeDoc.title;
-
+    // RÈGLE STRICTE : Arrêt impératif au Niveau 2 (Exactement 3 éléments !)
     return [
       { level: 0, label: currentModule.label },
       { level: 1, label: domainLabel },
-      { level: 2, label: codeLabel },
-      { level: 3, label: articleLabel }
+      { level: 2, label: documentTitle }
     ];
   }
 
   // Module : Actualités
   if (activeActivity === 'news') {
     const activeNews = newsArticles.find(n => n.id === activeNewsId) || newsArticles[0];
-    const category = activeNews?.category || 'Recherche & Fil Info';
-    const title = activeNews?.title || 'Article d\'actualité';
+    const category = activeNews?.category || 'Informations';
+    const title = activeNews?.title || 'Actualité';
 
     return [
       { level: 0, label: currentModule.label },

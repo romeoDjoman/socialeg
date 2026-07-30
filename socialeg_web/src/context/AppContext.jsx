@@ -71,36 +71,44 @@ export const initialNewsArticles = [
 export const initialRevuesArticles = [
   {
     id: 'rev-rupture-conv',
-    title: 'La Rupture Conventionnelle en Droit Ivoirien : Modalités & Pièges RH',
-    domain: 'Droit du Travail',
-    author: 'Cabinet LegalTech Socialeg',
+    title: 'La rupture conventionnelle homologuée en Côte d\'Ivoire : Bilan et jurisprudences',
+    domain: 'Droit du travail',
+    author: 'Cabinet Me Kouassi & Associés',
     readTime: '8 min',
-    summary: 'Étude détaillée sur les conditions d\'homologation et le calcul de l\'indemnité légale de rupture dans les entreprises privées.',
-    content: `1. Procédure et consentement des parties
-    La rupture conventionnelle doit résulter d'un accord libre et non équivoque entre l'employeur et le salarié. Tout vice du consentement (pression, harcèlement) entraîne la nullité de la convention et sa requalification en licenciement sans cause réelle et sérieuse.
+    summary: 'Analyse approfondie des litiges fréquents lors du calcul de l\'indemnité spécifique de rupture et de l\'homologation ministérielle.',
+    content: `La rupture conventionnelle introduite par le Code du travail constitue une méthode négociée de séparation.
     
-    2. Indemnité spécifique de rupture
-    Le montant ne peut être inférieur à l'indemnité légale de licenciement prévue au Code du travail ivoirien. Les clauses prévoyant un montant inférieur sont réputées non écrites.`
+    1. Liberté de consentement et contrôle de l'Inspection du Travail :
+    L'absence de pression ou de vice du consentement est rigoureusement vérifiée lors de la procédure d'homologation.
+    
+    2. Plancher indemnitaire strict :
+    L'indemnité ne peut en aucun cas être inférieure à l'indemnité légale de licenciement due en vertu de l'article L. 1234-9.`
   },
   {
-    id: 'rev-clauses-essai',
-    title: 'Période d\'essai & Renouvellement selon la CCIB',
-    domain: 'Conventions Collectives',
-    author: 'Collège des Experts Socialeg',
+    id: 'rev-essai-ccib',
+    title: 'Période d\'essai et préavis selon la Convention Collective Interprofessionnelle (CCIB)',
+    domain: 'Droit du travail',
+    author: 'Dr. Marc N\'Guessan',
     readTime: '6 min',
+    summary: 'synthèse pratique des préavis applicables par catégorie socioprofessionnelle (ouvriers, ETAM, cadres).',
     content: `La Convention Collective Interprofessionnelle de Côte d'Ivoire (CCIB) fixe des durées maximales d'essai strictes :
     - Ouvriers et employés : 8 jours à 1 mois.
     - Cadres et assimilés : 3 mois renouvelables.`
   }
 ];
 
+// Single Source of Truth: Documents Juridiques de Niveau 2
 export const initialLegalArticles = [
   {
     id: 'art-l1234-9',
-    name: 'Code du Travail - Art. L1234-9',
-    code: 'Code du Travail',
-    section: 'Livre I > Titre III > Chapitre IV',
-    path: 'Code du Travail > Licenciement > Indemnité légale',
+    title: 'Code du Travail Ivoirien',
+    name: 'Code du Travail Ivoirien',
+    code: 'Code du Travail Ivoirien',
+    category: 'CODE',
+    domainId: 'travail',
+    domainName: 'Droit du travail',
+    subtitle: 'Loi n° 2015-532 du 20 juillet 2015',
+    count: '432 Articles',
     treeNodes: [
       {
         title: 'Livre I : Des Contrats de Travail',
@@ -108,8 +116,9 @@ export const initialLegalArticles = [
           {
             title: 'Titre III : Rupture du contrat à durée indéterminée',
             children: [
-              { title: 'Chapitre I : Du préavis de licenciement' },
-              { title: 'Chapitre IV : De l\'indemnité légale de licenciement (Art. L1234-9)' }
+              { title: 'Chapitre I : Du préavis de licenciement', sectionId: 'sec-preavis' },
+              { title: 'Chapitre IV : De l\'indemnité légale (Art. L1234-9)', sectionId: 'sec-indemnite' },
+              { title: 'Chapitre VII : De la Rupture Conventionnelle (Art. L1237-13)', sectionId: 'sec-rupture' }
             ]
           }
         ]
@@ -117,8 +126,25 @@ export const initialLegalArticles = [
       {
         title: 'Livre II : Des Salaires et de la Rémunération',
         children: [
-          { title: 'Titre I : Du Salaire Minimum Interprofessionnel Garanti (SMIG)' }
+          { title: 'Titre I : Du Salaire Minimum Interprofessionnel Garanti (SMIG)', sectionId: 'sec-smig' }
         ]
+      }
+    ],
+    sections: [
+      {
+        id: 'sec-preavis',
+        title: 'Chapitre I : Du préavis de licenciement',
+        content: `Le préavis de licenciement est une période d'activité obligatoire imposée à l'employeur ou au salarié avant la rupture effective du contrat de travail à durée indéterminée.\n\nPendant le préavis, les obligations réciproques du contrat subsistent. Le salarié bénéficie de deux heures de liberté par jour ouvré pour la recherche d'un nouvel emploi.`
+      },
+      {
+        id: 'sec-indemnite',
+        title: 'Chapitre IV : De l\'indemnité légale de licenciement (Article L1234-9)',
+        content: `Article L1234-9 du Code du travail :\n\n1. Le salarié titulaire d'un contrat de travail à durée indéterminée, licencié alors qu'il compte au moins huit mois d'ancienneté ininterrompue au service du même employeur, a droit, sauf en cas de faute grave ou lourde, à une indemnité de licenciement.\n\n2. Les modalités de calcul de cette indemnité sont déterminées par voie réglementaire :\n   - Un quart de mois de salaire par année d'ancienneté pour les années jusqu'à dix ans ;\n   - Un tiers de mois de salaire par année d'ancienneté pour les années à partir de dix ans.\n\n3. L'indemnité est calculée sur la base du salaire de référence (moyenne des 12 derniers mois ou des 3 derniers mois, le montant le plus favorable étant retenu).`
+      },
+      {
+        id: 'sec-rupture',
+        title: 'Chapitre VII : De la Rupture Conventionnelle (Article L1237-13)',
+        content: `Article L1237-13 du Code du travail :\n\n1. La convention de rupture fixe le montant de l'indemnité spécifique de rupture conventionnelle qui ne peut pas être inférieur à celui de l'indemnité légale de licenciement prévue à l'article L. 1234-9.\n\n2. Elle fixe la date de rupture du contrat de travail, qui ne peut intervenir avant le lendemain du jour de l'homologation ministérielle.\n\n3. À compter de la date de sa signature, chacune des parties dispose d'un délai de rétractation de 15 jours calendaires.`
       }
     ],
     content: `Article L1234-9 du Code du travail :
@@ -132,55 +158,29 @@ export const initialLegalArticles = [
 3. L'indemnité est calculée sur la base du salaire de référence (moyenne des 12 derniers mois ou des 3 derniers mois, le montant le plus favorable étant retenu).`
   },
   {
-    id: 'art-l1237-13',
-    name: 'Rupture conventionnelle - Art. L1237-13',
-    code: 'Code du Travail',
-    section: 'Livre I > Titre III > Chapitre VII',
-    path: 'Code du Travail > Rupture conventionnelle > Homologation',
-    treeNodes: [
-      {
-        title: 'Livre I : Des Contrats de Travail',
-        children: [
-          {
-            title: 'Titre III : Rupture du contrat à durée indéterminée',
-            children: [
-              { title: 'Chapitre VII : De la Rupture Conventionnelle' },
-              { title: 'Art. L1237-13 : Procédure et homologation ministérielle' }
-            ]
-          }
-        ]
-      }
-    ],
-    content: `Article L1237-13 du Code du travail :
-
-1. La convention de rupture fixe le montant de l'indemnité spécifique de rupture conventionnelle qui ne peut pas être inférieur à celui de l'indemnité légale de licenciement prévue à l'article L. 1234-9.
-
-2. Elle fixe la date de rupture du contrat de travail, qui ne peut intervenir avant le lendemain du jour de l'homologation.
-
-3. À compter de la date de sa signature, chacune des parties dispose d'un délai de rétractation de 15 jours calendaires.`
-  },
-  {
     id: 'conv-syntec',
-    name: 'CCIB - Convention Collective Interprofessionnelle',
-    code: 'Conventions Collectives',
-    section: 'Convention Nationale > Article 4.2',
-    path: 'Conventions Collectives > CCIB > Démission & Préavis',
+    title: 'Convention Collective (CCIB)',
+    name: 'Convention Collective (CCIB)',
+    code: 'Convention Collective (CCIB)',
+    category: 'CONVENTION',
+    domainId: 'travail',
+    domainName: 'Droit du travail',
+    subtitle: 'Accord Interprofessionnel National',
+    count: '78 Articles',
     treeNodes: [
       {
         title: 'Titre I : Dispositions Générales & Champ d\'application',
-        children: [
-          { title: 'Article 1.1 : Adhésions et révisions' }
-        ]
+        children: [{ title: 'Article 1.1 : Adhésions et révisions', sectionId: 'sec-ccib-1' }]
       },
       {
         title: 'Titre IV : Exécution du Contrat de Travail',
         children: [
-          { title: 'Article 4.1 : Période d\'essai' },
-          { title: 'Article 4.2 : Préavis de licenciement et de démission' }
+          { title: 'Article 4.1 : Période d\'essai', sectionId: 'sec-ccib-essai' },
+          { title: 'Article 4.2 : Préavis de licenciement et de démission', sectionId: 'sec-ccib-preavis' }
         ]
       }
     ],
-    content: `Convention Collective Interprofessionnelle de Côte d'Ivoire (Article 4.2 - Préavis) :
+    content: `Convention Collective Interprofessionnelle de Côte d'Ivoire (CCIB) :
 
 1. Pour les salariés cadres :
    - La durée du préavis de démission ou de licenciement est fixée à 3 mois révolus.
@@ -193,16 +193,20 @@ export const initialLegalArticles = [
   },
   {
     id: 'decret-duree-travail',
-    name: 'Décret n° 2026-104 - Durée du Travail',
-    code: 'Décrets',
-    section: 'Décret réglementaire > Titre II',
-    path: 'Décrets > Durée du Travail & Repos',
+    title: 'Décret sur la Durée du Travail',
+    name: 'Décret sur la Durée du Travail',
+    code: 'Décret n° 2026-104',
+    category: 'DÉCRET',
+    domainId: 'travail',
+    domainName: 'Droit du travail',
+    subtitle: 'Heures supplémentaires & repos hebdomadaire',
+    count: '34 Articles',
     treeNodes: [
       {
         title: 'Titre I : Durée légale hebdomadaire de 40 heures',
         children: [
-          { title: 'Article 1 : Répartition des heures de travail' },
-          { title: 'Article 4 : Régime des heures supplémentaires' }
+          { title: 'Article 1 : Répartition des heures de travail', sectionId: 'sec-decret-1' },
+          { title: 'Article 4 : Régime des heures supplémentaires', sectionId: 'sec-decret-4' }
         ]
       }
     ],
@@ -213,22 +217,24 @@ export const initialLegalArticles = [
   },
   {
     id: 'cnps-retraite',
-    name: 'Code de Prévoyance Sociale - CNPS',
-    code: 'Prévoyance Sociale',
-    section: 'Loi n° 99-477 > Titre II',
-    path: 'Prévoyance Sociale > CNPS > Retraite Général',
+    title: 'Code de Prévoyance Sociale',
+    name: 'Code de Prévoyance Sociale',
+    code: 'Code de Prévoyance Sociale',
+    category: 'CODE',
+    domainId: 'prevoyance',
+    domainName: 'Droit de prévoyance',
+    subtitle: 'Loi n° 99-477 modifiée',
+    count: '215 Articles',
     treeNodes: [
       {
         title: 'Titre I : Organisation de la Caisse Nationale de Prévoyance Sociale',
-        children: [
-          { title: 'Article 3 : Organes d\'administration' }
-        ]
+        children: [{ title: 'Article 3 : Organes d\'administration', sectionId: 'sec-cnps-org' }]
       },
       {
         title: 'Titre II : Régime Général de Retraite',
         children: [
-          { title: 'Article 12 : Conditions d\'ouverture de droits à pension' },
-          { title: 'Article 15 : Taux et assiette de cotisations CNPS' }
+          { title: 'Article 12 : Conditions d\'ouverture de droits à pension', sectionId: 'sec-cnps-retraite' },
+          { title: 'Article 15 : Taux et assiette de cotisations CNPS', sectionId: 'sec-cnps-taux' }
         ]
       }
     ],
@@ -239,16 +245,20 @@ export const initialLegalArticles = [
   },
   {
     id: 'decret-cotisations',
+    title: 'Décret Cotisations CNPS & BRC',
     name: 'Décret Cotisations CNPS & BRC',
-    code: 'Prévoyance Sociale',
-    section: 'Décret > Cotisations & Téléservices',
-    path: 'Prévoyance Sociale > Déclarations BRC',
+    code: 'Décrets CNPS',
+    category: 'DÉCRET',
+    domainId: 'prevoyance',
+    domainName: 'Droit de prévoyance',
+    subtitle: 'Téléservice e-CNPS & Plafonds',
+    count: '42 Textes',
     treeNodes: [
       {
         title: 'Titre I : Déclaration électronique obligatoire',
         children: [
-          { title: 'Article 1 : Déploiement e-CNPS' },
-          { title: 'Article 5 : Pénalités de retard' }
+          { title: 'Article 1 : Déploiement e-CNPS', sectionId: 'sec-brc-1' },
+          { title: 'Article 5 : Pénalités de retard', sectionId: 'sec-brc-5' }
         ]
       }
     ],
@@ -259,16 +269,18 @@ export const initialLegalArticles = [
   },
   {
     id: 'arrete-accidents',
-    name: 'Arrêté Tarification Accidents du Travail',
-    code: 'Prévoyance Sociale',
-    section: 'Arrêté Ministériel > Risques Pro',
-    path: 'Prévoyance Sociale > Accidents du Travail',
+    title: 'Arrêté Accidents du Travail',
+    name: 'Arrêté Accidents du Travail',
+    code: 'Arrêtés Ministériels',
+    category: 'ARRÊTÉ',
+    domainId: 'prevoyance',
+    domainName: 'Droit de prévoyance',
+    subtitle: 'Tarification des risques & indemnisation',
+    count: '18 Articles',
     treeNodes: [
       {
         title: 'Titre I : Prévention et tarification des risques professionnels',
-        children: [
-          { title: 'Article 2 : Taux de cotisation par secteur d\'activité' }
-        ]
+        children: [{ title: 'Article 2 : Taux de cotisation par secteur d\'activité', sectionId: 'sec-accidents-2' }]
       }
     ],
     content: `Arrêté portant tarification des cotisations dues au titre des accidents du travail et des maladies professionnelles :
@@ -278,25 +290,16 @@ export const initialLegalArticles = [
   }
 ];
 
-export const lexiconTerms = [
-  { term: 'Alinéa', def: 'Subdivision d’un article de loi correspondant à un paragraphe débutant par un retour à la ligne.' },
-  { term: 'Ancienneté', def: 'Période durant laquelle le salarié a été lié à l’employeur par un ou plusieurs contrats de travail.' },
-  { term: 'Clause de non-concurrence', def: 'Clause visant à interdire au salarié d’exercer une activité concurrente après son départ de l’entreprise.' },
-  { term: 'Délai de rétractation', def: 'Délai de 15 jours calendaires permettant à l’une ou l’autre des parties d’annuler une rupture conventionnelle.' },
-  { term: 'Faute grave', def: 'Faute d’une gravité telle qu’elle rend impossible le maintien du salarié dans l’entreprise, privant ce dernier de préavis et d’indemnités.' },
-  { term: 'Salaire de référence', def: 'Base de calcul servant à déterminer le montant des indemnités de rupture ou de congés payés.' }
-];
+export function AppProvider({ children }) {
+  // Navigation View & ActivityBar State
+  const [currentView, setCurrentView] = useState('main'); // 'main' or 'settings'
+  const [activeActivity, setActiveActivity] = useState('explorer'); // default: Textes officiels
 
-export const AppProvider = ({ children }) => {
-  const [theme, setTheme] = useState('dark');
+  // App Theme State
+  const [theme, setTheme] = useState('system'); // 'system', 'light', 'dark'
   const [effectiveTheme, setEffectiveTheme] = useState('dark');
-  const [currentView, setCurrentView] = useState('main'); // 'main', 'settings'
-  const [mainTab, setMainTab] = useState('plugins');
 
-  // Active Activity: 'explorer', 'task', 'tools', 'lexicon', 'box', 'plugins'
-  const [activeActivity, setActiveActivity] = useState('explorer');
-
-  // Sidebar & Terminal Resizable Dimensions
+  // Sidebar Layout States
   const [sidebarWidth, setSidebarWidth] = useState(260);
   const [rightSidebarWidth, setRightSidebarWidth] = useState(270);
   const [terminalHeight, setTerminalHeight] = useState(200);
@@ -319,23 +322,23 @@ export const AppProvider = ({ children }) => {
 
   const [openArticles, setOpenArticles] = useState([]);
   const [activeArticleId, setActiveArticleId] = useState(null);
+  const [activeSectionId, setActiveSectionId] = useState(null);
   const [savedBookmarks, setSavedBookmarks] = useState(['art-l1234-9', 'art-l1237-13']);
 
   // Calculators State
-  const [activeCalculator, setActiveCalculator] = useState('severance'); // 'severance', 'notice', 'leaves'
+  const [activeCalculator, setActiveCalculator] = useState('severance');
   const [calcSalary, setCalcSalary] = useState(3500);
   const [calcYears, setCalcYears] = useState(5);
   const [calcMonths, setCalcMonths] = useState(6);
 
   // Terminal Logs & Jurisprudence
   const [isTerminalOpen, setIsTerminalOpen] = useState(true);
-  const [terminalTab, setTerminalTab] = useState('jurisprudence'); // 'jurisprudence', 'calculation', 'terminal'
+  const [terminalTab, setTerminalTab] = useState('jurisprudence');
   const [terminalHistory, setTerminalHistory] = useState([
     { type: 'info', text: '[Socialeg Data Engine] Base juridique chargée : 12 450 Articles & 140 Conventions.' },
     { type: 'success', text: '✓ Serveur de calcul RH prêt.' }
   ]);
 
-  // Installed plugins & settings
   const [installedPlugins, setInstalledPlugins] = useState([
     'google-docs', 'pdf', 'computer-use', 'github'
   ]);
@@ -381,23 +384,21 @@ export const AppProvider = ({ children }) => {
     if (!docToOpen) {
       docToOpen = {
         id: typeof artIdOrDoc === 'string' ? artIdOrDoc : `doc-${Date.now()}`,
+        title: 'Document Officiel',
         name: 'Document Officiel',
         code: 'Textes Officiels',
-        path: 'Textes Officiels > Document',
+        domainId: 'travail',
+        domainName: 'Droit du travail',
         treeNodes: [{ title: 'Structure du document', children: [{ title: 'Dispositions générales' }] }],
         content: 'Contenu du texte officiel sélectionné.'
       };
     }
 
     setOpenArticles(prev => {
-      // Si le texte est déjà ouvert dans un onglet, on ne le duplique pas
       const exists = prev.some(a => a.id === docToOpen.id);
       if (exists) return prev;
-      
-      // Si aucun onglet n'est ouvert, on l'ajoute
       if (prev.length === 0) return [docToOpen];
 
-      // Trouver l'index de l'onglet actuellement affiché et actif à l'écran
       const activeIdx = prev.findIndex(a => a.id === activeArticleId);
       if (activeIdx !== -1) {
         const updated = [...prev];
@@ -405,16 +406,16 @@ export const AppProvider = ({ children }) => {
         return updated;
       }
 
-      // En dernier recours, remplacer le dernier onglet
       const updated = [...prev];
       updated[updated.length - 1] = docToOpen;
       return updated;
     });
 
     setActiveArticleId(docToOpen.id);
+    setActiveSectionId(null);
   };
 
-  // Double clic : ouvre un NOUVEL onglet (épinglé) jusqu'à 50 onglets max
+  // Double clic : ouvre un NOUVEL onglet jusqu'à 50 onglets max
   const openNewArticleTab = (artIdOrDoc) => {
     let docToOpen = typeof artIdOrDoc === 'string'
       ? initialLegalArticles.find(a => a.id === artIdOrDoc)
@@ -423,9 +424,11 @@ export const AppProvider = ({ children }) => {
     if (!docToOpen) {
       docToOpen = {
         id: typeof artIdOrDoc === 'string' ? artIdOrDoc : `doc-${Date.now()}`,
+        title: 'Document Officiel',
         name: 'Document Officiel',
         code: 'Textes Officiels',
-        path: 'Textes Officiels > Document',
+        domainId: 'travail',
+        domainName: 'Droit du travail',
         treeNodes: [{ title: 'Structure du document', children: [{ title: 'Dispositions générales' }] }],
         content: 'Contenu du texte officiel sélectionné.'
       };
@@ -434,11 +437,22 @@ export const AppProvider = ({ children }) => {
     setOpenArticles(prev => {
       const exists = prev.some(a => a.id === docToOpen.id);
       if (exists) return prev;
-      if (prev.length >= 50) return prev; // Limite de 50 onglets
+      if (prev.length >= 50) return prev;
       return [...prev, docToOpen];
     });
 
     setActiveArticleId(docToOpen.id);
+    setActiveSectionId(null);
+  };
+
+  // Défilement fluide vers une section du document (TOC)
+  const scrollToSection = (sectionId) => {
+    setActiveSectionId(sectionId);
+    if (!sectionId) return;
+    const elem = document.getElementById(sectionId);
+    if (elem) {
+      elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const updateSetting = (key, value) => {
@@ -468,98 +482,81 @@ export const AppProvider = ({ children }) => {
     if (trimmed === 'clear') {
       setTerminalHistory([]);
       return;
-    } else if (trimmed.includes('calcul')) {
-      newLogs.push({ type: 'success', text: `Calcul d'indemnité : ${calcSalary}€ * 5 ans = 4 375€` });
-    } else {
-      newLogs.push({ type: 'output', text: `Commande Socialeg exécutée : ${trimmed}` });
     }
+    newLogs.push({ type: 'output', text: `Exécution de la recherche juridique : ${trimmed}` });
     setTerminalHistory(newLogs);
   };
 
-  const togglePlugin = (pluginId) => {
-    setInstalledPlugins(prev => 
-      prev.includes(pluginId) ? prev.filter(id => id !== pluginId) : [...prev, pluginId]
-    );
+  const value = {
+    currentView,
+    setCurrentView,
+    activeActivity,
+    setActiveActivity,
+    theme,
+    setTheme,
+    effectiveTheme,
+    sidebarWidth,
+    setSidebarWidth,
+    rightSidebarWidth,
+    setRightSidebarWidth,
+    terminalHeight,
+    setTerminalHeight,
+    isActivityBarExpanded,
+    toggleActivityBar,
+    legalDomains,
+    selectedDomain,
+    setSelectedDomain,
+    selectedCategory,
+    setSelectedCategory,
+    newsArticles,
+    activeNewsId,
+    setActiveNewsId,
+    newsCategoryFilter,
+    setNewsCategoryFilter,
+    revuesArticles,
+    activeRevueId,
+    setActiveRevueId,
+    openArticles,
+    setOpenArticles,
+    activeArticleId,
+    setActiveArticleId,
+    activeSectionId,
+    scrollToSection,
+    openOrReplaceArticleInTab,
+    openNewArticleTab,
+    closeArticle,
+    savedBookmarks,
+    toggleBookmark,
+    activeCalculator,
+    setActiveCalculator,
+    calcSalary,
+    setCalcSalary,
+    calcYears,
+    setCalcYears,
+    calcMonths,
+    setCalcMonths,
+    isTerminalOpen,
+    setIsTerminalOpen,
+    terminalTab,
+    setTerminalTab,
+    terminalHistory,
+    runTerminalCommand,
+    installedPlugins,
+    settingsTab,
+    setSettingsTab,
+    searchQuery,
+    setSearchQuery,
+    settings,
+    updateSetting
   };
 
-  return (
-    <AppContext.Provider
-      value={{
-        theme,
-        setTheme,
-        effectiveTheme,
-        currentView,
-        setCurrentView,
-        mainTab,
-        setMainTab,
-        activeActivity,
-        setActiveActivity,
-        sidebarWidth,
-        setSidebarWidth,
-        rightSidebarWidth,
-        setRightSidebarWidth,
-        terminalHeight,
-        setTerminalHeight,
-        isActivityBarExpanded,
-        setIsActivityBarExpanded,
-        toggleActivityBar,
-        legalDomains,
-        setLegalDomains,
-        selectedDomain,
-        setSelectedDomain,
-        selectedCategory,
-        setSelectedCategory,
-        newsArticles,
-        setNewsArticles,
-        activeNewsId,
-        setActiveNewsId,
-        newsCategoryFilter,
-        setNewsCategoryFilter,
-        revuesArticles,
-        setRevuesArticles,
-        activeRevueId,
-        setActiveRevueId,
-        openArticles,
-        openOrReplaceArticleInTab,
-        openNewArticleTab,
-        activeArticleId,
-        setActiveArticleId,
-        closeArticle,
-        savedBookmarks,
-        toggleBookmark,
-        activeCalculator,
-        setActiveCalculator,
-        calcSalary,
-        setCalcSalary,
-        calcYears,
-        setCalcYears,
-        calcMonths,
-        setCalcMonths,
-        isTerminalOpen,
-        setIsTerminalOpen,
-        terminalTab,
-        setTerminalTab,
-        terminalHistory,
-        runTerminalCommand,
-        installedPlugins,
-        togglePlugin,
-        settingsTab,
-        setSettingsTab,
-        searchQuery,
-        setSearchQuery,
-        settings,
-        updateSetting
-      }}
-    >
-      {children}
-    </AppContext.Provider>
-  );
-};
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+}
 
-export const useApp = () => {
+export function useApp() {
   const context = useContext(AppContext);
   if (!context) {
-    throw new Error('useApp must be used within an AppProvider');
+    throw new Error('useApp doit être utilisé à l\'intérieur de AppProvider');
   }
   return context;
-};
+}

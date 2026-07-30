@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Search, Briefcase, Shield, ArrowLeft, ChevronRight, Scale, BookOpen, FileText } from 'lucide-react';
-import { useApp } from '../../context/AppContext';
+import { useApp, initialLegalArticles } from '../../context/AppContext';
 
 export default function LegalExplorerSidebar() {
   const {
@@ -36,76 +36,16 @@ export default function LegalExplorerSidebar() {
 
   const domainObj = legalDomains.find(d => d.id === selectedDomain);
 
-  // Sample texts per domain
-  const domainDocuments = {
-    travail: [
-      {
-        id: 'art-l1234-9',
-        title: 'Code du Travail Ivoirien',
-        subtitle: 'Loi n° 2015-532 du 20 juillet 2015',
-        type: 'CODE',
-        badgeColor: 'var(--accent-color)',
-        count: '432 Articles'
-      },
-      {
-        id: 'art-l1237-13',
-        title: 'Rupture Conventionnelle',
-        subtitle: 'Procédure & Homologation Ministérielle',
-        type: 'LOI',
-        badgeColor: '#10B981',
-        count: '15 Articles'
-      },
-      {
-        id: 'conv-syntec',
-        title: 'Convention Collective (CCIB)',
-        subtitle: 'Accord Interprofessionnel National',
-        type: 'CONVENTION',
-        badgeColor: '#F59E0B',
-        count: '78 Articles'
-      },
-      {
-        id: 'decret-duree-travail',
-        title: 'Décret sur la Durée du Travail',
-        subtitle: 'Heures supplémentaires & repos hebdomadaire',
-        type: 'DÉCRET',
-        badgeColor: '#8B5CF6',
-        count: '34 Articles'
-      }
-    ],
-    prevoyance: [
-      {
-        id: 'cnps-retraite',
-        title: 'Code de Prévoyance Sociale',
-        subtitle: 'Loi n° 99-477 modifiée',
-        type: 'CODE',
-        badgeColor: '#10B981',
-        count: '215 Articles'
-      },
-      {
-        id: 'decret-cotisations',
-        title: 'Décret Cotisations CNPS & BRC',
-        subtitle: 'Téléservice e-CNPS & Plafonds',
-        type: 'DÉCRET',
-        badgeColor: '#8B5CF6',
-        count: '42 Textes'
-      },
-      {
-        id: 'arrete-accidents',
-        title: 'Arrêté Accidents du Travail',
-        subtitle: 'Tarification des risques & indemnisation',
-        type: 'ARRÊTÉ',
-        badgeColor: '#EC4899',
-        count: '18 Articles'
-      }
-    ]
-  };
-
   const categoriesList = ['TOUT', 'CODE', 'LOI', 'DÉCRET', 'CONVENTION', 'ARRÊTÉ'];
 
-  const currentDocs = selectedDomain ? (domainDocuments[selectedDomain] || []) : [];
+  // Documents de Niveau 2 filtrés dynamiquement pour le domaine sélectionné
+  const currentDocs = selectedDomain
+    ? initialLegalArticles.filter(d => d.domainId === selectedDomain)
+    : [];
+
   const filteredDocs = selectedCategory === 'TOUT'
     ? currentDocs
-    : currentDocs.filter(d => d.type === selectedCategory);
+    : currentDocs.filter(d => d.category === selectedCategory);
 
   return (
     <div
@@ -289,7 +229,7 @@ export default function LegalExplorerSidebar() {
                   </span>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
-                    <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>{doc.type}</span>
+                    <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>{doc.category || doc.type}</span>
                     <span>•</span>
                     <span>{doc.count}</span>
                   </div>
