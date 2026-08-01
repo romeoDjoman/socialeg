@@ -1,9 +1,60 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Bookmark, Download, Sparkles, FileText, X, BookOpen, Share2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import Breadcrumb from '../ui/Breadcrumb';
 import { useDocumentStore } from '../../store/useDocumentStore';
 import { useBoxStore } from '../../store/useBoxStore';
+
+// Lexique Mock pour la démo
+const MOCK_LEXICON = {
+  "lock-out": "Fermeture temporaire d'une entreprise décidée par l'employeur en réponse à un conflit collectif.",
+  "chômage technique": "Interruption collective de travail résultant de causes accidentelles ou de force majeure (ex: manque de matières premières).",
+  "mise à pied": "Suspension temporaire du contrat de travail décidée par l'employeur à titre disciplinaire ou conservatoire."
+};
+
+const LexiconTooltip = ({ term, definition, children }) => {
+  const [show, setShow] = useState(false);
+  return (
+    <span 
+      className="relative inline-block cursor-help transition-colors"
+      onMouseEnter={() => setShow(true)}
+      onMouseLeave={() => setShow(false)}
+      style={{ borderBottom: '1px dashed var(--accent-color)', color: 'var(--text-primary)', fontWeight: 500 }}
+    >
+      {children}
+      {show && (
+        <span 
+          className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-gray-900 text-white text-[12px] rounded-lg shadow-xl text-left leading-relaxed animate-in fade-in slide-in-from-bottom-1 duration-200"
+          style={{ pointerEvents: 'none' }}
+        >
+          <strong className="block mb-1 text-blue-300 capitalize">{term}</strong>
+          {definition}
+          <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900"></span>
+        </span>
+      )}
+    </span>
+  );
+};
+
+const renderTextWithLexicon = (text) => {
+  if (!text) return null;
+  const terms = Object.keys(MOCK_LEXICON);
+  // Recherche insensible à la casse
+  const regex = new RegExp(`\\b(${terms.join('|')})\\b`, 'gi');
+  const parts = text.split(regex);
+
+  return parts.map((part, i) => {
+    const lowerPart = part.toLowerCase();
+    if (MOCK_LEXICON[lowerPart]) {
+      return (
+        <LexiconTooltip key={i} term={part} definition={MOCK_LEXICON[lowerPart]}>
+          {part}
+        </LexiconTooltip>
+      );
+    }
+    return part;
+  });
+};
 
 export default function LegalReaderView() {
   const { openArticles, activeArticleId, setActiveArticleId, closeArticle, setActiveActivity, activeSectionId } = useApp();
@@ -76,46 +127,62 @@ export default function LegalReaderView() {
       {/* Zone de lecture principale du Document de Niveau 2 */}
       <div className="editor-main-body" style={{ flex: 1, overflowY: 'auto', padding: '32px 24px 80px 24px' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto', width: '100%' }}>
-          <h1 style={{ fontSize: '24px', fontWeight: 800, marginBottom: '8px', color: 'var(--text-primary)', lineHeight: 1.3 }}>
-            {displayDoc?.title || displayDoc?.name}
-          </h1>
-          
-          {displayDoc?.subtitle && (
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid var(--border-color-subtle)' }}>
-              {displayDoc.subtitle}
-            </p>
-          )}
-
-          {/* Sections autonomes ancrées du Document */}
-          {displayDoc?.sections && displayDoc.sections.length > 0 ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              {displayDoc.sections.map((sec) => (
-                <div
-                  key={sec.id}
-                  id={sec.id}
-                  style={{
-                    scrollMarginTop: '20px',
-                    padding: '16px',
-                    borderRadius: '8px',
-                    backgroundColor: activeSectionId === sec.id ? 'var(--accent-light)' : 'transparent',
-                    border: activeSectionId === sec.id ? '1px solid var(--accent-color)' : '1px solid transparent',
-                    transition: 'background-color 0.2s ease, border-color 0.2s ease'
-                  }}
-                >
-                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <FileText size={16} color="var(--accent-color)" />
-                    {sec.title}
-                  </h3>
-                  <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.8, fontSize: '14px', color: 'var(--text-primary)', fontFamily: 'Inter, -apple-system, sans-serif' }}>
-                    {sec.content}
-                  </div>
-                </div>
-              ))}
+          {isLoading ? (
+            <div className="animate-pulse">
+              <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-4"></div>
+              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-8"></div>
+              <div className="space-y-4">
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-full"></div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-full"></div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-5/6"></div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-full"></div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-4/5"></div>
+              </div>
             </div>
           ) : (
-            <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.8, fontSize: '14px', color: 'var(--text-primary)', fontFamily: 'Inter, -apple-system, sans-serif' }}>
-              {displayDoc?.content}
-            </div>
+            <>
+              <h1 style={{ fontSize: '24px', fontWeight: 800, marginBottom: '8px', color: 'var(--text-primary)', lineHeight: 1.3 }}>
+                {displayDoc?.title || displayDoc?.name}
+              </h1>
+              
+              {displayDoc?.subtitle && (
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid var(--border-color-subtle)' }}>
+                  {displayDoc.subtitle}
+                </p>
+              )}
+
+              {/* Sections autonomes ancrées du Document */}
+              {displayDoc?.sections && displayDoc.sections.length > 0 ? (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                  {displayDoc.sections.map((sec) => (
+                    <div
+                      key={sec.id}
+                      id={sec.id}
+                      style={{
+                        scrollMarginTop: '20px',
+                        padding: '16px',
+                        borderRadius: '8px',
+                        backgroundColor: activeSectionId === sec.id ? 'var(--accent-light)' : 'transparent',
+                        border: activeSectionId === sec.id ? '1px solid var(--accent-color)' : '1px solid transparent',
+                        transition: 'background-color 0.2s ease, border-color 0.2s ease'
+                      }}
+                    >
+                      <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <FileText size={16} color="var(--accent-color)" />
+                        {sec.title}
+                      </h3>
+                      <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.8, fontSize: '14px', color: 'var(--text-primary)', fontFamily: 'Inter, -apple-system, sans-serif' }}>
+                        {renderTextWithLexicon(sec.content)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.8, fontSize: '14px', color: 'var(--text-primary)', fontFamily: 'Inter, -apple-system, sans-serif' }}>
+                  {renderTextWithLexicon(displayDoc?.content)}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Search, Briefcase, Shield, ArrowLeft, ChevronRight, Scale, BookOpen, FileText } from 'lucide-react';
-import { useApp, initialLegalArticles } from '../../context/AppContext';
-import { ApiService } from '../../services/api';
+import { useApp } from '../../context/AppContext';
+import { useDocumentStore } from '../../store/useDocumentStore';
 
 export default function LegalExplorerSidebar() {
   const {
@@ -18,23 +18,14 @@ export default function LegalExplorerSidebar() {
     sidebarWidth
   } = useApp();
 
-  const [apiDocuments, setApiDocuments] = useState(initialLegalArticles);
+  const { documents, fetchDocuments, isFetchingList } = useDocumentStore();
   const clickTimeoutRef = useRef(null);
 
   useEffect(() => {
-    // Tentative de récupération depuis l'API, avec fallback sur les fausses données
-    const fetchDocs = async () => {
-      try {
-        const docs = await ApiService.getDocuments();
-        if (docs && docs.length > 0) {
-          setApiDocuments(docs);
-        }
-      } catch (error) {
-        console.warn('API non disponible, utilisation des données mockées.');
-      }
-    };
-    fetchDocs();
-  }, []);
+    if (documents.length === 0) {
+      fetchDocuments();
+    }
+  }, [fetchDocuments, documents.length]);
 
   const handleCardClick = (docId) => {
     if (clickTimeoutRef.current) {
@@ -57,7 +48,7 @@ export default function LegalExplorerSidebar() {
 
   // Documents de Niveau 2 filtrés dynamiquement pour le domaine sélectionné
   const currentDocs = selectedDomain
-    ? apiDocuments.filter(d => d.domainId === selectedDomain)
+    ? documents.filter(d => d.domainId === selectedDomain)
     : [];
 
   const filteredDocs = selectedCategory === 'TOUT'
@@ -218,41 +209,53 @@ export default function LegalExplorerSidebar() {
 
           {/* Liste des cartes de textes officiels (Style identique à l'onglet Lexique Juridique) */}
           <div className="sidebar-content" style={{ padding: '0 8px', flex: 1, overflowY: 'auto' }}>
-            {filteredDocs.map((doc) => {
-              const isActive = activeArticleId === doc.id;
-              return (
-                <div
-                  key={doc.id}
-                  onClick={() => handleCardClick(doc.id)}
-                  className={`sidebar-item ${isActive ? 'active' : ''}`}
-                  style={{
-                    flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    padding: '8px 10px',
-                    marginBottom: '6px',
-                    borderRadius: '6px',
-                    border: '1px solid var(--border-color-subtle)',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <div style={{ width: '100%', marginBottom: '2px' }}>
-                    <span style={{ fontWeight: 600, fontSize: '13px', color: isActive ? 'var(--text-primary)' : 'var(--accent-color)' }}>
-                      {doc.title}
+            {isFetchingList ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <div key={i} className="animate-pulse flex flex-col gap-2 p-3 border border-[var(--border-color-subtle)] rounded-md">
+                    <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
+                    <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-full"></div>
+                    <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/4 mt-2"></div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              filteredDocs.map((doc) => {
+                const isActive = activeArticleId === doc.id;
+                return (
+                  <div
+                    key={doc.id}
+                    onClick={() => handleCardClick(doc.id)}
+                    className={`sidebar-item ${isActive ? 'active' : ''}`}
+                    style={{
+                      flexDirection: 'column',
+                      alignItems: 'flex-start',
+                      padding: '8px 10px',
+                      marginBottom: '6px',
+                      borderRadius: '6px',
+                      border: '1px solid var(--border-color-subtle)',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <div style={{ width: '100%', marginBottom: '2px' }}>
+                      <span style={{ fontWeight: 600, fontSize: '13px', color: isActive ? 'var(--text-primary)' : 'var(--accent-color)' }}>
+                        {doc.title}
+                      </span>
+                    </div>
+
+                    <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
+                      {doc.subtitle}
                     </span>
-                  </div>
 
-                  <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
-                    {doc.subtitle}
-                  </span>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
-                    <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>{doc.category || doc.type}</span>
-                    <span>•</span>
-                    <span>{doc.count}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
+                      <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>{doc.category || doc.type}</span>
+                      <span>•</span>
+                      <span>{doc.count || '0'} articles</span>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })
+            )}
           </div>
         </div>
       </div>

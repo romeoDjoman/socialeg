@@ -13,10 +13,10 @@ import BoxSidebar from './components/sidebar/BoxSidebar';
 import LegalTreeRightSidebar from './components/sidebar/LegalTreeRightSidebar';
 import { SidebarResizeHandle, RightSidebarResizeHandle } from './components/ui/ResizeHandle';
 
-import NewsView from './components/main/NewsView';
+import NewsFeedView from './components/main/NewsFeedView';
 import LegalReaderView from './components/main/LegalReaderView';
 import RevuesView from './components/main/RevuesView';
-import LegalCalculatorView from './components/main/LegalCalculatorView';
+import ToolsDashboardView from './components/main/ToolsDashboardView';
 import PluginsView from './components/main/PluginsView';
 import SkillsView from './components/main/SkillsView';
 import TaskChatPanel from './components/editor/TaskChatPanel';
@@ -35,7 +35,7 @@ export default function WorkspaceApp() {
   const renderMainViewContent = () => {
     switch (activeActivity) {
       case 'news':
-        return <NewsView />;
+        return <NewsFeedView />;
       case 'explorer':
       case 'lexicon':
       case 'box':
@@ -43,13 +43,13 @@ export default function WorkspaceApp() {
       case 'revues':
         return <RevuesView />;
       case 'tools':
-        return <LegalCalculatorView />;
+        return <ToolsDashboardView />;
       case 'task':
         return <TaskChatPanel />;
       case 'plugins':
         return mainTab === 'plugins' ? <PluginsView /> : <SkillsView />;
       default:
-        return <NewsView />;
+        return <NewsFeedView />;
     }
   };
 

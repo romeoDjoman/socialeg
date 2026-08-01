@@ -12,10 +12,24 @@ import { ApiService } from '../services/api';
  */
 
 export const useDocumentStore = create((set) => ({
+  documents: [],
+  isFetchingList: false,
+  listError: null,
+  
   currentDocument: null,
   documentNodes: [],
   isLoading: false,
   error: null,
+
+  fetchDocuments: async (params = {}) => {
+    set({ isFetchingList: true, listError: null });
+    try {
+      const docs = await ApiService.getDocuments(params);
+      set({ documents: docs || [], isFetchingList: false });
+    } catch (error) {
+      set({ listError: error.message, isFetchingList: false, documents: [] });
+    }
+  },
 
   loadDocument: async (documentId) => {
     set({ isLoading: true, error: null });

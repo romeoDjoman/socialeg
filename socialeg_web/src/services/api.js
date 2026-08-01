@@ -3,7 +3,7 @@
  * @description Service de communication avec le backend Laravel 11 / Filament API REST.
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://socialeg-backend-laravel.onrender.com/api';
 
 /**
  * Wrapper interne pour les appels fetch.
@@ -101,5 +101,21 @@ export const ApiService = {
    */
   async checkPremiumStatus() {
     return fetchClient('/auth/premium-status');
+  },
+
+  /**
+   * Récupère les actualités
+   * @returns {Promise<any[]>}
+   */
+  async getNews() {
+    return fetchClient('/news');
+  },
+
+  /**
+   * Récupère la liste des outils / simulateurs
+   * @returns {Promise<any[]>}
+   */
+  async getTools() {
+    return fetchClient('/tools');
   }
 };
