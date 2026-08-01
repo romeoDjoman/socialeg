@@ -1,122 +1,46 @@
 import React from 'react';
-import { useApp } from './context/AppContext';
-import ActivityBar from './components/layout/ActivityBar';
-import MainSidebar from './components/layout/MainSidebar';
-import SettingsSidebar from './components/layout/SettingsSidebar';
-
-import NewsSidebar from './components/sidebar/NewsSidebar';
-import LegalExplorerSidebar from './components/sidebar/LegalExplorerSidebar';
-import RevuesSidebar from './components/sidebar/RevuesSidebar';
-import ToolsSidebar from './components/sidebar/ToolsSidebar';
-import LexiconSidebar from './components/sidebar/LexiconSidebar';
-import BoxSidebar from './components/sidebar/BoxSidebar';
-import LegalTreeRightSidebar from './components/sidebar/LegalTreeRightSidebar';
-import { SidebarResizeHandle, RightSidebarResizeHandle } from './components/ui/ResizeHandle';
-
-import NewsView from './components/main/NewsView';
-import LegalReaderView from './components/main/LegalReaderView';
-import RevuesView from './components/main/RevuesView';
-import LegalCalculatorView from './components/main/LegalCalculatorView';
-import PluginsView from './components/main/PluginsView';
-import SkillsView from './components/main/SkillsView';
-import TaskChatPanel from './components/editor/TaskChatPanel';
-
-import GeneralSettings from './components/settings/GeneralSettings';
-import ProfileSettings from './components/settings/ProfileSettings';
-import ThemeSettings from './components/settings/ThemeSettings';
-import VoiceSettings from './components/settings/VoiceSettings';
-import CustomizationSettings from './components/settings/CustomizationSettings';
-import AppshotsSettings from './components/settings/AppshotsSettings';
-import PlaceholderSettings from './components/settings/PlaceholderSettings';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import WorkspaceApp from './WorkspaceApp';
+import LandingPage from './components/pages/LandingPage';
 
 export default function App() {
-  const { currentView, activeActivity, mainTab, settingsTab, openArticles, activeArticleId } = useApp();
+  const isElectron = navigator.userAgent.toLowerCase().indexOf('electron') > -1;
 
-  const renderMainViewContent = () => {
-    switch (activeActivity) {
-      case 'news':
-        return <NewsView />;
-      case 'explorer':
-      case 'lexicon':
-      case 'box':
-        return <LegalReaderView />;
-      case 'revues':
-        return <RevuesView />;
-      case 'tools':
-        return <LegalCalculatorView />;
-      case 'task':
-        return <TaskChatPanel />;
-      case 'plugins':
-        return mainTab === 'plugins' ? <PluginsView /> : <SkillsView />;
-      default:
-        return <NewsView />;
-    }
-  };
-
-  const renderSettingsContent = () => {
-    switch (settingsTab) {
-      case 'general':
-        return <GeneralSettings />;
-      case 'profile':
-        return <ProfileSettings />;
-      case 'theme':
-        return <ThemeSettings />;
-      case 'voice':
-        return <VoiceSettings />;
-      case 'customization':
-        return <CustomizationSettings />;
-      case 'appshots':
-        return <AppshotsSettings />;
-      default:
-        return <PlaceholderSettings tabId={settingsTab} />;
-    }
-  };
-
-  const renderLeftSidebar = () => {
-    if (currentView === 'settings') {
-      return <SettingsSidebar />;
-    }
-    switch (activeActivity) {
-      case 'news':
-        return <NewsSidebar />;
-      case 'explorer':
-        return <LegalExplorerSidebar />;
-      case 'revues':
-        return <RevuesSidebar />;
-      case 'tools':
-        return <ToolsSidebar />;
-      case 'lexicon':
-        return <LexiconSidebar />;
-      case 'box':
-        return <BoxSidebar />;
-      default:
-        return <MainSidebar />;
-    }
-  };
-
-  return (
-    <div className="vscode-root-layout">
-      <div className="vscode-main-body">
-        <ActivityBar />
-        
-        {renderLeftSidebar()}
-
-        <SidebarResizeHandle />
-
-        <div className="vscode-workspace-area" style={{ display: 'flex', flexDirection: 'row' }}>
-          <div className="workspace-editor-viewport" style={{ flex: 1 }}>
-            {currentView === 'main' ? renderMainViewContent() : renderSettingsContent()}
-          </div>
-
-          {/* Panneau latéral droit pour l'arborescence et sa poignée d'étirement */}
-          {currentView === 'main' && activeActivity === 'explorer' && openArticles.length > 0 && activeArticleId && (
-            <>
-              <RightSidebarResizeHandle />
-              <LegalTreeRightSidebar />
-            </>
-          )}
+  if (isElectron) {
+    // Mode Electron : Contourne le routeur et affiche l'application directement
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+        {/* TitleBar custom pour macOS/Windows en mode Electron */}
+        <div 
+          className="electron-titlebar"
+          style={{ 
+            height: '28px', 
+            WebkitAppRegion: 'drag', 
+            backgroundColor: 'var(--vscode-titleBar-activeBackground, #333)', 
+            color: 'var(--vscode-titleBar-activeForeground, #ccc)', 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center',
+            fontSize: '12px',
+            flexShrink: 0
+          }}
+        >
+          Socialeg Workspace
+        </div>
+        <div style={{ flex: 1, overflow: 'hidden' }}>
+          <WorkspaceApp />
         </div>
       </div>
-    </div>
+    );
+  }
+
+  // Mode Web : Utilise le routeur (TitleBar native du navigateur)
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/app" element={<WorkspaceApp />} />
+      </Routes>
+    </BrowserRouter>
   );
 }

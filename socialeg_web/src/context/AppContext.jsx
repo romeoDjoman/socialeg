@@ -290,6 +290,17 @@ export const initialLegalArticles = [
   }
 ];
 
+export const lexiconTerms = [
+  { term: 'CDD', def: 'Contrat de travail pour lequel une date de fin est prévue dès la signature.' },
+  { term: 'CDI', def: 'Contrat de travail sans limitation de durée.' },
+  { term: 'CNPS', def: 'Caisse Nationale de Prévoyance Sociale, chargée du régime de retraite et des prestations familiales.' },
+  { term: 'Congés payés', def: 'Période de repos rémunérée obligatoirement accordée par l\'employeur.' },
+  { term: 'Licenciement', def: 'Rupture du contrat de travail à l\'initiative de l\'employeur.' },
+  { term: 'Préavis', def: 'Délai de prévenance obligatoire avant la rupture effective du contrat de travail.' },
+  { term: 'Rupture conventionnelle', def: 'Mode de rupture amiable du contrat de travail entre l\'employeur et le salarié.' },
+  { term: 'SMIG', def: 'Salaire Minimum Interprofessionnel Garanti applicable en Côte d\'Ivoire.' },
+];
+
 export function AppProvider({ children }) {
   // Navigation View & ActivityBar State
   const [currentView, setCurrentView] = useState('main'); // 'main' or 'settings'
