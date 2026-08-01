@@ -1,4 +1,5 @@
 import { useApp } from '../context/AppContext';
+import { useDocumentStore } from '../store/useDocumentStore';
 
 /**
  * Custom Hook: useBreadcrumb()
@@ -21,6 +22,8 @@ export function useBreadcrumb() {
     revuesArticles,
     activeRevueId
   } = useApp();
+
+  const { currentDocument } = useDocumentStore();
 
   // Niveau 0 : Modules Principaux
   const moduleMap = {
@@ -48,12 +51,13 @@ export function useBreadcrumb() {
 
     // Récupération STRICTE du document actuellement actif dans les onglets (Single Source of Truth)
     const activeDoc = openArticles.find(doc => doc.id === activeArticleId) || openArticles[0];
+    const displayDoc = currentDocument || activeDoc;
 
     // Niveau 1 : Domaine du document actif (Droit du travail OU Droit de prévoyance)
-    const domainLabel = activeDoc.domainName || (activeDoc.domainId === 'prevoyance' ? 'Droit de prévoyance' : 'Droit du travail');
+    const domainLabel = displayDoc.domainName || (displayDoc.domainId === 'prevoyance' ? 'Droit de prévoyance' : 'Droit du travail');
 
     // Niveau 2 : Titre exact du document de Niveau 2 (ex: Code du Travail Ivoirien)
-    const documentTitle = activeDoc.title || activeDoc.code || activeDoc.name;
+    const documentTitle = displayDoc.title || displayDoc.code || displayDoc.name;
 
     // RÈGLE STRICTE : Arrêt impératif au Niveau 2 (Exactement 3 éléments !)
     return [

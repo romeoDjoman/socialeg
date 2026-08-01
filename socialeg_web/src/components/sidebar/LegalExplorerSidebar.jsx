@@ -1,6 +1,7 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Search, Briefcase, Shield, ArrowLeft, ChevronRight, Scale, BookOpen, FileText } from 'lucide-react';
 import { useApp, initialLegalArticles } from '../../context/AppContext';
+import { ApiService } from '../../services/api';
 
 export default function LegalExplorerSidebar() {
   const {
@@ -17,7 +18,23 @@ export default function LegalExplorerSidebar() {
     sidebarWidth
   } = useApp();
 
+  const [apiDocuments, setApiDocuments] = useState(initialLegalArticles);
   const clickTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    // Tentative de récupération depuis l'API, avec fallback sur les fausses données
+    const fetchDocs = async () => {
+      try {
+        const docs = await ApiService.getDocuments();
+        if (docs && docs.length > 0) {
+          setApiDocuments(docs);
+        }
+      } catch (error) {
+        console.warn('API non disponible, utilisation des données mockées.');
+      }
+    };
+    fetchDocs();
+  }, []);
 
   const handleCardClick = (docId) => {
     if (clickTimeoutRef.current) {
@@ -40,7 +57,7 @@ export default function LegalExplorerSidebar() {
 
   // Documents de Niveau 2 filtrés dynamiquement pour le domaine sélectionné
   const currentDocs = selectedDomain
-    ? initialLegalArticles.filter(d => d.domainId === selectedDomain)
+    ? apiDocuments.filter(d => d.domainId === selectedDomain)
     : [];
 
   const filteredDocs = selectedCategory === 'TOUT'

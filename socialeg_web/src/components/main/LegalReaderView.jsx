@@ -1,10 +1,20 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Bookmark, Download, Sparkles, FileText, X, BookOpen, Share2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import Breadcrumb from '../ui/Breadcrumb';
+import { useDocumentStore } from '../../store/useDocumentStore';
+import { useBoxStore } from '../../store/useBoxStore';
 
 export default function LegalReaderView() {
-  const { openArticles, activeArticleId, setActiveArticleId, closeArticle, savedBookmarks, toggleBookmark, setActiveActivity, activeSectionId } = useApp();
+  const { openArticles, activeArticleId, setActiveArticleId, closeArticle, setActiveActivity, activeSectionId } = useApp();
+  const { currentDocument, loadDocument, isLoading } = useDocumentStore();
+  const { toggleFavorite, isFavorited } = useBoxStore();
+
+  useEffect(() => {
+    if (activeArticleId) {
+      loadDocument(activeArticleId);
+    }
+  }, [activeArticleId, loadDocument]);
 
   if (openArticles.length === 0) {
     return (
@@ -21,7 +31,10 @@ export default function LegalReaderView() {
   }
 
   const activeDoc = openArticles.find(a => a.id === activeArticleId) || openArticles[0];
-  const isBookmarked = activeDoc ? savedBookmarks.includes(activeDoc.id) : false;
+  
+  // Le document affiché est soit celui de l'API (s'il est chargé), soit la donnée mockée locale
+  const displayDoc = currentDocument || activeDoc;
+  const isBookmarked = displayDoc ? isFavorited('document', displayDoc.id) : false;
 
   return (
     <div className="code-editor-container" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -64,19 +77,19 @@ export default function LegalReaderView() {
       <div className="editor-main-body" style={{ flex: 1, overflowY: 'auto', padding: '32px 24px 80px 24px' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto', width: '100%' }}>
           <h1 style={{ fontSize: '24px', fontWeight: 800, marginBottom: '8px', color: 'var(--text-primary)', lineHeight: 1.3 }}>
-            {activeDoc?.title || activeDoc?.name}
+            {displayDoc?.title || displayDoc?.name}
           </h1>
           
-          {activeDoc?.subtitle && (
+          {displayDoc?.subtitle && (
             <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid var(--border-color-subtle)' }}>
-              {activeDoc.subtitle}
+              {displayDoc.subtitle}
             </p>
           )}
 
           {/* Sections autonomes ancrées du Document */}
-          {activeDoc?.sections && activeDoc.sections.length > 0 ? (
+          {displayDoc?.sections && displayDoc.sections.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              {activeDoc.sections.map((sec) => (
+              {displayDoc.sections.map((sec) => (
                 <div
                   key={sec.id}
                   id={sec.id}
@@ -101,7 +114,7 @@ export default function LegalReaderView() {
             </div>
           ) : (
             <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.8, fontSize: '14px', color: 'var(--text-primary)', fontFamily: 'Inter, -apple-system, sans-serif' }}>
-              {activeDoc?.content}
+              {displayDoc?.content}
             </div>
           )}
         </div>
@@ -126,7 +139,7 @@ export default function LegalReaderView() {
       }}>
         <button
           className="profile-top-btn"
-          onClick={() => activeDoc && toggleBookmark(activeDoc.id)}
+          onClick={() => displayDoc && toggleFavorite('document', displayDoc.id)}
           title="Sauvegarder dans Ma Box"
           style={{ borderRadius: '20px', padding: '6px 12px', fontSize: '12px', gap: '6px' }}
         >

@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { ChevronDown, FolderOpen, FileText, ListTree, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useDocumentStore } from '../../store/useDocumentStore';
 
 export default function LegalTreeRightSidebar() {
   const { openArticles, activeArticleId, rightSidebarWidth, activeSectionId, scrollToSection } = useApp();
   const [isOpen, setIsOpen] = useState(true);
+  const { documentNodes, currentDocument } = useDocumentStore();
 
   // Single Source of Truth: Document de Niveau 2 actif dans les onglets
-  const activeDoc = openArticles.find(a => a.id === activeArticleId) || openArticles[0];
+  const activeDoc = currentDocument || openArticles.find(a => a.id === activeArticleId) || openArticles[0];
 
   if (!activeDoc) return null;
 
@@ -27,14 +29,14 @@ export default function LegalTreeRightSidebar() {
     );
   }
 
-  const treeNodes = activeDoc.treeNodes || [
+  const treeNodes = (documentNodes && documentNodes.length > 0) ? documentNodes : (activeDoc.treeNodes || [
     {
       title: activeDoc.title || activeDoc.name,
       children: [
         { title: 'Dispositions générales', sectionId: 'sec-intro' }
       ]
     }
-  ];
+  ]);
 
   return (
     <div
