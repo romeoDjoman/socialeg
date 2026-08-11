@@ -1,49 +1,77 @@
-import React, { useState, useEffect } from 'react';
-import { Calendar, ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Calendar, ArrowRight, User, Clock, Download, Sparkles } from 'lucide-react';
 import Breadcrumb from '../ui/Breadcrumb';
 import { useNewsStore } from '../../store/useNewsStore';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 export default function NewsFeedView() {
-  const [activeNews, setActiveNews] = useState(null);
-  const { news, isLoading, fetchNews } = useNewsStore();
+  const { news, isLoading, fetchNews, activeNews, setActiveNews } = useNewsStore();
 
   useEffect(() => {
-    if (news.length === 0) {
+    // Force refresh or fetch if empty when the component mounts
+    if (news.length === 0 && !isLoading) {
       fetchNews();
     }
-  }, [fetchNews, news.length]);
+  }, [fetchNews, news.length, isLoading]);
+
+  // Helper function to get badge colors based on category
+  const getBadgeColors = (category) => {
+    const cat = (category || '').toUpperCase();
+    if (cat.includes('FLASH')) return 'text-red-700 bg-red-50 border-red-200';
+    if (cat.includes('LÉGISLATION')) return 'text-green-700 bg-green-50 border-green-200';
+    if (cat.includes('ÉCONOMIE')) return 'text-blue-700 bg-blue-50 border-blue-200';
+    if (cat.includes('ADMINISTRATION')) return 'text-purple-700 bg-purple-50 border-purple-200';
+    return 'text-gray-700 bg-gray-50 border-gray-200';
+  };
 
   if (activeNews) {
     // Mode Lecture (Détail)
     return (
-      <div className="view-scroll-container" style={{ padding: '24px 48px', overflowY: 'auto', height: '100%' }}>
+      <div className="view-scroll-container bg-white" style={{ padding: '24px 48px', overflowY: 'auto', height: '100%' }}>
         <Breadcrumb style={{ marginBottom: '24px', padding: '0 0 12px 0', borderBottom: '1px solid var(--border-color-subtle)' }} />
         
-        <button 
-          onClick={() => setActiveNews(null)}
-          className="flex items-center gap-2 text-[13px] text-[var(--text-muted)] hover:text-[var(--text-primary)] mb-6 transition-colors"
-        >
-          <ArrowLeft size={16} /> Retour au fil d'actualités
-        </button>
-
-        <div className="max-w-3xl">
-          <div className="flex items-center gap-3 mb-4">
-            <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border uppercase tracking-wide ${activeNews.color}`}>
-              {activeNews.category}
+        <div className="max-w-3xl mx-auto">
+          {/* Métadonnées */}
+          <div className="flex items-center gap-4 mb-4">
+            <span className="text-xs font-bold px-2.5 py-1 rounded-full border text-blue-600 bg-blue-50 border-blue-200 uppercase tracking-wide">
+              {activeNews.category || 'Actualité'}
             </span>
-            <span className="text-[12px] text-[var(--text-muted)] flex items-center gap-1.5">
-              <Calendar size={13} /> {activeNews.date}
-            </span>
+            <div className="flex items-center gap-1.5 text-sm text-gray-500">
+              <User size={15} />
+              <span>Rédaction Socialeg</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-sm text-gray-500">
+              <Clock size={15} />
+              <span>3 min de lecture</span>
+            </div>
+            {activeNews.date && (
+              <div className="flex items-center gap-1.5 text-sm text-gray-500">
+                <Calendar size={15} />
+                <span>{activeNews.date || activeNews.published_at}</span>
+              </div>
+            )}
           </div>
 
-          <h1 className="text-3xl font-extrabold text-[var(--text-primary)] mb-6 leading-tight">
+          <h1 className="text-3xl font-extrabold text-gray-900 mt-4 leading-tight">
             {activeNews.title}
           </h1>
 
-          <div className="p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm">
-            <p className="text-[14px] leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap">
-              {activeNews.content}
-            </p>
+          {/* Barre d'actions */}
+          <div className="flex items-center gap-3 mt-6 pb-6 border-b border-gray-200">
+            <button className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+              <Download size={16} /> Synthèse PDF
+            </button>
+            <button className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-blue-700 rounded-lg text-sm font-medium text-white transition-colors">
+              <Sparkles size={16} /> Poser une question à l'IA
+            </button>
+          </div>
+
+          {/* Conteneur de texte avec Tailwind Typography */}
+          <div className="prose prose-slate max-w-none prose-headings:font-bold prose-a:text-blue-600 mt-8">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {activeNews.content || activeNews.excerpt || ''}
+            </ReactMarkdown>
           </div>
         </div>
       </div>
@@ -52,53 +80,52 @@ export default function NewsFeedView() {
 
   // Mode Timeline (Liste)
   return (
-    <div className="view-scroll-container" style={{ padding: '32px 48px', overflowY: 'auto', height: '100%' }}>
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-2xl font-bold text-[var(--text-primary)] mb-2">L'essentiel de l'Actualité</h1>
-        <p className="text-[13px] text-[var(--text-secondary)] mb-8 pb-4 border-b border-[var(--border-color-subtle)]">
+    <div className="view-scroll-container bg-white" style={{ padding: '32px 48px', overflowY: 'auto', height: '100%' }}>
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">L'essentiel de l'Actualité</h1>
+        <p className="text-gray-500 mb-8 border-b border-gray-200 pb-4">
           Veille juridique, sociale et fiscale en Côte d'Ivoire.
         </p>
 
-        <div className="relative border-l border-[var(--border-color-subtle)] ml-3 space-y-8 pb-12">
+        <div className="flex flex-col gap-0 pb-12">
           {isLoading ? (
-            // Skeleton Loader
-            [1, 2, 3].map((i) => (
-              <div key={i} className="relative pl-6">
-                <div className="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-[var(--border-color)]"></div>
-                <div className="animate-pulse flex flex-col gap-3 p-5 border border-[var(--border-color-subtle)] rounded-xl bg-[var(--bg-card)]">
-                  <div className="flex gap-3 mb-2">
-                    <div className="h-4 w-20 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
-                    <div className="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
-                  </div>
-                  <div className="h-5 w-3/4 bg-gray-200 dark:bg-gray-700 rounded"></div>
-                  <div className="h-4 w-full bg-gray-200 dark:bg-gray-700 rounded mt-2"></div>
-                  <div className="h-4 w-5/6 bg-gray-200 dark:bg-gray-700 rounded"></div>
+            // Skeletons
+            Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="border-b border-gray-200 py-6 px-6">
+                <div className="flex justify-between items-center mb-2">
+                  <div className="h-5 w-24 bg-gray-200 rounded animate-pulse"></div>
+                  <div className="h-4 w-20 bg-gray-200 rounded animate-pulse"></div>
                 </div>
+                <div className="h-6 w-3/4 bg-gray-200 rounded animate-pulse mt-2 mb-2"></div>
+                <div className="h-4 w-full bg-gray-200 rounded animate-pulse mb-1"></div>
+                <div className="h-4 w-5/6 bg-gray-200 rounded animate-pulse mb-3"></div>
+                <div className="h-4 w-32 bg-gray-200 rounded animate-pulse"></div>
               </div>
             ))
           ) : (
             news.map((item) => (
-              <div key={item.id} className="relative pl-6 group cursor-pointer" onClick={() => setActiveNews(item)}>
-                {/* Timeline dot */}
-                <div className="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-[var(--bg-app)] border-2 border-[var(--accent-color)] group-hover:bg-[var(--accent-color)] transition-colors"></div>
-                
-                <div className="flex items-center gap-3 mb-2">
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border uppercase tracking-wider ${item.color || 'text-blue-600 bg-blue-50 border-blue-100'}`}>
+              <div 
+                key={item.id} 
+                className="border-b border-gray-200 py-6 px-6 hover:bg-gray-50 transition-colors cursor-pointer group"
+                onClick={() => setActiveNews(item)}
+              >
+                <div className="flex items-center justify-between">
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full border uppercase tracking-wider ${getBadgeColors(item.category)}`}>
                     {item.category}
                   </span>
-                  <span className="text-[12px] text-[var(--text-muted)]">{item.date}</span>
+                  <span className="text-xs text-gray-400">{item.date || item.published_at}</span>
                 </div>
                 
-                <div className="bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] transition-colors border border-[var(--border-color)] rounded-xl p-5 shadow-sm group-hover:border-[var(--accent-color)]">
-                  <h3 className="text-[15px] font-bold text-[var(--text-primary)] mb-2 leading-snug group-hover:text-[var(--accent-color)] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-[13px] text-[var(--text-secondary)] leading-relaxed mb-4">
-                    {item.excerpt}
-                  </p>
-                  <div className="flex items-center text-[12px] font-semibold text-[var(--accent-color)] gap-1">
-                    Lire l'article complet <ArrowRight size={14} />
-                  </div>
+                <h3 className="text-xl font-bold text-gray-900 mt-2 mb-2 group-hover:text-blue-600 transition-colors">
+                  {item.title}
+                </h3>
+                
+                <p className="text-sm text-gray-600 line-clamp-2">
+                  {item.excerpt || (item.content ? item.content.substring(0, 150) + '...' : '')}
+                </p>
+                
+                <div className="text-sm text-blue-600 font-medium mt-3 inline-block group-hover:underline">
+                  Lire l'article complet <ArrowRight size={14} className="inline ml-1" />
                 </div>
               </div>
             ))

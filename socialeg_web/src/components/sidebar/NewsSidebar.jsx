@@ -1,22 +1,17 @@
 import React from 'react';
 import { Search } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useNewsStore } from '../../store/useNewsStore';
 
 export default function NewsSidebar() {
-  const {
-    newsArticles,
-    activeNewsId,
-    setActiveNewsId,
-    newsCategoryFilter,
-    setNewsCategoryFilter,
-    sidebarWidth
-  } = useApp();
+  const { sidebarWidth } = useApp();
+  const { news, isLoading, activeNews, setActiveNews, categoryFilter, setCategoryFilter } = useNewsStore();
 
   const categories = ['TOUS', 'LÉGISLATION', 'ÉCONOMIE & SOCIAL', 'ADMINISTRATION', 'FLASH INFO'];
 
-  const filteredArticles = newsCategoryFilter === 'TOUS'
-    ? newsArticles
-    : newsArticles.filter(a => a.category === newsCategoryFilter);
+  const filteredArticles = categoryFilter === 'TOUS'
+    ? news
+    : news.filter(a => a.category === categoryFilter);
 
   return (
     <div className="explorer-sidebar" style={{ width: `${sidebarWidth}px`, minWidth: `${sidebarWidth}px` }}>
@@ -39,14 +34,14 @@ export default function NewsSidebar() {
         {categories.map((cat) => (
           <button
             key={cat}
-            onClick={() => setNewsCategoryFilter(cat)}
+            onClick={() => setCategoryFilter(cat)}
             style={{
               padding: '3px 7px',
               fontSize: '10.5px',
-              fontWeight: newsCategoryFilter === cat ? 700 : 500,
+              fontWeight: categoryFilter === cat ? 700 : 500,
               borderRadius: '12px',
-              backgroundColor: newsCategoryFilter === cat ? 'var(--accent-color)' : 'var(--bg-card-subtle)',
-              color: newsCategoryFilter === cat ? 'white' : 'var(--text-secondary)',
+              backgroundColor: categoryFilter === cat ? 'var(--accent-color)' : 'var(--bg-card-subtle)',
+              color: categoryFilter === cat ? 'white' : 'var(--text-secondary)',
               border: '1px solid var(--border-color)',
               cursor: 'pointer'
             }}
@@ -58,41 +53,51 @@ export default function NewsSidebar() {
 
       {/* Liste des cartes d'actualités unifiées */}
       <div className="sidebar-content" style={{ padding: '0 8px', flex: 1, overflowY: 'auto' }}>
-        {filteredArticles.map((art) => {
-          const isActive = activeNewsId === art.id;
-          return (
-            <div
-              key={art.id}
-              onClick={() => setActiveNewsId(art.id)}
-              className={`sidebar-item ${isActive ? 'active' : ''}`}
-              style={{
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                padding: '8px 10px',
-                marginBottom: '6px',
-                borderRadius: '6px',
-                border: '1px solid var(--border-color-subtle)',
-                cursor: 'pointer'
-              }}
-            >
-              <div style={{ width: '100%', marginBottom: '2px' }}>
-                <span style={{ fontWeight: 600, fontSize: '13px', color: isActive ? 'var(--text-primary)' : 'var(--accent-color)' }}>
-                  {art.title}
-                </span>
-              </div>
-
-              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: '1.4', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                {art.excerpt}
-              </span>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
-                <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>{art.category}</span>
-                <span>•</span>
-                <span>{art.date}</span>
-              </div>
+        {isLoading ? (
+          Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} className="animate-pulse sidebar-item" style={{ flexDirection: 'column', alignItems: 'flex-start', padding: '8px 10px', marginBottom: '6px', borderRadius: '6px', border: '1px solid var(--border-color-subtle)' }}>
+              <div className="h-4 w-3/4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
+              <div className="h-3 w-full bg-gray-200 dark:bg-gray-700 rounded mb-1"></div>
+              <div className="h-3 w-1/2 bg-gray-200 dark:bg-gray-700 rounded mt-2"></div>
             </div>
-          );
-        })}
+          ))
+        ) : (
+          filteredArticles.map((art) => {
+            const isActive = activeNews?.id === art.id;
+            return (
+              <div
+                key={art.id}
+                onClick={() => setActiveNews(art)}
+                className={`sidebar-item ${isActive ? 'active' : ''}`}
+                style={{
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                  padding: '8px 10px',
+                  marginBottom: '6px',
+                  borderRadius: '6px',
+                  border: '1px solid var(--border-color-subtle)',
+                  cursor: 'pointer'
+                }}
+              >
+                <div style={{ width: '100%', marginBottom: '2px' }}>
+                  <span style={{ fontWeight: 600, fontSize: '13px', color: isActive ? 'var(--text-primary)' : 'var(--accent-color)' }}>
+                    {art.title}
+                  </span>
+                </div>
+
+                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: '1.4', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                  {art.excerpt || (art.content ? art.content.substring(0, 80) + '...' : '')}
+                </span>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
+                  <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>{art.category}</span>
+                  {(art.date || art.published_at) && <span>•</span>}
+                  <span>{art.date || art.published_at}</span>
+                </div>
+              </div>
+            );
+          })
+        )}
       </div>
     </div>
   );

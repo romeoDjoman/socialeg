@@ -109,7 +109,7 @@ export default function LegalExplorerSidebar() {
                   alignItems: 'stretch',
                   padding: '12px',
                   marginBottom: '8px',
-                  border: 'none',
+                  border: '1px solid var(--border-color-subtle)',
                   borderRadius: '6px',
                   cursor: 'pointer'
                 }}

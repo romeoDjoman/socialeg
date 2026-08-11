@@ -1,5 +1,6 @@
 import { useApp } from '../context/AppContext';
 import { useDocumentStore } from '../store/useDocumentStore';
+import { useNewsStore } from '../store/useNewsStore';
 
 /**
  * Custom Hook: useBreadcrumb()
@@ -17,13 +18,12 @@ export function useBreadcrumb() {
     activeActivity,
     openArticles,
     activeArticleId,
-    newsArticles,
-    activeNewsId,
     revuesArticles,
     activeRevueId
   } = useApp();
 
   const { currentDocument } = useDocumentStore();
+  const { activeNews } = useNewsStore();
 
   // Niveau 0 : Modules Principaux
   const moduleMap = {
@@ -69,9 +69,13 @@ export function useBreadcrumb() {
 
   // Module : Actualités
   if (activeActivity === 'news') {
-    const activeNews = newsArticles.find(n => n.id === activeNewsId) || newsArticles[0];
-    const category = activeNews?.category || 'Informations';
-    const title = activeNews?.title || 'Actualité';
+    if (!activeNews) {
+      return [
+        { level: 0, label: currentModule.label }
+      ];
+    }
+    const category = activeNews.category || 'Informations';
+    const title = activeNews.title || 'Actualité';
 
     return [
       { level: 0, label: currentModule.label },
