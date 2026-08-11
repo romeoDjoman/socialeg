@@ -1,74 +1,61 @@
 import React from 'react';
-import AppLayout from '@/components/layout/AppLayout';
-import HomeSidebar from '@/components/layout/HomeSidebar';
-import TopNavBar from '@/components/layout/TopNavBar';
+import Link from 'next/link';
+import { Apple, Monitor } from 'lucide-react';
 
-// Sub-components
-import HeroIntro from '@/components/ui/HeroIntro';
-import HeroBentoGrid from '@/components/ui/HeroBentoGrid';
-import LegalNewsTimeline from '@/components/ui/LegalNewsTimeline';
-import PremiumToolsGrid from '@/components/ui/PremiumToolsGrid';
-import ConversionSection from '@/components/ui/ConversionSection';
-
-// TypeScript Interfaces to simulate backend data structure
-export interface NewsArticle {
-  id: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  category: string;
-  isPremium: boolean;
-}
-
-export interface Tool {
-  id: string;
-  title: string;
-  iconName: string;
-  href: string;
-  isBestseller: boolean;
-}
-
-export default function HomePage() {
-  // We simulate fetching these from Laravel API later
-  const mockNews: NewsArticle[] = [];
-  const mockTools: Tool[] = [];
-
+export default function LandingPage() {
   return (
-    <AppLayout 
-      secondarySidebar={<HomeSidebar />}
-      rightSidebar={null} // AUCUNE barre latérale à droite
-      maxWidthClass="max-w-[1100px]" // Conteneur centralisé respirant
-      bgClass="bg-[#F5F5F7] dark:bg-neutral-950" // Fond gris très clair
-    >
-      <div className="w-full pb-20 pt-8 animate-in fade-in duration-500 space-y-24">
+    <main className="min-h-screen bg-[var(--bg-app)] text-[var(--foreground)] flex flex-col items-center justify-center p-6 sm:p-12">
+      
+      {/* En-tête */}
+      <div className="max-w-3xl flex flex-col items-center text-center mb-16 mt-8">
+        <span className="inline-block py-1.5 px-4 mb-6 bg-[var(--accent-color)]/10 text-[var(--accent-color)] text-sm font-bold tracking-wider rounded-full uppercase border border-[var(--accent-color)]/20">
+          LA 1ÈRE LEGALTECH IVOIRIENNE
+        </span>
         
-        {/* Navigation horizontale spécifique à l'accueil */}
-        <TopNavBar />
-
-        {/* 1. Section Hero (L'accroche) */}
-        <HeroIntro />
-
-        {/* 2. Section "À la une" (Bento Grid pleine largeur) */}
-        <section className="w-full">
-          <HeroBentoGrid />
-        </section>
-
-        {/* 3. Section "Dernières publications" (Timeline Centrale centrée max-w-3xl) */}
-        <section className="w-full max-w-3xl mx-auto">
-          <LegalNewsTimeline />
-        </section>
-
-        {/* 4. Section "Outils & Simulateurs" (Grille pleine largeur) */}
-        <section className="w-full">
-          <PremiumToolsGrid />
-        </section>
-
-        {/* 5. Section Conversion & Social Proof */}
-        <section className="w-full">
-          <ConversionSection />
-        </section>
+        <h1 className="text-4xl sm:text-6xl font-bold mb-6 tracking-tight">
+          Sécurisez vos décisions RH.
+        </h1>
         
+        <p className="text-lg sm:text-xl opacity-80 mb-10 leading-relaxed max-w-2xl">
+          Socialeg est l'infrastructure LegalTech ivoirienne de référence. Démocratisez, digitalisez et automatisez votre accès à la législation et à la jurisprudence.
+        </p>
+        
+        <Link 
+          href="/workspace" 
+          className="inline-flex items-center justify-center bg-[var(--accent-color)] text-white font-semibold py-4 px-10 rounded-full hover:opacity-90 transition-opacity shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+        >
+          Ouvrir l'Espace de Travail
+        </Link>
       </div>
-    </AppLayout>
+
+      {/* Grille Bento pour promouvoir la version Desktop */}
+      <div className="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
+        
+        {/* Carte macOS */}
+        <div className="bg-[var(--bg-card)] rounded-3xl p-8 shadow-md border border-gray-200/60 dark:border-gray-800 flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+          <div className="w-16 h-16 bg-gray-50 dark:bg-gray-800/50 rounded-2xl flex items-center justify-center mb-6">
+            <Apple className="w-8 h-8 text-[var(--foreground)]" />
+          </div>
+          <h2 className="text-2xl font-semibold mb-2">Version macOS</h2>
+          <p className="opacity-60 mb-8">Bientôt disponible pour Apple Silicon et Intel</p>
+          <button disabled className="w-full py-3 px-6 bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 rounded-xl font-medium cursor-not-allowed">
+            Prochainement
+          </button>
+        </div>
+
+        {/* Carte Windows */}
+        <div className="bg-[var(--bg-card)] rounded-3xl p-8 shadow-md border border-gray-200/60 dark:border-gray-800 flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+          <div className="w-16 h-16 bg-gray-50 dark:bg-gray-800/50 rounded-2xl flex items-center justify-center mb-6">
+            <Monitor className="w-8 h-8 text-[var(--foreground)]" />
+          </div>
+          <h2 className="text-2xl font-semibold mb-2">Version Windows</h2>
+          <p className="opacity-60 mb-8">Bientôt disponible pour Windows 10 et 11</p>
+          <button disabled className="w-full py-3 px-6 bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 rounded-xl font-medium cursor-not-allowed">
+            Prochainement
+          </button>
+        </div>
+
+      </div>
+    </main>
   );
 }
