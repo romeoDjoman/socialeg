@@ -122,13 +122,92 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN : 3D PHONE + PHYSICAL CARD ON GREEN FLUTED PODIUMS */}
+        {/* RIGHT COLUMN : PROFESSIONAL SAAS LABOR LAW MOCKUP WITH FLOATING WIDGETS */}
         <div className="rev-exact-hero-right">
-          <img 
-            src="/hero_device_transparent.png" 
-            alt="Socialeg Droit Social Ivoirien et Carte Membre" 
-            className="rev-hero-3d-img"
-          />
+          <div className="rev-pro-device-wrapper">
+            {/* Badge flottant supérieur droit : Code du travail consolidé */}
+            <div className="rev-floating-badge badge-top-right">
+              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#ecfdf5', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Scale size={20} />
+              </div>
+              <div style={{ textAlign: 'left' }}>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>Loi n° 2015-532</div>
+                <div style={{ fontSize: '11px', color: '#64748b' }}>Code du Travail CI</div>
+              </div>
+            </div>
+
+            {/* Chassis du smartphone avec écran applicatif réel */}
+            <div className="rev-pro-phone-chassis">
+              <div className="rev-pro-dynamic-island" />
+              <div className="rev-pro-screen">
+                <div className="rev-pro-header">
+                  <div className="rev-pro-brand">
+                    <Scale size={18} color="#2563eb" />
+                    <span>Socialeg</span>
+                  </div>
+                  <div className="rev-pro-country-pill">
+                    🇨🇮 Côte d'Ivoire
+                  </div>
+                </div>
+
+                {/* Carte à la une : Simulateur d'indemnités */}
+                <div className="rev-pro-card-featured">
+                  <div className="rev-pro-card-tag">Simulateur Officiel</div>
+                  <div className="rev-pro-card-title">Indemnités de Rupture</div>
+                  <div className="rev-pro-card-meta">
+                    <span>Préavis & Licenciement</span>
+                    <span>•</span>
+                    <span style={{ color: '#4ade80' }}>Conforme CCIB</span>
+                  </div>
+                </div>
+
+                {/* Grille de raccourcis professionnels */}
+                <div className="rev-pro-quick-actions">
+                  <div className="rev-pro-action-item">
+                    <div className="rev-pro-action-icon" style={{ background: '#eff6ff', color: '#2563eb' }}>
+                      <FileText size={16} />
+                    </div>
+                    <div className="rev-pro-action-label">Code du Travail</div>
+                    <div className="rev-pro-action-sub">400+ Articles</div>
+                  </div>
+
+                  <div className="rev-pro-action-item">
+                    <div className="rev-pro-action-icon" style={{ background: '#f0fdf4', color: '#16a34a' }}>
+                      <Percent size={16} />
+                    </div>
+                    <div className="rev-pro-action-label">Cotisations CNPS</div>
+                    <div className="rev-pro-action-sub">Taux & Plafonds</div>
+                  </div>
+                </div>
+
+                {/* Liste des derniers décrets */}
+                <div className="rev-pro-recent-list">
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '8px', letterSpacing: '0.04em' }}>
+                    Dernières mises à jour
+                  </div>
+                  <div className="rev-pro-recent-row">
+                    <span style={{ fontWeight: 600 }}>Décret SMIG officiel</span>
+                    <span style={{ color: '#059669', fontWeight: 700 }}>75 000 FCFA</span>
+                  </div>
+                  <div className="rev-pro-recent-row">
+                    <span style={{ fontWeight: 600 }}>Plafond Retraite CNPS</span>
+                    <span style={{ color: '#2563eb', fontWeight: 700 }}>3 375 000 F</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Badge flottant inférieur gauche : Sécurité des calculs */}
+            <div className="rev-floating-badge badge-bottom-left">
+              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Shield size={20} />
+              </div>
+              <div style={{ textAlign: 'left' }}>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>Calculs Certifiés</div>
+                <div style={{ fontSize: '11px', color: '#64748b' }}>Jurisprudence validée</div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
