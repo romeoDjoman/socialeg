@@ -59,44 +59,54 @@
 /* HERO SECTION 2-COLUMNS WITH WARM BEIGE CANVAS */
 .rev-exact-hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 92vh;
   display: flex;
   align-items: center;
-  padding: 110px 60px 40px 60px;
-  background: radial-gradient(circle at 10% 20%, #fbfaf8 0%, #edeae3 60%, #e8e3d8 100%);
+  justify-content: space-between;
+  padding: 120px 80px 60px 80px;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: transparent;
   overflow: hidden;
+}
+
+@media (max-width: 1200px) {
+  .rev-exact-hero {
+    padding: 110px 48px 50px 48px;
+  }
 }
 
 @media (max-width: 992px) {
   .rev-exact-hero {
     flex-direction: column;
-    padding: 100px 24px 60px 24px;
+    padding: 100px 32px 60px 32px;
     text-align: left;
   }
 }
 
 .rev-exact-hero-left {
   flex: 1;
-  max-width: 650px;
+  max-width: 580px;
   z-index: 10;
+  padding-right: 20px;
 }
 
 .rev-exact-headline {
-  font-size: clamp(48px, 6vw, 84px);
+  font-size: clamp(38px, 4.4vw, 56px);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
   color: #0c0d0e;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .rev-exact-subtext {
   font-family: 'Inter', sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.65;
   color: #4b525d;
-  margin-bottom: 24px;
-  max-width: 540px;
+  margin-bottom: 20px;
+  max-width: 500px;
 }
 
 .rev-exact-subtext a {
@@ -108,10 +118,12 @@
 
 .rev-exact-callout {
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  color: #1a1c1e;
-  margin-bottom: 20px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #555b63;
+  margin-bottom: 24px;
+  max-width: 480px;
 }
 
 /* REVOLUT PHONE INPUT GROUP WITH COUNTRY SELECTOR */
@@ -263,18 +275,21 @@
   flex: 1;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-end;
   position: relative;
   height: 100%;
-  min-height: 580px;
+  min-height: 520px;
+  max-width: 600px;
+  padding-bottom: 0;
 }
 
 .rev-hero-3d-img {
-  max-width: 640px;
+  max-width: 540px;
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.15));
+  filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.12));
+  transform: translateY(10px);
 }
 
 /* SECTION 2 : REVOLUT DARK CARDS BANNER ("Votre salaire, repensé") */
