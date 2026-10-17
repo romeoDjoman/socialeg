@@ -1,0 +1,493 @@
+/* ==========================================================================
+   DOCTRINE.FR & FRANCE TRAVAIL PURE WHITE LEGAL PORTAL ARCHITECTURE
+   Clean white background, elegant typography, mega-menus, search intelligence,
+   and social law data presentation.
+   ========================================================================== */
+
+.doctrine-portal {
+  background-color: #ffffff;
+  color: #111827;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1. TOP HEADER / MEGA-NAV (DOCTRINE.FR STYLE) */
+.doctrine-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+}
+
+@media (max-width: 900px) {
+  .doctrine-header {
+    padding: 0 20px;
+    height: 64px;
+  }
+}
+
+.doctrine-header-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.doctrine-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.03em;
+}
+
+.doctrine-logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: #059669; /* Doctrine Emerald Green */
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.doctrine-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .doctrine-nav {
+    display: none;
+  }
+}
+
+.doctrine-nav-item {
+  position: relative;
+}
+
+.doctrine-nav-btn {
+  border: none;
+  background: transparent;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  transition: color 0.15s ease;
+}
+
+.doctrine-nav-btn:hover,
+.doctrine-nav-btn.active {
+  color: #111827;
+  font-weight: 600;
+}
+
+.doctrine-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.doctrine-login-btn {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: color 0.15s ease;
+}
+
+.doctrine-login-btn:hover {
+  color: #111827;
+}
+
+.doctrine-cta-btn {
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.doctrine-cta-btn:hover {
+  background-color: #262626;
+}
+
+/* 2. MEGA-MENU FLYOUT (MATCHING SCREENSHOT 1) */
+.doctrine-megamenu {
+  position: absolute;
+  top: 72px;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  padding: 40px 48px;
+  z-index: 90;
+  animation: doctrineFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes doctrineFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.doctrine-megamenu-grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+.doctrine-col-heading {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.doctrine-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.doctrine-menu-link {
+  text-decoration: none;
+  display: block;
+  cursor: pointer;
+}
+
+.doctrine-menu-item-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+  transition: color 0.15s ease;
+}
+
+.doctrine-menu-link:hover .doctrine-menu-item-title {
+  color: #059669;
+}
+
+.doctrine-menu-item-desc {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #6b7280;
+}
+
+/* Testimonial Box in Mega Menu */
+.doctrine-megamenu-card {
+  background: #f9fafb;
+  border: 1px solid #f3f4f6;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.doctrine-avatar-banner {
+  width: 100%;
+  height: 160px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.doctrine-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.doctrine-card-quote {
+  font-size: 12.5px;
+  color: #4b525d;
+  line-height: 1.5;
+}
+
+/* 3. HERO CONTENTIEUX SECTION (MATCHING SCREENSHOT 2) */
+.doctrine-hero-section {
+  padding: 80px 48px 60px 48px;
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .doctrine-hero-section {
+    padding: 40px 20px;
+  }
+}
+
+.doctrine-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 900px) {
+  .doctrine-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.doctrine-hero-pill {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.doctrine-hero-h1 {
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #111827;
+}
+
+.doctrine-hero-desc {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4b525d;
+  margin-bottom: 28px;
+  max-width: 480px;
+}
+
+.doctrine-demo-btn {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.doctrine-demo-btn:hover {
+  background-color: #262626;
+}
+
+/* 4. FRANCE TRAVAIL SEARCH ENGINE INTELLIGENCE */
+.ft-search-container {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.ft-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px 20px;
+  font-size: 16px;
+  color: #111827;
+  background: transparent;
+}
+
+.ft-search-input::placeholder {
+  color: #9ca3af;
+}
+
+.ft-search-button {
+  background-color: #059669;
+  color: #ffffff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.ft-search-button:hover {
+  background-color: #047857;
+}
+
+/* Client Logos Bar */
+.doctrine-logos-section {
+  text-align: center;
+  padding: 40px 0;
+  border-top: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f3f4f6;
+  margin-bottom: 70px;
+}
+
+.doctrine-logos-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.doctrine-logos-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.doctrine-logo-card {
+  height: 52px;
+  padding: 0 24px;
+  background: #f9fafb;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #374151;
+  letter-spacing: 0.05em;
+  border: 1px solid #f3f4f6;
+}
+
+/* 5. RESULTATS CONCRETS (METRICS CARDS FROM SCREENSHOT 2) */
+.doctrine-metrics-section {
+  margin-bottom: 80px;
+}
+
+.doctrine-metrics-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.doctrine-metrics-title em {
+  font-style: italic;
+  font-weight: 700;
+  color: #059669;
+}
+
+.doctrine-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 800px) {
+  .doctrine-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.doctrine-metric-card {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 36px 32px;
+  border: 1px solid #f3f4f6;
+}
+
+.doctrine-metric-value {
+  font-size: 48px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+
+.doctrine-metric-desc {
+  font-size: 14px;
+  color: #4b525d;
+  line-height: 1.5;
+}
+
+/* 6. FRANCE TRAVAIL & DOCTRINE DOCUMENT READER VIEW */
+.doctrine-doc-viewer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background: #ffffff;
+}
+
+.doctrine-doc-header {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.doctrine-doc-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: #ecfdf5;
+  color: #059669;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.doctrine-article-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 20px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.doctrine-article-card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.doctrine-article-num {
+  font-size: 16px;
+  font-weight: 800;
+  color: #059669;
+  margin-bottom: 10px;
+}
+
+.doctrine-article-body {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #374151;
+}
