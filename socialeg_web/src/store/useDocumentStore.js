@@ -24,8 +24,9 @@ export const useDocumentStore = create((set) => ({
   fetchDocuments: async (params = {}) => {
     set({ isFetchingList: true, listError: null });
     try {
-      const docs = await ApiService.getDocuments(params);
-      set({ documents: docs || [], isFetchingList: false });
+      const data = await ApiService.getDocuments(params);
+      const docs = Array.isArray(data) ? data : (data?.data || []);
+      set({ documents: docs, isFetchingList: false });
     } catch (error) {
       set({ listError: error.message, isFetchingList: false, documents: [] });
     }

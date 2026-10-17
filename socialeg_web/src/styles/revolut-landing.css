@@ -1,0 +1,658 @@
+/* ==========================================================================
+   REVOLUT-INSPIRED DESIGN SYSTEM FOR SOCIALEG LANDING PAGE
+   Pure precision, dark mode canvas, Aeonik/Plus Jakarta Sans aesthetic,
+   pill buttons, interactive cards & fintech-grade visual polish.
+   ========================================================================== */
+
+:root {
+  --rev-bg-dark: #000000;
+  --rev-bg-surface-dark: #0c0d0e;
+  --rev-bg-card-dark: #141518;
+  --rev-bg-card-hover: #1b1d22;
+  --rev-border-dark: rgba(255, 255, 255, 0.1);
+  --rev-border-light-subtle: rgba(255, 255, 255, 0.05);
+
+  --rev-text-primary-dark: #ffffff;
+  --rev-text-secondary-dark: #9da3ae;
+  --rev-text-muted-dark: #636b78;
+
+  --rev-bg-light: #ffffff;
+  --rev-bg-surface-light: #f7f9fb;
+  --rev-bg-card-light: #ffffff;
+  --rev-border-light: #e5e9ee;
+  --rev-text-primary-light: #121417;
+  --rev-text-secondary-light: #525a66;
+
+  --rev-accent-blue: #3b82f6;
+  --rev-accent-cyan: #06b6d4;
+  --rev-accent-purple: #8b5cf6;
+  --rev-accent-green: #10b981;
+  --rev-accent-amber: #f59e0b;
+
+  --rev-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --rev-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --rev-font-mono: 'JetBrains Mono', monospace;
+}
+
+.rev-landing {
+  font-family: var(--rev-font-body);
+  background-color: var(--rev-bg-dark);
+  color: var(--rev-text-primary-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* NAVBAR */
+.rev-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--rev-border-dark);
+  transition: all 0.3s ease;
+}
+
+.rev-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+  font-family: var(--rev-font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+.rev-nav-logo-badge {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+}
+
+.rev-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rev-nav-link {
+  color: var(--rev-text-secondary-dark);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.rev-nav-link:hover {
+  color: #ffffff;
+}
+
+.rev-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* REVOLUT PILL BUTTONS */
+.rev-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  font-family: var(--rev-font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.rev-btn-white {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.rev-btn-white:hover {
+  background-color: #e5e7eb;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+}
+
+.rev-btn-dark {
+  background-color: #191c1f;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.rev-btn-dark:hover {
+  background-color: #272a2e;
+  color: #ffffff;
+}
+
+.rev-btn-ghost {
+  background: transparent;
+  color: var(--rev-text-secondary-dark);
+}
+
+.rev-btn-ghost:hover {
+  color: #ffffff;
+}
+
+.rev-btn-lg {
+  padding: 16px 36px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* HERO SECTION */
+.rev-hero {
+  position: relative;
+  min-height: 100vh;
+  padding-top: 140px;
+  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Glow orb background */
+.rev-hero-glow {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, rgba(6, 182, 212, 0.08) 50%, transparent 75%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rev-hero-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: var(--rev-text-secondary-dark);
+  margin-bottom: 28px;
+  backdrop-filter: blur(10px);
+}
+
+.rev-hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.rev-hero-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--rev-font-display);
+  font-size: clamp(44px, 7vw, 92px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  max-width: 1050px;
+  margin: 0 auto 24px auto;
+  color: #ffffff;
+}
+
+.rev-hero-title span.rev-gradient-text {
+  background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rev-hero-subtitle {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.5;
+  color: var(--rev-text-secondary-dark);
+  max-width: 680px;
+  margin: 0 auto 36px auto;
+  font-weight: 400;
+}
+
+.rev-hero-ctas {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+.rev-hero-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  text-align: left;
+}
+
+/* HERO MOCKUP / CARD SHOWCASE */
+.rev-hero-visual {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.rev-mockup-frame {
+  background: linear-gradient(180deg, #18191c 0%, #0d0e10 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8),
+              0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  position: relative;
+}
+
+.rev-mockup-bar {
+  height: 48px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  justify-content: space-between;
+}
+
+.rev-mockup-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.rev-mockup-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.rev-mockup-content {
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 2fr 1.2fr;
+  gap: 24px;
+  text-align: left;
+}
+
+@media (max-width: 868px) {
+  .rev-mockup-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FLOATING METAL CARDS LIKE REVOLUT */
+.rev-card-widget {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.rev-card-widget:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* STATS ROW */
+.rev-stats-section {
+  padding: 70px 40px;
+  border-top: 1px solid var(--rev-border-dark);
+  border-bottom: 1px solid var(--rev-border-dark);
+  background: var(--rev-bg-dark);
+}
+
+.rev-stats-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 768px) {
+  .rev-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.rev-stat-item {
+  text-align: left;
+}
+
+.rev-stat-number {
+  font-family: var(--rev-font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.rev-stat-label {
+  font-size: 14px;
+  color: var(--rev-text-secondary-dark);
+  line-height: 1.4;
+}
+
+/* PRODUCT BENTO GRID (WHITE SECTION LIKE REVOLUT) */
+.rev-section-light {
+  background-color: var(--rev-bg-light);
+  color: var(--rev-text-primary-light);
+  padding: 120px 40px;
+}
+
+.rev-section-header {
+  max-width: 1160px;
+  margin: 0 auto 64px auto;
+  text-align: left;
+}
+
+.rev-section-tag {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #2563eb;
+  margin-bottom: 16px;
+}
+
+.rev-section-title {
+  font-family: var(--rev-font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #111827;
+  max-width: 850px;
+}
+
+.rev-bento-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.rev-bento-col-8 {
+  grid-column: span 8;
+}
+
+.rev-bento-col-4 {
+  grid-column: span 4;
+}
+
+.rev-bento-col-6 {
+  grid-column: span 6;
+}
+
+.rev-bento-col-12 {
+  grid-column: span 12;
+}
+
+@media (max-width: 900px) {
+  .rev-bento-col-8,
+  .rev-bento-col-4,
+  .rev-bento-col-6 {
+    grid-column: span 12;
+  }
+}
+
+.rev-bento-card {
+  background: var(--rev-bg-surface-light);
+  border: 1px solid var(--rev-border-light);
+  border-radius: 28px;
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rev-bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.06);
+}
+
+.rev-bento-card-dark {
+  background: #0f1012;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rev-bento-title {
+  font-family: var(--rev-font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.rev-bento-desc {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--rev-text-secondary-light);
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.rev-bento-card-dark .rev-bento-desc {
+  color: var(--rev-text-secondary-dark);
+}
+
+/* COMPARISON / PLANS (LIKE REVOLUT STANDARD, PLUS, METAL) */
+.rev-plans-section {
+  background: var(--rev-bg-dark);
+  padding: 120px 40px;
+  color: #ffffff;
+}
+
+.rev-plans-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 868px) {
+  .rev-plans-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rev-plan-card {
+  background: #0d0e10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.rev-plan-card.featured {
+  border-color: #3b82f6;
+  background: linear-gradient(180deg, #111827 0%, #0d0e10 100%);
+  box-shadow: 0 0 50px -10px rgba(59, 130, 246, 0.25);
+}
+
+.rev-plan-pill {
+  position: absolute;
+  top: -14px;
+  right: 32px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 14px;
+  border-radius: 9999px;
+}
+
+.rev-plan-name {
+  font-family: var(--rev-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.rev-plan-price {
+  font-family: var(--rev-font-display);
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+
+.rev-plan-price span {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--rev-text-secondary-dark);
+}
+
+.rev-plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 36px 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rev-plan-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+/* BIG CALL TO ACTION BANNER (LIKE REVOLUT APP DOWNLOAD) */
+.rev-cta-banner {
+  max-width: 1160px;
+  margin: 0 auto 120px auto;
+  padding: 80px 60px;
+  border-radius: 36px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
+}
+
+@media (max-width: 868px) {
+  .rev-cta-banner {
+    flex-direction: column;
+    padding: 48px 32px;
+    text-align: center;
+    gap: 32px;
+  }
+}
+
+/* FOOTER */
+.rev-footer {
+  background-color: #000000;
+  border-top: 1px solid var(--rev-border-dark);
+  padding: 80px 40px 40px 40px;
+  color: var(--rev-text-muted-dark);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rev-footer-grid {
+  max-width: 1160px;
+  margin: 0 auto 60px auto;
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 40px;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .rev-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rev-footer-col h4 {
+  color: #ffffff;
+  font-family: var(--rev-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.rev-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rev-footer-links a {
+  color: var(--rev-text-secondary-dark);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.rev-footer-links a:hover {
+  color: #ffffff;
+}

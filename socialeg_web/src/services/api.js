@@ -70,7 +70,7 @@ export const ApiService = {
    */
   async getDocuments(params = {}) {
     const query = new URLSearchParams(params).toString();
-    return fetchClient(`/documents?${query}`);
+    return fetchClient(`/legal-documents?${query}`);
   },
 
   /**
@@ -79,7 +79,7 @@ export const ApiService = {
    * @returns {Promise<{document: import('../types').LegalDocument, nodes: any[]}>}
    */
   async getDocumentDetails(documentId) {
-    return fetchClient(`/documents/${documentId}`);
+    return fetchClient(`/legal-documents/${documentId}`);
   },
 
   /**

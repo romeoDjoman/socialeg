@@ -1,28 +1,68 @@
 :root, [data-theme="light"] {
-  /* Light Theme Variables - Expert Slate & Royal Blue Palette */
-  --bg-app: #F8FAFC;
-  --bg-sidebar: #F1F5F9;
-  --bg-sidebar-hover: #E2E8F0;
-  --bg-sidebar-active: #CBD5E1;
+  /* Official Revolut RUI Global Design Tokens */
+  --rui-font-marketing: "Aeonik Pro", "Plus Jakarta Sans", "Inter", sans-serif;
+  --rui-font-size-display1: clamp(2.8rem, 5.5vw, 4.5rem);
+  --rui-font-weight-display1: 800;
+
+  /* Official Revolut Spacing Scale */
+  --rui-space-sp100: 0.25rem; /* 4px */
+  --rui-space-sp200: 0.5rem;  /* 8px */
+  --rui-space-sp300: 0.75rem; /* 12px */
+  --rui-space-sp400: 1rem;    /* 16px */
+  --rui-space-sp500: 1.25rem; /* 20px */
+  --rui-space-sp600: 1.5rem;  /* 24px */
+  --rui-space-sp800: 2rem;    /* 32px */
+  --rui-space-sp1000: 2.5rem; /* 40px */
+  --rui-space-sp1200: 3rem;   /* 48px */
+
+  /* Official Revolut Corner Radius */
+  --rui-radius-r8: 0.5rem;
+  --rui-radius-r12: 0.75rem;
+  --rui-radius-r16: 1rem;     /* 16px */
+  --rui-radius-popup: 1.5rem; /* 24px */
+  --rui-radius-round: 9999px; /* Full Pill */
+
+  /* Official Revolut Motion Easing */
+  --rui-duration-xs: 100ms;
+  --rui-duration-sm: 200ms;
+  --rui-duration-md: 300ms;
+  --rui-duration-lg: 500ms;
+  --rui-duration-xl: 900ms;
+  --rui-easing-default: cubic-bezier(0.15, 0.5, 0.5, 1);
+
+  /* Official Revolut Elevation */
+  --rui-shadow-level1: 0 0.125rem 0.1875rem rgb(0 0 0 / 0.05);
+  --rui-shadow-level2: 0 0.25rem 0.5rem rgb(0 0 0 / 0.08);
+  --rui-shadow-level4: 0 1rem 4rem rgb(0 0 0 / 0.12);
+
+  /* Revolut Light Palette */
+  --bg-app: #F7F7F7;
+  --bg-sidebar: #FFFFFF;
+  --bg-sidebar-hover: #F0F2F5;
+  --bg-sidebar-active: #E4E7EB;
   --bg-card: #FFFFFF;
-  --bg-card-subtle: #F8FAFC;
-  --bg-card-hover: #F1F5F9;
+  --bg-card-subtle: #F7F7F7;
+  --bg-card-hover: #F0F2F5;
   --bg-input: #FFFFFF;
-  --border-color: #E2E8F0;
-  --border-color-subtle: #E2E8F0;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #94A3B8;
+  --border-color: #E5E7EB;
+  --border-color-subtle: #EEF0F2;
+  --text-primary: #1F1F1F;
+  --text-secondary: #717173;
+  --text-muted: #9E9EA0;
   --accent-color: #2563EB;
   --accent-hover: #1D4ED8;
   --accent-light: #EFF6FF;
   --accent-toggle: #2563EB;
   --toggle-off-bg: #E2E8F0;
   --toggle-thumb: #FFFFFF;
-  --badge-bg: #F1F5F9;
-  --badge-text: #475569;
-  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  --badge-bg: #F0F2F5;
+  --badge-text: #717173;
+  --shadow-sm: var(--rui-shadow-level1);
+  --shadow-md: var(--rui-shadow-level4);
+  --radius-sm: var(--rui-radius-r8);
+  --radius-md: var(--rui-radius-r16);
+  --radius-lg: var(--rui-radius-popup);
+  --radius-pill: var(--rui-radius-round);
   --code-diff-add-bg: #DCFCE7;
   --code-diff-add-text: #15803D;
   --code-diff-del-bg: #FEE2E2;
@@ -30,30 +70,66 @@
 }
 
 [data-theme="dark"] {
-  /* Dark Theme Variables */
-  --bg-app: #151617;
-  --bg-sidebar: #1E1F21;
-  --bg-sidebar-hover: #2A2B2E;
-  --bg-sidebar-active: #343538;
-  --bg-card: #1E1F21;
-  --bg-card-subtle: #26272A;
-  --bg-card-hover: #2D2E32;
-  --bg-input: #191A1C;
-  --border-color: #2E3033;
-  --border-color-subtle: #25272A;
-  --text-primary: #EDEDED;
+  /* Official Revolut RUI Global Design Tokens */
+  --rui-font-marketing: "Aeonik Pro", "Plus Jakarta Sans", "Inter", sans-serif;
+  --rui-font-size-display1: clamp(2.8rem, 5.5vw, 4.5rem);
+  --rui-font-weight-display1: 800;
+
+  --rui-space-sp100: 0.25rem;
+  --rui-space-sp200: 0.5rem;
+  --rui-space-sp300: 0.75rem;
+  --rui-space-sp400: 1rem;
+  --rui-space-sp500: 1.25rem;
+  --rui-space-sp600: 1.5rem;
+  --rui-space-sp800: 2rem;
+  --rui-space-sp1000: 2.5rem;
+  --rui-space-sp1200: 3rem;
+
+  --rui-radius-r8: 0.5rem;
+  --rui-radius-r12: 0.75rem;
+  --rui-radius-r16: 1rem;
+  --rui-radius-popup: 1.5rem;
+  --rui-radius-round: 9999px;
+
+  --rui-duration-xs: 100ms;
+  --rui-duration-sm: 200ms;
+  --rui-duration-md: 300ms;
+  --rui-duration-lg: 500ms;
+  --rui-duration-xl: 900ms;
+  --rui-easing-default: cubic-bezier(0.15, 0.5, 0.5, 1);
+
+  --rui-shadow-level1: 0 0.125rem 0.25rem rgb(0 0 0 / 0.4);
+  --rui-shadow-level2: 0 0.5rem 1.5rem rgb(0 0 0 / 0.6);
+  --rui-shadow-level4: 0 1.5rem 4.5rem rgb(0 0 0 / 0.85);
+
+  /* Revolut Dark Palette */
+  --bg-app: #000000;
+  --bg-sidebar: #0C0D0E;
+  --bg-sidebar-hover: #16171A;
+  --bg-sidebar-active: #202226;
+  --bg-card: #141518;
+  --bg-card-subtle: #0E0F11;
+  --bg-card-hover: #1C1E23;
+  --bg-input: #121316;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-color-subtle: rgba(255, 255, 255, 0.05);
+  --text-primary: #FFFFFF;
   --text-secondary: #9DA3AE;
-  --text-muted: #6C727F;
-  --accent-color: #339CFF;
-  --accent-hover: #52AAFF;
-  --accent-light: rgba(51, 156, 255, 0.15);
-  --accent-toggle: #339CFF;
-  --toggle-off-bg: #374151;
+  --text-muted: #636B78;
+  --accent-color: #3B82F6;
+  --accent-hover: #60A5FA;
+  --accent-light: rgba(59, 130, 246, 0.15);
+  --accent-toggle: #3B82F6;
+  --toggle-off-bg: #272A30;
   --toggle-thumb: #FFFFFF;
-  --badge-bg: #28292C;
-  --badge-text: #9DA3AE;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --badge-bg: rgba(255, 255, 255, 0.06);
+  --badge-text: #D1D5DB;
+  --shadow-sm: var(--rui-shadow-level1);
+  --shadow-md: var(--rui-shadow-level4);
+  --radius-sm: var(--rui-radius-r8);
+  --radius-md: var(--rui-radius-r16);
+  --radius-lg: var(--rui-radius-popup);
+  --radius-pill: var(--rui-radius-round);
   --code-diff-add-bg: rgba(46, 125, 50, 0.2);
   --code-diff-add-text: #81C784;
   --code-diff-del-bg: rgba(198, 40, 40, 0.2);

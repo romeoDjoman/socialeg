@@ -1,0 +1,813 @@
+/* ==========================================================================
+   REVOLUT PROMO BRAND EXACT REPLICA FOR SOCIALEG LANDING PAGE
+   Warm stone/beige gradient, gigantic grotesque headline,
+   phone input with flag selector, pill CTA, and 3D device on green pedestal.
+   ========================================================================== */
+
+:root {
+  --rev-stone-bg: #efece6;
+  --rev-stone-light: #f7f5f0;
+  --rev-stone-card: rgba(220, 216, 208, 0.6);
+  --rev-stone-border: rgba(0, 0, 0, 0.08);
+  --rev-dark-bg: #000000;
+  --rev-dark-card: #0d0e10;
+  --rev-text-black: #0c0d0e;
+  --rev-text-gray: #555b63;
+}
+
+.revolut-exact-page {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--rev-text-black);
+  background-color: var(--rev-stone-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* TOP HEADER EXACT REVOLUT */
+.rev-exact-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+}
+
+@media (max-width: 768px) {
+  .rev-exact-header {
+    padding: 0 24px;
+    height: 70px;
+  }
+}
+
+.rev-exact-logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #0c0d0e;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* HERO SECTION 2-COLUMNS WITH WARM BEIGE CANVAS */
+.rev-exact-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 110px 60px 40px 60px;
+  background: radial-gradient(circle at 10% 20%, #fbfaf8 0%, #edeae3 60%, #e8e3d8 100%);
+  overflow: hidden;
+}
+
+@media (max-width: 992px) {
+  .rev-exact-hero {
+    flex-direction: column;
+    padding: 100px 24px 60px 24px;
+    text-align: left;
+  }
+}
+
+.rev-exact-hero-left {
+  flex: 1;
+  max-width: 650px;
+  z-index: 10;
+}
+
+.rev-exact-headline {
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: #0c0d0e;
+  margin-bottom: 32px;
+}
+
+.rev-exact-subtext {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4b525d;
+  margin-bottom: 24px;
+  max-width: 540px;
+}
+
+.rev-exact-subtext a {
+  color: #0c0d0e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.rev-exact-callout {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1c1e;
+  margin-bottom: 20px;
+}
+
+/* REVOLUT PHONE INPUT GROUP WITH COUNTRY SELECTOR */
+.rev-exact-phone-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  margin-bottom: 16px;
+}
+
+.rev-country-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background-color: rgba(215, 210, 201, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 15px;
+  font-weight: 600;
+  color: #0c0d0e;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rev-phone-input {
+  flex: 1;
+  height: 52px;
+  border-radius: 14px;
+  background-color: rgba(215, 210, 201, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 0 18px;
+  font-size: 15px;
+  color: #0c0d0e;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.rev-phone-input::placeholder {
+  color: #7d848f;
+}
+
+.rev-phone-input:focus {
+  background-color: #ffffff;
+  border-color: #0c0d0e;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+/* REVOLUT DOWNLOAD BUTTONS GROUP FOR MAC & WINDOWS */
+.rev-download-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 490px;
+  margin-bottom: 20px;
+}
+
+.rev-download-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 540px) {
+  .rev-download-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rev-download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background-color: rgba(215, 210, 201, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: #0c0d0e;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rev-download-btn:hover {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+.rev-download-btn.primary {
+  background-color: #0c0d0e;
+  color: #ffffff;
+  border: 1px solid #0c0d0e;
+}
+
+.rev-download-btn.primary:hover {
+  background-color: #272a2e;
+  box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.25);
+}
+
+.rev-download-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.rev-download-text-main {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rev-download-text-sub {
+  font-size: 11.5px;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.rev-exact-start-btn {
+  width: 100%;
+  max-width: 490px;
+  height: 52px;
+  border-radius: 9999px;
+  background-color: #0c0d0e;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.rev-exact-start-btn:hover {
+  background-color: #272a2e;
+  transform: translateY(-1px);
+}
+
+/* RIGHT HERO 3D PRODUCT COLUMN (PHONE & GREEN PODIUMS) */
+.rev-exact-hero-right {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  height: 100%;
+  min-height: 580px;
+}
+
+.rev-hero-3d-img {
+  max-width: 640px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.15));
+}
+
+/* SECTION 2 : REVOLUT DARK CARDS BANNER ("Votre salaire, repensé") */
+.rev-dark-gallery {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 120px 60px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .rev-dark-gallery {
+    padding: 80px 24px;
+  }
+}
+
+.rev-dark-headline {
+  font-size: clamp(40px, 5.5vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+
+.rev-dark-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #9da3ae;
+  max-width: 680px;
+  margin: 0 auto 36px auto;
+}
+
+.rev-dark-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  margin-bottom: 72px;
+  transition: all 0.2s ease;
+}
+
+.rev-dark-pill-cta:hover {
+  background-color: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+/* 3 FLOATING PHOTO CARDS WITH TRANSLUCENT OVERLAYS */
+.rev-cards-row {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .rev-cards-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rev-feature-photo-card {
+  position: relative;
+  height: 540px;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rev-feature-photo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* FLOATING WHITE REVOLUT WIDGET OVER THE PHOTO */
+.rev-floating-metric-badge {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 16px 20px;
+  margin-top: 100px;
+  display: inline-block;
+  color: #ffffff;
+}
+
+.rev-floating-metric-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 4px;
+}
+
+.rev-floating-metric-val {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.rev-floating-metric-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  color: #000000;
+  padding: 5px 16px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rev-card-bottom-bar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #0c0d0e;
+  text-align: left;
+}
+
+.rev-card-icon-bubble {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   ADDITIONAL SECTIONS FROM REVOLUT SOURCE
+   ========================================================================== */
+
+/* MEDIA / CARDS HERO BLOCK ("Gagnez plus grâce à vos dépenses") */
+.rev-media-feature {
+  background-color: #0c0d0e;
+  color: #ffffff;
+  padding: 120px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 768px) {
+  .rev-media-feature {
+    padding: 80px 24px;
+  }
+}
+
+.rev-media-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.rev-footnote-text {
+  font-size: 13px;
+  color: #717173;
+  margin-top: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+.rev-footnote-text a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* CTA BLOCK ("Là où votre voyage commence / Là où commence votre conformité") */
+.rev-section-cta {
+  background-color: var(--rev-stone-bg);
+  padding: 100px 60px 40px 60px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .rev-section-cta {
+    padding: 70px 24px 30px 24px;
+  }
+}
+
+.rev-caption-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #717173;
+  margin-bottom: 12px;
+}
+
+.rev-section-title {
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--rev-text-black);
+  margin-bottom: 18px;
+}
+
+.rev-section-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555b63;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* OFFERS GRID (2 to 3 COLUMNS) */
+.rev-offers-section {
+  background-color: var(--rev-stone-bg);
+  padding: 40px 60px 100px 60px;
+}
+
+@media (max-width: 768px) {
+  .rev-offers-section {
+    padding: 20px 24px 70px 24px;
+  }
+}
+
+.rev-offers-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 850px) {
+  .rev-offers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rev-offer-card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.rev-offer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.rev-offer-card-media {
+  height: 320px;
+  position: relative;
+  overflow: hidden;
+  background-color: #ece9e2;
+}
+
+.rev-offer-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.rev-offer-card:hover .rev-offer-card-media img {
+  transform: scale(1.03);
+}
+
+.rev-offer-card-body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.rev-offer-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--rev-text-black);
+  margin-bottom: 12px;
+}
+
+.rev-offer-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555b63;
+}
+
+/* SECURITY FEATURE CAROUSEL/BLOCK ("Votre argent est protégé") */
+.rev-security-section {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 120px 60px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .rev-security-section {
+    padding: 80px 24px;
+  }
+}
+
+.rev-security-cards-grid {
+  max-width: 1180px;
+  margin: 60px auto 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .rev-security-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rev-security-card {
+  background: #111315;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 32px 28px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+  transition: all 0.25s ease;
+}
+
+.rev-security-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-4px);
+  background: #15181b;
+}
+
+.rev-security-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.rev-security-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.rev-security-card-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9da3ae;
+}
+
+/* REVOLUT FINAL CTA BANNER ("Rejoignez plus de 80 millions de personnes...") */
+.rev-join-banner {
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f4f2ec 100%);
+  padding: 110px 60px;
+  text-align: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 768px) {
+  .rev-join-banner {
+    padding: 80px 24px;
+  }
+}
+
+.rev-join-banner h2 {
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #0c0d0e;
+  max-width: 820px;
+  margin: 0 auto 20px auto;
+  line-height: 1.1;
+}
+
+.rev-join-banner p {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #6b7280;
+  margin-bottom: 40px;
+}
+
+/* PLANS SECTION IN FOOTER ("Choisissez votre abonnement") */
+.rev-plans-section {
+  background-color: #0c0d0e;
+  color: #ffffff;
+  padding: 100px 60px 80px 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 768px) {
+  .rev-plans-section {
+    padding: 70px 24px 50px 24px;
+  }
+}
+
+.rev-plans-headline {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.rev-plans-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .rev-plans-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .rev-plans-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rev-plan-tile {
+  background-color: #17181c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s ease;
+}
+
+.rev-plan-tile:hover {
+  background-color: #202227;
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+.rev-plan-tier-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.rev-plan-price {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.rev-plan-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #9da3ae;
+  margin-bottom: 24px;
+}
+
+.rev-plan-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: #ffffff;
+}
+
+/* REVOLUT COMPLIANCE & LEGAL NOTICE BAR */
+.rev-legal-fine-print {
+  background-color: #0c0d0e;
+  color: #717173;
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 40px 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: 'Inter', sans-serif;
+}
+
+@media (max-width: 768px) {
+  .rev-legal-fine-print {
+    padding: 30px 24px;
+  }
+}
+
+.rev-legal-fine-print a {
+  color: #a0a6b1;
+  text-decoration: underline;
+}
+
+.rev-legal-fine-print p {
+  margin-bottom: 14px;
+}
+

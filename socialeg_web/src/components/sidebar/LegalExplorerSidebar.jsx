@@ -48,12 +48,12 @@ export default function LegalExplorerSidebar() {
 
   // Documents de Niveau 2 filtrés dynamiquement pour le domaine sélectionné
   const currentDocs = selectedDomain
-    ? documents.filter(d => d.domainId === selectedDomain)
+    ? documents.filter(d => d.domain?.id === selectedDomain || d.domain_id === selectedDomain || d.domainId === selectedDomain)
     : [];
 
   const filteredDocs = selectedCategory === 'TOUT'
     ? currentDocs
-    : currentDocs.filter(d => d.category === selectedCategory);
+    : currentDocs.filter(d => (d.type && d.type.toUpperCase() === selectedCategory) || (d.category && d.category.toUpperCase() === selectedCategory));
 
   return (
     <div
@@ -107,48 +107,76 @@ export default function LegalExplorerSidebar() {
                 style={{
                   flexDirection: 'column',
                   alignItems: 'stretch',
-                  padding: '12px',
-                  marginBottom: '8px',
-                  border: '1px solid var(--border-color-subtle)',
-                  borderRadius: '6px',
-                  cursor: 'pointer'
+                  padding: '16px',
+                  marginBottom: '10px',
+                  backgroundColor: 'var(--bg-card)',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: '16px',
+                  cursor: 'pointer',
+                  boxShadow: 'var(--shadow-sm)',
+                  transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--bg-card-hover)';
+                  e.currentTarget.style.transform = 'translateY(-1px)';
+                  e.currentTarget.style.borderColor = 'rgba(59, 130, 246, 0.35)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-md)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--bg-card)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.borderColor = 'var(--border-color)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '8px',
+                      width: '36px',
+                      height: '36px',
+                      borderRadius: '10px',
                       backgroundColor: `${dom.color}15`,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center'
                     }}>
                       {dom.icon === 'briefcase' ? (
-                        <Briefcase size={16} color={dom.color} />
+                        <Briefcase size={18} color={dom.color} />
                       ) : (
-                        <Shield size={16} color={dom.color} />
+                        <Shield size={18} color={dom.color} />
                       )}
                     </div>
-                    <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--rev-font-display, "Plus Jakarta Sans")' }}>
                       {dom.name}
                     </span>
                   </div>
                   <ChevronRight size={16} color="var(--text-muted)" />
                 </div>
 
-                <p style={{ fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: 1.4, marginBottom: '8px' }}>
+                <p style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.45, margin: '4px 0 10px 0' }}>
                   {dom.description}
                 </p>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
-                  <span style={{ fontWeight: 600, textTransform: 'uppercase' }}>DOMAINE</span>
-                  <span>•</span>
-                  <span>{dom.documentsCount} Documents</span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ 
+                    fontSize: '10.5px', 
+                    fontWeight: 700, 
+                    padding: '2px 8px', 
+                    borderRadius: '9999px', 
+                    backgroundColor: 'var(--badge-bg)', 
+                    color: 'var(--text-muted)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em'
+                  }}>
+                    {dom.documentsCount} TEXTES
+                  </span>
+                  <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--accent-color)' }}>
+                    Explorer →
+                  </span>
                 </div>
               </div>
             ))}
+
           </div>
         </div>
 

@@ -80,7 +80,7 @@ export default function NewsSidebar() {
                 }}
               >
                 <div style={{ width: '100%', marginBottom: '2px' }}>
-                  <span style={{ fontWeight: 600, fontSize: '13px', color: isActive ? 'var(--text-primary)' : 'var(--accent-color)' }}>
+                  <span style={{ fontWeight: 600, fontSize: '13px', color: 'var(--text-primary)' }}>
                     {art.title}
                   </span>
                 </div>

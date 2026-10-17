@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import WorkspaceApp from './WorkspaceApp';
 import LandingPage from './components/pages/LandingPage';
+import LoginPage from './components/pages/LoginPage';
 
 export default function App() {
   const isElectron = navigator.userAgent.toLowerCase().indexOf('electron') > -1;
@@ -39,6 +40,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/app" element={<WorkspaceApp />} />
       </Routes>
     </BrowserRouter>

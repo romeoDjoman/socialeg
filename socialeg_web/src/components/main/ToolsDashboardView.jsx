@@ -25,23 +25,45 @@ export default function ToolsDashboardView() {
   };
 
   return (
-    <div className="view-scroll-container" style={{ padding: '32px 48px', overflowY: 'auto', height: '100%' }}>
+    <div className="view-scroll-container" style={{ padding: '40px 56px', overflowY: 'auto', height: '100%', backgroundColor: 'var(--bg-app)' }}>
       <div className="max-w-5xl mx-auto">
-        <h1 className="text-2xl font-bold text-[var(--text-primary)] mb-2">Simulateurs & Outils Pratiques</h1>
-        <p className="text-[13px] text-[var(--text-secondary)] mb-8 pb-4 border-b border-[var(--border-color-subtle)]">
-          Gagnez du temps dans vos démarches RH avec nos outils d'automatisation.
-        </p>
+        <div style={{ marginBottom: '36px' }}>
+          <div style={{ 
+            display: 'inline-flex', 
+            alignItems: 'center', 
+            gap: '8px', 
+            padding: '5px 14px', 
+            borderRadius: '9999px', 
+            backgroundColor: 'var(--badge-bg)', 
+            border: '1px solid var(--border-color)',
+            fontSize: '12px',
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+            color: 'var(--accent-color)',
+            marginBottom: '16px'
+          }}>
+            <Wrench size={13} />
+            Simulateurs & Automatisation RH
+          </div>
+          <h1 style={{ fontFamily: 'var(--rev-font-display, "Plus Jakarta Sans")', fontSize: '36px', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.03em', marginBottom: '8px' }}>
+            Outils Pratiques & Calculateurs
+          </h1>
+          <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
+            Automatisez vos soldes de tout compte, préavis et cotisations sociales en conformité légale.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ paddingBottom: '60px' }}>
           {isLoading ? (
             // Skeleton Loader
             [1, 2, 3].map((i) => (
-              <div key={i} className="animate-pulse flex flex-col p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl">
-                <div className="w-12 h-12 bg-gray-200 dark:bg-gray-700 rounded-xl mb-4"></div>
-                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-3"></div>
-                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-full mb-2"></div>
-                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-5/6 mb-6"></div>
-                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/3"></div>
+              <div key={i} className="animate-pulse flex flex-col p-8 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-[24px]">
+                <div className="w-12 h-12 bg-gray-200 dark:bg-gray-800 rounded-2xl mb-4"></div>
+                <div className="h-5 bg-gray-200 dark:bg-gray-800 rounded-full w-3/4 mb-3"></div>
+                <div className="h-3.5 bg-gray-200 dark:bg-gray-800 rounded-full w-full mb-2"></div>
+                <div className="h-3.5 bg-gray-200 dark:bg-gray-800 rounded-full w-5/6 mb-6"></div>
+                <div className="h-3.5 bg-gray-200 dark:bg-gray-800 rounded-full w-1/3"></div>
               </div>
             ))
           ) : (
@@ -49,12 +71,15 @@ export default function ToolsDashboardView() {
               <div 
                 key={tool.id} 
                 onClick={() => handleToolClick(tool)}
-                className="group relative flex flex-col p-6 bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-color)] hover:border-[var(--accent-color)] rounded-xl shadow-sm transition-all cursor-pointer"
+                className="group relative flex flex-col p-8 bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-color)] hover:border-[var(--accent-color)] rounded-[24px] shadow-sm hover:shadow-xl transition-all cursor-pointer"
+                style={{
+                  transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
+                }}
               >
                 {/* Lock Badge */}
                 {tool.is_pro && !isPremium && (
-                  <div className="absolute top-4 right-4 bg-[var(--bg-app)] border border-[var(--border-color)] p-1.5 rounded-full text-[var(--text-muted)] group-hover:text-[var(--accent-color)] transition-colors">
-                    <Lock size={14} />
+                  <div className="absolute top-6 right-6 bg-[var(--bg-card-subtle)] border border-[var(--border-color)] p-2 rounded-full text-[var(--text-muted)] group-hover:text-[var(--accent-color)] transition-colors">
+                    <Lock size={15} />
                   </div>
                 )}
 
