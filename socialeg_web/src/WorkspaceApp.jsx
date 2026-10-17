@@ -97,22 +97,16 @@ export default function WorkspaceApp() {
 
   return (
     <div className="vscode-root-layout">
-      {/* Top Navbar Revolut Style */}
+      {/* Top Navbar Revolut Style identique Section 1 */}
       <TopNavBar />
 
-      <div className="vscode-main-body">
-        <ActivityBar />
-        
-        {renderLeftSidebar()}
-
-        <SidebarResizeHandle />
-
-        <div className="vscode-workspace-area" style={{ display: 'flex', flexDirection: 'row' }}>
-          <div className="workspace-editor-viewport" style={{ flex: 1 }}>
+      <div className="vscode-main-body" style={{ backgroundColor: 'var(--bg-app)' }}>
+        <div className="vscode-workspace-area" style={{ display: 'flex', flexDirection: 'row', width: '100%', height: '100%' }}>
+          <div className="workspace-editor-viewport" style={{ flex: 1, width: '100%', height: '100%' }}>
             {currentView === 'main' ? renderMainViewContent() : renderSettingsContent()}
           </div>
 
-          {/* Panneau latéral droit pour l'arborescence et sa poignée d'étirement */}
+          {/* Panneau latéral droit pour l'arborescence quand un texte de loi est ouvert */}
           {currentView === 'main' && activeActivity === 'explorer' && openArticles.length > 0 && activeArticleId && (
             <>
               <RightSidebarResizeHandle />
@@ -124,3 +118,4 @@ export default function WorkspaceApp() {
     </div>
   );
 }
+

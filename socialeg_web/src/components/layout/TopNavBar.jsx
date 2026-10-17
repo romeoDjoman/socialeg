@@ -1,16 +1,11 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
-  Scale, 
-  Search, 
-  Sparkles, 
+  ArrowRight,
   Sun, 
-  Moon, 
-  Download, 
-  User, 
-  ShieldCheck, 
-  ChevronRight,
-  ArrowUpRight
+  Moon,
+  User,
+  LayoutDashboard
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useAuthStore } from '../../store/useAuthStore';
@@ -20,101 +15,115 @@ export default function TopNavBar() {
   const { 
     effectiveTheme, 
     setTheme, 
-    activeActivity, 
-    setActiveActivity,
+    currentView,
     setCurrentView,
-    currentView
+    activeActivity,
+    setActiveActivity
   } = useApp();
   const { user, isAuthenticated } = useAuthStore();
 
-  const navItems = [
+  const navTabs = [
     { id: 'news', label: 'Actualités' },
     { id: 'explorer', label: 'Textes officiels' },
-    { id: 'revues', label: 'Revues & Analyses' },
-    { id: 'tools', label: 'Simulateurs RH' },
+    { id: 'revues', label: 'Revues' },
+    { id: 'tools', label: 'Simulateurs' },
     { id: 'task', label: 'Assistant IA' }
   ];
 
-  const handleNav = (id) => {
-    setCurrentView('main');
-    setActiveActivity(id);
-  };
-
   return (
-    <header className="rev-workspace-topbar">
-      {/* GAUCHE : Logo Socialeg & Pills de navigation */}
-      <div className="rev-topbar-left">
-        <Link to="/" className="rev-topbar-brand" title="Retour à l'accueil Socialeg">
-          <div className="rev-topbar-brand-icon">
-            <Scale size={18} />
-          </div>
-          <span>Socialeg</span>
-        </Link>
+    <header className="rev-exact-header" style={{ position: 'relative', height: '80px', padding: '0 48px', borderBottom: '1px solid rgba(0,0,0,0.06)', backgroundColor: 'var(--rev-stone-bg, #efece6)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      {/* 1. GAUCHE : Logo Socialeg exact comme page d'accueil */}
+      <Link to="/" className="rev-exact-logo" style={{ textDecoration: 'none' }}>
+        <span>Socialeg</span>
+      </Link>
 
-        <div className="rev-topbar-divider" />
+      {/* 2. CENTRE : Menu horizontal ultra-épuré (remplace la barre latérale surchargée) */}
+      <nav style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        {navTabs.map((tab) => {
+          const isActive = currentView === 'main' && activeActivity === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => {
+                setCurrentView('main');
+                setActiveActivity(tab.id);
+              }}
+              style={{
+                border: 'none',
+                background: isActive ? '#0c0d0e' : 'transparent',
+                color: isActive ? '#ffffff' : '#4b525d',
+                padding: '8px 18px',
+                borderRadius: '9999px',
+                fontSize: '14px',
+                fontWeight: isActive ? 700 : 500,
+                cursor: 'pointer',
+                transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+              }}
+              onMouseEnter={(e) => {
+                if (!isActive) {
+                  e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.05)';
+                  e.currentTarget.style.color = '#0c0d0e';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!isActive) {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = '#4b525d';
+                }
+              }}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </nav>
 
-        <nav className="rev-topbar-nav">
-          {navItems.map((item) => {
-            const isActive = currentView === 'main' && activeActivity === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleNav(item.id)}
-                className={`rev-topbar-nav-pill ${isActive ? 'active' : ''}`}
-              >
-                {item.id === 'task' && <Sparkles size={14} className="rev-sparkle-icon" />}
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-      </div>
-
-      {/* DROITE : Recherche Globale, Badges de juridiction, Thème & Profil */}
-      <div className="rev-topbar-right">
-        {/* Sélecteur de juridiction officiel */}
-        <div className="rev-jurisdiction-badge" title="Droit applicable en République de Côte d'Ivoire">
-          <span className="rev-flag">🇨🇮</span>
-          <span className="rev-jurisdiction-text">Droit Ivoirien</span>
-          <span className="rev-status-dot" />
-        </div>
-
-        {/* Toggle Theme Jour/Nuit style Revolut */}
+      {/* 3. DROITE : Exactement comme la page d'accueil Section 1 */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+        {/* Bouton bascule jour/nuit discret */}
         <button
           onClick={() => setTheme(effectiveTheme === 'dark' ? 'light' : 'dark')}
           className="rev-topbar-icon-btn"
-          title={`Basculer en mode ${effectiveTheme === 'dark' ? 'clair' : 'sombre'}`}
+          style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(215, 210, 201, 0.7)', border: '1px solid rgba(0,0,0,0.06)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0c0d0e' }}
+          title={`Mode ${effectiveTheme === 'dark' ? 'clair' : 'sombre'}`}
         >
           {effectiveTheme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
         </button>
 
-        {/* Bouton Paramètres / Profil */}
         {isAuthenticated ? (
           <button 
             onClick={() => setCurrentView('settings')}
-            className={`rev-topbar-profile-pill ${currentView === 'settings' ? 'active' : ''}`}
-            title="Paramètres du compte"
+            style={{ 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: '8px', 
+              background: 'transparent', 
+              border: 'none', 
+              fontSize: '15px', 
+              fontWeight: 600, 
+              color: '#0c0d0e', 
+              cursor: 'pointer' 
+            }}
           >
-            <div className="rev-profile-avatar">
-              <User size={14} />
-            </div>
-            <span className="rev-profile-name">{user?.name || user?.email?.split('@')[0] || 'Mon Compte'}</span>
+            <User size={16} />
+            <span>{user?.name || user?.email?.split('@')[0] || 'Mon Compte'}</span>
           </button>
         ) : (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Link to="/login" className="rev-topbar-login-link">
-              Connexion
-            </Link>
-            <button 
-              onClick={() => navigate('/login')}
-              className="rev-topbar-cta-btn"
-            >
-              <span>S'inscrire</span>
-              <ArrowUpRight size={14} />
-            </button>
-          </div>
+          <Link to="/login" style={{ color: '#0c0d0e', textDecoration: 'none', fontSize: '15px', fontWeight: 600 }}>
+            Se connecter
+          </Link>
         )}
+
+        <Link 
+          to="/" 
+          className="rev-exact-start-btn" 
+          style={{ width: 'auto', padding: '0 24px', height: '44px', fontSize: '14px', borderRadius: '9999px', textDecoration: 'none' }}
+        >
+          <span>Page d'accueil</span>
+          <ArrowRight size={15} />
+        </Link>
       </div>
     </header>
   );
 }
+
