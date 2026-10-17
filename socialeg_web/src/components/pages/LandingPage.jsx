@@ -125,8 +125,8 @@ export default function LandingPage() {
         {/* RIGHT COLUMN : 3D PHONE + PHYSICAL CARD ON GREEN FLUTED PODIUMS */}
         <div className="rev-exact-hero-right">
           <img 
-            src="/hero_device.png" 
-            alt="Socialeg Application et Carte Titanium" 
+            src="/hero_device_transparent.png" 
+            alt="Socialeg Droit Social Ivoirien et Carte Membre" 
             className="rev-hero-3d-img"
           />
         </div>

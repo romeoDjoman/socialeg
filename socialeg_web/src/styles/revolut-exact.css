@@ -288,8 +288,23 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.12));
-  transform: translateY(10px);
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.16));
+  animation: revFloatMotion 6s ease-in-out infinite;
+  will-change: transform;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes revFloatMotion {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(1.2deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
 }
 
 /* SECTION 2 : REVOLUT DARK CARDS BANNER ("Votre salaire, repensé") */
