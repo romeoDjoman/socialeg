@@ -1,63 +1,133 @@
 /* ==========================================================================
-   SOCIALEG ENTERPRISE DESKTOP APP (LINEAR / FIGMA / SLACK AESTHETIC)
-   Ultra-clean B2B software for Ivorian HR & Legal departments
-   Command Palette (⌘K), Sidebar Modules, Case Management & Calculations
+   SOCIALEG ENTERPRISE WORKSPACE (PREMIUM NOTION & REVOLUT HYBRID AESTHETIC)
+   Harmonized with Landing Page Section 1:
+   - Warm stone color tokens: #efece6, #f7f5f0, #ffffff
+   - Brand typography: 'Plus Jakarta Sans', -apple-system, sans-serif
+   - Resizable sidebar with drag handle
+   - 3 structured groups:
+       A. Navigation Principale
+       B. Outils Entreprises & RH
+       C. Espace Personnel & Collaboratif (Notion style)
+   - Centered content container with generous margins
+   - Integrated breadcrumbs without hard borders
+   - Contextual actions placed within modules
    ========================================================================== */
+
+:root {
+  --ws-stone-bg: #efece6;
+  --ws-stone-light: #f7f5f0;
+  --ws-stone-card: rgba(220, 216, 208, 0.45);
+  --ws-stone-border: rgba(0, 0, 0, 0.08);
+  --ws-text-black: #0c0d0e;
+  --ws-text-muted: #555b63;
+  --ws-accent-green: #059669;
+  --ws-accent-green-bg: #ecfdf5;
+  --ws-accent-green-border: #a7f3d0;
+}
 
 .socialeg-desktop-app {
   display: flex;
   height: 100vh;
   width: 100vw;
-  background-color: #ffffff;
-  color: #0f172a;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+  background-color: var(--ws-stone-light);
+  color: var(--ws-text-black);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow: hidden;
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
 
-/* 1. LEFT SIDEBAR (DESKTOP NATIVE APP STYLE) */
+/* ==========================================================================
+   1. RESIZABLE SIDEBAR
+   ========================================================================== */
 .socialeg-desktop-sidebar {
-  width: 250px;
-  min-width: 250px;
-  background-color: #f8fafc;
-  border-right: 1px solid #e2e8f0;
+  position: relative;
+  height: 100vh;
+  background-color: var(--ws-stone-bg);
+  border-right: 1px solid var(--ws-stone-border);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 16px 12px;
+  padding: 20px 14px 16px 14px;
   box-sizing: border-box;
+  flex-shrink: 0;
+  transition: width 0.04s ease-out;
+  overflow: hidden;
 }
 
+/* Sidebar Resizer Handle */
+.sidebar-resizer-handle {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 50;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-resizer-handle:hover,
+.sidebar-resizer-handle.is-resizing {
+  background-color: rgba(12, 13, 14, 0.25);
+}
+
+.socialeg-sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 2px;
+}
+
+/* Custom discreet scrollbar for sidebar */
+.socialeg-sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.socialeg-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+
+/* Brand header */
 .socialeg-app-brand {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 8px 16px 8px;
-  border-bottom: 1px solid #e2e8f0;
-  margin-bottom: 16px;
+  padding: 0 6px 18px 6px;
+  margin-bottom: 14px;
 }
 
 .socialeg-brand-title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 15px;
+  gap: 10px;
+  font-size: 20px;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--ws-text-black);
   text-decoration: none;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
+}
+
+.socialeg-brand-logo-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ws-text-black);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .socialeg-brand-badge {
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
-  text-transform: uppercase;
-  background-color: #ecfdf5;
-  color: #059669;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid #a7f3d0;
+  letter-spacing: 0.02em;
+  background-color: var(--ws-accent-green-bg);
+  color: var(--ws-accent-green);
+  padding: 3px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--ws-accent-green-border);
 }
 
 /* Command Palette Trigger Button (⌘K) */
@@ -66,46 +136,69 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--ws-stone-border);
+  border-radius: 12px;
+  padding: 8px 12px;
   font-size: 13px;
-  color: #64748b;
+  color: var(--ws-text-muted);
   cursor: pointer;
-  margin-bottom: 20px;
-  transition: all 0.15s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  margin-bottom: 22px;
+  transition: all 0.2s ease;
+  font-family: inherit;
 }
 
 .socialeg-cmd-trigger:hover {
-  border-color: #94a3b8;
-  color: #0f172a;
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.18);
+  color: var(--ws-text-black);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .socialeg-cmd-kbd {
-  font-size: 11px;
-  font-weight: 600;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.06);
   padding: 2px 6px;
-  border-radius: 4px;
-  color: #475569;
+  border-radius: 6px;
+  color: var(--ws-text-black);
+  font-family: -apple-system, BlinkMacSystemFont, monospace;
 }
 
-/* Sidebar Nav Groups */
+/* Sidebar Sections & Groups */
 .socialeg-sidebar-group {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .socialeg-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #94a3b8;
+  letter-spacing: 0.08em;
+  color: #787f89;
   padding: 0 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.socialeg-group-action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #787f89;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.socialeg-group-action-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--ws-text-black);
 }
 
 .socialeg-sidebar-item {
@@ -113,22 +206,23 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 13.5px;
   font-weight: 500;
-  color: #334155;
+  color: #3b4047;
   cursor: pointer;
-  transition: all 0.12s ease;
-  margin-bottom: 2px;
+  transition: all 0.15s ease;
+  margin-bottom: 3px;
+  text-decoration: none;
 }
 
 .socialeg-sidebar-item:hover {
-  background-color: #e2e8f0;
-  color: #0f172a;
+  background-color: rgba(220, 216, 208, 0.55);
+  color: var(--ws-text-black);
 }
 
 .socialeg-sidebar-item.active {
-  background-color: #0f172a;
+  background-color: var(--ws-text-black);
   color: #ffffff;
   font-weight: 600;
 }
@@ -137,26 +231,38 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .socialeg-item-badge {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 10px;
-  background: #e2e8f0;
-  color: #475569;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.07);
+  color: #4b525d;
+  flex-shrink: 0;
 }
 
 .socialeg-sidebar-item.active .socialeg-item-badge {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
 
-/* Sidebar Bottom (Enterprise Profile) */
+/* Notion-style Page item */
+.notion-doc-icon {
+  font-size: 14px;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Sidebar Footer (Profile) */
 .socialeg-sidebar-footer {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--ws-stone-border);
   padding-top: 14px;
+  margin-top: 8px;
 }
 
 .socialeg-profile-card {
@@ -164,13 +270,13 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
 .socialeg-profile-card:hover {
-  background-color: #e2e8f0;
+  background-color: rgba(220, 216, 208, 0.55);
 }
 
 .socialeg-profile-info {
@@ -182,121 +288,208 @@
 .socialeg-avatar {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  background: #0f172a;
+  border-radius: 9px;
+  background: var(--ws-text-black);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .socialeg-user-name {
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--ws-text-black);
   line-height: 1.2;
 }
 
 .socialeg-user-role {
   font-size: 11.5px;
-  color: #64748b;
+  color: var(--ws-text-muted);
 }
 
-/* 2. MAIN WORKSPACE VIEWPORT */
+/* ==========================================================================
+   2. MAIN VIEWPORT & CENTERED WORKSPACE CONTENT
+   ========================================================================== */
 .socialeg-main-viewport {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
-  overflow: hidden;
+  background-color: var(--ws-stone-light);
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
 }
 
-/* App Top Bar */
-.socialeg-app-topbar {
-  height: 56px;
-  min-height: 56px;
-  border-bottom: 1px solid #e2e8f0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 32px;
-  background: #ffffff;
+/* Centered container respecting screen real-estate */
+.socialeg-content-centered {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 48px 80px 48px;
+  box-sizing: border-box;
 }
 
-.socialeg-breadcrumbs {
+@media (max-width: 992px) {
+  .socialeg-content-centered {
+    padding: 28px 24px 60px 24px;
+  }
+}
+
+/* ==========================================================================
+   3. SEAMLESS INLINE BREADCRUMB & HEADER (NO UGLY SEPARATOR BAR)
+   ========================================================================== */
+.socialeg-seamless-header {
+  margin-bottom: 32px;
+}
+
+.socialeg-breadcrumbs-inline {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  color: #64748b;
+  color: var(--ws-text-muted);
+  margin-bottom: 12px;
+}
+
+.socialeg-breadcrumb-link {
+  color: var(--ws-text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.socialeg-breadcrumb-link:hover {
+  color: var(--ws-text-black);
 }
 
 .socialeg-breadcrumb-active {
-  color: #0f172a;
+  color: var(--ws-text-black);
   font-weight: 700;
 }
 
-.socialeg-topbar-actions {
+.socialeg-page-title-row {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.socialeg-action-btn {
-  display: flex;
+.socialeg-page-title {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ws-text-black);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.socialeg-page-desc {
+  font-size: 15px;
+  color: var(--ws-text-muted);
+  margin: 8px 0 0 0;
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   4. CONTEXTUAL ACTIONS & BUTTONS (HARMONIZED WITH REVOLUT DESIGN)
+   ========================================================================== */
+.socialeg-btn-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: rgba(220, 216, 208, 0.6);
+  color: var(--ws-text-black);
+  white-space: nowrap;
 }
 
-.socialeg-action-btn:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+.socialeg-btn-pill:hover {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.18);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.socialeg-action-btn.primary {
-  background: #0f172a;
+.socialeg-btn-pill.primary {
+  background-color: var(--ws-text-black);
   color: #ffffff;
-  border-color: #0f172a;
+  border-color: var(--ws-text-black);
 }
 
-.socialeg-action-btn.primary:hover {
-  background: #1e293b;
+.socialeg-btn-pill.primary:hover {
+  background-color: #272a2e;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.2);
 }
 
-/* Scrollable Body Content */
-.socialeg-content-scroll {
-  flex: 1;
-  overflow-y: auto;
-  padding: 32px;
+.socialeg-btn-pill.sm {
+  padding: 7px 14px;
+  font-size: 12.5px;
 }
 
-/* 3. SIMULATOR CALCULATOR STUDIO (SOLDE DE TOUT COMPTE CCIB) */
-.socialeg-sim-card {
+/* ==========================================================================
+   5. CARDS, FORMS & RESULT VIEWS
+   ========================================================================== */
+.socialeg-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 28px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--ws-stone-border);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.025);
+  margin-bottom: 28px;
+}
+
+.socialeg-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.socialeg-card-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ws-text-black);
+  margin: 0;
+}
+
+.socialeg-card-subtitle {
+  font-size: 13.5px;
+  color: var(--ws-text-muted);
+  margin: 4px 0 0 0;
+}
+
+.socialeg-law-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--ws-stone-bg);
+  color: var(--ws-text-black);
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--ws-stone-border);
 }
 
 .socialeg-form-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 @media (max-width: 900px) {
@@ -308,79 +501,103 @@
 .socialeg-input-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .socialeg-label {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  color: #334155;
+  color: var(--ws-text-black);
 }
 
 .socialeg-input,
 .socialeg-select {
-  height: 42px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  padding: 0 14px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--ws-stone-border);
+  padding: 0 16px;
   font-size: 14px;
-  color: #0f172a;
+  color: var(--ws-text-black);
   outline: none;
-  background-color: #ffffff;
-  transition: border-color 0.15s ease;
+  background-color: var(--ws-stone-light);
+  font-family: inherit;
+  transition: all 0.2s ease;
 }
 
 .socialeg-input:focus,
 .socialeg-select:focus {
-  border-color: #0f172a;
-  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.08);
+  background-color: #ffffff;
+  border-color: var(--ws-text-black);
+  box-shadow: 0 0 0 3px rgba(12, 13, 14, 0.06);
 }
 
 /* Simulation Results Box */
 .socialeg-result-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 24px;
+  background: var(--ws-stone-bg);
+  border: 1px solid var(--ws-stone-border);
+  border-radius: 16px;
+  padding: 24px 28px;
 }
 
 .socialeg-result-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ws-stone-border);
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .socialeg-total-amount {
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.03em;
+  color: var(--ws-text-black);
+  letter-spacing: -0.04em;
+  margin-top: 4px;
 }
 
 .socialeg-breakdown-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 0;
-  font-size: 13.5px;
-  color: #475569;
-  border-bottom: 1px dashed #e2e8f0;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--ws-text-muted);
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
 }
 
 .socialeg-breakdown-row:last-child {
   border-bottom: none;
 }
 
-/* 4. DOSSIERS RECENT TABLE (CASE MANAGEMENT) */
+/* ==========================================================================
+   6. CASE MANAGEMENT & RECENT DOSSIERS TABLE
+   ========================================================================== */
+.socialeg-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.socialeg-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ws-text-black);
+  margin: 0;
+}
+
 .socialeg-table-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  border: 1px solid var(--ws-stone-border);
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.025);
 }
 
 .socialeg-table {
@@ -390,25 +607,25 @@
 }
 
 .socialeg-table th {
-  background: #f8fafc;
-  padding: 12px 20px;
-  font-size: 12px;
+  background: var(--ws-stone-bg);
+  padding: 14px 22px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: #64748b;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--ws-stone-border);
 }
 
 .socialeg-table td {
-  padding: 14px 20px;
+  padding: 16px 22px;
   font-size: 13.5px;
   color: #334155;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .socialeg-table tr:hover td {
-  background-color: #f8fafc;
+  background-color: var(--ws-stone-light);
 }
 
 /* Status Pill */
@@ -418,26 +635,69 @@
   gap: 5px;
   font-size: 11.5px;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 3px 10px;
   border-radius: 9999px;
 }
 
 .socialeg-status-pill.success {
-  background-color: #ecfdf5;
-  color: #059669;
+  background-color: var(--ws-accent-green-bg);
+  color: var(--ws-accent-green);
+  border: 1px solid var(--ws-accent-green-border);
 }
 
-.socialeg-status-pill.warning {
-  background-color: #fffbeb;
-  color: #d97706;
+/* ==========================================================================
+   7. NOTION-STYLE COLLABORATIVE WORKSPACE VIEW
+   ========================================================================== */
+.notion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
 }
 
-/* 5. MODAL PALETTE DE COMMANDES (⌘K MODAL) */
+.notion-card {
+  background: #ffffff;
+  border: 1px solid var(--ws-stone-border);
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.notion-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.notion-card-emoji {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.notion-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ws-text-black);
+  margin-bottom: 6px;
+}
+
+.notion-card-meta {
+  font-size: 12px;
+  color: var(--ws-text-muted);
+}
+
+/* ==========================================================================
+   8. COMMAND PALETTE MODAL (⌘K)
+   ========================================================================== */
 .socialeg-cmd-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.4);
-  backdrop-filter: blur(4px);
+  background: rgba(12, 13, 14, 0.35);
+  backdrop-filter: blur(6px);
   z-index: 200;
   display: flex;
   align-items: flex-start;
@@ -449,9 +709,9 @@
   width: 100%;
   max-width: 580px;
   background: #ffffff;
-  border-radius: 14px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  border: 1px solid #cbd5e1;
+  border-radius: 18px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   overflow: hidden;
   animation: cmdAppear 0.15s ease-out;
 }
@@ -465,8 +725,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 18px;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ws-stone-border);
 }
 
 .socialeg-cmd-input {
@@ -474,7 +734,8 @@
   border: none;
   outline: none;
   font-size: 15px;
-  color: #0f172a;
+  color: var(--ws-text-black);
+  font-family: inherit;
 }
 
 .socialeg-cmd-results {
@@ -487,15 +748,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
-  border-radius: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
   font-size: 13.5px;
   font-weight: 500;
-  color: #334155;
+  color: #3b4047;
   cursor: pointer;
+  transition: all 0.1s ease;
 }
 
 .socialeg-cmd-item:hover {
-  background-color: #f1f5f9;
-  color: #0f172a;
+  background-color: var(--ws-stone-bg);
+  color: var(--ws-text-black);
 }
