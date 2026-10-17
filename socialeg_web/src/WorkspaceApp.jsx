@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from './context/AppContext';
+import TopNavBar from './components/layout/TopNavBar';
 import ActivityBar from './components/layout/ActivityBar';
 import MainSidebar from './components/layout/MainSidebar';
 import SettingsSidebar from './components/layout/SettingsSidebar';
@@ -96,6 +97,9 @@ export default function WorkspaceApp() {
 
   return (
     <div className="vscode-root-layout">
+      {/* Top Navbar Revolut Style */}
+      <TopNavBar />
+
       <div className="vscode-main-body">
         <ActivityBar />
         
