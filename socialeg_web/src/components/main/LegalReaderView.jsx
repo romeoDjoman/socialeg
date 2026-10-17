@@ -372,45 +372,83 @@ export default function LegalReaderView() {
   const isBookmarked = displayDoc ? isFavorited('document', displayDoc.id) : false;
 
   return (
-    <div className="code-editor-container" style={{ position: 'relative', overflow: 'hidden' }}>
-      {/* RÈGLE 2 : Barre d'onglets portant le Titre du Document Niveau 2 */}
-      <div className="editor-tabs-bar">
-        <div className="editor-tabs-scroll">
-          {openArticles.map(doc => {
-            const docTitle = doc.title || doc.name || doc.code;
-            return (
-              <div
-                key={doc.id}
-                className={`editor-tab-item ${activeArticleId === doc.id ? 'active' : ''}`}
-                onClick={() => setActiveArticleId(doc.id)}
-                title={docTitle}
-              >
-                <FileText size={14} className="tab-file-icon" color="var(--accent-color)" />
-                <span className="tab-file-name" style={{ maxWidth: '220px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600 }}>
-                  {docTitle}
-                </span>
-                <button
-                  className="tab-close-btn"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    closeArticle(doc.id);
-                  }}
-                  title="Fermer cet onglet"
-                >
-                  <X size={12} />
-                </button>
-              </div>
-            );
-          })}
+    <div className="view-scroll-container" style={{ padding: '36px 48px 80px 48px', overflowY: 'auto', height: '100%', backgroundColor: 'var(--bg-app)' }}>
+      <div style={{ maxWidth: '820px', margin: '0 auto', width: '100%' }}>
+        {/* Navigation retour & actions rapides */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
+          <button
+            onClick={() => closeArticle(activeDoc?.id)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              border: 'none',
+              background: 'transparent',
+              color: 'var(--text-secondary)',
+              fontSize: '14px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              padding: '6px 10px',
+              borderRadius: '8px',
+              transition: 'all 0.15s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--bg-card-hover)';
+              e.currentTarget.style.color = 'var(--text-primary)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.color = 'var(--text-secondary)';
+            }}
+          >
+            ← Retour à la bibliothèque
+          </button>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button
+              onClick={() => toggleFavorite('document', displayDoc?.id, displayDoc?.title)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '7px 14px',
+                borderRadius: '9999px',
+                border: '1px solid var(--border-color)',
+                backgroundColor: isBookmarked ? '#fef3c7' : 'var(--bg-card)',
+                color: isBookmarked ? '#b45309' : 'var(--text-secondary)',
+                fontSize: '13px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              <Bookmark size={15} fill={isBookmarked ? 'currentColor' : 'none'} />
+              <span>{isBookmarked ? 'Enregistré' : 'Enregistrer'}</span>
+            </button>
+
+            <button
+              onClick={() => alert("Génération du PDF officiel en cours...")}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '7px 14px',
+                borderRadius: '9999px',
+                border: '1px solid var(--border-color)',
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-primary)',
+                fontSize: '13px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              <Download size={15} />
+              <span>Télécharger</span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* RÈGLE 1 : Fil d'Ariane strictement limité au Niveau 2 (Textes officiels > Domaine > Titre Document) */}
-      <Breadcrumb />
-
-      {/* Zone de lecture principale du Document de Niveau 2 */}
-      <div className="editor-main-body" style={{ flex: 1, overflowY: 'auto', padding: '32px 24px 80px 24px' }}>
-        <div style={{ maxWidth: '720px', margin: '0 auto', width: '100%' }}>
+        {/* Fil d'Ariane épuré */}
+        <Breadcrumb style={{ marginBottom: '24px' }} />
           {isLoading ? (
             <div className="animate-pulse">
               <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-4"></div>
@@ -470,77 +508,6 @@ export default function LegalReaderView() {
           )}
         </div>
       </div>
-
-      {/* Boîte à Outils Flottante Ancrée en Bas de la Fenêtre (Style Dock / Jeu) */}
-      <div style={{
-        position: 'absolute',
-        bottom: '24px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: 30,
-        display: 'flex',
-        alignItems: 'center',
-        gap: '6px',
-        padding: '6px 12px',
-        backgroundColor: 'var(--bg-card)',
-        border: '1px solid var(--border-color)',
-        borderRadius: '30px',
-        boxShadow: 'var(--shadow-md)',
-        backdropFilter: 'blur(12px)'
-      }}>
-        <button
-          className="profile-top-btn"
-          onClick={() => displayDoc && toggleFavorite('document', displayDoc.id)}
-          title="Sauvegarder dans Ma Box"
-          style={{ borderRadius: '20px', padding: '6px 12px', fontSize: '12px', gap: '6px' }}
-        >
-          <Bookmark size={14} fill={isBookmarked ? 'var(--accent-color)' : 'none'} color={isBookmarked ? 'var(--accent-color)' : 'currentColor'} />
-          <span>{isBookmarked ? 'Favori' : 'Mettre en favori'}</span>
-        </button>
-
-        <div style={{ width: '1px', height: '18px', backgroundColor: 'var(--border-color)' }} />
-
-        <button
-          className="profile-top-btn"
-          title="Télécharger en PDF"
-          style={{ borderRadius: '20px', padding: '6px 12px', fontSize: '12px', gap: '6px' }}
-        >
-          <Download size={14} />
-          <span>Exporter PDF</span>
-        </button>
-
-        <div style={{ width: '1px', height: '18px', backgroundColor: 'var(--border-color)' }} />
-
-        <button
-          className="profile-top-btn"
-          title="Partager cet article"
-          style={{ borderRadius: '20px', padding: '6px 12px', fontSize: '12px', gap: '6px' }}
-        >
-          <Share2 size={14} />
-          <span>Partager</span>
-        </button>
-
-        <div style={{ width: '1px', height: '18px', backgroundColor: 'var(--border-color)' }} />
-
-        <button
-          className="profile-top-btn"
-          style={{
-            backgroundColor: 'var(--accent-color)',
-            color: 'white',
-            border: 'none',
-            borderRadius: '20px',
-            padding: '6px 14px',
-            fontSize: '12px',
-            fontWeight: 600,
-            boxShadow: '0 2px 8px rgba(37, 99, 235, 0.25)'
-          }}
-          onClick={() => setActiveActivity('task')}
-          title="Analyser ce document avec l'Assistant IA"
-        >
-          <Sparkles size={14} />
-          <span>Analyser avec IA</span>
-        </button>
-      </div>
-    </div>
   );
 }
+
