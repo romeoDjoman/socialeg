@@ -1,504 +1,575 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { 
-  Search, 
-  ChevronDown, 
-  ArrowRight, 
-  FileText, 
   Calculator, 
   Scale, 
-  CheckCircle, 
+  FileText, 
   Briefcase, 
-  ShieldCheck, 
-  BookOpen, 
+  Search, 
   Download, 
-  Sparkles,
-  ExternalLink,
-  Layers
+  Plus, 
+  Sparkles, 
+  CheckCircle2, 
+  Clock, 
+  ChevronRight, 
+  Building, 
+  User, 
+  ShieldCheck, 
+  Layers, 
+  AlertTriangle,
+  FolderOpen,
+  ArrowUpRight,
+  Command
 } from 'lucide-react';
-import { useNewsStore } from './store/useNewsStore';
-import { useDocumentStore } from './store/useDocumentStore';
-import { useToolsStore } from './store/useToolsStore';
-import './styles/doctrine-portal.css';
+import './styles/socialeg-desktop.css';
 
 export default function WorkspaceApp() {
-  const navigate = useNavigate();
-  const [activeMegaMenu, setActiveMegaMenu] = useState(null); // 'solutions' | 'produit' | 'ressources'
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedDoc, setSelectedDoc] = useState(null);
-  const [activeCategoryFilter, setActiveCategoryFilter] = useState('ALL'); // 'ALL' | 'CODE' | 'CNPS' | 'SIMULATEUR'
+  // Navigation active : 'stc' (Calculateur STC) | 'cdd' (Audit CDD) | 'cnps' (Barèmes CNPS) | 'conventions' (CCIB & Secteurs) | 'dossiers' (Fiches Salariés) | 'contrats' (Générateur)
+  const [activeTab, setActiveTab] = useState('stc');
+  const [isCmdOpen, setIsCmdOpen] = useState(false);
+  const [cmdSearch, setCmdSearch] = useState('');
 
-  const { news } = useNewsStore();
-  const { documents } = useDocumentStore();
-  const { tools } = useToolsStore();
+  // Données du formulaire Simulateur Solde de Tout Compte (CCIB Côte d'Ivoire)
+  const [salaireBase, setSalaireBase] = useState(450000);
+  const [ancienneteAnnees, setAncienneteAnnees] = useState(4);
+  const [statut, setStatut] = useState('cadre'); // 'cadre' | 'employe' | 'ouvrier'
+  const [motifDepart, setMotifDepart] = useState('licenciement'); // 'licenciement' | 'demission' | 'retraite'
+  const [preavisEffectue, setPreavisEffectue] = useState('non'); // 'oui' | 'non'
 
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    if (!searchQuery.trim()) return;
-    // Filtrage ou sélection directe
-    const match = documents.find(d => 
-      (d.title || d.name || '').toLowerCase().includes(searchQuery.toLowerCase())
-    );
-    if (match) {
-      setSelectedDoc(match);
+  // Calcul dynamique selon le barème officiel CCIB ivoirien
+  // Indemnité de licenciement légale :
+  // - 1 à 5 ans : 30% du salaire moyen par année de présence
+  // - 6 à 10 ans : 35%
+  // - Au-delà de 10 ans : 40%
+  const calculerIndemniteLicenciement = () => {
+    if (motifDepart === 'demission') return 0;
+    let montant = 0;
+    if (ancienneteAnnees <= 5) {
+      montant = ancienneteAnnees * (salaireBase * 0.30);
+    } else if (ancienneteAnnees <= 10) {
+      montant = (5 * (salaireBase * 0.30)) + ((ancienneteAnnees - 5) * (salaireBase * 0.35));
+    } else {
+      montant = (5 * (salaireBase * 0.30)) + (5 * (salaireBase * 0.35)) + ((ancienneteAnnees - 10) * (salaireBase * 0.40));
     }
+    return Math.round(montant);
   };
 
-  const handleSelectDoc = (doc) => {
-    setSelectedDoc(doc);
-    setActiveMegaMenu(null);
+  // Préavis légal CCIB : Cadres = 3 mois, Employés/Ouvriers = 1 à 2 mois
+  const calculerPreavis = () => {
+    if (preavisEffectue === 'oui') return 0;
+    const moisPreavis = statut === 'cadre' ? 3 : (ancienneteAnnees > 5 ? 2 : 1);
+    return Math.round(salaireBase * moisPreavis);
   };
+
+  // Congés payés compensateurs (estimation 1 mois de référence)
+  const congesPayes = Math.round(salaireBase * 0.0833 * 12); // ~1 mois
+  const indemniteLicenciement = calculerIndemniteLicenciement();
+  const indemnitePreavis = calculerPreavis();
+  const totalSTC = indemniteLicenciement + indemnitePreavis + congesPayes;
+
+  // Raccourci clavier ⌘K
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setIsCmdOpen((prev) => !prev);
+      }
+      if (e.key === 'Escape') {
+        setIsCmdOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Fiches salariés récentes (Gestion d'entreprise)
+  const dossiersSalaries = [
+    { id: 'DOS-2026-081', nom: 'Kouassi Yao', poste: 'Directeur des Opérations', statut: 'Cadre', motif: 'Rupture conventionnelle', total: '4 820 000 FCFA', date: 'Hier', statutBadge: 'Conforme CCIB' },
+    { id: 'DOS-2026-079', nom: 'Mireille Bamba', poste: 'Comptable Senior', statut: 'Agent de maîtrise', motif: 'Licenciement économique', total: '2 150 000 FCFA', date: 'Il y a 3 jours', statutBadge: 'Audité' },
+    { id: 'DOS-2026-074', nom: 'Amadou Koné', poste: 'Technicien BTP', statut: 'Ouvrier', motif: 'Départ à la retraite', total: '3 375 000 FCFA', date: '12 Octobre', statutBadge: 'Attestation prête' }
+  ];
 
   return (
-    <div className="doctrine-portal">
-      {/* 1. TOP HEADER / DOCTRINE.FR NAVIGATION BAR */}
-      <header className="doctrine-header">
-        <div className="doctrine-header-left">
-          {/* Logo Doctrine Style */}
-          <Link to="/" className="doctrine-logo">
-            <div className="doctrine-logo-mark">D</div>
-            <span>Socialeg</span>
-          </Link>
+    <div className="socialeg-desktop-app">
+      {/* 1. SIDEBAR DESKTOP PROFESSIONNELLE (STYLE LINEAR / SLACK / FIGMA) */}
+      <aside className="socialeg-desktop-sidebar">
+        <div>
+          {/* Brand header */}
+          <div className="socialeg-app-brand">
+            <Link to="/" className="socialeg-brand-title">
+              <Scale size={18} color="#059669" />
+              <span>Socialeg Desktop</span>
+            </Link>
+            <span className="socialeg-brand-badge">Entreprise</span>
+          </div>
 
-          {/* Nav Items avec Mega-Menu */}
-          <nav className="doctrine-nav">
+          {/* Trigger de la Palette de commandes (⌘K) */}
+          <button 
+            className="socialeg-cmd-trigger"
+            onClick={() => setIsCmdOpen(true)}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Search size={14} />
+              <span>Actions & Lois...</span>
+            </div>
+            <kbd className="socialeg-cmd-kbd">⌘K</kbd>
+          </button>
+
+          {/* GROUPE 1 : SUITE D'OUTILS ET CALCULS RH */}
+          <div className="socialeg-sidebar-group">
+            <div className="socialeg-group-title">Outils & Simulateurs RH</div>
+            
             <div 
-              className="doctrine-nav-item"
-              onMouseEnter={() => setActiveMegaMenu('solutions')}
+              className={`socialeg-sidebar-item ${activeTab === 'stc' ? 'active' : ''}`}
+              onClick={() => setActiveTab('stc')}
             >
-              <button className={`doctrine-nav-btn ${activeMegaMenu === 'solutions' ? 'active' : ''}`}>
-                <span>Solutions</span>
-                <ChevronDown size={14} />
-              </button>
+              <div className="socialeg-sidebar-item-left">
+                <Calculator size={16} />
+                <span>Solde Tout Compte</span>
+              </div>
+              <span className="socialeg-item-badge">CCIB</span>
             </div>
 
             <div 
-              className="doctrine-nav-item"
-              onMouseEnter={() => setActiveMegaMenu('produit')}
+              className={`socialeg-sidebar-item ${activeTab === 'cdd' ? 'active' : ''}`}
+              onClick={() => setActiveTab('cdd')}
             >
-              <button className={`doctrine-nav-btn ${activeMegaMenu === 'produit' ? 'active' : ''}`}>
-                <span>Produit</span>
-                <ChevronDown size={14} />
-              </button>
+              <div className="socialeg-sidebar-item-left">
+                <AlertTriangle size={16} />
+                <span>Audit CDD & Requalification</span>
+              </div>
+              <span className="socialeg-item-badge">2 ans max</span>
             </div>
-
-            <button 
-              className="doctrine-nav-btn"
-              onClick={() => {
-                setSelectedDoc(null);
-                setActiveMegaMenu(null);
-              }}
-            >
-              Avis
-            </button>
-
-            <button 
-              className="doctrine-nav-btn"
-              onClick={() => {
-                setSelectedDoc(null);
-                setActiveMegaMenu(null);
-              }}
-            >
-              Sécurité
-            </button>
-
-            <button 
-              className="doctrine-nav-btn"
-              onClick={() => {
-                setSelectedDoc(null);
-                setActiveMegaMenu(null);
-              }}
-            >
-              Tarifs
-            </button>
 
             <div 
-              className="doctrine-nav-item"
-              onMouseEnter={() => setActiveMegaMenu('ressources')}
+              className={`socialeg-sidebar-item ${activeTab === 'cnps' ? 'active' : ''}`}
+              onClick={() => setActiveTab('cnps')}
             >
-              <button className={`doctrine-nav-btn ${activeMegaMenu === 'ressources' ? 'active' : ''}`}>
-                <span>Ressources</span>
-                <ChevronDown size={14} />
-              </button>
+              <div className="socialeg-sidebar-item-left">
+                <ShieldCheck size={16} />
+                <span>Barèmes CNPS Retraite</span>
+              </div>
             </div>
-          </nav>
+          </div>
+
+          {/* GROUPE 2 : GESTION DES DOSSIERS DE L'ENTREPRISE */}
+          <div className="socialeg-sidebar-group">
+            <div className="socialeg-group-title">Espace Entreprise</div>
+            
+            <div 
+              className={`socialeg-sidebar-item ${activeTab === 'dossiers' ? 'active' : ''}`}
+              onClick={() => setActiveTab('dossiers')}
+            >
+              <div className="socialeg-sidebar-item-left">
+                <FolderOpen size={16} />
+                <span>Dossiers & Salariés</span>
+              </div>
+              <span className="socialeg-item-badge">{dossiersSalaries.length}</span>
+            </div>
+
+            <div 
+              className={`socialeg-sidebar-item ${activeTab === 'contrats' ? 'active' : ''}`}
+              onClick={() => setActiveTab('contrats')}
+            >
+              <div className="socialeg-sidebar-item-left">
+                <FileText size={16} />
+                <span>Générateur d'Actes RH</span>
+              </div>
+            </div>
+
+            <div 
+              className={`socialeg-sidebar-item ${activeTab === 'conventions' ? 'active' : ''}`}
+              onClick={() => setActiveTab('conventions')}
+            >
+              <div className="socialeg-sidebar-item-left">
+                <Building size={16} />
+                <span>14 Conventions Sectorielles</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Côté Droit : Connexion & Bouton Essayer */}
-        <div className="doctrine-header-right">
-          <Link to="/login" className="doctrine-login-btn">
-            Connexion
-          </Link>
-          <Link to="/login" className="doctrine-cta-btn">
-            Essayer gratuitement
-          </Link>
+        {/* Profil Entreprise & Retour Landing */}
+        <div className="socialeg-sidebar-footer">
+          <div className="socialeg-profile-card">
+            <div className="socialeg-profile-info">
+              <div className="socialeg-avatar">DRH</div>
+              <div>
+                <div className="socialeg-user-name">Cabinet & Société CI</div>
+                <div className="socialeg-user-role">Licence Entreprise Active</div>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ marginTop: '10px', padding: '0 8px' }}>
+            <Link 
+              to="/" 
+              style={{ fontSize: '12px', color: '#64748b', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}
+            >
+              <span>Voir la page vitrine Socialeg</span>
+              <ArrowUpRight size={12} />
+            </Link>
+          </div>
         </div>
-      </header>
+      </aside>
 
-      {/* 2. MEGA-MENU INTERACTIF (IDENTIQUE À LA CAPTURE DOCTRINE) */}
-      {activeMegaMenu && (
-        <div 
-          className="doctrine-megamenu"
-          onMouseLeave={() => setActiveMegaMenu(null)}
-        >
-          <div className="doctrine-megamenu-grid">
-            {/* Colonne 1 : PAR CAS D'USAGE */}
+      {/* 2. ESPACE DE TRAVAIL PRINCIPAL (MAIN VIEWPORT) */}
+      <main className="socialeg-main-viewport">
+        {/* Barre d'en-tête du logiciel */}
+        <header className="socialeg-app-topbar">
+          <div className="socialeg-breadcrumbs">
+            <span>Socialeg Suite</span>
+            <span>/</span>
+            <span className="socialeg-breadcrumb-active">
+              {activeTab === 'stc' && 'Simulateur Officiel de Solde de Tout Compte (CCIB Côte d\'Ivoire)'}
+              {activeTab === 'cdd' && 'Audit de Risque de Requalification des Contrats CDD'}
+              {activeTab === 'cnps' && 'Vérificateur d\'Assiette et Plafonds CNPS'}
+              {activeTab === 'dossiers' && 'Dossiers Salariés & Historique des Calculs Certifiés'}
+              {activeTab === 'contrats' && 'Générateur d\'Attestations et Courriers de Licenciement'}
+              {activeTab === 'conventions' && 'Répertoire des 14 Conventions Collectives Ivoiriennes'}
+            </span>
+          </div>
+
+          <div className="socialeg-topbar-actions">
+            <button 
+              className="socialeg-action-btn"
+              onClick={() => {
+                alert("Exportation du dossier au format PDF certifié conforme au droit ivoirien...");
+              }}
+            >
+              <Download size={14} />
+              <span>Exporter Rapport PDF</span>
+            </button>
+            <button 
+              className="socialeg-action-btn primary"
+              onClick={() => setActiveTab('stc')}
+            >
+              <Plus size={14} />
+              <span>Nouveau Calcul</span>
+            </button>
+          </div>
+        </header>
+
+        {/* CONTENU SELON LE MODULE SÉLECTIONNÉ */}
+        <div className="socialeg-content-scroll">
+          {activeTab === 'stc' && (
             <div>
-              <div className="doctrine-col-heading">PAR CAS D'USAGE</div>
-              <div className="doctrine-menu-list">
-                <div 
-                  className="doctrine-menu-link"
-                  onClick={() => {
-                    handleSelectDoc({
-                      id: 'analyse',
-                      title: 'Analyse Juridique & Textes Consolidés',
-                      type: 'CODE',
-                      sections: [
-                        { id: '1', title: 'Article L. 12-1 — Contrat de travail', content: 'Le contrat de travail est une convention par laquelle une personne physique s’engage à mettre son activité professionnelle sous la direction et l’autorité d’une autre personne.' },
-                        { id: '2', title: 'Article L. 14-2 — Période d’essai', content: 'La période d’essai et sa durée doivent être expressément stipulées par écrit lors de la conclusion du contrat.' }
-                      ]
-                    });
-                  }}
-                >
-                  <div className="doctrine-menu-item-title">Analyser</div>
-                  <div className="doctrine-menu-item-desc">
-                    Passez au crible un contrat de travail ou lancez une analyse de conformité RH.
+              {/* Carte Formulaire Paramètres Salarié */}
+              <div className="socialeg-sim-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                  <div>
+                    <h2 style={{ fontSize: '18px', fontWeight: 800, margin: 0 }}>Paramètres de rupture du contrat</h2>
+                    <p style={{ fontSize: '13px', color: '#64748b', margin: '4px 0 0 0' }}>Calcul automatique conforme à la Convention Collective Interprofessionnelle (CCIB) et à la Loi n° 2015-532.</p>
+                  </div>
+                  <span style={{ fontSize: '11px', fontWeight: 700, background: '#f1f5f9', color: '#334155', padding: '4px 10px', borderRadius: '6px' }}>
+                    Article 16.7 CCIB
+                  </span>
+                </div>
+
+                <div className="socialeg-form-grid">
+                  <div className="socialeg-input-group">
+                    <label className="socialeg-label">Salaire Brut Mensuel Moyen (FCFA)</label>
+                    <input 
+                      type="number" 
+                      className="socialeg-input" 
+                      value={salaireBase}
+                      onChange={(e) => setSalaireBase(Number(e.target.value))}
+                    />
+                  </div>
+
+                  <div className="socialeg-input-group">
+                    <label className="socialeg-label">Ancienneté du Salarié (Années)</label>
+                    <input 
+                      type="number" 
+                      className="socialeg-input" 
+                      value={ancienneteAnnees}
+                      onChange={(e) => setAncienneteAnnees(Number(e.target.value))}
+                    />
+                  </div>
+
+                  <div className="socialeg-input-group">
+                    <label className="socialeg-label">Catégorie Socioprofessionnelle</label>
+                    <select 
+                      className="socialeg-select" 
+                      value={statut}
+                      onChange={(e) => setStatut(e.target.value)}
+                    >
+                      <option value="cadre">Cadre / Ingénieur (Préavis 3 mois)</option>
+                      <option value="employe">Agent de maîtrise / Employé (Préavis 2 mois)</option>
+                      <option value="ouvrier">Ouvrier qualifié (Préavis 1 mois)</option>
+                    </select>
+                  </div>
+
+                  <div className="socialeg-input-group">
+                    <label className="socialeg-label">Motif de Rupture</label>
+                    <select 
+                      className="socialeg-select" 
+                      value={motifDepart}
+                      onChange={(e) => setMotifDepart(e.target.value)}
+                    >
+                      <option value="licenciement">Licenciement (Personnel / Économique)</option>
+                      <option value="demission">Démission du Salarié</option>
+                      <option value="retraite">Départ à la Retraite</option>
+                    </select>
+                  </div>
+
+                  <div className="socialeg-input-group">
+                    <label className="socialeg-label">Le préavis a-t-il été travaillé ?</label>
+                    <select 
+                      className="socialeg-select" 
+                      value={preavisEffectue}
+                      onChange={(e) => setPreavisEffectue(e.target.value)}
+                    >
+                      <option value="non">Non (Indemnité compensatrice due)</option>
+                      <option value="oui">Oui (Préavis exécuté et rémunéré)</option>
+                    </select>
                   </div>
                 </div>
 
-                <div 
-                  className="doctrine-menu-link"
-                  onClick={() => {
-                    setSelectedDoc(null);
-                    setActiveMegaMenu(null);
-                  }}
-                >
-                  <div className="doctrine-menu-item-title">Rechercher</div>
-                  <div className="doctrine-menu-item-desc">
-                    Accédez à toute l’information utile et décrets officiels ivoiriens depuis une porte d’entrée unique.
+                {/* Box de Synthèse et Résultat du Calcul */}
+                <div className="socialeg-result-box">
+                  <div className="socialeg-result-header">
+                    <div>
+                      <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                        Montant Total Brut Estimé du Solde de Tout Compte
+                      </div>
+                      <div className="socialeg-total-amount">
+                        {totalSTC.toLocaleString('fr-FR')} FCFA
+                      </div>
+                    </div>
+                    <button 
+                      className="socialeg-action-btn primary"
+                      onClick={() => alert(`Dossier enregistré dans votre base entreprise ! Montant : ${totalSTC.toLocaleString('fr-FR')} FCFA`)}
+                    >
+                      <CheckCircle2 size={15} />
+                      <span>Enregistrer dans les Dossiers Salariés</span>
+                    </button>
                   </div>
-                </div>
 
-                <div 
-                  className="doctrine-menu-link"
-                  onClick={() => {
-                    alert("Ouverture du module de rédaction assistée...");
-                    setActiveMegaMenu(null);
-                  }}
-                >
-                  <div className="doctrine-menu-item-title">Rédiger</div>
-                  <div className="doctrine-menu-item-desc">
-                    Créez vos courriers de préavis, ruptures et contrats en toute conformité légale.
+                  <div className="socialeg-breakdown-row">
+                    <span>1. Indemnité de Licenciement ({ancienneteAnnees <= 5 ? '30%' : '35%'} du salaire selon ancienneté CCIB)</span>
+                    <span style={{ fontWeight: 700, color: '#0f172a' }}>{indemniteLicenciement.toLocaleString('fr-FR')} FCFA</span>
+                  </div>
+
+                  <div className="socialeg-breakdown-row">
+                    <span>2. Indemnité compensatrice de préavis ({statut === 'cadre' ? '3 mois' : '1 à 2 mois'})</span>
+                    <span style={{ fontWeight: 700, color: '#0f172a' }}>{indemnitePreavis.toLocaleString('fr-FR')} FCFA</span>
+                  </div>
+
+                  <div className="socialeg-breakdown-row">
+                    <span>3. Indemnité compensatrice de congés payés non pris (provision)</span>
+                    <span style={{ fontWeight: 700, color: '#0f172a' }}>{congesPayes.toLocaleString('fr-FR')} FCFA</span>
                   </div>
                 </div>
               </div>
             </div>
+          )}
 
-            {/* Colonne 2 : PAR PRATIQUE */}
-            <div>
-              <div className="doctrine-col-heading">PAR PRATIQUE</div>
-              <div className="doctrine-menu-list">
-                <div 
-                  className="doctrine-menu-link"
-                  onClick={() => {
-                    handleSelectDoc({
-                      id: 'contentieux',
-                      title: 'Gestion du Contentieux Social Ivoirien',
-                      type: 'PROCÉDURE',
-                      sections: [
-                        { id: 'c1', title: 'Phase préliminaire : Conciliation devant l’Inspecteur du Travail', content: 'Tout différend individuel du travail doit obligatoirement être soumis préalablement à la tentative de conciliation devant l’Inspecteur du Travail et des Lois Sociales.' },
-                        { id: 'c2', title: 'Saisine du Tribunal du Travail', content: 'En cas d’échec total ou partiel de la conciliation, l’Inspecteur dresse un procès-verbal de non-conciliation et le litige est porté devant le Tribunal du Travail territorialement compétent.' }
-                      ]
-                    });
-                  }}
-                >
-                  <div className="doctrine-menu-item-title">Contentieux</div>
-                  <div className="doctrine-menu-item-desc">
-                    Déléguez l'administratif et renforcez votre stratégie devant l'inspection du travail.
+          {/* MODULE : DOSSIERS RÉCENTS & SALARIÉS */}
+          {(activeTab === 'dossiers' || activeTab === 'stc') && (
+            <div style={{ marginTop: '36px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 800, margin: 0 }}>Dossiers et simulations récentes de l'entreprise</h3>
+                <span style={{ fontSize: '13px', color: '#64748b' }}>Exportable en Excel et bordereau RH</span>
+              </div>
+
+              <div className="socialeg-table-card">
+                <table className="socialeg-table">
+                  <thead>
+                    <tr>
+                      <th>Identifiant Dossier</th>
+                      <th>Salarié</th>
+                      <th>Poste & Statut</th>
+                      <th>Motif Rupture</th>
+                      <th>Montant Validé</th>
+                      <th>Conformité</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {dossiersSalaries.map((d) => (
+                      <tr key={d.id}>
+                        <td style={{ fontWeight: 700, color: '#0f172a' }}>{d.id}</td>
+                        <td style={{ fontWeight: 600 }}>{d.nom}</td>
+                        <td>{d.poste} ({d.statut})</td>
+                        <td>{d.motif}</td>
+                        <td style={{ fontWeight: 800, color: '#0f172a' }}>{d.total}</td>
+                        <td>
+                          <span className="socialeg-status-pill success">
+                            <CheckCircle2 size={12} />
+                            {d.statutBadge}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* MODULE : AUDIT CDD & REQUALIFICATION */}
+          {activeTab === 'cdd' && (
+            <div className="socialeg-sim-card">
+              <h2 style={{ fontSize: '18px', fontWeight: 800, marginBottom: '8px' }}>Audit de Risque de Requalification des Contrats CDD</h2>
+              <p style={{ fontSize: '14px', color: '#64748b', marginBottom: '24px' }}>
+                En Côte d'Ivoire, l'article 15.4 du Code du travail interdit le renouvellement d'un CDD au-delà de 2 ans sous peine de requalification immédiate en CDI avec dommages et intérêts.
+              </p>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px' }}>
+                <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '12px', padding: '20px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#b91c1c', fontWeight: 700, marginBottom: '8px' }}>
+                    <AlertTriangle size={18} />
+                    <span>Alerte Rupture Abusive</span>
                   </div>
+                  <p style={{ fontSize: '13px', color: '#7f1d1d', margin: 0, lineHeight: 1.5 }}>
+                    Si vous mettez fin à un CDD avant son terme sans faute lourde, vous devez verser l'intégralité des rémunérations restant dues jusqu'au terme prévu.
+                  </p>
                 </div>
 
-                <div 
-                  className="doctrine-menu-link"
-                  onClick={() => {
-                    handleSelectDoc({
-                      id: 'social',
-                      title: 'Droit Social & Relations Salariées',
-                      type: 'CODE',
-                      sections: [
-                        { id: 's1', title: 'Convention Collective Interprofessionnelle (CCIB)', content: 'Fixe les classifications professionnelles, le préavis réciproque de rupture, et le barème des indemnités de licenciement en Côte d’Ivoire.' }
-                      ]
-                    });
-                  }}
-                >
-                  <div className="doctrine-menu-item-title">Social & RH</div>
-                  <div className="doctrine-menu-item-desc">
-                    Gagnez un coup d'avance dans vos calculs de solde de tout compte et conseils.
+                <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '20px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#15803d', fontWeight: 700, marginBottom: '8px' }}>
+                    <CheckCircle2 size={18} />
+                    <span>Formalisme Obligatoire</span>
                   </div>
-                </div>
-
-                <div 
-                  className="doctrine-menu-link"
-                  onClick={() => {
-                    handleSelectDoc({
-                      id: 'cnps',
-                      title: 'Prévoyance Sociale CNPS & Retraite',
-                      type: 'CNPS',
-                      sections: [
-                        { id: 'p1', title: 'Barème et assiette de cotisation', content: 'Plafond mensuel de cotisation retraite fixé à 3 375 000 FCFA avec un taux global de 14% (7,7% employeur, 6,3% salarié).' }
-                      ]
-                    });
-                  }}
-                >
-                  <div className="doctrine-menu-item-title">Prévoyance CNPS</div>
-                  <div className="doctrine-menu-item-desc">
-                    Sécurisez vos déclarations et barèmes de retraite et risques professionnels.
-                  </div>
+                  <p style={{ fontSize: '13px', color: '#14532d', margin: 0, lineHeight: 1.5 }}>
+                    Tout CDD doit impérativement faire l'objet d'un écrit mentionnant expressément la date d'échéance ou la clause de fin d'ouvrage.
+                  </p>
                 </div>
               </div>
             </div>
+          )}
 
-            {/* Colonne 3 : PAR PROFIL */}
-            <div>
-              <div className="doctrine-col-heading">PAR PROFIL</div>
-              <div className="doctrine-menu-list">
-                <div className="doctrine-menu-link" onClick={() => setActiveMegaMenu(null)}>
-                  <div className="doctrine-menu-item-title">Direction des Ressources Humaines</div>
-                  <div className="doctrine-menu-item-desc">
-                    Pilotez vos départs, congés et conventions sans risque prud'homal.
-                  </div>
+          {/* MODULE : BARÈMES CNPS RETRAITE */}
+          {activeTab === 'cnps' && (
+            <div className="socialeg-sim-card">
+              <h2 style={{ fontSize: '18px', fontWeight: 800, marginBottom: '8px' }}>Barèmes Officiels de Prévoyance Sociale (CNPS Côte d'Ivoire)</h2>
+              <p style={{ fontSize: '14px', color: '#64748b', marginBottom: '24px' }}>
+                Assiettes et plafonds de cotisation en vigueur pour la déclaration mensuelle ou trimestrielle de vos salariés.
+              </p>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px', background: '#f8fafc' }}>
+                  <div style={{ fontSize: '12px', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Régime Retraite</div>
+                  <div style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: '8px 0' }}>14%</div>
+                  <div style={{ fontSize: '12px', color: '#475569' }}>Employeur : 7,7% • Salarié : 6,3%</div>
+                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#059669', marginTop: '10px' }}>Plafond : 3 375 000 FCFA/mois</div>
                 </div>
 
-                <div className="doctrine-menu-link" onClick={() => setActiveMegaMenu(null)}>
-                  <div className="doctrine-menu-item-title">Cabinet d'Avocats & Juristes</div>
-                  <div className="doctrine-menu-item-desc">
-                    Gagnez du temps pour ce qui compte vraiment : la défense de vos clients.
-                  </div>
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px', background: '#f8fafc' }}>
+                  <div style={{ fontSize: '12px', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Prestations Familiales</div>
+                  <div style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: '8px 0' }}>5,75%</div>
+                  <div style={{ fontSize: '12px', color: '#475569' }}>À la charge exclusive de l'employeur</div>
+                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#059669', marginTop: '10px' }}>Plafond : 70 000 FCFA/mois</div>
                 </div>
 
-                <div className="doctrine-menu-link" onClick={() => setActiveMegaMenu(null)}>
-                  <div className="doctrine-menu-item-title">Dirigeant d'entreprise & PME</div>
-                  <div className="doctrine-menu-item-desc">
-                    Internalisez le droit social et la paie au quotidien en toute sérénité.
-                  </div>
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px', background: '#f8fafc' }}>
+                  <div style={{ fontSize: '12px', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Accidents du Travail</div>
+                  <div style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: '8px 0' }}>2% à 5%</div>
+                  <div style={{ fontSize: '12px', color: '#475569' }}>Selon le niveau de risque de l'activité</div>
+                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#059669', marginTop: '10px' }}>Plafond : 70 000 FCFA/mois</div>
                 </div>
               </div>
             </div>
+          )}
 
-            {/* Colonne 4 : TÉMOIGNAGE ENCADRÉ (MATCHING SCREENSHOT) */}
-            <div>
-              <div className="doctrine-megamenu-card">
-                <img 
-                  src="/person_rh.jpg" 
-                  alt="Témoignage professionnel" 
-                  className="doctrine-avatar-banner" 
-                />
-                <div className="doctrine-card-title">Nouveau témoignage</div>
-                <div className="doctrine-card-quote">
-                  « Socialeg nous fait gagner un temps précieux dans la vérification des indemnités de rupture et l’application de la convention collective ivoirienne. »
+          {/* MODULE : 14 CONVENTIONS COLLECTIVES */}
+          {activeTab === 'conventions' && (
+            <div className="socialeg-sim-card">
+              <h2 style={{ fontSize: '18px', fontWeight: 800, marginBottom: '8px' }}>Les 14 Conventions Collectives Ivoiriennes Indexées</h2>
+              <p style={{ fontSize: '14px', color: '#64748b', marginBottom: '24px' }}>
+                Intégration complète des grilles salariales, primes d'ancienneté et conditions sectorielles.
+              </p>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
+                {[
+                  { nom: 'Bâtiment et Travaux Publics (BTP)', code: 'BTP-CI', articles: '58 articles', badge: 'Grille Salaires' },
+                  { nom: 'Banques et Établissements Financiers', code: 'BANQUE-CI', articles: '72 articles', badge: 'Primes & Avantages' },
+                  { nom: 'Commerce et Distribution', code: 'COMMERCE-CI', articles: '64 articles', badge: 'Heures sup' },
+                  { nom: 'Industries Mécaniques et Métallurgie', code: 'METALLURGIE-CI', articles: '51 articles', badge: 'Classifications' },
+                  { nom: 'Télécommunications et NTIC', code: 'TELECOM-CI', articles: '45 articles', badge: 'Télétravail' },
+                  { nom: 'Transport Terrestre et Logistique', code: 'TRANSPORT-CI', articles: '60 articles', badge: 'Indemnités Route' }
+                ].map((c, i) => (
+                  <div key={i} style={{ padding: '16px 20px', border: '1px solid #e2e8f0', borderRadius: '10px', background: '#f8fafc', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>{c.nom}</div>
+                      <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>{c.code} • {c.articles}</div>
+                    </div>
+                    <span style={{ fontSize: '11px', fontWeight: 700, background: '#e2e8f0', color: '#334155', padding: '3px 8px', borderRadius: '6px' }}>
+                      {c.badge}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      {/* 3. MODAL PALETTE DE COMMANDES INTELLIGENTE (⌘K COMMAND PALETTE) */}
+      {isCmdOpen && (
+        <div className="socialeg-cmd-overlay" onClick={() => setIsCmdOpen(false)}>
+          <div className="socialeg-cmd-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="socialeg-cmd-header">
+              <Search size={18} color="#64748b" />
+              <input 
+                type="text" 
+                className="socialeg-cmd-input" 
+                placeholder="Rechercher une action, un article de loi, un simulateur..."
+                value={cmdSearch}
+                onChange={(e) => setCmdSearch(e.target.value)}
+                autoFocus
+              />
+              <kbd className="socialeg-cmd-kbd">ESC</kbd>
+            </div>
+
+            <div className="socialeg-cmd-results">
+              <div 
+                className="socialeg-cmd-item"
+                onClick={() => { setActiveTab('stc'); setIsCmdOpen(false); }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <Calculator size={16} />
+                  <span>Calculer un Solde de Tout Compte (CCIB)</span>
                 </div>
-                <div style={{ marginTop: '12px', fontSize: '11px', color: '#6b7280', fontWeight: 600 }}>
-                  — Cabinet Conseil RH, Abidjan Plateau
+                <span style={{ fontSize: '11px', color: '#64748b' }}>Simulateur RH</span>
+              </div>
+
+              <div 
+                className="socialeg-cmd-item"
+                onClick={() => { setActiveTab('cdd'); setIsCmdOpen(false); }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <AlertTriangle size={16} />
+                  <span>Auditer un contrat CDD (Limite 2 ans)</span>
                 </div>
+                <span style={{ fontSize: '11px', color: '#64748b' }}>Conformité</span>
+              </div>
+
+              <div 
+                className="socialeg-cmd-item"
+                onClick={() => { setActiveTab('cnps'); setIsCmdOpen(false); }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <ShieldCheck size={16} />
+                  <span>Consulter le plafond CNPS Retraite (3 375 000 FCFA)</span>
+                </div>
+                <span style={{ fontSize: '11px', color: '#64748b' }}>Prévoyance</span>
+              </div>
+
+              <div 
+                className="socialeg-cmd-item"
+                onClick={() => { setActiveTab('conventions'); setIsCmdOpen(false); }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <Building size={16} />
+                  <span>Explorer les conventions BTP, Banques, Commerce</span>
+                </div>
+                <span style={{ fontSize: '11px', color: '#64748b' }}>Conventions</span>
               </div>
             </div>
           </div>
         </div>
       )}
-
-      {/* 3. CORPS DE LA PAGE (MODE LECTURE DE DOCUMENT OU ACCUEIL PORTAIL BLANC) */}
-      <main style={{ flex: 1, backgroundColor: '#ffffff' }}>
-        {selectedDoc ? (
-          /* VUE LECTURE DE TEXTE DE LOI / DOCUMENT (DOCTRINE CLEAN READER) */
-          <div className="doctrine-doc-viewer">
-            <div style={{ marginBottom: '24px' }}>
-              <button 
-                onClick={() => setSelectedDoc(null)}
-                style={{
-                  border: 'none',
-                  background: '#f3f4f6',
-                  color: '#111827',
-                  padding: '8px 16px',
-                  borderRadius: '6px',
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                ← Retour à la recherche
-              </button>
-            </div>
-
-            <div className="doctrine-doc-header">
-              <span className="doctrine-doc-tag">RÉPUBLIQUE DE CÔTE D'IVOIRE</span>
-              <h1 style={{ fontSize: '32px', fontWeight: 800, color: '#111827', marginBottom: '12px' }}>
-                {selectedDoc.title || selectedDoc.name}
-              </h1>
-              <p style={{ fontSize: '15px', color: '#6b7280', margin: 0 }}>
-                Texte officiel vérifié et consolidé • Journal Officiel de Côte d'Ivoire
-              </p>
-            </div>
-
-            {/* Articles du document */}
-            <div>
-              {(selectedDoc.sections || [
-                { id: '1', title: 'Article 1 — Champ d’application', content: 'Le présent Code est applicable à tous les travailleurs et employeurs exerçant leur activité sur le territoire de la République de Côte d’Ivoire.' },
-                { id: '2', title: 'Article 2 — Liberté du travail', content: 'Le travail forcé ou obligatoire est interdit de façon absolue. Le terme "travail forcé ou obligatoire" désigne tout travail ou service exigé d’un individu sous la menace d’une peine quelconque.' }
-              ]).map((sec) => (
-                <div key={sec.id} className="doctrine-article-card">
-                  <div className="doctrine-article-num">{sec.title}</div>
-                  <div className="doctrine-article-body">{sec.content}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          /* VUE CENTRALE PORTAIL BLANC (DOCTRINE & FRANCE TRAVAIL) */
-          <div className="doctrine-hero-section">
-            {/* Section Titre Contentieux & Sous-titre */}
-            <div className="doctrine-hero-grid">
-              <div>
-                <div className="doctrine-hero-pill">Droit Social & Contentieux</div>
-                <h1 className="doctrine-hero-h1">
-                  Gardez votre énergie pour la stratégie sociale. Pas pour les tâches ingrates.
-                </h1>
-              </div>
-
-              <div>
-                <p className="doctrine-hero-desc">
-                  Socialeg vous assiste à chaque étape : de la vérification des barèmes et conventions collectives ivoiriennes jusqu’au calcul immédiat des indemnités de rupture.
-                </p>
-                <button 
-                  onClick={() => {
-                    handleSelectDoc({
-                      id: 'code-travail',
-                      title: 'Code du Travail Ivoirien (Loi n° 2015-532)',
-                      type: 'CODE'
-                    });
-                  }}
-                  className="doctrine-demo-btn"
-                >
-                  Consulter le Code du Travail
-                </button>
-              </div>
-            </div>
-
-            {/* FRANCE TRAVAIL MOTEUR DE RECHERCHE CENTRAL INTELLIGENT */}
-            <div style={{ maxWidth: '880px', margin: '0 auto 60px auto' }}>
-              <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-                <span style={{ fontSize: '13px', fontWeight: 700, color: '#059669', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                  Moteur de Recherche Juridique & Emploi
-                </span>
-              </div>
-
-              <form onSubmit={handleSearchSubmit} className="ft-search-container">
-                <Search size={22} color="#9ca3af" style={{ marginLeft: '12px' }} />
-                <input 
-                  type="text"
-                  className="ft-search-input"
-                  placeholder="Rechercher un article de loi, un préavis, le SMIG, un décret CNPS..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-                <button type="submit" className="ft-search-button">
-                  Rechercher
-                </button>
-              </form>
-
-              {/* Raccourcis de recherche rapide */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '12.5px', color: '#6b7280' }}>Suggestions :</span>
-                {['SMIG 75 000 F', 'Indemnité de licenciement', 'Plafond CNPS', 'Heures supplémentaires', 'Période d\'essai'].map((tag, i) => (
-                  <button
-                    key={i}
-                    onClick={() => {
-                      setSearchQuery(tag);
-                      handleSelectDoc({
-                        id: `tag-${i}`,
-                        title: `Résultats pour « ${tag} »`,
-                        sections: [
-                          { id: 'r1', title: `Réglementation officielle : ${tag}`, content: `Textes applicables en Côte d'Ivoire concernant ${tag}. En vigueur selon les décrets d'application consolidés.` }
-                        ]
-                      });
-                    }}
-                    style={{
-                      border: '1px solid #e5e7eb',
-                      background: '#f9fafb',
-                      borderRadius: '9999px',
-                      padding: '4px 12px',
-                      fontSize: '12px',
-                      color: '#374151',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    {tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* LOGOS / PARTENAIRES CLIENTS (DOCTRINE SCREENSHOT STYLE) */}
-            <div className="doctrine-logos-section">
-              <div className="doctrine-logos-title">
-                Utilisé chaque jour par les directions RH et cabinets juridiques en Côte d'Ivoire
-              </div>
-              <div className="doctrine-logos-grid">
-                <div className="doctrine-logo-card">DIRECTION RH</div>
-                <div className="doctrine-logo-card">CABINETS D'AVOCATS</div>
-                <div className="doctrine-logo-card">EXPERTISE COMPTABLE</div>
-                <div className="doctrine-logo-card">ENTREPRISES BTP</div>
-                <div className="doctrine-logo-card">SOCIÉTÉS AGRO-INDUSTRIELLES</div>
-                <div className="doctrine-logo-card">PME & COMMERCE</div>
-              </div>
-            </div>
-
-            {/* RÉSULTATS CONCRETS / METRICS SECTION (EXACT DOCTRINE SCREENSHOT) */}
-            <div className="doctrine-metrics-section">
-              <h2 className="doctrine-metrics-title">
-                Ils observent des résultats <em>concrets</em>
-              </h2>
-
-              <div className="doctrine-metrics-grid">
-                <div className="doctrine-metric-card">
-                  <div className="doctrine-metric-value">3h</div>
-                  <div className="doctrine-metric-desc">
-                    gagnées par semaine sur la rédaction de courriers et l'audit de conformité des dossiers salariés.
-                  </div>
-                </div>
-
-                <div className="doctrine-metric-card">
-                  <div className="doctrine-metric-value">10 secondes</div>
-                  <div className="doctrine-metric-desc">
-                    pour obtenir le calcul certifié d’une indemnité de licenciement conforme au barème CCIB.
-                  </div>
-                </div>
-
-                <div className="doctrine-metric-card">
-                  <div className="doctrine-metric-value">100%</div>
-                  <div className="doctrine-metric-desc">
-                    des textes officiels du droit du travail et de prévoyance ivoiriens indexés et mis à jour.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </main>
-
-      {/* FOOTER BLANC ÉPURÉ */}
-      <footer style={{ borderTop: '1px solid #e5e7eb', backgroundColor: '#ffffff', padding: '36px 48px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', fontSize: '13px', color: '#6b7280' }}>
-        <div>
-          © {new Date().getFullYear()} Socialeg CI • Portail d'Intelligence Juridique & Sociale
-        </div>
-        <div style={{ display: 'flex', gap: '24px' }}>
-          <a href="#terms" style={{ color: '#6b7280', textDecoration: 'none' }}>Mentions légales</a>
-          <a href="#privacy" style={{ color: '#6b7280', textDecoration: 'none' }}>Confidentialité</a>
-          <Link to="/" style={{ color: '#059669', textDecoration: 'none', fontWeight: 600 }}>Page d'accueil</Link>
-        </div>
-      </footer>
     </div>
   );
 }
