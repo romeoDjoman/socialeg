@@ -309,7 +309,7 @@ export default function WorkspaceApp() {
               VUE 1 : PAGE D'ACCUEIL DES SIMULATEURS (HUB & CATALOGUE)
              ========================================================================= */}
           {activeTab === 'hub' && (
-            <div>
+            <div className="tab-fade-in" key="tab-hub">
               <div className="socialeg-seamless-header">
                 <div className="socialeg-breadcrumbs-inline">
                   <span className="socialeg-breadcrumb-link" onClick={() => setActiveTab('hub')}>Socialeg</span>
@@ -454,7 +454,7 @@ export default function WorkspaceApp() {
               VUE 2 : PARCOURS PROGRESSIF EN 5 ÉTAPES (SIMULATEUR DE LICENCIEMENT & STC)
              ========================================================================= */}
           {activeTab === 'sim-licenciement' && (
-            <div>
+            <div className="tab-fade-in" key={`tab-sim-${currentStep}`}>
               {/* Header avec bouton retour au Hub */}
               <div className="socialeg-seamless-header">
                 <div className="socialeg-breadcrumbs-inline">
@@ -1033,7 +1033,7 @@ export default function WorkspaceApp() {
               VUE 3 : DOSSIERS & SIMULATIONS RÉCENTES
              ========================================================================= */}
           {activeTab === 'dossiers' && (
-            <div>
+            <div className="tab-fade-in" key="tab-dossiers">
               <div className="socialeg-seamless-header">
                 <div className="socialeg-breadcrumbs-inline">
                   <span className="socialeg-breadcrumb-link" onClick={() => setActiveTab('hub')}>Socialeg</span>
