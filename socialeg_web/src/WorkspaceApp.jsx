@@ -339,90 +339,102 @@ export default function WorkspaceApp() {
               {/* Grille des simulateurs métier */}
               <div className="sim-catalog-grid">
                 
-                {/* CARTE 1 : INDEMNITÉS DE LICENCIEMENT */}
-                <div className="sim-catalog-card">
+                {/* CARTE 1 : INDEMNITÉ DE LICENCIEMENT */}
+                <div 
+                  className="sim-catalog-card"
+                  onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
+                >
                   <div>
                     <div className="sim-catalog-card-icon">
                       <Scale size={24} />
                     </div>
-                    <h3 className="sim-catalog-card-title">Indemnités de licenciement</h3>
+                    <h3 className="sim-catalog-card-title">1°) Indemnité de licenciement</h3>
                     <p className="sim-catalog-card-desc">
-                      Estimez l'indemnité légale due selon votre salaire de référence, votre ancienneté et le motif de rupture.
+                      Calcul par tranches officielles : 30% (1re à 5e année), 35% (6e à 10e année) et 40% (au-delà de la 10e année).
                     </p>
                   </div>
                   <div className="sim-catalog-card-footer">
-                    <span className="sim-catalog-card-badge ready">Loi 2015-532</span>
+                    <span className="sim-catalog-card-badge ready">Loi 2015-532 • Décret 96-200</span>
                     <button 
                       className="socialeg-btn-pill primary sm"
-                      onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
+                      onClick={(e) => { e.stopPropagation(); setActiveTab('sim-licenciement'); setCurrentStep(1); }}
                     >
-                      Simuler mes indemnités
+                      Calculer l'indemnité
                     </button>
                   </div>
                 </div>
 
-                {/* CARTE 2 : PRÉAVIS DE LICENCIEMENT */}
-                <div className="sim-catalog-card">
+                {/* CARTE 2 : INDEMNITÉ COMPENSATRICE DE PRÉAVIS */}
+                <div 
+                  className="sim-catalog-card"
+                  onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(3); }}
+                >
                   <div>
                     <div className="sim-catalog-card-icon">
                       <Clock size={24} />
                     </div>
-                    <h3 className="sim-catalog-card-title">Préavis de licenciement</h3>
+                    <h3 className="sim-catalog-card-title">2°) Indemnité compensatrice de préavis</h3>
                     <p className="sim-catalog-card-desc">
-                      Évaluez la durée légale ou contractuelle du préavis et le montant de l'indemnité compensatrice éventuelle.
+                      Évaluation selon le contrat ou la convention : Salaire Moyen Mensuel (SMM) multiplié par la durée du préavis non exécuté.
                     </p>
                   </div>
                   <div className="sim-catalog-card-footer">
-                    <span className="sim-catalog-card-badge ready">CCIB Art. 16</span>
+                    <span className="sim-catalog-card-badge ready">CCIB • Décret 96-201</span>
                     <button 
                       className="socialeg-btn-pill primary sm"
-                      onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(3); }}
+                      onClick={(e) => { e.stopPropagation(); setActiveTab('sim-licenciement'); setCurrentStep(3); }}
                     >
-                      Calculer mon préavis
+                      Calculer le préavis
                     </button>
                   </div>
                 </div>
 
-                {/* CARTE 3 : SOLDE DE TOUT COMPTE */}
-                <div className="sim-catalog-card">
+                {/* CARTE 3 : INDEMNITÉ COMPENSATRICE DE CONGÉS PAYÉS & DERNIER SALAIRE */}
+                <div 
+                  className="sim-catalog-card"
+                  onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(4); }}
+                >
                   <div>
                     <div className="sim-catalog-card-icon">
                       <Coins size={24} />
                     </div>
-                    <h3 className="sim-catalog-card-title">Solde de tout compte</h3>
+                    <h3 className="sim-catalog-card-title">3°) Indemnité compensatrice de congés payés</h3>
                     <p className="sim-catalog-card-desc">
-                      Estimez l'ensemble des sommes à percevoir à la fin du contrat : indemnités, congés payés et dernier salaire.
+                      Règle officielle des 2,2 jours/mois de travail effectif et salaire journalier moyen (SMM ÷ 30 jours), incluant le salaire de présence.
                     </p>
                   </div>
                   <div className="sim-catalog-card-footer">
-                    <span className="sim-catalog-card-badge ready">Audit Complet</span>
+                    <span className="sim-catalog-card-badge ready">Règle 2,2j/m • 30j calendaires</span>
                     <button 
                       className="socialeg-btn-pill primary sm"
-                      onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(4); }}
+                      onClick={(e) => { e.stopPropagation(); setActiveTab('sim-licenciement'); setCurrentStep(4); }}
                     >
-                      Estimer mon solde
+                      Calculer les congés
                     </button>
                   </div>
                 </div>
 
-                {/* CARTE 4 : DROITS ET INDEMNITÉS LIÉS À LA RUPTURE */}
-                <div className="sim-catalog-card">
+                {/* CARTE 4 : PRÉJUDICE ABUSIF, DÉMISSION & RUPTURE CONVENTIONNELLE */}
+                <div 
+                  className="sim-catalog-card"
+                  onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
+                >
                   <div>
                     <div className="sim-catalog-card-icon">
                       <ShieldCheck size={24} />
                     </div>
-                    <h3 className="sim-catalog-card-title">Droits & indemnités de rupture</h3>
+                    <h3 className="sim-catalog-card-title">4°) Licenciement abusif, Démission & Rupture</h3>
                     <p className="sim-catalog-card-desc">
-                      Identifiez vos droits spécifiques selon la nature du départ : démission, rupture amiable, faute lourde ou retraite.
+                      Dommages et intérêts pour préjudice (limite 20 mois), règles restrictives de la démission et plancher de la rupture conventionnelle.
                     </p>
                   </div>
                   <div className="sim-catalog-card-footer">
-                    <span className="sim-catalog-card-badge ready">Guide interactif</span>
+                    <span className="sim-catalog-card-badge ready">Limite 20 mois • Art. 18</span>
                     <button 
                       className="socialeg-btn-pill primary sm"
-                      onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
+                      onClick={(e) => { e.stopPropagation(); setActiveTab('sim-licenciement'); setCurrentStep(1); }}
                     >
-                      Explorer mes droits
+                      Simuler les régimes
                     </button>
                   </div>
                 </div>
