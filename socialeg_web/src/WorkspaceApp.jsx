@@ -3,44 +3,21 @@ import { Link } from 'react-router-dom';
 import { 
   Calculator, 
   Scale, 
-  FileText, 
-  Briefcase, 
   Search, 
   Download, 
   Plus, 
-  Sparkles, 
   CheckCircle2, 
-  Clock, 
-  ChevronRight, 
-  Building, 
-  User, 
-  ShieldCheck, 
-  Layers, 
   AlertTriangle,
   FolderOpen,
   ArrowUpRight,
-  Command,
-  Home,
-  Newspaper,
   BookOpen,
-  Library,
-  FileCode,
-  FilePlus,
-  FolderPlus,
-  Compass,
-  Info,
   Calendar,
-  Gift,
-  HelpCircle,
-  FileCheck
+  Gift
 } from 'lucide-react';
 import './styles/socialeg-desktop.css';
 
 export default function WorkspaceApp() {
-  // Navigation active :
-  // Section A: 'home' (Vue d'ensemble) | 'actualites' (Veille juridique) | 'textes' (Codes officiels)
-  // Section B: 'stc' (Calculateur STC & Indemnités) | 'cdd' (Audit CDD) | 'cnps' (Barèmes CNPS) | 'dossiers' (Fiches Salariés) | 'contrats' (Générateur) | 'conventions' (CCIB & Secteurs)
-  // Section C: 'notion-notes' (Notes de synthèse RH) | 'notion-procedures' (Procédures de rupture) | 'notion-modeles' (Modèles types)
+  // Navigation simplifiée : uniquement le Simulateur et l'Historique des Dossiers Salariés
   const [activeTab, setActiveTab] = useState('stc');
   const [isCmdOpen, setIsCmdOpen] = useState(false);
   const [cmdSearch, setCmdSearch] = useState('');
@@ -58,7 +35,7 @@ export default function WorkspaceApp() {
   const [ancienneteAnnees, setAncienneteAnnees] = useState(14); // Années de présence
   const [statut, setStatut] = useState('employe'); // 'cadre' | 'employe' | 'ouvrier'
   const [motifDepart, setMotifDepart] = useState('licenciement'); // 'licenciement' | 'faute_lourde' | 'demission' | 'rupture_conventionnelle' | 'retraite'
-  const [preavisMois, setPreavisMois] = useState(3); // Durée légale ou contractuelle (ex: 3 mois)
+  const [preavisMois, setPreavisMois] = useState(3); // Durée légale ou contractuelle
   const [preavisEffectue, setPreavisEffectue] = useState('non'); // 'oui' (travaillé) | 'non' (indemnité compensatrice due)
   
   // Congés payés
@@ -82,7 +59,6 @@ export default function WorkspaceApp() {
   useEffect(() => {
     if (modeCalculCongesAuto) {
       const calculJours = moisDepuisDernierConge * 2.2;
-      // Arrondi d'usage (ex: 7 x 2.2 = 15.4 => 16 jours)
       setJoursCongesAcquis(Math.round(calculJours));
     }
   }, [moisDepuisDernierConge, modeCalculCongesAuto]);
@@ -97,15 +73,9 @@ export default function WorkspaceApp() {
   // =========================================================================
   // CALCULS LÉGAUX DÉTAILLÉS (CONFORME CAS PRATIQUE OFFICIEL)
   // =========================================================================
-
-  // 1°) Indemnité légale de licenciement par tranche :
-  // * 30 % jusqu'à la 5e année comprise (1re à 5e)
-  // * 35 % de la 6e à la 10e année comprise
-  // * 40 % au-delà de la 10e année
-  // Exclu en cas de démission ou de faute lourde. Applicable en rupture conventionnelle et retraite.
   const calculerTranchesLicenciement = () => {
     if (motifDepart === 'demission' || motifDepart === 'faute_lourde') {
-      return { t1: 0, t2: 0, t3: 0, total: 0 };
+      return { t1: 0, t2: 0, t3: 0, total: 0, tranche1Annees: 0, tranche2Annees: 0, tranche3Annees: 0 };
     }
 
     const tranche1Annees = Math.min(Math.max(ancienneteAnnees, 0), 5);
@@ -130,8 +100,7 @@ export default function WorkspaceApp() {
   const tranches = calculerTranchesLicenciement();
   const indemniteLicenciement = tranches.total;
 
-  // 2°) Indemnité compensatrice de préavis :
-  // Salarié a droit au préavis sauf faute lourde ou démission (sauf si dispense employeur)
+  // Indemnité compensatrice de préavis
   const calculerIndemnitePreavis = () => {
     if (preavisEffectue === 'oui') return 0;
     if (motifDepart === 'faute_lourde' || motifDepart === 'demission') return 0;
@@ -139,24 +108,22 @@ export default function WorkspaceApp() {
   };
   const indemnitePreavis = calculerIndemnitePreavis();
 
-  // 3°) Indemnité compensatrice de congés payés :
-  // Salaire Journalier Moyen = SMM / 30
-  // Indemnité = Salaire Journalier x Jours acquis et non pris
+  // Indemnité compensatrice de congés payés
   const salaireJournalier = Math.floor(salaireBase / 30);
   const indemniteCongesPayes = Math.round(salaireJournalier * joursCongesAcquis);
 
-  // 4°) Salaire de présence effective (dernier mois travaillé)
+  // Salaire de présence effective
   const salairePresence = inclureSalairePresence ? salairePresenceMontant : 0;
 
-  // 5°) Gratification prorata temporis ou accordée
+  // Gratification
   const gratification = inclureGratification ? Number(gratificationMontant) : 0;
 
-  // 6°) Dommages et intérêts pour licenciement abusif (plafonnés à 20 mois)
+  // Dommages et intérêts pour licenciement abusif (plafonnés à 20 mois)
   const indemnitesAbusives = (estLicenciementAbusif && motifDepart !== 'demission' && motifDepart !== 'faute_lourde')
     ? Math.round(salaireBase * Math.min(Math.max(moisPrejudiceAbusif, 1), 20))
     : 0;
 
-  // TOTAL GÉNÉRAL DU SOLDE DE TOUT COMPTE
+  // Total général du solde de tout compte
   const totalSTC = (
     salairePresence +
     indemniteLicenciement +
@@ -229,35 +196,14 @@ export default function WorkspaceApp() {
     setMoisDepuisDernierConge(7);
     setModeCalculCongesAuto(false);
     setJoursCongesAcquis(16);
-    setInclureSalairePresence(false); // Dans le cas pratique la question porte sur les indemnités de rupture
+    setInclureSalairePresence(false);
     setInclureGratification(false);
     setEstLicenciementAbusif(false);
   };
 
-  // Pages Notion RH de l'utilisateur
-  const [notionPages, setNotionPages] = useState([
-    { id: 'notion-notes', title: 'Note stratégique : Réforme SMIG 2026', icon: '📝', date: 'Modifié hier' },
-    { id: 'notion-procedures', title: 'Checklist : Procédure rupture amiable', icon: '⚖️', date: 'Modifié le 14 oct.' },
-    { id: 'notion-modeles', title: 'Courriers types & Convocation préalable', icon: '📁', date: 'Modifié le 09 oct.' }
-  ]);
-
-  const ajouterPageNotion = () => {
-    const nouveauTitre = prompt("Titre de la nouvelle page de travail :");
-    if (nouveauTitre && nouveauTitre.trim() !== "") {
-      const newPage = {
-        id: `notion-${Date.now()}`,
-        title: nouveauTitre.trim(),
-        icon: '📄',
-        date: "À l'instant"
-      };
-      setNotionPages([...notionPages, newPage]);
-      setActiveTab(newPage.id);
-    }
-  };
-
   return (
     <div className="socialeg-desktop-app">
-      {/* 1. SIDEBAR EXTENSIBLE AVEC 3 SECTIONS STRICTES */}
+      {/* 1. SIDEBAR ÉPURÉE CENTRÉE EXCLUSIVEMENT SUR LE SIMULATEUR */}
       <aside 
         className="socialeg-desktop-sidebar"
         style={{ width: `${sidebarWidth}px` }}
@@ -271,7 +217,7 @@ export default function WorkspaceApp() {
         />
 
         <div className="socialeg-sidebar-scroll">
-          {/* Brand header - Exactement "Socialeg" comme la section 1 de la Landing */}
+          {/* Brand header - "Socialeg" */}
           <div className="socialeg-app-brand">
             <Link to="/" className="socialeg-brand-title">
               <div className="socialeg-brand-logo-icon">
@@ -289,50 +235,14 @@ export default function WorkspaceApp() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Search size={14} />
-              <span>Actions & Lois...</span>
+              <span>Rechercher...</span>
             </div>
             <kbd className="socialeg-cmd-kbd">⌘K</kbd>
           </button>
 
-          {/* SECTION A : NAVIGATION PRINCIPALE DE L'APPLICATION */}
+          {/* MENU UNIQUE : OUTIL PRINCIPAL */}
           <div className="socialeg-sidebar-group">
-            <div className="socialeg-group-title">Navigation Principale</div>
-            
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'home' ? 'active' : ''}`}
-              onClick={() => setActiveTab('home')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <Home size={16} />
-                <span>Vue d'ensemble</span>
-              </div>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'actualites' ? 'active' : ''}`}
-              onClick={() => setActiveTab('actualites')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <Newspaper size={16} />
-                <span>Actualités & Veille</span>
-              </div>
-              <span className="socialeg-item-badge">Hebdo</span>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'textes' ? 'active' : ''}`}
-              onClick={() => setActiveTab('textes')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <BookOpen size={16} />
-                <span>Textes & Codes CI</span>
-              </div>
-            </div>
-          </div>
-
-          {/* SECTION B : OUTILS ENTREPRISES & RH */}
-          <div className="socialeg-sidebar-group">
-            <div className="socialeg-group-title">Outils Entreprises & RH</div>
+            <div className="socialeg-group-title">Outil Métier</div>
             
             <div 
               className={`socialeg-sidebar-item ${activeTab === 'stc' ? 'active' : ''}`}
@@ -340,30 +250,9 @@ export default function WorkspaceApp() {
             >
               <div className="socialeg-sidebar-item-left">
                 <Calculator size={16} />
-                <span>Simulateur Licenciement & STC</span>
+                <span>Simulateur STC & Licenciement</span>
               </div>
               <span className="socialeg-item-badge">Loi 2015</span>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'cdd' ? 'active' : ''}`}
-              onClick={() => setActiveTab('cdd')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <AlertTriangle size={16} />
-                <span>Audit CDD & Requalification</span>
-              </div>
-              <span className="socialeg-item-badge">2 ans max</span>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'cnps' ? 'active' : ''}`}
-              onClick={() => setActiveTab('cnps')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <ShieldCheck size={16} />
-                <span>Barèmes CNPS Retraite</span>
-              </div>
             </div>
 
             <div 
@@ -372,57 +261,10 @@ export default function WorkspaceApp() {
             >
               <div className="socialeg-sidebar-item-left">
                 <FolderOpen size={16} />
-                <span>Dossiers & Salariés</span>
+                <span>Dossiers Salariés & Calculs</span>
               </div>
               <span className="socialeg-item-badge">{dossiersSalaries.length}</span>
             </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'contrats' ? 'active' : ''}`}
-              onClick={() => setActiveTab('contrats')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <FileText size={16} />
-                <span>Générateur d'Actes RH</span>
-              </div>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'conventions' ? 'active' : ''}`}
-              onClick={() => setActiveTab('conventions')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <Building size={16} />
-                <span>14 Conventions Sectorielles</span>
-              </div>
-            </div>
-          </div>
-
-          {/* SECTION C : ESPACE PERSONNEL & COLLABORATIF (STYLE NOTION) */}
-          <div className="socialeg-sidebar-group">
-            <div className="socialeg-group-title">
-              <span>Espace de travail</span>
-              <button 
-                className="socialeg-group-action-btn"
-                onClick={ajouterPageNotion}
-                title="Ajouter une nouvelle page"
-              >
-                <Plus size={14} />
-              </button>
-            </div>
-
-            {notionPages.map((page) => (
-              <div 
-                key={page.id}
-                className={`socialeg-sidebar-item ${activeTab === page.id ? 'active' : ''}`}
-                onClick={() => setActiveTab(page.id)}
-              >
-                <div className="socialeg-sidebar-item-left">
-                  <span className="notion-doc-icon">{page.icon}</span>
-                  <span>{page.title}</span>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
 
@@ -450,7 +292,7 @@ export default function WorkspaceApp() {
         </div>
       </aside>
 
-      {/* 2. ESPACE DE TRAVAIL PRINCIPAL AVEC CONTENU CENTRÉ ET SANS HARD TOPBAR */}
+      {/* 2. ESPACE DE TRAVAIL PRINCIPAL AVEC LE SIMULATEUR SEUL */}
       <main className="socialeg-main-viewport">
         <div className="socialeg-content-centered">
           
@@ -460,54 +302,29 @@ export default function WorkspaceApp() {
               <Link to="/" className="socialeg-breadcrumb-link">Socialeg</Link>
               <span>/</span>
               <span className="socialeg-breadcrumb-active">
-                {activeTab === 'home' && 'Vue d\'ensemble du Workspace'}
-                {activeTab === 'actualites' && 'Veille & Actualités du Droit Social'}
-                {activeTab === 'textes' && 'Codes & Textes Officiels Ivoiriens'}
-                {activeTab === 'stc' && 'Simulateur d\'Indemnités de Licenciement & STC'}
-                {activeTab === 'cdd' && 'Audit Risque Requalification CDD'}
-                {activeTab === 'cnps' && 'Vérificateur d\'Assiette CNPS'}
-                {activeTab === 'dossiers' && 'Dossiers & Salariés'}
-                {activeTab === 'contrats' && 'Générateur d\'Actes RH'}
-                {activeTab === 'conventions' && '14 Conventions Sectorielles'}
-                {activeTab.startsWith('notion-') && 'Page de travail personnelle'}
+                {activeTab === 'stc' ? 'Simulateur d\'Indemnités de Licenciement & STC' : 'Dossiers Salariés & Historique des Calculs'}
               </span>
             </div>
 
             <div className="socialeg-page-title-row">
               <div>
                 <h1 className="socialeg-page-title">
-                  {activeTab === 'home' && 'Espace Juridique & Outils RH'}
-                  {activeTab === 'actualites' && 'Veille & Actualités Juridiques'}
-                  {activeTab === 'textes' && 'Bibliothèque Légale Ivoirienne'}
-                  {activeTab === 'stc' && 'Simulateur d\'Indemnités & Droits de Licenciement'}
-                  {activeTab === 'cdd' && 'Audit CDD & Requalification'}
-                  {activeTab === 'cnps' && 'Barèmes Officiels CNPS'}
-                  {activeTab === 'dossiers' && 'Dossiers & Salariés'}
-                  {activeTab === 'contrats' && 'Générateur d\'Actes RH'}
-                  {activeTab === 'conventions' && '14 Conventions Sectorielles'}
-                  {activeTab.startsWith('notion-') && (notionPages.find(p => p.id === activeTab)?.title || 'Espace de Travail')}
+                  {activeTab === 'stc' ? 'Simulateur d\'Indemnités & Droits de Licenciement' : 'Dossiers & Calculs Validés'}
                 </h1>
                 <p className="socialeg-page-desc">
-                  {activeTab === 'home' && 'Pilotez la conformité sociale de votre entreprise, vos simulations de rupture et vos dossiers RH.'}
-                  {activeTab === 'actualites' && 'Dernières réformes, décrets et évolutions jurisprudentielles en République de Côte d\'Ivoire.'}
-                  {activeTab === 'textes' && 'Code du travail, Code de prévoyance sociale et décrets d\'application consolidés.'}
-                  {activeTab === 'stc' && 'Calcul complet conforme à la Loi n° 2015-532, Décrets n° 96-200 / 96-201 et à la Convention Collective Interprofessionnelle (CCIB).'}
-                  {activeTab === 'cdd' && 'Contrôle légal de la durée maximale de 2 ans et des motifs de recours aux contrats à durée déterminée.'}
-                  {activeTab === 'cnps' && 'Vérification en temps réel des assiettes et plafonds de cotisation sociale applicables.'}
-                  {activeTab === 'dossiers' && 'Historique des calculs validés, fiches salariés et attestations de conformité générées.'}
-                  {activeTab === 'contrats' && 'Création d\'attestations de travail, certificats et notifications de fin de contrat.'}
-                  {activeTab === 'conventions' && 'Grilles de salaires minima, classifications et primes des 14 branches professionnelles.'}
-                  {activeTab.startsWith('notion-') && 'Page collaborative éditable pour vos notes internes, fiches de synthèse et procédures.'}
+                  {activeTab === 'stc' 
+                    ? 'Calcul officiel et automatisé selon la Loi n° 2015-532 du 20 juillet 2015, les Décrets n° 96-200 / 96-201 et la Convention Collective Interprofessionnelle (CCIB).'
+                    : 'Historique des simulations enregistrées, attestations et soldes de tout compte certifiés.'}
                 </p>
               </div>
 
-              {/* Actions contextuelles déplacées intelligemment selon la page */}
+              {/* Actions contextuelles */}
               {activeTab === 'stc' && (
                 <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                   <button 
                     className="socialeg-btn-pill"
                     onClick={chargerCasPratiqueOfficiel}
-                    title="Charger l'exemple type : Comptable 14 ans, SMM 475 000 FCFA"
+                    title="Charger l'exemple : Comptable 14 ans, SMM 475 000 FCFA"
                   >
                     <BookOpen size={14} />
                     <span>Charger le cas pratique type</span>
@@ -538,120 +355,14 @@ export default function WorkspaceApp() {
                     }}
                   >
                     <Plus size={14} />
-                    <span>Réinitialiser Calcul</span>
+                    <span>Réinitialiser</span>
                   </button>
                 </div>
               )}
             </div>
           </div>
 
-          {/* VUE : VUE D'ENSEMBLE (HOME WORKSPACE) */}
-          {activeTab === 'home' && (
-            <div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', marginBottom: '32px' }}>
-                <div 
-                  className="socialeg-card" 
-                  style={{ marginBottom: 0, cursor: 'pointer' }}
-                  onClick={() => setActiveTab('stc')}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
-                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'var(--ws-stone-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Calculator size={20} color="var(--ws-text-black)" />
-                    </div>
-                    <div>
-                      <div style={{ fontSize: '15px', fontWeight: 800 }}>Simulateur Licenciement & STC</div>
-                      <div style={{ fontSize: '12px', color: 'var(--ws-text-muted)' }}>Loi 2015-532 & Décrets 96</div>
-                    </div>
-                  </div>
-                  <p style={{ fontSize: '13.5px', color: 'var(--ws-text-muted)', margin: 0, lineHeight: 1.5 }}>
-                    Calcul exact par tranche (30%, 35%, 40%), préavis, congés payés, gratification et préjudice abusif.
-                  </p>
-                </div>
-
-                <div 
-                  className="socialeg-card" 
-                  style={{ marginBottom: 0, cursor: 'pointer' }}
-                  onClick={() => setActiveTab('cdd')}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
-                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'var(--ws-stone-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <AlertTriangle size={20} color="var(--ws-text-black)" />
-                    </div>
-                    <div>
-                      <div style={{ fontSize: '15px', fontWeight: 800 }}>Audit CDD</div>
-                      <div style={{ fontSize: '12px', color: 'var(--ws-text-muted)' }}>Risque de requalification</div>
-                    </div>
-                  </div>
-                  <p style={{ fontSize: '13.5px', color: 'var(--ws-text-muted)', margin: 0, lineHeight: 1.5 }}>
-                    Contrôlez les renouvellements successifs et le plafond de 2 ans pour éviter les contentieux.
-                  </p>
-                </div>
-
-                <div 
-                  className="socialeg-card" 
-                  style={{ marginBottom: 0, cursor: 'pointer' }}
-                  onClick={() => setActiveTab('cnps')}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
-                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'var(--ws-stone-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <ShieldCheck size={20} color="var(--ws-text-black)" />
-                    </div>
-                    <div>
-                      <div style={{ fontSize: '15px', fontWeight: 800 }}>Cotisations CNPS</div>
-                      <div style={{ fontSize: '12px', color: 'var(--ws-text-muted)' }}>Plafonds 2026</div>
-                    </div>
-                  </div>
-                  <p style={{ fontSize: '13.5px', color: 'var(--ws-text-muted)', margin: 0, lineHeight: 1.5 }}>
-                    Plafond retraite à 3 375 000 FCFA et taux de cotisations patronales / salariales.
-                  </p>
-                </div>
-              </div>
-
-              <div className="socialeg-section-header">
-                <h3 className="socialeg-section-title">Derniers dossiers RH enregistrés</h3>
-                <button 
-                  className="socialeg-btn-pill sm"
-                  onClick={() => setActiveTab('dossiers')}
-                >
-                  Voir tous les dossiers
-                </button>
-              </div>
-
-              <div className="socialeg-table-card">
-                <table className="socialeg-table">
-                  <thead>
-                    <tr>
-                      <th>Identifiant</th>
-                      <th>Salarié</th>
-                      <th>Poste</th>
-                      <th>Motif</th>
-                      <th>Montant Validé</th>
-                      <th>Conformité</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {dossiersSalaries.map((d) => (
-                      <tr key={d.id}>
-                        <td style={{ fontWeight: 700, color: 'var(--ws-text-black)' }}>{d.id}</td>
-                        <td style={{ fontWeight: 600 }}>{d.nom}</td>
-                        <td>{d.poste}</td>
-                        <td>{d.motif}</td>
-                        <td style={{ fontWeight: 800, color: 'var(--ws-text-black)' }}>{d.total}</td>
-                        <td>
-                          <span className="socialeg-status-pill success">
-                            <CheckCircle2 size={12} />
-                            {d.statutBadge}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-
-          {/* VUE : SIMULATEUR COMPLET DES DROITS DE LICENCIEMENT ET SOLDE DE TOUT COMPTE */}
+          {/* VUE PRINCIPALE : LE SIMULATEUR COMPLET */}
           {activeTab === 'stc' && (
             <div>
               {/* Carte Formulaire Paramètres Salarié & Rupture */}
@@ -1061,7 +772,7 @@ export default function WorkspaceApp() {
                 </div>
               </div>
 
-              {/* Rappel des règles juridiques ivoiriennes */}
+              {/* Rappel des principes juridiques essentiels */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '32px' }}>
                 <div style={{ padding: '20px', borderRadius: '16px', background: '#ffffff', border: '1px solid var(--ws-stone-border)' }}>
                   <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--ws-text-black)', marginBottom: '6px' }}>
@@ -1152,7 +863,7 @@ export default function WorkspaceApp() {
                   onClick={() => setActiveTab('stc')}
                 >
                   <Plus size={14} />
-                  <span>Nouveau Dossier</span>
+                  <span>Nouveau Calcul STC</span>
                 </button>
               </div>
 
@@ -1190,193 +901,6 @@ export default function WorkspaceApp() {
             </div>
           )}
 
-          {/* VUE : AUDIT CDD & REQUALIFICATION */}
-          {activeTab === 'cdd' && (
-            <div className="socialeg-card">
-              <div className="socialeg-card-header">
-                <div>
-                  <h2 className="socialeg-card-title">Audit de Risque de Requalification des Contrats CDD</h2>
-                  <p className="socialeg-card-subtitle">
-                    En Côte d'Ivoire, l'article 15.4 du Code du travail interdit le renouvellement d'un CDD au-delà de 2 ans sous peine de requalification immédiate en CDI.
-                  </p>
-                </div>
-                <span className="socialeg-law-badge">Article 15.4 Code Travail</span>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px' }}>
-                <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '16px', padding: '24px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#b91c1c', fontWeight: 800, marginBottom: '10px' }}>
-                    <AlertTriangle size={20} />
-                    <span>Alerte Rupture Abusive</span>
-                  </div>
-                  <p style={{ fontSize: '14px', color: '#7f1d1d', margin: 0, lineHeight: 1.6 }}>
-                    Si vous mettez fin à un CDD avant son terme sans faute lourde, vous devez verser l'intégralité des rémunérations restant dues jusqu'au terme prévu par le contrat.
-                  </p>
-                </div>
-
-                <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '16px', padding: '24px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#15803d', fontWeight: 800, marginBottom: '10px' }}>
-                    <CheckCircle2 size={20} />
-                    <span>Formalisme Obligatoire</span>
-                  </div>
-                  <p style={{ fontSize: '14px', color: '#14532d', margin: 0, lineHeight: 1.6 }}>
-                    Tout contrat à durée déterminée doit impérativement faire l'objet d'un écrit mentionnant expressément la date d'échéance ou la clause de fin d'ouvrage.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* VUE : BARÈMES CNPS RETRAITE */}
-          {activeTab === 'cnps' && (
-            <div className="socialeg-card">
-              <div className="socialeg-card-header">
-                <div>
-                  <h2 className="socialeg-card-title">Barèmes Officiels de Prévoyance Sociale (CNPS Côte d'Ivoire)</h2>
-                  <p className="socialeg-card-subtitle">
-                    Assiettes et plafonds de cotisation en vigueur pour la déclaration mensuelle ou trimestrielle de vos salariés.
-                  </p>
-                </div>
-                <span className="socialeg-law-badge">Décret CNPS 2026</span>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
-                <div style={{ border: '1px solid var(--ws-stone-border)', borderRadius: '16px', padding: '24px', background: 'var(--ws-stone-bg)' }}>
-                  <div style={{ fontSize: '12px', color: 'var(--ws-text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>Régime Retraite</div>
-                  <div style={{ fontSize: '28px', fontWeight: 800, color: 'var(--ws-text-black)', margin: '10px 0' }}>14%</div>
-                  <div style={{ fontSize: '13px', color: 'var(--ws-text-muted)' }}>Employeur : 7,7% • Salarié : 6,3%</div>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ws-accent-green)', marginTop: '12px' }}>Plafond : 3 375 000 FCFA/mois</div>
-                </div>
-
-                <div style={{ border: '1px solid var(--ws-stone-border)', borderRadius: '16px', padding: '24px', background: 'var(--ws-stone-bg)' }}>
-                  <div style={{ fontSize: '12px', color: 'var(--ws-text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>Prestations Familiales</div>
-                  <div style={{ fontSize: '28px', fontWeight: 800, color: 'var(--ws-text-black)', margin: '10px 0' }}>5,75%</div>
-                  <div style={{ fontSize: '13px', color: 'var(--ws-text-muted)' }}>À la charge exclusive de l'employeur</div>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ws-accent-green)', marginTop: '12px' }}>Plafond : 70 000 FCFA/mois</div>
-                </div>
-
-                <div style={{ border: '1px solid var(--ws-stone-border)', borderRadius: '16px', padding: '24px', background: 'var(--ws-stone-bg)' }}>
-                  <div style={{ fontSize: '12px', color: 'var(--ws-text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>Accidents du Travail</div>
-                  <div style={{ fontSize: '28px', fontWeight: 800, color: 'var(--ws-text-black)', margin: '10px 0' }}>2% à 5%</div>
-                  <div style={{ fontSize: '13px', color: 'var(--ws-text-muted)' }}>Selon le taux de risque d'activité</div>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ws-accent-green)', marginTop: '12px' }}>Plafond : 70 000 FCFA/mois</div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* VUE : 14 CONVENTIONS COLLECTIVES */}
-          {activeTab === 'conventions' && (
-            <div className="socialeg-card">
-              <div className="socialeg-card-header">
-                <div>
-                  <h2 className="socialeg-card-title">Les 14 Conventions Collectives Ivoiriennes Indexées</h2>
-                  <p className="socialeg-card-subtitle">
-                    Intégration complète des grilles salariales, primes d'ancienneté et classifications sectorielles.
-                  </p>
-                </div>
-                <span className="socialeg-law-badge">Index National</span>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
-                {[
-                  { nom: 'Bâtiment et Travaux Publics (BTP)', code: 'BTP-CI', articles: '58 articles', badge: 'Grille Salaires' },
-                  { nom: 'Banques et Établissements Financiers', code: 'BANQUE-CI', articles: '72 articles', badge: 'Primes & Avantages' },
-                  { nom: 'Commerce et Distribution', code: 'COMMERCE-CI', articles: '64 articles', badge: 'Heures sup' },
-                  { nom: 'Industries Mécaniques et Métallurgie', code: 'METALLURGIE-CI', articles: '51 articles', badge: 'Classifications' },
-                  { nom: 'Télécommunications et NTIC', code: 'TELECOM-CI', articles: '45 articles', badge: 'Télétravail' },
-                  { nom: 'Transport Terrestre et Logistique', code: 'TRANSPORT-CI', articles: '60 articles', badge: 'Indemnités Route' }
-                ].map((c, i) => (
-                  <div key={i} style={{ padding: '18px 22px', border: '1px solid var(--ws-stone-border)', borderRadius: '14px', background: 'var(--ws-stone-bg)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div>
-                      <div style={{ fontSize: '14.5px', fontWeight: 700, color: 'var(--ws-text-black)' }}>{c.nom}</div>
-                      <div style={{ fontSize: '12.5px', color: 'var(--ws-text-muted)', marginTop: '3px' }}>{c.code} • {c.articles}</div>
-                    </div>
-                    <span style={{ fontSize: '11px', fontWeight: 700, background: '#ffffff', color: 'var(--ws-text-black)', padding: '4px 10px', borderRadius: '9999px', border: '1px solid var(--ws-stone-border)' }}>
-                      {c.badge}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* VUE : GÉNÉRATEUR D'ACTES RH */}
-          {activeTab === 'contrats' && (
-            <div className="socialeg-card">
-              <div className="socialeg-card-header">
-                <div>
-                  <h2 className="socialeg-card-title">Générateur d'Actes & Attestations RH</h2>
-                  <p className="socialeg-card-subtitle">
-                    Modèles juridiquement verrouillés conformes aux lois ivoiriennes.
-                  </p>
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
-                {[
-                  { title: 'Certificat de Travail Obligatoire', desc: 'Article 16.14 du Code du travail, remise obligatoire sous 48h.' },
-                  { title: 'Lettre de Notification de Licenciement', desc: 'Respect des mentions requises : motif légitime et préavis.' },
-                  { title: 'Reçu pour Solde de Tout Compte', desc: 'Mention de l\'effet libératoire et délai légal de forclusion.' },
-                  { title: 'Accord de Rupture Conventionnelle', desc: 'Protocole transactionnel homologable devant l\'inspection du travail.' }
-                ].map((item, i) => (
-                  <div key={i} style={{ padding: '20px', border: '1px solid var(--ws-stone-border)', borderRadius: '16px', background: 'var(--ws-stone-bg)' }}>
-                    <div style={{ fontSize: '15px', fontWeight: 700, marginBottom: '6px' }}>{item.title}</div>
-                    <p style={{ fontSize: '13px', color: 'var(--ws-text-muted)', margin: '0 0 16px 0', lineHeight: 1.4 }}>{item.desc}</p>
-                    <button 
-                      className="socialeg-btn-pill primary sm"
-                      onClick={() => alert(`Génération du modèle : ${item.title}...`)}
-                    >
-                      Générer le document
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* VUE : PAGES DE TYPE NOTION (ESPACE COLLABORATIF) */}
-          {activeTab.startsWith('notion-') && (
-            <div className="socialeg-card">
-              <div className="socialeg-card-header">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                  <span style={{ fontSize: '32px' }}>
-                    {notionPages.find(p => p.id === activeTab)?.icon || '📄'}
-                  </span>
-                  <div>
-                    <h2 className="socialeg-card-title">
-                      {notionPages.find(p => p.id === activeTab)?.title}
-                    </h2>
-                    <p className="socialeg-card-subtitle">
-                      {notionPages.find(p => p.id === activeTab)?.date} • Espace documentaire interne de l'entreprise
-                    </p>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button 
-                    className="socialeg-btn-pill sm"
-                    onClick={() => alert("Note partagée avec l'équipe RH")}
-                  >
-                    Partager
-                  </button>
-                  <button 
-                    className="socialeg-btn-pill primary sm"
-                    onClick={() => alert("Sauvegarde automatique active.")}
-                  >
-                    Enregistrer
-                  </button>
-                </div>
-              </div>
-
-              <div style={{ minHeight: '300px', border: '1px dashed var(--ws-stone-border)', borderRadius: '14px', padding: '24px', background: 'var(--ws-stone-bg)' }}>
-                <p style={{ fontSize: '14.5px', color: 'var(--ws-text-black)', lineHeight: 1.7, margin: 0 }}>
-                  Tapez du texte ou organisez vos notes relatives à cette page. Cet espace permet d'archiver vos analyses de conformité, vos comptes rendus de commissions paritaires et vos procédures internes de paie.
-                </p>
-              </div>
-            </div>
-          )}
-
         </div>
       </main>
 
@@ -1389,7 +913,7 @@ export default function WorkspaceApp() {
               <input 
                 type="text" 
                 className="socialeg-cmd-input" 
-                placeholder="Rechercher une action, un article de loi, un simulateur..."
+                placeholder="Rechercher une action, un calcul..."
                 value={cmdSearch}
                 onChange={(e) => setCmdSearch(e.target.value)}
                 autoFocus
@@ -1404,42 +928,31 @@ export default function WorkspaceApp() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Calculator size={16} />
-                  <span>Calculer les indemnités de licenciement & STC (Loi 2015-532)</span>
+                  <span>Calculer les indemnités de licenciement & STC</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Simulateur RH</span>
+                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Simulateur</span>
               </div>
 
               <div 
                 className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('cdd'); setIsCmdOpen(false); }}
+                onClick={() => { chargerCasPratiqueOfficiel(); setActiveTab('stc'); setIsCmdOpen(false); }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <AlertTriangle size={16} />
-                  <span>Auditer un contrat CDD (Limite 2 ans)</span>
+                  <BookOpen size={16} />
+                  <span>Charger le cas pratique (Comptable 14 ans, 475 000 FCFA)</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Conformité</span>
+                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Exemple</span>
               </div>
 
               <div 
                 className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('cnps'); setIsCmdOpen(false); }}
+                onClick={() => { setActiveTab('dossiers'); setIsCmdOpen(false); }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <ShieldCheck size={16} />
-                  <span>Consulter le plafond CNPS Retraite (3 375 000 FCFA)</span>
+                  <FolderOpen size={16} />
+                  <span>Consulter l'historique des dossiers salariés</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Prévoyance</span>
-              </div>
-
-              <div 
-                className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('conventions'); setIsCmdOpen(false); }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <Building size={16} />
-                  <span>Explorer les conventions BTP, Banques, Commerce</span>
-                </div>
-                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Conventions</span>
+                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Dossiers</span>
               </div>
             </div>
           </div>
