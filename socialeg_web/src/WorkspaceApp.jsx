@@ -22,7 +22,13 @@ import {
   ChevronUp, 
   Sparkles,
   Layers,
-  FileText
+  FileText,
+  Newspaper,
+  FileSpreadsheet,
+  Bookmark,
+  ExternalLink,
+  Filter,
+  Eye
 } from 'lucide-react';
 import './styles/socialeg-desktop.css';
 
@@ -76,6 +82,171 @@ export default function WorkspaceApp() {
   // Dommages et intérêts (licenciement abusif, max 20 mois)
   const [estLicenciementAbusif, setEstLicenciementAbusif] = useState(false);
   const [moisPrejudiceAbusif, setMoisPrejudiceAbusif] = useState(6);
+
+  // Éléments de parité mobile : recherche & filtres
+  const [mobileSearch, setMobileSearch] = useState('');
+  const [mobileNewsFilter, setMobileNewsFilter] = useState('TOUT');
+  const [mobileToolsFilter, setMobileToolsFilter] = useState('TOUT');
+
+  // Données de parité avec la version Mobile (Côte d'Ivoire)
+  const [mobileNews] = useState([
+    {
+      id: 1,
+      title: "Réforme du SMIG et revalorisation des salaires minima conventionnels en Côte d'Ivoire",
+      category: "LÉGISLATION",
+      date: "14 Octobre 2026",
+      source: "Ministère de l'Emploi et de la Protection Sociale",
+      tagClass: "legislation",
+      excerpt: "Application stricte du nouveau barème du SMIG fixé à 75 000 FCFA et impact direct sur la grille salariale interprofessionnelle en entreprise.",
+      url: "https://travail.gouv.ci"
+    },
+    {
+      id: 2,
+      title: "Dématérialisation des déclarations sociales CNPS pour les entreprises de plus de 10 salariés",
+      category: "ÉCONOMIE & SOCIAL",
+      date: "08 Octobre 2026",
+      source: "Caisse Nationale de Prévoyance Sociale (CNPS)",
+      tagClass: "social",
+      excerpt: "Toutes les cotisations retraite, accidents du travail et prestations familiales doivent désormais être certifiées via le portail e-CNPS.",
+      url: "https://cnps.ci"
+    },
+    {
+      id: 3,
+      title: "Portée de l'article 18 du Code du Travail : Plafond des 20 mois de dommages et intérêts",
+      category: "JURISPRUDENCE",
+      date: "02 Octobre 2026",
+      source: "Cour d'Appel d'Abidjan - Chambre Sociale",
+      tagClass: "jurisprudence",
+      excerpt: "Clarification de l'indemnisation pour licenciement sans cause réelle et sérieuse : la limite maximale impérative de 20 mois de salaire brut.",
+      url: "https://justice.gouv.ci"
+    },
+    {
+      id: 4,
+      title: "Réglementation du télétravail et droit à la déconnexion dans les conventions sectorielles",
+      category: "LÉGISLATION",
+      date: "26 Septembre 2026",
+      source: "Commission Mixte Paritaire CGECI - FESACI",
+      tagClass: "legislation",
+      excerpt: "Intégration d'un avenant cadre imposant la prise en charge des frais professionnels et le respect strict du temps de repos hebdomadaire.",
+      url: "https://cgeci.com"
+    }
+  ]);
+
+  const [mobileResources] = useState([
+    {
+      id: 1,
+      title: "Code du Travail Ivoirien (Loi n° 2015-532)",
+      type: "Loi Fondamentale",
+      articlesCount: "428 articles",
+      status: "En vigueur",
+      category: "Travail & Emploi",
+      desc: "Texte de référence régissant les relations individuelles et collectives de travail, les contrats (CDD, CDI), le préavis, les congés et les procédures de rupture en Côte d'Ivoire."
+    },
+    {
+      id: 2,
+      title: "Convention Collective Interprofessionnelle (CCIB)",
+      type: "Convention Cadre",
+      articlesCount: "86 articles",
+      status: "En vigueur",
+      category: "Conventions",
+      desc: "Accords paritaires entre organisations d'employeurs et syndicats de travailleurs. Fixe les coefficients hiérarchiques, les congés d'ancienneté et les indemnités de rupture."
+    },
+    {
+      id: 3,
+      title: "Code de Prévoyance Sociale (Loi n° 99-477)",
+      type: "Code Spécialisé",
+      articlesCount: "194 articles",
+      status: "En vigueur",
+      category: "Sécurité Sociale",
+      desc: "Régime général de prévoyance sociale : prestations familiales, assurance vieillesse (retraite CNPS), invalidité, décès, accidents du travail et maladies professionnelles."
+    },
+    {
+      id: 4,
+      title: "Décret n° 96-200 relatif aux indemnités de licenciement",
+      type: "Décret d'application",
+      articlesCount: "12 articles",
+      status: "En vigueur",
+      category: "Indemnités",
+      desc: "Modalités d'application des pourcentages par tranches d'ancienneté : 30% (années 1-5), 35% (années 6-10) et 40% (au-delà de 10 ans)."
+    },
+    {
+      id: 5,
+      title: "Décret n° 96-201 relatif aux durées et dispenses de préavis",
+      type: "Décret d'application",
+      articlesCount: "9 articles",
+      status: "En vigueur",
+      category: "Préavis",
+      desc: "Délais légaux de préavis selon la qualification (ouvriers, employés, agents de maîtrise, cadres) et conditions de l'indemnité compensatrice."
+    }
+  ]);
+
+  const [mobileAnalyses] = useState([
+    {
+      id: 1,
+      title: "Comment auditer la conformité d'un solde de tout compte (STC) selon la jurisprudence ivoirienne",
+      author: "Me Sylvestre Gnahoré",
+      role: "Avocat au Barreau de Côte d'Ivoire",
+      readTime: "8 min de lecture",
+      date: "12 Octobre 2026",
+      tag: "Audit Social",
+      summary: "Une analyse pratique des 4 piliers du STC : calcul des tranches d'indemnité de licenciement, indemnité compensatrice de congés à 2,2j/mois, préavis et salaire de présence."
+    },
+    {
+      id: 2,
+      title: "La rupture conventionnelle en droit ivoirien : pièges procéduraux et homologation",
+      author: "Aminata Traoré",
+      role: "Consultante Senior Droit Social & RH",
+      readTime: "6 min de lecture",
+      date: "05 Octobre 2026",
+      tag: "Procédure RH",
+      summary: "Décryptage des conditions de validité du consentement mutuel, du plancher indemnitaire obligatoire et du rôle de l'Inspection du Travail."
+    },
+    {
+      id: 3,
+      title: "CDD d'usage vs CDD à terme précis : limiter les risques de requalification judiciaire",
+      author: "Cabinet Juridique Abidjan Conseil",
+      role: "Veille Juridique",
+      readTime: "11 min de lecture",
+      date: "28 Septembre 2026",
+      tag: "Contrats de travail",
+      summary: "Les critères rigoureux retenus par les tribunaux du travail pour sanctionner la succession abusive de contrats à durée déterminée."
+    }
+  ]);
+
+  const [mobileTools] = useState([
+    {
+      id: 1,
+      title: "Modèle certifié : Lettre de notification de licenciement",
+      type: "MODÈLES & CONTRATS",
+      format: "DOCX & PDF",
+      downloads: "1 420",
+      desc: "Courrier type conforme à l'article 18 du Code du travail, intégrant les motifs précis, la mention du préavis et la convocation à l'entretien préalable."
+    },
+    {
+      id: 2,
+      title: "Fiche pratique : Barème d'ancienneté et calcul des congés payés",
+      type: "FICHE D'EXPERT",
+      format: "Guide PDF",
+      downloads: "2 890",
+      desc: "Tableau synthétique des majorations de congés pour ancienneté selon la CCIB et formule officielle du salaire journalier moyen (SMM ÷ 30)."
+    },
+    {
+      id: 3,
+      title: "Contrat type : CDI pour Cadre supérieur d'entreprise",
+      type: "MODÈLES & CONTRATS",
+      format: "DOCX",
+      downloads: "950",
+      desc: "Clauses complètes : période d'essai de 3 mois renouvelable, clause de non-concurrence, clause de mobilité géographique en Côte d'Ivoire."
+    },
+    {
+      id: 4,
+      title: "Fiche d'expert : Procédure de licenciement pour motif économique collectif",
+      type: "FICHE D'EXPERT",
+      format: "Guide PDF",
+      downloads: "1 180",
+      desc: "Chronologie obligatoire des étapes : consultation des délégués du personnel, saisine de l'Inspection du Travail et critères d'ordre des licenciements."
+    }
+  ]);
 
   // Synchronisation automatique des congés : 2,2 jours / mois
   useEffect(() => {
@@ -250,9 +421,66 @@ export default function WorkspaceApp() {
             <kbd className="socialeg-cmd-kbd">⌘K</kbd>
           </button>
 
-          {/* Navigation Simplifiée */}
+          {/* Navigation Latérale organisée en 2 sections : Mobile & Outils Pro */}
+          
+          {/* SECTION 1 : FONCTIONNALITÉS MOBILE (PARITÉ COMPLÈTE) */}
           <div className="socialeg-sidebar-group">
-            <div className="socialeg-group-title">Espace Métier</div>
+            <div className="sidebar-category-header">
+              <span>Application Socialeg</span>
+              <span className="badge-mobile-sync">Mobile & Web</span>
+            </div>
+            
+            <div 
+              className={`socialeg-sidebar-item ${activeTab === 'news' ? 'active' : ''}`}
+              onClick={() => setActiveTab('news')}
+            >
+              <div className="socialeg-sidebar-item-left">
+                <Newspaper size={16} />
+                <span>Actualités & Réformes</span>
+              </div>
+              <span className="socialeg-item-badge">{mobileNews.length}</span>
+            </div>
+
+            <div 
+              className={`socialeg-sidebar-item ${activeTab === 'resources' ? 'active' : ''}`}
+              onClick={() => setActiveTab('resources')}
+            >
+              <div className="socialeg-sidebar-item-left">
+                <BookOpen size={16} />
+                <span>Textes & Codes Ivoiriens</span>
+              </div>
+              <span className="socialeg-item-badge">{mobileResources.length}</span>
+            </div>
+
+            <div 
+              className={`socialeg-sidebar-item ${activeTab === 'analyses' ? 'active' : ''}`}
+              onClick={() => setActiveTab('analyses')}
+            >
+              <div className="socialeg-sidebar-item-left">
+                <FileText size={16} />
+                <span>Analyses & Décryptages</span>
+              </div>
+              <span className="socialeg-item-badge">{mobileAnalyses.length}</span>
+            </div>
+
+            <div 
+              className={`socialeg-sidebar-item ${activeTab === 'guides' ? 'active' : ''}`}
+              onClick={() => setActiveTab('guides')}
+            >
+              <div className="socialeg-sidebar-item-left">
+                <FileSpreadsheet size={16} />
+                <span>Fiches & Modèles Types</span>
+              </div>
+              <span className="socialeg-item-badge">{mobileTools.length}</span>
+            </div>
+          </div>
+
+          {/* SECTION 2 : OUTILS PRO & SIMULATEURS (EXCLUSIF WEB) */}
+          <div className="socialeg-sidebar-group" style={{ marginTop: '16px' }}>
+            <div className="sidebar-category-header">
+              <span>Espace Pro & Calculs</span>
+              <span className="badge-mobile-sync" style={{ background: '#f1f5f9', color: '#0c0d0e' }}>Exclusif Web</span>
+            </div>
             
             <div 
               className={`socialeg-sidebar-item ${activeTab === 'hub' ? 'active' : ''}`}
@@ -260,7 +488,17 @@ export default function WorkspaceApp() {
             >
               <div className="socialeg-sidebar-item-left">
                 <Calculator size={16} />
-                <span>Tous les Simulateurs</span>
+                <span>Catalogue des Simulateurs</span>
+              </div>
+            </div>
+
+            <div 
+              className={`socialeg-sidebar-item ${activeTab === 'sim-licenciement' ? 'active' : ''}`}
+              onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
+            >
+              <div className="socialeg-sidebar-item-left">
+                <Scale size={16} />
+                <span>Simulateur Licenciement & STC</span>
               </div>
             </div>
 
@@ -270,7 +508,7 @@ export default function WorkspaceApp() {
             >
               <div className="socialeg-sidebar-item-left">
                 <FolderOpen size={16} />
-                <span>Dossiers & Salariés</span>
+                <span>Dossiers Salariés & Calculs</span>
               </div>
               <span className="socialeg-item-badge">{dossiersSalaries.length}</span>
             </div>
@@ -1105,6 +1343,268 @@ export default function WorkspaceApp() {
             </div>
           )}
 
+          {/* =========================================================================
+              VUE MOBILE 1 : ACTUALITÉS & VEILLE JURIDIQUE
+             ========================================================================= */}
+          {activeTab === 'news' && (
+            <div className="tab-fade-in" key="tab-news">
+              <div className="socialeg-seamless-header">
+                <div className="socialeg-breadcrumbs-inline">
+                  <span className="socialeg-breadcrumb-link" onClick={() => setActiveTab('hub')}>Socialeg</span>
+                  <span>/</span>
+                  <span className="socialeg-breadcrumb-active">Actualités & Veille Juridique</span>
+                </div>
+
+                <div className="socialeg-page-title-row">
+                  <div>
+                    <h1 className="socialeg-page-title">Actualités sociales & Réformes</h1>
+                    <p className="socialeg-page-desc">
+                      Veille juridique quotidienne en Côte d'Ivoire : Code du travail, réformes CNPS, SMIG et décisions jurisprudentielles.
+                    </p>
+                  </div>
+
+                  <span className="badge-mobile-sync" style={{ padding: '6px 12px', fontSize: '11px', borderRadius: '8px' }}>
+                    Disponible sur Mobile & Web
+                  </span>
+                </div>
+              </div>
+
+              {/* Barre de recherche et filtres */}
+              <div className="mobile-features-toolbar">
+                <div className="mobile-features-search">
+                  <Search size={16} />
+                  <input 
+                    type="text" 
+                    placeholder="Filtrer les actualités juridiques..." 
+                    value={mobileSearch}
+                    onChange={(e) => setMobileSearch(e.target.value)}
+                  />
+                </div>
+
+                <div className="mobile-filter-pills">
+                  {['TOUT', 'LÉGISLATION', 'ÉCONOMIE & SOCIAL', 'JURISPRUDENCE'].map((cat) => (
+                    <button
+                      key={cat}
+                      className={`filter-pill ${mobileNewsFilter === cat ? 'active' : ''}`}
+                      onClick={() => setMobileNewsFilter(cat)}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Grille des actualités */}
+              <div className="mobile-content-grid">
+                {mobileNews
+                  .filter(n => mobileNewsFilter === 'TOUT' || n.category === mobileNewsFilter)
+                  .filter(n => n.title.toLowerCase().includes(mobileSearch.toLowerCase()) || n.excerpt.toLowerCase().includes(mobileSearch.toLowerCase()))
+                  .map((actu) => (
+                    <div key={actu.id} className="mobile-feature-card">
+                      <div>
+                        <span className={`mobile-card-tag ${actu.tagClass}`}>
+                          {actu.category}
+                        </span>
+                        <h3 className="mobile-card-title">{actu.title}</h3>
+                        <p className="mobile-card-desc">{actu.excerpt}</p>
+                      </div>
+                      <div className="mobile-card-meta">
+                        <span>{actu.date} • {actu.source}</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--ft-blue-primary)', fontWeight: 600 }}>
+                          Lire <ArrowRight size={13} />
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          )}
+
+          {/* =========================================================================
+              VUE MOBILE 2 : TEXTES DE LOIS & CODES IVOIRIENS
+             ========================================================================= */}
+          {activeTab === 'resources' && (
+            <div className="tab-fade-in" key="tab-resources">
+              <div className="socialeg-seamless-header">
+                <div className="socialeg-breadcrumbs-inline">
+                  <span className="socialeg-breadcrumb-link" onClick={() => setActiveTab('hub')}>Socialeg</span>
+                  <span>/</span>
+                  <span className="socialeg-breadcrumb-active">Textes de Lois & Codes</span>
+                </div>
+
+                <div className="socialeg-page-title-row">
+                  <div>
+                    <h1 className="socialeg-page-title">Bibliothèque Juridique Intégrale</h1>
+                    <p className="socialeg-page-desc">
+                      Accédez aux textes officiels de la République de Côte d'Ivoire : Code du travail, Code de prévoyance sociale, conventions et décrets d'application.
+                    </p>
+                  </div>
+
+                  <span className="badge-mobile-sync" style={{ padding: '6px 12px', fontSize: '11px', borderRadius: '8px' }}>
+                    Disponible sur Mobile & Web
+                  </span>
+                </div>
+              </div>
+
+              {/* Grille des textes officiels */}
+              <div className="mobile-content-grid">
+                {mobileResources.map((res) => (
+                  <div key={res.id} className="mobile-feature-card">
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                        <span className="mobile-card-tag legislation">
+                          {res.type}
+                        </span>
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ft-accent-green)', background: 'var(--ft-accent-green-bg)', padding: '2px 8px', borderRadius: '4px' }}>
+                          {res.status}
+                        </span>
+                      </div>
+                      <h3 className="mobile-card-title">{res.title}</h3>
+                      <p className="mobile-card-desc">{res.desc}</p>
+                    </div>
+                    <div className="mobile-card-meta">
+                      <span>{res.articlesCount} • {res.category}</span>
+                      <button 
+                        className="socialeg-btn-pill sm"
+                        style={{ border: '1px solid var(--ft-border-subtle)', background: '#ffffff', padding: '4px 10px' }}
+                      >
+                        <BookOpen size={13} />
+                        <span>Consulter</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* =========================================================================
+              VUE MOBILE 3 : ANALYSES & DÉCRYPTAGES
+             ========================================================================= */}
+          {activeTab === 'analyses' && (
+            <div className="tab-fade-in" key="tab-analyses">
+              <div className="socialeg-seamless-header">
+                <div className="socialeg-breadcrumbs-inline">
+                  <span className="socialeg-breadcrumb-link" onClick={() => setActiveTab('hub')}>Socialeg</span>
+                  <span>/</span>
+                  <span className="socialeg-breadcrumb-active">Analyses & Décryptages</span>
+                </div>
+
+                <div className="socialeg-page-title-row">
+                  <div>
+                    <h1 className="socialeg-page-title">Analyses d'experts & Jurisprudence</h1>
+                    <p className="socialeg-page-desc">
+                      Études approfondies, cas pratiques et avis d'avocats pour sécuriser vos procédures RH et contentieux sociaux.
+                    </p>
+                  </div>
+
+                  <span className="badge-mobile-sync" style={{ padding: '6px 12px', fontSize: '11px', borderRadius: '8px' }}>
+                    Disponible sur Mobile & Web
+                  </span>
+                </div>
+              </div>
+
+              {/* Grille des analyses */}
+              <div className="mobile-content-grid">
+                {mobileAnalyses.map((ana) => (
+                  <div key={ana.id} className="mobile-feature-card">
+                    <div>
+                      <span className="mobile-card-tag jurisprudence">
+                        {ana.tag}
+                      </span>
+                      <h3 className="mobile-card-title">{ana.title}</h3>
+                      <p className="mobile-card-desc">{ana.summary}</p>
+                    </div>
+                    <div className="mobile-card-meta">
+                      <div>
+                        <div style={{ fontWeight: 700, color: 'var(--ft-text-title)' }}>{ana.author}</div>
+                        <div style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>{ana.role} • {ana.readTime}</div>
+                      </div>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--ft-blue-primary)', fontWeight: 600 }}>
+                        Lire l'article <ArrowRight size={13} />
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* =========================================================================
+              VUE MOBILE 4 : FICHES PRATIQUES & MODÈLES DE CONTRATS
+             ========================================================================= */}
+          {activeTab === 'guides' && (
+            <div className="tab-fade-in" key="tab-guides">
+              <div className="socialeg-seamless-header">
+                <div className="socialeg-breadcrumbs-inline">
+                  <span className="socialeg-breadcrumb-link" onClick={() => setActiveTab('hub')}>Socialeg</span>
+                  <span>/</span>
+                  <span className="socialeg-breadcrumb-active">Fiches Pratiques & Modèles</span>
+                </div>
+
+                <div className="socialeg-page-title-row">
+                  <div>
+                    <h1 className="socialeg-page-title">Fiches d'expert & Modèles de contrats</h1>
+                    <p className="socialeg-page-desc">
+                      Téléchargez des modèles prêts à l'emploi et certifiés conformes au droit ivoirien pour sécuriser vos embauches et ruptures.
+                    </p>
+                  </div>
+
+                  <span className="badge-mobile-sync" style={{ padding: '6px 12px', fontSize: '11px', borderRadius: '8px' }}>
+                    Disponible sur Mobile & Web
+                  </span>
+                </div>
+              </div>
+
+              {/* Barre de filtres */}
+              <div className="mobile-features-toolbar">
+                <div className="mobile-filter-pills">
+                  {['TOUT', 'MODÈLES & CONTRATS', 'FICHE D\'EXPERT'].map((cat) => (
+                    <button
+                      key={cat}
+                      className={`filter-pill ${mobileToolsFilter === cat ? 'active' : ''}`}
+                      onClick={() => setMobileToolsFilter(cat)}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Grille des outils */}
+              <div className="mobile-content-grid">
+                {mobileTools
+                  .filter(t => mobileToolsFilter === 'TOUT' || t.type === mobileToolsFilter)
+                  .map((tool) => (
+                    <div key={tool.id} className="mobile-feature-card">
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                          <span className="mobile-card-tag social">
+                            {tool.type}
+                          </span>
+                          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ft-text-muted)' }}>
+                            {tool.format}
+                          </span>
+                        </div>
+                        <h3 className="mobile-card-title">{tool.title}</h3>
+                        <p className="mobile-card-desc">{tool.desc}</p>
+                      </div>
+                      <div className="mobile-card-meta">
+                        <span>{tool.downloads} téléchargements</span>
+                        <button 
+                          className="socialeg-btn-pill primary sm"
+                          style={{ padding: '6px 14px' }}
+                        >
+                          <Download size={13} />
+                          <span>Télécharger</span>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          )}
+
         </div>
       </main>
 
@@ -1134,7 +1634,7 @@ export default function WorkspaceApp() {
                   <Calculator size={16} />
                   <span>Catalogue des simulateurs RH</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Accueil</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Pro Web</span>
               </div>
 
               <div 
@@ -1145,7 +1645,51 @@ export default function WorkspaceApp() {
                   <Scale size={16} />
                   <span>Simulateur d'indemnités de licenciement</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Loi 2015</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Pro Web</span>
+              </div>
+
+              <div 
+                className="socialeg-cmd-item"
+                onClick={() => { setActiveTab('news'); setIsCmdOpen(false); }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <Newspaper size={16} />
+                  <span>Actualités & Réformes sociales</span>
+                </div>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Mobile & Web</span>
+              </div>
+
+              <div 
+                className="socialeg-cmd-item"
+                onClick={() => { setActiveTab('resources'); setIsCmdOpen(false); }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <BookOpen size={16} />
+                  <span>Textes officiels & Codes du travail</span>
+                </div>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Mobile & Web</span>
+              </div>
+
+              <div 
+                className="socialeg-cmd-item"
+                onClick={() => { setActiveTab('analyses'); setIsCmdOpen(false); }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <FileText size={16} />
+                  <span>Analyses d'experts & Jurisprudence</span>
+                </div>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Mobile & Web</span>
+              </div>
+
+              <div 
+                className="socialeg-cmd-item"
+                onClick={() => { setActiveTab('guides'); setIsCmdOpen(false); }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <FileSpreadsheet size={16} />
+                  <span>Fiches d'expert & Modèles de contrats</span>
+                </div>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Mobile & Web</span>
               </div>
 
               <div 
@@ -1153,10 +1697,10 @@ export default function WorkspaceApp() {
                 onClick={() => { chargerCasPratiqueOfficiel(); setIsCmdOpen(false); }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <BookOpen size={16} />
+                  <Sparkles size={16} />
                   <span>Charger l'exemple type : Comptable 14 ans, 475 000 FCFA</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Cas pratique</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Cas pratique</span>
               </div>
 
               <div 
@@ -1167,7 +1711,7 @@ export default function WorkspaceApp() {
                   <FolderOpen size={16} />
                   <span>Consulter les dossiers salariés enregistrés</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Historique</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Historique</span>
               </div>
             </div>
           </div>

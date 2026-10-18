@@ -1003,3 +1003,186 @@
   color: var(--ft-blue-primary);
   transform: translateX(2px);
 }
+
+/* ==========================================================================
+   11. SECTIONS PARITÉ MOBILE (ACTUALITÉS, TEXTES, ANALYSES, FICHES & MODÈLES)
+   ========================================================================== */
+.mobile-features-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.mobile-features-search {
+  flex: 1;
+  min-width: 260px;
+  max-width: 480px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-features-search input {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 12px;
+  padding: 10px 14px 10px 38px;
+  font-size: 13.5px;
+  color: var(--ft-text-title);
+  outline: none;
+  font-family: inherit;
+  transition: var(--trans-fast);
+}
+
+.mobile-features-search input:focus {
+  border-color: var(--ft-black-primary);
+  box-shadow: 0 0 0 3px rgba(12, 13, 14, 0.06);
+}
+
+.mobile-features-search svg {
+  position: absolute;
+  left: 12px;
+  color: var(--ft-text-muted);
+  pointer-events: none;
+}
+
+.mobile-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.filter-pill {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  color: var(--ft-text-body);
+  cursor: pointer;
+  transition: var(--trans-fast);
+  white-space: nowrap;
+}
+
+.filter-pill:hover {
+  background: #e9eef5;
+  color: var(--ft-text-title);
+}
+
+.filter-pill.active {
+  background: var(--ft-black-primary);
+  color: #ffffff;
+  border-color: var(--ft-black-primary);
+}
+
+/* Grilles & Cartes pour le contenu Mobile */
+.mobile-content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.mobile-feature-card {
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.mobile-feature-card:hover {
+  background-color: #e9eef5;
+  border-color: #cbd5e1;
+}
+
+.mobile-card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--ft-blue-light);
+  color: var(--ft-blue-primary);
+  margin-bottom: 12px;
+  width: fit-content;
+}
+
+.mobile-card-tag.legislation {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.mobile-card-tag.social {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.mobile-card-tag.jurisprudence {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.mobile-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ft-text-title);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.mobile-card-desc {
+  font-size: 13.5px;
+  color: var(--ft-text-body);
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.mobile-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ft-text-muted);
+  border-top: 1px solid var(--ft-border-light);
+  padding-top: 14px;
+  margin-top: auto;
+}
+
+.sidebar-category-header {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ft-blue-primary);
+  padding: 8px 8px 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge-mobile-sync {
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(2, 69, 164, 0.08);
+  color: var(--ft-blue-primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
