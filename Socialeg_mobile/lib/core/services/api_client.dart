@@ -23,12 +23,12 @@ class ApiClient {
     try {
       final headers = await _getHeaders();
       final response = await _client.get(url, headers: headers).timeout(
-        const Duration(seconds: 15),
+        const Duration(seconds: 35),
       );
       _handleResponse(response);
       return response;
     } on TimeoutException {
-      throw Exception('Le serveur met trop de temps à répondre. Vérifiez votre connexion.');
+      throw Exception('Le serveur backend est en cours de réveil ou met trop de temps à répondre. Veuillez patienter quelques secondes puis réessayer.');
     } on SocketException {
       throw Exception('Aucune connexion Internet.');
     }
@@ -41,11 +41,11 @@ class ApiClient {
         url,
         headers: headers,
         body: body != null ? jsonEncode(body) : null,
-      ).timeout(const Duration(seconds: 15));
+      ).timeout(const Duration(seconds: 35));
       _handleResponse(response);
       return response;
     } on TimeoutException {
-      throw Exception('Le serveur met trop de temps à répondre. Vérifiez votre connexion.');
+      throw Exception('Le serveur backend est en cours de réveil ou met trop de temps à répondre. Veuillez patienter quelques secondes puis réessayer.');
     } on SocketException {
       throw Exception('Aucune connexion Internet.');
     }
@@ -58,11 +58,11 @@ class ApiClient {
         url,
         headers: headers,
         body: body != null ? jsonEncode(body) : null,
-      ).timeout(const Duration(seconds: 15));
+      ).timeout(const Duration(seconds: 35));
       _handleResponse(response);
       return response;
     } on TimeoutException {
-      throw Exception('Le serveur met trop de temps à répondre. Vérifiez votre connexion.');
+      throw Exception('Le serveur backend est en cours de réveil ou met trop de temps à répondre. Veuillez patienter quelques secondes puis réessayer.');
     } on SocketException {
       throw Exception('Aucune connexion Internet.');
     }

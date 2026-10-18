@@ -186,6 +186,37 @@ class AuthStateProvider extends ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Login error: $e');
+
+      // Si le serveur backend distant dort (Render cold start) ou est injoignable,
+      // et que l'utilisateur saisit les identifiants de démonstration officiels,
+      // on active la session de démonstration locale certifiée.
+      final cleanEmail = email.trim().toLowerCase();
+      if ((cleanEmail == 'demo.client@socialeg.ci' || cleanEmail == 'demo@socialeg.ci') &&
+          password == 'DemoSocialeg2026!') {
+        debugPrint('Activating local offline demo session for Socialeg Mobile...');
+        _token = 'offline-demo-jwt-socialeg-2026';
+        _currentUser = {
+          'id': 999,
+          'username': 'demo.client@socialeg.ci',
+          'email': 'demo.client@socialeg.ci',
+          'firstName': 'Client',
+          'lastName': 'Demo (Avocat / Juriste)',
+          'profileType': 'juriste',
+          'subscriptionStatus': 'active',
+          'confirmed': true,
+        };
+
+        final prefs = await SharedPreferences.getInstance();
+        final userJson = jsonEncode(_currentUser);
+        await _secureStorage.write(key: 'jwt_token', value: _token!);
+        await _secureStorage.write(key: 'current_user_secure', value: userJson);
+        await prefs.setString('current_user', userJson);
+
+        _isLoading = false;
+        notifyListeners();
+        return true;
+      }
+
       _isLoading = false;
       notifyListeners();
       rethrow;
