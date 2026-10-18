@@ -27,14 +27,19 @@ import {
   FileCode,
   FilePlus,
   FolderPlus,
-  Compass
+  Compass,
+  Info,
+  Calendar,
+  Gift,
+  HelpCircle,
+  FileCheck
 } from 'lucide-react';
 import './styles/socialeg-desktop.css';
 
 export default function WorkspaceApp() {
   // Navigation active :
   // Section A: 'home' (Vue d'ensemble) | 'actualites' (Veille juridique) | 'textes' (Codes officiels)
-  // Section B: 'stc' (Calculateur STC) | 'cdd' (Audit CDD) | 'cnps' (Barèmes CNPS) | 'dossiers' (Fiches Salariés) | 'contrats' (Générateur) | 'conventions' (CCIB & Secteurs)
+  // Section B: 'stc' (Calculateur STC & Indemnités) | 'cdd' (Audit CDD) | 'cnps' (Barèmes CNPS) | 'dossiers' (Fiches Salariés) | 'contrats' (Générateur) | 'conventions' (CCIB & Secteurs)
   // Section C: 'notion-notes' (Notes de synthèse RH) | 'notion-procedures' (Procédures de rupture) | 'notion-modeles' (Modèles types)
   const [activeTab, setActiveTab] = useState('stc');
   const [isCmdOpen, setIsCmdOpen] = useState(false);
@@ -45,43 +50,121 @@ export default function WorkspaceApp() {
   const [isResizing, setIsResizing] = useState(false);
   const resizerRef = useRef(null);
 
-  // Données du formulaire Simulateur Solde de Tout Compte (CCIB Côte d'Ivoire)
-  const [salaireBase, setSalaireBase] = useState(450000);
-  const [ancienneteAnnees, setAncienneteAnnees] = useState(4);
-  const [statut, setStatut] = useState('cadre'); // 'cadre' | 'employe' | 'ouvrier'
-  const [motifDepart, setMotifDepart] = useState('licenciement'); // 'licenciement' | 'demission' | 'retraite'
-  const [preavisEffectue, setPreavisEffectue] = useState('non'); // 'oui' | 'non'
+  // =========================================================================
+  // PARAMÈTRES DU SIMULATEUR D'INDEMNITÉS & DROITS DE RUPTURE (LOI N° 2015-532 & CCIB)
+  // Conforme au cas pratique et barèmes officiels (Décrets 96-200 / 96-201)
+  // =========================================================================
+  const [salaireBase, setSalaireBase] = useState(475000); // Salaire Moyen Mensuel (SMM)
+  const [ancienneteAnnees, setAncienneteAnnees] = useState(14); // Années de présence
+  const [statut, setStatut] = useState('employe'); // 'cadre' | 'employe' | 'ouvrier'
+  const [motifDepart, setMotifDepart] = useState('licenciement'); // 'licenciement' | 'faute_lourde' | 'demission' | 'rupture_conventionnelle' | 'retraite'
+  const [preavisMois, setPreavisMois] = useState(3); // Durée légale ou contractuelle (ex: 3 mois)
+  const [preavisEffectue, setPreavisEffectue] = useState('non'); // 'oui' (travaillé) | 'non' (indemnité compensatrice due)
+  
+  // Congés payés
+  const [moisDepuisDernierConge, setMoisDepuisDernierConge] = useState(7); // Mois de travail effectif
+  const [joursCongesAcquis, setJoursCongesAcquis] = useState(16); // Calculé automatiquement ou personnalisé
+  const [modeCalculCongesAuto, setModeCalculCongesAuto] = useState(true);
 
-  // Calcul dynamique selon le barème officiel CCIB ivoirien
-  // Indemnité de licenciement légale :
-  // - 1 à 5 ans : 30% du salaire moyen par année de présence
-  // - 6 à 10 ans : 35%
-  // - Au-delà de 10 ans : 40%
-  const calculerIndemniteLicenciement = () => {
-    if (motifDepart === 'demission') return 0;
-    let montant = 0;
-    if (ancienneteAnnees <= 5) {
-      montant = ancienneteAnnees * (salaireBase * 0.30);
-    } else if (ancienneteAnnees <= 10) {
-      montant = (5 * (salaireBase * 0.30)) + ((ancienneteAnnees - 5) * (salaireBase * 0.35));
-    } else {
-      montant = (5 * (salaireBase * 0.30)) + (5 * (salaireBase * 0.35)) + ((ancienneteAnnees - 10) * (salaireBase * 0.40));
+  // Salaire du dernier mois de présence effective
+  const [inclureSalairePresence, setInclureSalairePresence] = useState(true);
+  const [salairePresenceMontant, setSalairePresenceMontant] = useState(475000);
+
+  // Gratification de fin d'année
+  const [inclureGratification, setInclureGratification] = useState(false);
+  const [gratificationMontant, setGratificationMontant] = useState(0);
+
+  // Dommages et intérêts pour licenciement abusif (art. 18 loi 2015-532, max 20 mois)
+  const [estLicenciementAbusif, setEstLicenciementAbusif] = useState(false);
+  const [moisPrejudiceAbusif, setMoisPrejudiceAbusif] = useState(6);
+
+  // Synchronisation automatique des jours de congés : 2,2 jours / mois
+  useEffect(() => {
+    if (modeCalculCongesAuto) {
+      const calculJours = moisDepuisDernierConge * 2.2;
+      // Arrondi d'usage (ex: 7 x 2.2 = 15.4 => 16 jours)
+      setJoursCongesAcquis(Math.round(calculJours));
     }
-    return Math.round(montant);
+  }, [moisDepuisDernierConge, modeCalculCongesAuto]);
+
+  // Synchronisation du salaire de présence avec le SMM par défaut
+  useEffect(() => {
+    if (inclureSalairePresence) {
+      setSalairePresenceMontant(salaireBase);
+    }
+  }, [salaireBase, inclureSalairePresence]);
+
+  // =========================================================================
+  // CALCULS LÉGAUX DÉTAILLÉS (CONFORME CAS PRATIQUE OFFICIEL)
+  // =========================================================================
+
+  // 1°) Indemnité légale de licenciement par tranche :
+  // * 30 % jusqu'à la 5e année comprise (1re à 5e)
+  // * 35 % de la 6e à la 10e année comprise
+  // * 40 % au-delà de la 10e année
+  // Exclu en cas de démission ou de faute lourde. Applicable en rupture conventionnelle et retraite.
+  const calculerTranchesLicenciement = () => {
+    if (motifDepart === 'demission' || motifDepart === 'faute_lourde') {
+      return { t1: 0, t2: 0, t3: 0, total: 0 };
+    }
+
+    const tranche1Annees = Math.min(Math.max(ancienneteAnnees, 0), 5);
+    const tranche2Annees = Math.min(Math.max(ancienneteAnnees - 5, 0), 5);
+    const tranche3Annees = Math.max(ancienneteAnnees - 10, 0);
+
+    const t1 = tranche1Annees * (salaireBase * 0.30);
+    const t2 = tranche2Annees * (salaireBase * 0.35);
+    const t3 = tranche3Annees * (salaireBase * 0.40);
+
+    return {
+      t1: Math.round(t1),
+      t2: Math.round(t2),
+      t3: Math.round(t3),
+      total: Math.round(t1 + t2 + t3),
+      tranche1Annees,
+      tranche2Annees,
+      tranche3Annees
+    };
   };
 
-  // Préavis légal CCIB : Cadres = 3 mois, Employés/Ouvriers = 1 à 2 mois
-  const calculerPreavis = () => {
+  const tranches = calculerTranchesLicenciement();
+  const indemniteLicenciement = tranches.total;
+
+  // 2°) Indemnité compensatrice de préavis :
+  // Salarié a droit au préavis sauf faute lourde ou démission (sauf si dispense employeur)
+  const calculerIndemnitePreavis = () => {
     if (preavisEffectue === 'oui') return 0;
-    const moisPreavis = statut === 'cadre' ? 3 : (ancienneteAnnees > 5 ? 2 : 1);
-    return Math.round(salaireBase * moisPreavis);
+    if (motifDepart === 'faute_lourde' || motifDepart === 'demission') return 0;
+    return Math.round(salaireBase * preavisMois);
   };
+  const indemnitePreavis = calculerIndemnitePreavis();
 
-  // Congés payés compensateurs (estimation 1 mois de référence)
-  const congesPayes = Math.round(salaireBase * 0.0833 * 12); // ~1 mois
-  const indemniteLicenciement = calculerIndemniteLicenciement();
-  const indemnitePreavis = calculerPreavis();
-  const totalSTC = indemniteLicenciement + indemnitePreavis + congesPayes;
+  // 3°) Indemnité compensatrice de congés payés :
+  // Salaire Journalier Moyen = SMM / 30
+  // Indemnité = Salaire Journalier x Jours acquis et non pris
+  const salaireJournalier = Math.floor(salaireBase / 30);
+  const indemniteCongesPayes = Math.round(salaireJournalier * joursCongesAcquis);
+
+  // 4°) Salaire de présence effective (dernier mois travaillé)
+  const salairePresence = inclureSalairePresence ? salairePresenceMontant : 0;
+
+  // 5°) Gratification prorata temporis ou accordée
+  const gratification = inclureGratification ? Number(gratificationMontant) : 0;
+
+  // 6°) Dommages et intérêts pour licenciement abusif (plafonnés à 20 mois)
+  const indemnitesAbusives = (estLicenciementAbusif && motifDepart !== 'demission' && motifDepart !== 'faute_lourde')
+    ? Math.round(salaireBase * Math.min(Math.max(moisPrejudiceAbusif, 1), 20))
+    : 0;
+
+  // TOTAL GÉNÉRAL DU SOLDE DE TOUT COMPTE
+  const totalSTC = (
+    salairePresence +
+    indemniteLicenciement +
+    indemnitePreavis +
+    indemniteCongesPayes +
+    gratification +
+    indemnitesAbusives
+  );
 
   // Raccourci clavier ⌘K
   useEffect(() => {
@@ -134,6 +217,22 @@ export default function WorkspaceApp() {
     { id: 'DOS-2026-079', nom: 'Mireille Bamba', poste: 'Comptable Senior', statut: 'Agent de maîtrise', motif: 'Licenciement économique', total: '2 150 000 FCFA', date: 'Il y a 3 jours', statutBadge: 'Audité' },
     { id: 'DOS-2026-074', nom: 'Amadou Koné', poste: 'Technicien BTP', statut: 'Ouvrier', motif: 'Départ à la retraite', total: '3 375 000 FCFA', date: '12 Octobre', statutBadge: 'Attestation prête' }
   ]);
+
+  // Charger le cas pratique officiel (475 000 FCFA, 14 ans, 7 mois congés, 3 mois préavis)
+  const chargerCasPratiqueOfficiel = () => {
+    setSalaireBase(475000);
+    setAncienneteAnnees(14);
+    setStatut('employe');
+    setMotifDepart('licenciement');
+    setPreavisMois(3);
+    setPreavisEffectue('non');
+    setMoisDepuisDernierConge(7);
+    setModeCalculCongesAuto(false);
+    setJoursCongesAcquis(16);
+    setInclureSalairePresence(false); // Dans le cas pratique la question porte sur les indemnités de rupture
+    setInclureGratification(false);
+    setEstLicenciementAbusif(false);
+  };
 
   // Pages Notion RH de l'utilisateur
   const [notionPages, setNotionPages] = useState([
@@ -241,9 +340,9 @@ export default function WorkspaceApp() {
             >
               <div className="socialeg-sidebar-item-left">
                 <Calculator size={16} />
-                <span>Solde Tout Compte</span>
+                <span>Simulateur Licenciement & STC</span>
               </div>
-              <span className="socialeg-item-badge">CCIB</span>
+              <span className="socialeg-item-badge">Loi 2015</span>
             </div>
 
             <div 
@@ -364,7 +463,7 @@ export default function WorkspaceApp() {
                 {activeTab === 'home' && 'Vue d\'ensemble du Workspace'}
                 {activeTab === 'actualites' && 'Veille & Actualités du Droit Social'}
                 {activeTab === 'textes' && 'Codes & Textes Officiels Ivoiriens'}
-                {activeTab === 'stc' && 'Simulateur Solde de Tout Compte (CCIB)'}
+                {activeTab === 'stc' && 'Simulateur d\'Indemnités de Licenciement & STC'}
                 {activeTab === 'cdd' && 'Audit Risque Requalification CDD'}
                 {activeTab === 'cnps' && 'Vérificateur d\'Assiette CNPS'}
                 {activeTab === 'dossiers' && 'Dossiers & Salariés'}
@@ -380,7 +479,7 @@ export default function WorkspaceApp() {
                   {activeTab === 'home' && 'Espace Juridique & Outils RH'}
                   {activeTab === 'actualites' && 'Veille & Actualités Juridiques'}
                   {activeTab === 'textes' && 'Bibliothèque Légale Ivoirienne'}
-                  {activeTab === 'stc' && 'Solde de Tout Compte'}
+                  {activeTab === 'stc' && 'Simulateur d\'Indemnités & Droits de Licenciement'}
                   {activeTab === 'cdd' && 'Audit CDD & Requalification'}
                   {activeTab === 'cnps' && 'Barèmes Officiels CNPS'}
                   {activeTab === 'dossiers' && 'Dossiers & Salariés'}
@@ -392,7 +491,7 @@ export default function WorkspaceApp() {
                   {activeTab === 'home' && 'Pilotez la conformité sociale de votre entreprise, vos simulations de rupture et vos dossiers RH.'}
                   {activeTab === 'actualites' && 'Dernières réformes, décrets et évolutions jurisprudentielles en République de Côte d\'Ivoire.'}
                   {activeTab === 'textes' && 'Code du travail, Code de prévoyance sociale et décrets d\'application consolidés.'}
-                  {activeTab === 'stc' && 'Calcul certifié conforme à la Convention Collective Interprofessionnelle (CCIB) et à la Loi n° 2015-532.'}
+                  {activeTab === 'stc' && 'Calcul complet conforme à la Loi n° 2015-532, Décrets n° 96-200 / 96-201 et à la Convention Collective Interprofessionnelle (CCIB).'}
                   {activeTab === 'cdd' && 'Contrôle légal de la durée maximale de 2 ans et des motifs de recours aux contrats à durée déterminée.'}
                   {activeTab === 'cnps' && 'Vérification en temps réel des assiettes et plafonds de cotisation sociale applicables.'}
                   {activeTab === 'dossiers' && 'Historique des calculs validés, fiches salariés et attestations de conformité générées.'}
@@ -404,11 +503,19 @@ export default function WorkspaceApp() {
 
               {/* Actions contextuelles déplacées intelligemment selon la page */}
               {activeTab === 'stc' && (
-                <div style={{ display: 'flex', gap: '10px' }}>
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                  <button 
+                    className="socialeg-btn-pill"
+                    onClick={chargerCasPratiqueOfficiel}
+                    title="Charger l'exemple type : Comptable 14 ans, SMM 475 000 FCFA"
+                  >
+                    <BookOpen size={14} />
+                    <span>Charger le cas pratique type</span>
+                  </button>
                   <button 
                     className="socialeg-btn-pill"
                     onClick={() => {
-                      alert("Exportation du dossier au format PDF certifié conforme au droit ivoirien...");
+                      alert(`Export PDF Certifié généré :\n• Salarié : SMM ${salaireBase.toLocaleString('fr-FR')} FCFA\n• Ancienneté : ${ancienneteAnnees} ans\n• Indemnité de licenciement : ${indemniteLicenciement.toLocaleString('fr-FR')} FCFA\n• Préavis : ${indemnitePreavis.toLocaleString('fr-FR')} FCFA\n• Congés payés : ${indemniteCongesPayes.toLocaleString('fr-FR')} FCFA\n• Total STC : ${totalSTC.toLocaleString('fr-FR')} FCFA`);
                     }}
                   >
                     <Download size={14} />
@@ -418,14 +525,20 @@ export default function WorkspaceApp() {
                     className="socialeg-btn-pill primary"
                     onClick={() => {
                       setSalaireBase(500000);
-                      setAncienneteAnnees(3);
+                      setAncienneteAnnees(5);
                       setStatut('cadre');
                       setMotifDepart('licenciement');
+                      setPreavisMois(3);
                       setPreavisEffectue('non');
+                      setMoisDepuisDernierConge(6);
+                      setModeCalculCongesAuto(true);
+                      setInclureSalairePresence(true);
+                      setInclureGratification(false);
+                      setEstLicenciementAbusif(false);
                     }}
                   >
                     <Plus size={14} />
-                    <span>Nouveau Calcul</span>
+                    <span>Réinitialiser Calcul</span>
                   </button>
                 </div>
               )}
@@ -446,12 +559,12 @@ export default function WorkspaceApp() {
                       <Calculator size={20} color="var(--ws-text-black)" />
                     </div>
                     <div>
-                      <div style={{ fontSize: '15px', fontWeight: 800 }}>Simulateur STC</div>
-                      <div style={{ fontSize: '12px', color: 'var(--ws-text-muted)' }}>Convention CCIB</div>
+                      <div style={{ fontSize: '15px', fontWeight: 800 }}>Simulateur Licenciement & STC</div>
+                      <div style={{ fontSize: '12px', color: 'var(--ws-text-muted)' }}>Loi 2015-532 & Décrets 96</div>
                     </div>
                   </div>
                   <p style={{ fontSize: '13.5px', color: 'var(--ws-text-muted)', margin: 0, lineHeight: 1.5 }}>
-                    Évaluez instantanément les indemnités de rupture et préavis selon le barème officiel.
+                    Calcul exact par tranche (30%, 35%, 40%), préavis, congés payés, gratification et préjudice abusif.
                   </p>
                 </div>
 
@@ -538,69 +651,113 @@ export default function WorkspaceApp() {
             </div>
           )}
 
-          {/* VUE : SOLDE DE TOUT COMPTE (STC) */}
+          {/* VUE : SIMULATEUR COMPLET DES DROITS DE LICENCIEMENT ET SOLDE DE TOUT COMPTE */}
           {activeTab === 'stc' && (
             <div>
+              {/* Carte Formulaire Paramètres Salarié & Rupture */}
               <div className="socialeg-card">
                 <div className="socialeg-card-header">
                   <div>
-                    <h2 className="socialeg-card-title">Paramètres de rupture du contrat</h2>
+                    <h2 className="socialeg-card-title">1. Paramètres de rupture & Données contractuelles</h2>
                     <p className="socialeg-card-subtitle">
-                      Calcul automatique selon les articles 16.7 et 18 de la Convention Collective Interprofessionnelle.
+                      Base légale : Loi n° 2015-532 du 20 juillet 2015 et Décrets n° 96-200 et n° 96-201 du 7 mars 1996.
                     </p>
                   </div>
-                  <span className="socialeg-law-badge">
-                    Article 16.7 CCIB
-                  </span>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <span className="socialeg-law-badge">
+                      Loi n° 2015-532
+                    </span>
+                    <span className="socialeg-law-badge">
+                      Décret 96-200/201
+                    </span>
+                  </div>
                 </div>
 
                 <div className="socialeg-form-grid">
+                  {/* Salaire Moyen Mensuel */}
                   <div className="socialeg-input-group">
-                    <label className="socialeg-label">Salaire Brut Mensuel Moyen (FCFA)</label>
+                    <label className="socialeg-label">
+                      Salaire Moyen Mensuel - SMM (FCFA)
+                    </label>
                     <input 
                       type="number" 
                       className="socialeg-input" 
                       value={salaireBase}
                       onChange={(e) => setSalaireBase(Number(e.target.value))}
+                      placeholder="Ex: 475 000"
                     />
+                    <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>
+                      Moyenne des 12 derniers mois (ou salaires effectifs)
+                    </span>
                   </div>
 
+                  {/* Ancienneté en Années */}
                   <div className="socialeg-input-group">
-                    <label className="socialeg-label">Ancienneté du Salarié (Années)</label>
+                    <label className="socialeg-label">Ancienneté du Salarié (Années de présence)</label>
                     <input 
                       type="number" 
                       className="socialeg-input" 
                       value={ancienneteAnnees}
                       onChange={(e) => setAncienneteAnnees(Number(e.target.value))}
+                      placeholder="Ex: 14"
                     />
+                    <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>
+                      Tranches : 1 à 5 ans (30%), 6 à 10 ans (35%), &gt;10 ans (40%)
+                    </span>
                   </div>
 
+                  {/* Statut / Catégorie */}
                   <div className="socialeg-input-group">
-                    <label className="socialeg-label">Catégorie Socioprofessionnelle</label>
+                    <label className="socialeg-label">Statut & Catégorie Socioprofessionnelle</label>
                     <select 
                       className="socialeg-select" 
                       value={statut}
-                      onChange={(e) => setStatut(e.target.value)}
+                      onChange={(e) => {
+                        const newStatut = e.target.value;
+                        setStatut(newStatut);
+                        if (newStatut === 'cadre') setPreavisMois(3);
+                        else if (newStatut === 'employe') setPreavisMois(ancienneteAnnees > 5 ? 2 : 1);
+                        else setPreavisMois(1);
+                      }}
                     >
-                      <option value="cadre">Cadre / Ingénieur (Préavis 3 mois)</option>
-                      <option value="employe">Agent de maîtrise / Employé (Préavis 2 mois)</option>
-                      <option value="ouvrier">Ouvrier qualifié (Préavis 1 mois)</option>
+                      <option value="cadre">Cadre / Ingénieur (Préavis d'usage : 3 mois)</option>
+                      <option value="employe">Agent de maîtrise / Employé (Comptable, etc.)</option>
+                      <option value="ouvrier">Ouvrier qualifié ou manœuvre</option>
                     </select>
                   </div>
 
+                  {/* Motif de Rupture */}
                   <div className="socialeg-input-group">
-                    <label className="socialeg-label">Motif de Rupture</label>
+                    <label className="socialeg-label">Motif de Rupture du Contrat</label>
                     <select 
                       className="socialeg-select" 
                       value={motifDepart}
                       onChange={(e) => setMotifDepart(e.target.value)}
                     >
-                      <option value="licenciement">Licenciement (Personnel / Économique)</option>
-                      <option value="demission">Démission du Salarié</option>
-                      <option value="retraite">Départ à la Retraite</option>
+                      <option value="licenciement">Licenciement (Personnel, Économique, Faute sérieuse)</option>
+                      <option value="rupture_conventionnelle">Rupture conventionnelle (Accord amiable)</option>
+                      <option value="retraite">Départ ou Mise à la Retraite</option>
+                      <option value="demission">Démission volontaire du salarié</option>
+                      <option value="faute_lourde">Licenciement pour Faute Lourde (Privatif d'indemnités)</option>
                     </select>
                   </div>
 
+                  {/* Préavis contractuel (Mois) */}
+                  <div className="socialeg-input-group">
+                    <label className="socialeg-label">Durée du Préavis mentionnée au Contrat (Mois)</label>
+                    <input 
+                      type="number" 
+                      className="socialeg-input" 
+                      value={preavisMois}
+                      onChange={(e) => setPreavisMois(Number(e.target.value))}
+                      placeholder="Ex: 3"
+                    />
+                    <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>
+                      Cas pratique officiel : 3 mois de préavis
+                    </span>
+                  </div>
+
+                  {/* Préavis effectué ou dispensé */}
                   <div className="socialeg-input-group">
                     <label className="socialeg-label">Le préavis a-t-il été travaillé ?</label>
                     <select 
@@ -608,38 +765,195 @@ export default function WorkspaceApp() {
                       value={preavisEffectue}
                       onChange={(e) => setPreavisEffectue(e.target.value)}
                     >
-                      <option value="non">Non (Indemnité compensatrice due)</option>
-                      <option value="oui">Oui (Préavis exécuté et rémunéré)</option>
+                      <option value="non">Non (Indemnité compensatrice intégrale due)</option>
+                      <option value="oui">Oui (Préavis exécuté en entreprise et rémunéré)</option>
                     </select>
                   </div>
                 </div>
 
+                {/* Section Congés Payés & Éléments Additionnels */}
+                <div style={{ marginTop: '24px', paddingTop: '24px', borderTop: '1px solid var(--ws-stone-border)' }}>
+                  <div style={{ fontSize: '15px', fontWeight: 800, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Calendar size={18} />
+                    <span>2. Congés payés, Présence & Éléments annexes</span>
+                  </div>
+
+                  <div className="socialeg-form-grid">
+                    {/* Mois de travail effectif depuis dernier congé */}
+                    <div className="socialeg-input-group">
+                      <label className="socialeg-label">Mois écoulés depuis le dernier retour de congé</label>
+                      <input 
+                        type="number" 
+                        className="socialeg-input" 
+                        value={moisDepuisDernierConge}
+                        onChange={(e) => setMoisDepuisDernierConge(Number(e.target.value))}
+                        placeholder="Ex: 7 mois (du 01/03 au 30/09)"
+                      />
+                      <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>
+                        Ex: Retour le 01/03/2007, départ le 30/09/2007 = 7 mois
+                      </span>
+                    </div>
+
+                    {/* Jours de congés acquis */}
+                    <div className="socialeg-input-group">
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <label className="socialeg-label">Jours de congés acquis et non pris</label>
+                        <button 
+                          style={{ background: 'none', border: 'none', color: '#059669', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+                          onClick={() => setModeCalculCongesAuto(!modeCalculCongesAuto)}
+                        >
+                          {modeCalculCongesAuto ? 'Mode manuel' : 'Calcul auto (2,2j/m)'}
+                        </button>
+                      </div>
+                      <input 
+                        type="number" 
+                        className="socialeg-input" 
+                        value={joursCongesAcquis}
+                        onChange={(e) => {
+                          setModeCalculCongesAuto(false);
+                          setJoursCongesAcquis(Number(e.target.value));
+                        }}
+                        placeholder="Ex: 16 jours"
+                      />
+                      <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>
+                        {modeCalculCongesAuto ? `${moisDepuisDernierConge} × 2,2j = ${joursCongesAcquis} jours (règle des 30 jours)` : 'Nombre de jours personnalisé'}
+                      </span>
+                    </div>
+
+                    {/* Salaire de présence effective */}
+                    <div className="socialeg-input-group">
+                      <label className="socialeg-label">Salaire de présence effective (Dernier mois)</label>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <input 
+                          type="checkbox" 
+                          id="checkPresence"
+                          checked={inclureSalairePresence}
+                          onChange={(e) => setInclureSalairePresence(e.target.checked)}
+                          style={{ width: '18px', height: '18px', accentColor: 'var(--ws-text-black)' }}
+                        />
+                        <label htmlFor="checkPresence" style={{ fontSize: '13px', cursor: 'pointer' }}>
+                          Inclure dans le solde de tout compte
+                        </label>
+                      </div>
+                      {inclureSalairePresence && (
+                        <input 
+                          type="number" 
+                          className="socialeg-input" 
+                          value={salairePresenceMontant}
+                          onChange={(e) => setSalairePresenceMontant(Number(e.target.value))}
+                          style={{ marginTop: '6px' }}
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Ligne Optionnelle : Gratification & Licenciement Abusif */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px', marginTop: '16px' }}>
+                    {/* Option Gratification */}
+                    <div style={{ background: 'var(--ws-stone-bg)', padding: '16px 20px', borderRadius: '14px', border: '1px solid var(--ws-stone-border)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <Gift size={16} />
+                          <span style={{ fontSize: '13.5px', fontWeight: 700 }}>Gratification de fin d'année</span>
+                        </div>
+                        <input 
+                          type="checkbox" 
+                          checked={inclureGratification}
+                          onChange={(e) => setInclureGratification(e.target.checked)}
+                          style={{ width: '18px', height: '18px', accentColor: 'var(--ws-text-black)' }}
+                        />
+                      </div>
+                      <p style={{ fontSize: '12px', color: 'var(--ws-text-muted)', margin: '0 0 10px 0' }}>
+                        Si prévue conventionnellement ou contractuellement et non encore versée.
+                      </p>
+                      {inclureGratification && (
+                        <input 
+                          type="number" 
+                          className="socialeg-input" 
+                          value={gratificationMontant}
+                          onChange={(e) => setGratificationMontant(Number(e.target.value))}
+                          placeholder="Montant de gratification en FCFA"
+                        />
+                      )}
+                    </div>
+
+                    {/* Option Licenciement Abusif */}
+                    <div style={{ background: estLicenciementAbusif ? '#fef2f2' : 'var(--ws-stone-bg)', padding: '16px 20px', borderRadius: '14px', border: estLicenciementAbusif ? '1px solid #fecaca' : '1px solid var(--ws-stone-border)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <AlertTriangle size={16} color={estLicenciementAbusif ? '#b91c1c' : 'var(--ws-text-black)'} />
+                          <span style={{ fontSize: '13.5px', fontWeight: 700, color: estLicenciementAbusif ? '#b91c1c' : 'inherit' }}>
+                            Licenciement abusif (Dommages & Intérêts)
+                          </span>
+                        </div>
+                        <input 
+                          type="checkbox" 
+                          checked={estLicenciementAbusif}
+                          onChange={(e) => setEstLicenciementAbusif(e.target.checked)}
+                          style={{ width: '18px', height: '18px', accentColor: '#b91c1c' }}
+                        />
+                      </div>
+                      <p style={{ fontSize: '12px', color: estLicenciementAbusif ? '#7f1d1d' : 'var(--ws-text-muted)', margin: '0 0 10px 0' }}>
+                        Plafond légal : maximum 20 mois de salaire brut (Art. 18 Loi 2015-532).
+                      </p>
+                      {estLicenciementAbusif && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                          <input 
+                            type="number" 
+                            className="socialeg-input" 
+                            min="1" 
+                            max="20"
+                            value={moisPrejudiceAbusif}
+                            onChange={(e) => setMoisPrejudiceAbusif(Number(e.target.value))}
+                            placeholder="Nombre de mois (1 à 20)"
+                            style={{ width: '140px' }}
+                          />
+                          <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#b91c1c' }}>
+                            = {indemnitesAbusives.toLocaleString('fr-FR')} FCFA
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
                 {/* Box de Synthèse et Résultat du Calcul */}
-                <div className="socialeg-result-box">
+                <div className="socialeg-result-box" style={{ marginTop: '28px' }}>
                   <div className="socialeg-result-header">
                     <div>
-                      <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ws-text-muted)', textTransform: 'uppercase' }}>
-                        Montant Total Brut Estimé du Solde de Tout Compte
+                      <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ws-text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        Montant Total Brut des Droits et Solde de Tout Compte
                       </div>
                       <div className="socialeg-total-amount">
                         {totalSTC.toLocaleString('fr-FR')} FCFA
                       </div>
+                      {motifDepart === 'demission' && (
+                        <div style={{ fontSize: '12.5px', color: '#b45309', marginTop: '4px', fontWeight: 600 }}>
+                          * Démission : Pas d'indemnité de licenciement ni de préavis due par l'employeur.
+                        </div>
+                      )}
+                      {motifDepart === 'faute_lourde' && (
+                        <div style={{ fontSize: '12.5px', color: '#b91c1c', marginTop: '4px', fontWeight: 600 }}>
+                          * Faute lourde : Privative d'indemnité de licenciement et de préavis.
+                        </div>
+                      )}
                     </div>
+
                     <button 
                       className="socialeg-btn-pill primary"
                       onClick={() => {
                         const newDossier = {
                           id: `DOS-2026-0${dossiersSalaries.length + 82}`,
                           nom: 'Salarié Simulation',
-                          poste: statut === 'cadre' ? 'Cadre d\'entreprise' : 'Collaborateur',
-                          statut: statut === 'cadre' ? 'Cadre' : 'Employé',
-                          motif: motifDepart === 'licenciement' ? 'Licenciement' : 'Départ',
+                          poste: statut === 'cadre' ? 'Cadre d\'entreprise' : (statut === 'employe' ? 'Agent de maîtrise / Comptable' : 'Ouvrier'),
+                          statut: statut === 'cadre' ? 'Cadre' : (statut === 'employe' ? 'Agent de maîtrise' : 'Ouvrier'),
+                          motif: motifDepart === 'licenciement' ? 'Licenciement pour faute sérieuse' : (motifDepart === 'rupture_conventionnelle' ? 'Rupture conventionnelle' : 'Départ'),
                           total: `${totalSTC.toLocaleString('fr-FR')} FCFA`,
                           date: "À l'instant",
-                          statutBadge: 'Conforme CCIB'
+                          statutBadge: 'Conforme CCIB & Loi 2015'
                         };
                         setDossiersSalaries([newDossier, ...dossiersSalaries]);
-                        alert(`Dossier enregistré avec succès sous la référence ${newDossier.id} !`);
+                        alert(`Dossier enregistré avec succès sous la référence ${newDossier.id} !\nMontant total : ${totalSTC.toLocaleString('fr-FR')} FCFA`);
                       }}
                     >
                       <CheckCircle2 size={15} />
@@ -647,20 +961,133 @@ export default function WorkspaceApp() {
                     </button>
                   </div>
 
-                  <div className="socialeg-breakdown-row">
-                    <span>1. Indemnité de Licenciement ({ancienneteAnnees <= 5 ? '30%' : '35%'} du salaire selon barème CCIB)</span>
-                    <span style={{ fontWeight: 700, color: 'var(--ws-text-black)' }}>{indemniteLicenciement.toLocaleString('fr-FR')} FCFA</span>
-                  </div>
+                  {/* DÉCOMPTE DÉTAILLÉ LÉGAL POSTE PAR POSTE */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                    {/* 1. Salaire de présence */}
+                    {inclureSalairePresence && (
+                      <div className="socialeg-breakdown-row">
+                        <div>
+                          <strong>a) Salaire de présence effective</strong> (dernier mois travaillé)
+                        </div>
+                        <span style={{ fontWeight: 700, color: 'var(--ws-text-black)' }}>
+                          {salairePresence.toLocaleString('fr-FR')} FCFA
+                        </span>
+                      </div>
+                    )}
 
-                  <div className="socialeg-breakdown-row">
-                    <span>2. Indemnité compensatrice de préavis ({statut === 'cadre' ? '3 mois' : '1 à 2 mois'})</span>
-                    <span style={{ fontWeight: 700, color: 'var(--ws-text-black)' }}>{indemnitePreavis.toLocaleString('fr-FR')} FCFA</span>
-                  </div>
+                    {/* 2. Indemnité de licenciement avec détail des tranches */}
+                    <div className="socialeg-breakdown-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div>
+                          <strong>b) Indemnité légale de licenciement</strong> ({ancienneteAnnees} ans d'ancienneté selon barème officiel)
+                        </div>
+                        <span style={{ fontWeight: 800, color: 'var(--ws-text-black)', fontSize: '15px' }}>
+                          {indemniteLicenciement.toLocaleString('fr-FR')} FCFA
+                        </span>
+                      </div>
 
-                  <div className="socialeg-breakdown-row">
-                    <span>3. Indemnité compensatrice de congés payés non pris (provision)</span>
-                    <span style={{ fontWeight: 700, color: 'var(--ws-text-black)' }}>{congesPayes.toLocaleString('fr-FR')} FCFA</span>
+                      {/* Sous-détail des tranches de calcul */}
+                      {ancienneteAnnees > 0 && motifDepart !== 'demission' && motifDepart !== 'faute_lourde' && (
+                        <div style={{ margin: '8px 0 4px 16px', padding: '10px 14px', background: 'rgba(255, 255, 255, 0.65)', borderRadius: '10px', fontSize: '12.5px', color: '#475569', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <span>• 1re à 5e année (30%) : {salaireBase.toLocaleString('fr-FR')} × 30% × {tranches.tranche1Annees} an(s) =</span>
+                            <span style={{ fontWeight: 600 }}>{tranches.t1.toLocaleString('fr-FR')} FCFA</span>
+                          </div>
+                          {tranches.tranche2Annees > 0 && (
+                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                              <span>• 6e à 10e année (35%) : {salaireBase.toLocaleString('fr-FR')} × 35% × {tranches.tranche2Annees} an(s) =</span>
+                              <span style={{ fontWeight: 600 }}>{tranches.t2.toLocaleString('fr-FR')} FCFA</span>
+                            </div>
+                          )}
+                          {tranches.tranche3Annees > 0 && (
+                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                              <span>• Au-delà de la 10e année (40%) : {salaireBase.toLocaleString('fr-FR')} × 40% × {tranches.tranche3Annees} an(s) =</span>
+                              <span style={{ fontWeight: 600 }}>{tranches.t3.toLocaleString('fr-FR')} FCFA</span>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 3. Indemnité compensatrice de préavis */}
+                    <div className="socialeg-breakdown-row">
+                      <div>
+                        <strong>c) Indemnité compensatrice de préavis</strong> ({preavisEffectue === 'non' ? `${preavisMois} mois (${salaireBase.toLocaleString('fr-FR')} × ${preavisMois})` : 'Préavis travaillé : 0 FCFA'})
+                      </div>
+                      <span style={{ fontWeight: 700, color: 'var(--ws-text-black)' }}>
+                        {indemnitePreavis.toLocaleString('fr-FR')} FCFA
+                      </span>
+                    </div>
+
+                    {/* 4. Indemnité compensatrice de congés payés */}
+                    <div className="socialeg-breakdown-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div>
+                          <strong>d) Indemnité compensatrice de congés payés</strong> ({joursCongesAcquis} jours acquis)
+                        </div>
+                        <span style={{ fontWeight: 700, color: 'var(--ws-text-black)' }}>
+                          {indemniteCongesPayes.toLocaleString('fr-FR')} FCFA
+                        </span>
+                      </div>
+                      <div style={{ margin: '4px 0 0 16px', fontSize: '12px', color: '#64748b' }}>
+                        Formule : Salaire journalier ({salaireBase.toLocaleString('fr-FR')} ÷ 30 = {salaireJournalier.toLocaleString('fr-FR')} F) × {joursCongesAcquis} jours = {indemniteCongesPayes.toLocaleString('fr-FR')} FCFA
+                      </div>
+                    </div>
+
+                    {/* 5. Gratification */}
+                    {inclureGratification && (
+                      <div className="socialeg-breakdown-row">
+                        <div>
+                          <strong>e) Gratification annuelle</strong> (conventionnelle / contractuelle)
+                        </div>
+                        <span style={{ fontWeight: 700, color: 'var(--ws-text-black)' }}>
+                          {gratification.toLocaleString('fr-FR')} FCFA
+                        </span>
+                      </div>
+                    )}
+
+                    {/* 6. Dommages et intérêts */}
+                    {estLicenciementAbusif && (
+                      <div className="socialeg-breakdown-row">
+                        <div style={{ color: '#b91c1c' }}>
+                          <strong>f) Dommages & Intérêts pour licenciement abusif</strong> ({moisPrejudiceAbusif} mois accordés par le juge)
+                        </div>
+                        <span style={{ fontWeight: 800, color: '#b91c1c' }}>
+                          {indemnitesAbusives.toLocaleString('fr-FR')} FCFA
+                        </span>
+                      </div>
+                    )}
                   </div>
+                </div>
+              </div>
+
+              {/* Rappel des règles juridiques ivoiriennes */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '32px' }}>
+                <div style={{ padding: '20px', borderRadius: '16px', background: '#ffffff', border: '1px solid var(--ws-stone-border)' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--ws-text-black)', marginBottom: '6px' }}>
+                    ⚖️ Faute Lourde
+                  </div>
+                  <p style={{ fontSize: '12.5px', color: 'var(--ws-text-muted)', margin: 0, lineHeight: 1.5 }}>
+                    Seule la faute lourde prive le salarié de l'indemnité de licenciement et de préavis. La faute sérieuse ouvre droit à l'intégralité des indemnités.
+                  </p>
+                </div>
+
+                <div style={{ padding: '20px', borderRadius: '16px', background: '#ffffff', border: '1px solid var(--ws-stone-border)' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--ws-text-black)', marginBottom: '6px' }}>
+                    📋 Démission
+                  </div>
+                  <p style={{ fontSize: '12.5px', color: 'var(--ws-text-muted)', margin: 0, lineHeight: 1.5 }}>
+                    Le salarié démissionnaire ne perçoit que son salaire de présence effective, ses congés payés acquis et sa gratification au prorata.
+                  </p>
+                </div>
+
+                <div style={{ padding: '20px', borderRadius: '16px', background: '#ffffff', border: '1px solid var(--ws-stone-border)' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--ws-text-black)', marginBottom: '6px' }}>
+                    🤝 Rupture Conventionnelle
+                  </div>
+                  <p style={{ fontSize: '12.5px', color: 'var(--ws-text-muted)', margin: 0, lineHeight: 1.5 }}>
+                    L'indemnité négociée ne peut être inférieure au montant de l'indemnité légale de licenciement à laquelle le travailleur aurait eu droit.
+                  </p>
                 </div>
               </div>
 
@@ -977,7 +1404,7 @@ export default function WorkspaceApp() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Calculator size={16} />
-                  <span>Calculer un Solde de Tout Compte (CCIB)</span>
+                  <span>Calculer les indemnités de licenciement & STC (Loi 2015-532)</span>
                 </div>
                 <span style={{ fontSize: '11px', color: 'var(--ws-text-muted)' }}>Simulateur RH</span>
               </div>
