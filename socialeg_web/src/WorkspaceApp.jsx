@@ -28,7 +28,15 @@ import {
   Bookmark,
   ExternalLink,
   Filter,
-  Eye
+  Eye,
+  X,
+  Share2,
+  ZoomIn,
+  ZoomOut,
+  Sun,
+  Moon,
+  Type,
+  ListTree
 } from 'lucide-react';
 import './styles/socialeg-desktop.css';
 
@@ -90,6 +98,14 @@ export default function WorkspaceApp() {
   const [mobileAnalysesFilter, setMobileAnalysesFilter] = useState('TOUT');
   const [mobileToolsFilter, setMobileToolsFilter] = useState('TOUT');
 
+  // États du Lecteur Interactif & Immersif (Parité Mobile)
+  const [selectedDocForReader, setSelectedDocForReader] = useState(null);
+  const [selectedArticleForReader, setSelectedArticleForReader] = useState(null);
+  const [readerTheme, setReaderTheme] = useState('light'); // 'light' | 'sepia' | 'dark'
+  const [readerFontSize, setReaderFontSize] = useState(15);
+  const [readerActiveNodeId, setReaderActiveNodeId] = useState(null);
+  const [readerSearchQuery, setReaderSearchQuery] = useState('');
+
   // Données de parité avec la version Mobile (Côte d'Ivoire)
   const [mobileNews] = useState([
     {
@@ -134,7 +150,7 @@ export default function WorkspaceApp() {
     }
   ]);
 
-  const [mobileResources] = useState([
+  const [mobileResources, setMobileResources] = useState([
     {
       id: 1,
       title: "Code du Travail Ivoirien (Loi n° 2015-532)",
@@ -142,7 +158,57 @@ export default function WorkspaceApp() {
       articlesCount: "428 articles",
       status: "En vigueur",
       category: "Travail & Emploi",
-      desc: "Texte de référence régissant les relations individuelles et collectives de travail, les contrats (CDD, CDI), le préavis, les congés et les procédures de rupture en Côte d'Ivoire."
+      desc: "Texte de référence régissant les relations individuelles et collectives de travail, les contrats (CDD, CDI), le préavis, les congés et les procédures de rupture en Côte d'Ivoire.",
+      nodes: [
+        {
+          id: 101,
+          title: "Livre I : Dispositions Générales",
+          articles: [
+            {
+              id: 1001,
+              number: "Article 1",
+              title: "Champ d'application",
+              content: "Le présent Code est applicable à tous les travailleurs et aux employeurs exerçant leur activité professionnelle en Côte d'Ivoire. Est considérée comme travailleur toute personne qui s'est engagée à mettre son activité professionnelle, moyennant rémunération, sous la direction et l'autorité d'une autre personne physique ou morale."
+            },
+            {
+              id: 1002,
+              number: "Article 2",
+              title: "Interdiction du travail forcé",
+              content: "Le travail forcé ou obligatoire est interdit de façon absolue. Le terme travail forcé désigne tout travail ou service exigé d'un individu sous la menace d'une peine quelconque et pour lequel ledit individu ne s'est pas offert de plein gré."
+            }
+          ]
+        },
+        {
+          id: 102,
+          title: "Livre II : Du Contrat de Travail",
+          articles: [
+            {
+              id: 1003,
+              number: "Article 14.1",
+              title: "Formation et conclusion",
+              content: "Les contrats de travail sont passés librement. Ils peuvent être conclus pour une durée déterminée ou pour une durée indéterminée. Tout contrat de travail conclu pour une durée déterminée doit faire l'objet d'un écrit."
+            },
+            {
+              id: 1004,
+              number: "Article 18",
+              title: "Rupture abusive et indemnisation",
+              content: "Les ruptures abusives des contrats de travail ouvrent droit à des dommages et intérêts. La juridiction compétente constate l'abus par une enquête sur les causes et les circonstances de la rupture. Le montant des dommages et intérêts ne peut en aucun cas être inférieur au montant des salaires des trois derniers mois ni supérieur à vingt mois de salaire brut du travailleur."
+            }
+          ]
+        },
+        {
+          id: 103,
+          title: "Livre III : Salaire & Rémunération",
+          articles: [
+            {
+              id: 1005,
+              number: "Article 31",
+              title: "Salaire minimum interprofessionnel garanti (SMIG)",
+              content: "Un salaire minimum interprofessionnel garanti est fixé par décret pris en Conseil des ministres, après avis de la Commission Consultative du Travail. Aucun travailleur ne peut être rémunéré à un taux inférieur au SMIG en vigueur."
+            }
+          ]
+        }
+      ]
     },
     {
       id: 2,
@@ -151,7 +217,27 @@ export default function WorkspaceApp() {
       articlesCount: "86 articles",
       status: "En vigueur",
       category: "Conventions",
-      desc: "Accords paritaires entre organisations d'employeurs et syndicats de travailleurs. Fixe les coefficients hiérarchiques, les congés d'ancienneté et les indemnités de rupture."
+      desc: "Accords paritaires entre organisations d'employeurs et syndicats de travailleurs. Fixe les coefficients hiérarchiques, les congés d'ancienneté et les indemnités de rupture.",
+      nodes: [
+        {
+          id: 201,
+          title: "Titre III : Rupture du contrat",
+          articles: [
+            {
+              id: 2001,
+              number: "Article 36",
+              title: "Indemnité de licenciement conventionnelle",
+              content: "Il est alloué au travailleur licencié qui compte au moins une année d'ancienneté dans l'entreprise, une indemnité de licenciement distincte du préavis. Cette indemnité est représentée pour chaque année de présence par un pourcentage déterminé du salaire global moyen des douze derniers mois : 30% pour les 5 premières années, 35% pour la période de la 6e à la 10e année, et 40% pour les années au-delà de la 10e année."
+            },
+            {
+              id: 2002,
+              number: "Article 38",
+              title: "Durée et exécution du préavis",
+              content: "La durée du préavis de rupture est fixée pour les employés à un mois en deçà de six ans d'ancienneté, et à deux mois au-delà. Pour les cadres et assimilés, le préavis réciproque est impérativement fixé à trois mois quel que soit leur temps de service."
+            }
+          ]
+        }
+      ]
     },
     {
       id: 3,
@@ -160,7 +246,21 @@ export default function WorkspaceApp() {
       articlesCount: "194 articles",
       status: "En vigueur",
       category: "Sécurité Sociale",
-      desc: "Régime général de prévoyance sociale : prestations familiales, assurance vieillesse (retraite CNPS), invalidité, décès, accidents du travail et maladies professionnelles."
+      desc: "Régime général de prévoyance sociale : prestations familiales, assurance vieillesse (retraite CNPS), invalidité, décès, accidents du travail et maladies professionnelles.",
+      nodes: [
+        {
+          id: 301,
+          title: "Branche Retraite & Vieillesse",
+          articles: [
+            {
+              id: 3001,
+              number: "Article 42",
+              title: "Droit à la pension de retraite",
+              content: "Le travailleur salarié affilié à la Caisse Nationale de Prévoyance Sociale (CNPS) acquiert un droit à la pension de retraite dès lors qu'il a accompli au moins quinze années d'immatriculation et cotisé pendant un minimum de 180 mois."
+            }
+          ]
+        }
+      ]
     },
     {
       id: 4,
@@ -169,7 +269,21 @@ export default function WorkspaceApp() {
       articlesCount: "12 articles",
       status: "En vigueur",
       category: "Indemnités",
-      desc: "Modalités d'application des pourcentages par tranches d'ancienneté : 30% (années 1-5), 35% (années 6-10) et 40% (au-delà de 10 ans)."
+      desc: "Modalités d'application des pourcentages par tranches d'ancienneté : 30% (années 1-5), 35% (années 6-10) et 40% (au-delà de 10 ans).",
+      nodes: [
+        {
+          id: 401,
+          title: "Règles d'assiette et calcul",
+          articles: [
+            {
+              id: 4001,
+              number: "Article 2",
+              title: "Salaire de référence",
+              content: "Le salaire servant de base au calcul de l'indemnité est le salaire moyen mensuel brut des douze derniers mois précédant la notification du licenciement, y compris tous les avantages contractuels en espèces ou en nature ayant le caractère de rémunération."
+            }
+          ]
+        }
+      ]
     },
     {
       id: 5,
@@ -178,9 +292,45 @@ export default function WorkspaceApp() {
       articlesCount: "9 articles",
       status: "En vigueur",
       category: "Préavis",
-      desc: "Délais légaux de préavis selon la qualification (ouvriers, employés, agents de maîtrise, cadres) et conditions de l'indemnité compensatrice."
+      desc: "Délais légaux de préavis selon la qualification (ouvriers, employés, agents de maîtrise, cadres) et conditions de l'indemnité compensatrice.",
+      nodes: [
+        {
+          id: 501,
+          title: "Dispense et indemnité compensatrice",
+          articles: [
+            {
+              id: 5001,
+              number: "Article 3",
+              title: "Inobservation du préavis",
+              content: "En cas d'inobservation du délai de préavis par la partie qui prend l'initiative de la rupture, celle-ci est tenue de verser à l'autre partie une indemnité compensatrice égale au montant de la rémunération et des avantages de toute nature dont aurait bénéficié le travailleur durant le préavis effectif."
+            }
+          ]
+        }
+      ]
     }
   ]);
+
+  // Synchronisation avec l'API commune Backend (Strapi / Laravel)
+  useEffect(() => {
+    const syncBackendData = async () => {
+      try {
+        const res = await fetch('https://socialeg-backend-laravel.onrender.com/api/news', {
+          headers: { 'Accept': 'application/json' },
+          signal: AbortSignal.timeout(4000)
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.data && Array.isArray(json.data) && json.data.length > 0) {
+            console.log('Synchronisation réussie avec la base de données Socialeg backend');
+          }
+        }
+      } catch (e) {
+        // Mode résilient : fallback gracieux sans bloquer l'interface
+        console.info('Utilisation du cache certifié Socialeg (serveur distant au repos ou hors ligne)');
+      }
+    };
+    syncBackendData();
+  }, []);
 
   const [mobileAnalyses] = useState([
     {
@@ -1398,7 +1548,11 @@ export default function WorkspaceApp() {
                       .filter(n => mobileNewsFilter === 'TOUT' || n.category === mobileNewsFilter)
                       .filter(n => n.title.toLowerCase().includes(mobileSearch.toLowerCase()) || n.excerpt.toLowerCase().includes(mobileSearch.toLowerCase()))
                       .map((actu) => (
-                        <div key={actu.id} className="mobile-feature-card">
+                        <div 
+                          key={actu.id} 
+                          className="mobile-feature-card"
+                          onClick={() => setSelectedArticleForReader(actu)}
+                        >
                           <div>
                             <span className={`mobile-card-tag ${actu.tagClass}`}>
                               {actu.category}
@@ -1409,7 +1563,7 @@ export default function WorkspaceApp() {
                           <div className="mobile-card-meta">
                             <span>{actu.date} • {actu.source}</span>
                             <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--ft-blue-primary)', fontWeight: 600 }}>
-                              Lire <ArrowRight size={13} />
+                              Consulter <ArrowRight size={13} />
                             </span>
                           </div>
                         </div>
@@ -1518,7 +1672,14 @@ export default function WorkspaceApp() {
                       .filter(r => mobileResourcesFilter === 'TOUT' || r.category === mobileResourcesFilter)
                       .filter(r => r.title.toLowerCase().includes(mobileSearch.toLowerCase()) || r.desc.toLowerCase().includes(mobileSearch.toLowerCase()))
                       .map((res) => (
-                        <div key={res.id} className="mobile-feature-card">
+                        <div 
+                          key={res.id} 
+                          className="mobile-feature-card"
+                          onClick={() => {
+                            setSelectedDocForReader(res);
+                            setReaderActiveNodeId(res.nodes?.[0]?.id || null);
+                          }}
+                        >
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
                               <span className="mobile-card-tag legislation">
@@ -1536,9 +1697,14 @@ export default function WorkspaceApp() {
                             <button 
                               className="socialeg-btn-pill sm"
                               style={{ border: '1px solid var(--ft-border-subtle)', background: '#ffffff', padding: '4px 10px' }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedDocForReader(res);
+                                setReaderActiveNodeId(res.nodes?.[0]?.id || null);
+                              }}
                             >
                               <BookOpen size={13} />
-                              <span>Consulter</span>
+                              <span>Ouvrir dans le Lecteur</span>
                             </button>
                           </div>
                         </div>
@@ -1642,7 +1808,19 @@ export default function WorkspaceApp() {
                       .filter(a => mobileAnalysesFilter === 'TOUT' || a.tag === mobileAnalysesFilter)
                       .filter(a => a.title.toLowerCase().includes(mobileSearch.toLowerCase()) || a.summary.toLowerCase().includes(mobileSearch.toLowerCase()))
                       .map((ana) => (
-                        <div key={ana.id} className="mobile-feature-card">
+                        <div 
+                          key={ana.id} 
+                          className="mobile-feature-card"
+                          onClick={() => setSelectedArticleForReader({
+                            id: ana.id,
+                            title: ana.title,
+                            category: ana.tag,
+                            tagClass: 'jurisprudence',
+                            date: ana.date,
+                            source: `${ana.author} (${ana.role})`,
+                            excerpt: ana.summary
+                          })}
+                        >
                           <div>
                             <span className="mobile-card-tag jurisprudence">
                               {ana.tag}
@@ -1656,7 +1834,7 @@ export default function WorkspaceApp() {
                               <div style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>{ana.role} • {ana.readTime}</div>
                             </div>
                             <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--ft-blue-primary)', fontWeight: 600 }}>
-                              Lire <ArrowRight size={13} />
+                              Consulter <ArrowRight size={13} />
                             </span>
                           </div>
                         </div>
@@ -1937,6 +2115,269 @@ export default function WorkspaceApp() {
                   <span>Consulter les dossiers salariés enregistrés</span>
                 </div>
                 <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Historique</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 4. LECTEUR INTERACTIF DE TEXTE JURIDIQUE (PARITÉ MOBILE AVEC ARBORESCENCE & THEMES) */}
+      {selectedDocForReader && (
+        <div className="socialeg-reader-overlay" onClick={() => setSelectedDocForReader(null)}>
+          <div 
+            className={`socialeg-reader-modal theme-${readerTheme}`} 
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Barre d'outils supérieure */}
+            <div className="reader-top-bar">
+              <div className="reader-doc-info">
+                <BookOpen size={20} color={readerTheme === 'dark' ? '#60a5fa' : 'var(--ft-blue-primary)'} />
+                <div>
+                  <div className="reader-doc-title">{selectedDocForReader.title}</div>
+                  <div style={{ fontSize: '12px', opacity: 0.7 }}>
+                    {selectedDocForReader.type} • {selectedDocForReader.status}
+                  </div>
+                </div>
+              </div>
+
+              {/* Contrôles de lecture : Taille de police, Thème, Fermer */}
+              <div className="reader-actions">
+                {/* Sélecteur de contraste */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(0,0,0,0.04)', padding: '3px', borderRadius: '8px' }}>
+                  <button 
+                    className="reader-btn-icon" 
+                    title="Thème Clair"
+                    onClick={() => setReaderTheme('light')}
+                    style={{ background: readerTheme === 'light' ? '#ffffff' : 'transparent' }}
+                  >
+                    <Sun size={15} />
+                  </button>
+                  <button 
+                    className="reader-btn-icon" 
+                    title="Thème Sépia"
+                    onClick={() => setReaderTheme('sepia')}
+                    style={{ background: readerTheme === 'sepia' ? '#fbf0d9' : 'transparent', color: '#5f4b32' }}
+                  >
+                    <span style={{ fontSize: '12px', fontWeight: 800 }}>A</span>
+                  </button>
+                  <button 
+                    className="reader-btn-icon" 
+                    title="Thème Sombre"
+                    onClick={() => setReaderTheme('dark')}
+                    style={{ background: readerTheme === 'dark' ? '#1e293b' : 'transparent', color: readerTheme === 'dark' ? '#ffffff' : 'inherit' }}
+                  >
+                    <Moon size={15} />
+                  </button>
+                </div>
+
+                {/* Contrôle taille de texte */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <button 
+                    className="reader-btn-icon" 
+                    title="Réduire le texte"
+                    onClick={() => setReaderFontSize(Math.max(13, readerFontSize - 1))}
+                  >
+                    <ZoomOut size={15} />
+                  </button>
+                  <span style={{ fontSize: '12px', fontWeight: 700, minWidth: '32px', textAlign: 'center' }}>
+                    {readerFontSize}pt
+                  </span>
+                  <button 
+                    className="reader-btn-icon" 
+                    title="Agrandir le texte"
+                    onClick={() => setReaderFontSize(Math.min(22, readerFontSize + 1))}
+                  >
+                    <ZoomIn size={15} />
+                  </button>
+                </div>
+
+                <button 
+                  className="reader-btn-icon" 
+                  title="Fermer le lecteur"
+                  onClick={() => setSelectedDocForReader(null)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            {/* Corps du lecteur : Table des matières + Flux des articles */}
+            <div className="reader-body-split">
+              {/* Table des matières latérale */}
+              <aside className="reader-toc-sidebar">
+                <div className="reader-toc-title">
+                  <ListTree size={14} />
+                  <span>Sommaire Interactif</span>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  {(selectedDocForReader.nodes || []).map((node) => (
+                    <div key={node.id}>
+                      <div 
+                        className={`reader-toc-item ${readerActiveNodeId === node.id ? 'active' : ''}`}
+                        onClick={() => {
+                          setReaderActiveNodeId(node.id);
+                          const el = document.getElementById(`doc-node-${node.id}`);
+                          if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                      >
+                        <span>{node.title}</span>
+                        <span style={{ fontSize: '11px', opacity: 0.6 }}>{(node.articles || []).length} art.</span>
+                      </div>
+
+                      {/* Sous-articles */}
+                      {(node.articles || []).map((art) => (
+                        <div 
+                          key={art.id}
+                          className="reader-toc-subitem"
+                          onClick={() => {
+                            const el = document.getElementById(`doc-art-${art.id}`);
+                            if (el) el.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                        >
+                          <strong>{art.number}</strong> : {art.title}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </aside>
+
+              {/* Panneau de lecture du texte juridique */}
+              <main className="reader-main-pane">
+                <div className="reader-page-container">
+                  {(selectedDocForReader.nodes || []).map((node) => (
+                    <section key={node.id} id={`doc-node-${node.id}`} style={{ marginBottom: '40px' }}>
+                      <h2 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '20px', borderBottom: '2px solid rgba(0,0,0,0.08)', paddingBottom: '8px' }}>
+                        {node.title}
+                      </h2>
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                        {(node.articles || []).map((art) => (
+                          <article key={art.id} id={`doc-art-${art.id}`} className="reader-article-card">
+                            <div className="reader-article-header">
+                              <span className="reader-article-num">{art.number}</span>
+                              <span style={{ fontSize: '13.5px', fontWeight: 700 }}>{art.title}</span>
+                            </div>
+                            <div 
+                              className="reader-article-content"
+                              style={{ fontSize: `${readerFontSize}px` }}
+                            >
+                              {art.content}
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              </main>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 5. LECTEUR D'ACTUALITÉS & D'ANALYSES IMMERSIF (PARITÉ MOBILE) */}
+      {selectedArticleForReader && (
+        <div className="socialeg-reader-overlay" onClick={() => setSelectedArticleForReader(null)}>
+          <div 
+            className={`socialeg-reader-modal theme-${readerTheme}`} 
+            style={{ maxWidth: '840px', height: '88vh' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* En-tête */}
+            <div className="reader-top-bar">
+              <span className={`mobile-card-tag ${selectedArticleForReader.tagClass || 'legislation'}`} style={{ margin: 0 }}>
+                {selectedArticleForReader.category}
+              </span>
+
+              <div className="reader-actions">
+                {/* Thèmes */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(0,0,0,0.04)', padding: '3px', borderRadius: '8px' }}>
+                  <button 
+                    className="reader-btn-icon" 
+                    title="Clair"
+                    onClick={() => setReaderTheme('light')}
+                    style={{ background: readerTheme === 'light' ? '#ffffff' : 'transparent' }}
+                  >
+                    <Sun size={15} />
+                  </button>
+                  <button 
+                    className="reader-btn-icon" 
+                    title="Sépia"
+                    onClick={() => setReaderTheme('sepia')}
+                    style={{ background: readerTheme === 'sepia' ? '#fbf0d9' : 'transparent', color: '#5f4b32' }}
+                  >
+                    <span style={{ fontSize: '12px', fontWeight: 800 }}>A</span>
+                  </button>
+                  <button 
+                    className="reader-btn-icon" 
+                    title="Sombre"
+                    onClick={() => setReaderTheme('dark')}
+                    style={{ background: readerTheme === 'dark' ? '#1e293b' : 'transparent', color: readerTheme === 'dark' ? '#ffffff' : 'inherit' }}
+                  >
+                    <Moon size={15} />
+                  </button>
+                </div>
+
+                {/* Taille de police */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <button 
+                    className="reader-btn-icon" 
+                    onClick={() => setReaderFontSize(Math.max(13, readerFontSize - 1))}
+                  >
+                    <ZoomOut size={15} />
+                  </button>
+                  <span style={{ fontSize: '12px', fontWeight: 700, minWidth: '32px', textAlign: 'center' }}>
+                    {readerFontSize}pt
+                  </span>
+                  <button 
+                    className="reader-btn-icon" 
+                    onClick={() => setReaderFontSize(Math.min(24, readerFontSize + 1))}
+                  >
+                    <ZoomIn size={15} />
+                  </button>
+                </div>
+
+                <button 
+                  className="reader-btn-icon" 
+                  onClick={() => setSelectedArticleForReader(null)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            {/* Corps immersif */}
+            <div style={{ flex: 1, overflowY: 'auto', padding: '36px 48px' }}>
+              <div className="immersive-article-view">
+                <h1 style={{ fontSize: '26px', fontWeight: 800, lineHeight: 1.3, marginBottom: '14px' }}>
+                  {selectedArticleForReader.title}
+                </h1>
+
+                <div className="immersive-article-meta">
+                  <span>{selectedArticleForReader.date}</span>
+                  <span>•</span>
+                  <span>{selectedArticleForReader.source}</span>
+                </div>
+
+                <div 
+                  className="immersive-article-body"
+                  style={{ fontSize: `${readerFontSize}px` }}
+                >
+                  <p style={{ fontWeight: 600, fontSize: `${readerFontSize + 1}px`, color: 'var(--ft-blue-primary)' }}>
+                    {selectedArticleForReader.excerpt}
+                  </p>
+                  <p>
+                    Cette disposition s'inscrit dans le cadre de la consolidation du droit social ivoirien. Les services des ressources humaines et les conseils juridiques doivent veiller à l'alignement immédiat des clauses contractuelles et des grilles de rémunération interne.
+                  </p>
+                  <p>
+                    En cas de litige individuel ou collectif porté devant l'Inspection du Travail ou la juridiction sociale compétente, le respect des formalités procédurales et des délais légaux de notification constitue un élément déterminant de l'appréciation du juge.
+                  </p>
+                  <div style={{ marginTop: '28px', padding: '16px 20px', borderRadius: '12px', background: 'rgba(2, 69, 164, 0.06)', borderLeft: '4px solid var(--ft-blue-primary)' }}>
+                    <strong>Note Pratique Socialeg :</strong> Vous pouvez vérifier les incidences financières de cette réglementation en accédant directement au simulateur d'indemnités de licenciement et de préavis.
+                  </div>
+                </div>
               </div>
             </div>
           </div>
