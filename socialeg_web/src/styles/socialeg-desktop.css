@@ -4,13 +4,8 @@
    - Warm stone color tokens: #efece6, #f7f5f0, #ffffff
    - Brand typography: 'Plus Jakarta Sans', -apple-system, sans-serif
    - Resizable sidebar with drag handle
-   - 3 structured groups:
-       A. Navigation Principale
-       B. Outils Entreprises & RH
-       C. Espace Personnel & Collaboratif (Notion style)
-   - Centered content container with generous margins
-   - Integrated breadcrumbs without hard borders
-   - Contextual actions placed within modules
+   - Simulators Hub Catalog & Stepper UX
+   - Contextual pill buttons
    ========================================================================== */
 
 :root {
@@ -205,7 +200,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 10px;
+  padding: 9px 12px;
   border-radius: 10px;
   font-size: 13.5px;
   font-weight: 500;
@@ -249,13 +244,6 @@
 .socialeg-sidebar-item.active .socialeg-item-badge {
   background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
-}
-
-/* Notion-style Page item */
-.notion-doc-icon {
-  font-size: 14px;
-  display: inline-block;
-  line-height: 1;
 }
 
 /* Sidebar Footer (Profile) */
@@ -324,7 +312,6 @@
   position: relative;
 }
 
-/* Centered container respecting screen real-estate */
 .socialeg-content-centered {
   width: 100%;
   max-width: 1080px;
@@ -340,7 +327,7 @@
 }
 
 /* ==========================================================================
-   3. SEAMLESS INLINE BREADCRUMB & HEADER (NO UGLY SEPARATOR BAR)
+   3. SEAMLESS INLINE BREADCRUMB & HEADER
    ========================================================================== */
 .socialeg-seamless-header {
   margin-bottom: 32px;
@@ -359,6 +346,7 @@
 .socialeg-breadcrumb-link {
   color: var(--ws-text-muted);
   text-decoration: none;
+  cursor: pointer;
   transition: color 0.15s ease;
 }
 
@@ -397,7 +385,7 @@
 }
 
 /* ==========================================================================
-   4. CONTEXTUAL ACTIONS & BUTTONS (HARMONIZED WITH REVOLUT DESIGN)
+   4. CONTEXTUAL ACTIONS & PILL BUTTONS
    ========================================================================== */
 .socialeg-btn-pill {
   display: inline-flex;
@@ -435,13 +423,187 @@
   box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.2);
 }
 
+.socialeg-btn-pill.outline {
+  background-color: transparent;
+  border-color: rgba(0, 0, 0, 0.15);
+  color: var(--ws-text-black);
+}
+
+.socialeg-btn-pill.outline:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
 .socialeg-btn-pill.sm {
   padding: 7px 14px;
   font-size: 12.5px;
 }
 
 /* ==========================================================================
-   5. CARDS, FORMS & RESULT VIEWS
+   5. HUB CATALOGUE DES SIMULATEURS (GRID DE CARTES METIER)
+   ========================================================================== */
+.sim-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+  .sim-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sim-catalog-card {
+  background: #ffffff;
+  border: 1px solid var(--ws-stone-border);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.sim-catalog-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 0, 0, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+}
+
+.sim-catalog-card.soon {
+  opacity: 0.85;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.sim-catalog-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--ws-stone-bg);
+  color: var(--ws-text-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.sim-catalog-card-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ws-text-black);
+  margin: 0 0 8px 0;
+}
+
+.sim-catalog-card-desc {
+  font-size: 14px;
+  color: var(--ws-text-muted);
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+  flex: 1;
+}
+
+.sim-catalog-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.sim-catalog-card-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: var(--ws-stone-bg);
+  color: var(--ws-text-muted);
+  border: 1px solid var(--ws-stone-border);
+}
+
+.sim-catalog-card-badge.ready {
+  background: var(--ws-accent-green-bg);
+  color: var(--ws-accent-green);
+  border-color: var(--ws-accent-green-border);
+}
+
+/* ==========================================================================
+   6. STEPPER PROGRESSIF (ETAPES DE SAISIE MINIMALISTE)
+   ========================================================================== */
+.stepper-progress-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  background: #ffffff;
+  border: 1px solid var(--ws-stone-border);
+  border-radius: 16px;
+  padding: 12px 20px;
+}
+
+.stepper-step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ws-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.stepper-step-item.active {
+  color: var(--ws-text-black);
+  font-weight: 800;
+}
+
+.stepper-step-item.completed {
+  color: var(--ws-accent-green);
+}
+
+.stepper-step-number {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--ws-stone-bg);
+  color: var(--ws-text-muted);
+}
+
+.stepper-step-item.active .stepper-step-number {
+  background: var(--ws-text-black);
+  color: #ffffff;
+}
+
+.stepper-step-item.completed .stepper-step-number {
+  background: var(--ws-accent-green-bg);
+  color: var(--ws-accent-green);
+}
+
+.stepper-step-divider {
+  flex: 1;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+  margin: 0 14px;
+}
+
+@media (max-width: 850px) {
+  .stepper-step-item span.step-title {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   7. FORMULAIRES & ACCORDÉON OPTIONS AVANCÉES
    ========================================================================== */
 .socialeg-card {
   background: #ffffff;
@@ -487,12 +649,12 @@
 
 .socialeg-form-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
   margin-bottom: 28px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .socialeg-form-grid {
     grid-template-columns: 1fr;
   }
@@ -505,18 +667,21 @@
 }
 
 .socialeg-label {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--ws-text-black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .socialeg-input,
 .socialeg-select {
-  height: 46px;
+  height: 48px;
   border-radius: 12px;
   border: 1px solid var(--ws-stone-border);
   padding: 0 16px;
-  font-size: 14px;
+  font-size: 14.5px;
   color: var(--ws-text-black);
   outline: none;
   background-color: var(--ws-stone-light);
@@ -531,27 +696,67 @@
   box-shadow: 0 0 0 3px rgba(12, 13, 14, 0.06);
 }
 
-/* Simulation Results Box */
+.socialeg-helper-text {
+  font-size: 12px;
+  color: var(--ws-text-muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+/* Accordéon options avancées */
+.socialeg-advanced-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--ws-stone-bg);
+  border-radius: 12px;
+  border: 1px solid var(--ws-stone-border);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ws-text-black);
+  cursor: pointer;
+  margin-top: 10px;
+  margin-bottom: 18px;
+  transition: background 0.15s ease;
+}
+
+.socialeg-advanced-toggle:hover {
+  background: rgba(220, 216, 208, 0.6);
+}
+
+.socialeg-stepper-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+   8. RESULTATS DU CALCUL (VUE ETAPE 5 ET RECAPITULATIF)
+   ========================================================================== */
 .socialeg-result-box {
   background: var(--ws-stone-bg);
   border: 1px solid var(--ws-stone-border);
-  border-radius: 16px;
-  padding: 24px 28px;
+  border-radius: 18px;
+  padding: 28px;
 }
 
 .socialeg-result-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
-  padding-bottom: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--ws-stone-border);
   gap: 16px;
   flex-wrap: wrap;
 }
 
 .socialeg-total-amount {
-  font-size: 34px;
+  font-size: 38px;
   font-weight: 800;
   color: var(--ws-text-black);
   letter-spacing: -0.04em;
@@ -562,7 +767,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 0;
+  padding: 12px 0;
   font-size: 14px;
   color: var(--ws-text-muted);
   border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
@@ -573,7 +778,7 @@
 }
 
 /* ==========================================================================
-   6. CASE MANAGEMENT & RECENT DOSSIERS TABLE
+   9. TABLE DOSSIERS RECENTS
    ========================================================================== */
 .socialeg-section-header {
   display: flex;
@@ -628,7 +833,6 @@
   background-color: var(--ws-stone-light);
 }
 
-/* Status Pill */
 .socialeg-status-pill {
   display: inline-flex;
   align-items: center;
@@ -646,52 +850,7 @@
 }
 
 /* ==========================================================================
-   7. NOTION-STYLE COLLABORATIVE WORKSPACE VIEW
-   ========================================================================== */
-.notion-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.notion-card {
-  background: #ffffff;
-  border: 1px solid var(--ws-stone-border);
-  border-radius: 16px;
-  padding: 20px;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.notion-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 0, 0, 0.16);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-}
-
-.notion-card-emoji {
-  font-size: 24px;
-  margin-bottom: 12px;
-}
-
-.notion-card-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ws-text-black);
-  margin-bottom: 6px;
-}
-
-.notion-card-meta {
-  font-size: 12px;
-  color: var(--ws-text-muted);
-}
-
-/* ==========================================================================
-   8. COMMAND PALETTE MODAL (⌘K)
+   10. COMMAND PALETTE MODAL (⌘K)
    ========================================================================== */
 .socialeg-cmd-overlay {
   position: fixed;
