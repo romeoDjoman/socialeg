@@ -454,14 +454,14 @@
 }
 
 .socialeg-btn-pill:hover {
-  background-color: #f1f4f9;
-  border-color: rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  background-color: #e9eef5;
+  border-color: #cbd5e1;
+  transform: none;
+  box-shadow: none;
 }
 
 .socialeg-btn-pill:active {
-  transform: translateY(0);
+  transform: none;
 }
 
 /* Bouton Noir Revolut */
@@ -474,8 +474,8 @@
 .socialeg-btn-pill.primary:hover {
   background-color: var(--ft-black-hover);
   border-color: var(--ft-black-hover);
-  box-shadow: 0 8px 20px -4px rgba(12, 13, 14, 0.25);
-  transform: translateY(-2px);
+  box-shadow: none;
+  transform: none;
 }
 
 .socialeg-btn-pill.outline {
@@ -485,9 +485,10 @@
 }
 
 .socialeg-btn-pill.outline:hover {
-  background-color: #ffffff;
-  border-color: var(--ft-black-primary);
-  color: var(--ft-black-primary);
+  background-color: #e9eef5;
+  border-color: #cbd5e1;
+  color: var(--ft-text-title);
+  transform: none;
 }
 
 .socialeg-btn-pill.sm {
@@ -1019,7 +1020,6 @@
 .mobile-features-search {
   flex: 1;
   min-width: 260px;
-  max-width: 480px;
   position: relative;
   display: flex;
   align-items: center;
@@ -1059,7 +1059,7 @@
 }
 
 .filter-pill {
-  padding: 6px 14px;
+  padding: 7px 15px;
   border-radius: 9999px;
   font-size: 12.5px;
   font-weight: 600;
@@ -1074,6 +1074,7 @@
 .filter-pill:hover {
   background: #e9eef5;
   color: var(--ft-text-title);
+  border-color: #cbd5e1;
 }
 
 .filter-pill.active {
@@ -1082,11 +1083,109 @@
   border-color: var(--ft-black-primary);
 }
 
-/* Grilles & Cartes pour le contenu Mobile */
+/* Organisation avec Barre Latérale Droite Contextuelle */
+.mobile-section-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1120px) {
+  .mobile-section-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mobile-main-column {
+  min-width: 0;
+}
+
+/* Barre latérale contextuelle droite */
+.mobile-context-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.context-widget-card {
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.context-widget-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ft-text-title);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.context-quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.context-quick-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--ft-bg-main);
+  border: 1px solid var(--ft-border-subtle);
+  font-size: 12.5px;
+  color: var(--ft-text-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.context-quick-item:hover {
+  background: #e9eef5;
+  border-color: #cbd5e1;
+  color: var(--ft-text-title);
+}
+
+.context-quick-item strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ft-text-title);
+  margin-bottom: 2px;
+}
+
+.context-stat-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--ft-bg-main);
+  border: 1px solid var(--ft-border-subtle);
+  margin-bottom: 8px;
+}
+
+.context-stat-label {
+  font-size: 12.5px;
+  color: var(--ft-text-muted);
+}
+
+.context-stat-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ft-text-title);
+}
+
+/* Grilles & Cartes pour le contenu (Actualités, Textes, Analyses, Fiches) */
 .mobile-content-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
 }
 
 .mobile-feature-card {
@@ -1140,7 +1239,7 @@
 }
 
 .mobile-card-title {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--ft-text-title);
   line-height: 1.35;
@@ -1148,10 +1247,10 @@
 }
 
 .mobile-card-desc {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ft-text-body);
   line-height: 1.5;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .mobile-card-meta {
@@ -1170,19 +1269,11 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ft-blue-primary);
+  color: var(--ft-text-muted);
   padding: 8px 8px 4px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.badge-mobile-sync {
-  font-size: 9.5px;
-  font-weight: 700;
-  background: rgba(2, 69, 164, 0.08);
-  color: var(--ft-blue-primary);
-  padding: 2px 6px;
-  border-radius: 4px;
-}
 

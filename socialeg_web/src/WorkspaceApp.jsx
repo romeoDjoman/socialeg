@@ -83,9 +83,11 @@ export default function WorkspaceApp() {
   const [estLicenciementAbusif, setEstLicenciementAbusif] = useState(false);
   const [moisPrejudiceAbusif, setMoisPrejudiceAbusif] = useState(6);
 
-  // Éléments de parité mobile : recherche & filtres
+  // Éléments de recherche & filtres
   const [mobileSearch, setMobileSearch] = useState('');
   const [mobileNewsFilter, setMobileNewsFilter] = useState('TOUT');
+  const [mobileResourcesFilter, setMobileResourcesFilter] = useState('TOUT');
+  const [mobileAnalysesFilter, setMobileAnalysesFilter] = useState('TOUT');
   const [mobileToolsFilter, setMobileToolsFilter] = useState('TOUT');
 
   // Données de parité avec la version Mobile (Côte d'Ivoire)
@@ -421,14 +423,11 @@ export default function WorkspaceApp() {
             <kbd className="socialeg-cmd-kbd">⌘K</kbd>
           </button>
 
-          {/* Navigation Latérale organisée en 2 sections : Mobile & Outils Pro */}
+          {/* Navigation Latérale */}
           
-          {/* SECTION 1 : FONCTIONNALITÉS MOBILE (PARITÉ COMPLÈTE) */}
+          {/* SECTION 1 : APPLICATION SOCIALEG */}
           <div className="socialeg-sidebar-group">
-            <div className="sidebar-category-header">
-              <span>Application Socialeg</span>
-              <span className="badge-mobile-sync">Mobile & Web</span>
-            </div>
+            <div className="socialeg-group-title">Application Socialeg</div>
             
             <div 
               className={`socialeg-sidebar-item ${activeTab === 'news' ? 'active' : ''}`}
@@ -475,12 +474,9 @@ export default function WorkspaceApp() {
             </div>
           </div>
 
-          {/* SECTION 2 : OUTILS PRO & SIMULATEURS (EXCLUSIF WEB) */}
+          {/* SECTION 2 : OUTILS PRO & SIMULATEURS */}
           <div className="socialeg-sidebar-group" style={{ marginTop: '16px' }}>
-            <div className="sidebar-category-header">
-              <span>Espace Pro & Calculs</span>
-              <span className="badge-mobile-sync" style={{ background: '#f1f5f9', color: '#0c0d0e' }}>Exclusif Web</span>
-            </div>
+            <div className="socialeg-group-title">Outils & Simulateurs Pro</div>
             
             <div 
               className={`socialeg-sidebar-item ${activeTab === 'hub' ? 'active' : ''}`}
@@ -1346,6 +1342,9 @@ export default function WorkspaceApp() {
           {/* =========================================================================
               VUE MOBILE 1 : ACTUALITÉS & VEILLE JURIDIQUE
              ========================================================================= */}
+          {/* =========================================================================
+              VUE 1 : ACTUALITÉS & VEILLE JURIDIQUE
+             ========================================================================= */}
           {activeTab === 'news' && (
             <div className="tab-fade-in" key="tab-news">
               <div className="socialeg-seamless-header">
@@ -1362,10 +1361,6 @@ export default function WorkspaceApp() {
                       Veille juridique quotidienne en Côte d'Ivoire : Code du travail, réformes CNPS, SMIG et décisions jurisprudentielles.
                     </p>
                   </div>
-
-                  <span className="badge-mobile-sync" style={{ padding: '6px 12px', fontSize: '11px', borderRadius: '8px' }}>
-                    Disponible sur Mobile & Web
-                  </span>
                 </div>
               </div>
 
@@ -1394,34 +1389,81 @@ export default function WorkspaceApp() {
                 </div>
               </div>
 
-              {/* Grille des actualités */}
-              <div className="mobile-content-grid">
-                {mobileNews
-                  .filter(n => mobileNewsFilter === 'TOUT' || n.category === mobileNewsFilter)
-                  .filter(n => n.title.toLowerCase().includes(mobileSearch.toLowerCase()) || n.excerpt.toLowerCase().includes(mobileSearch.toLowerCase()))
-                  .map((actu) => (
-                    <div key={actu.id} className="mobile-feature-card">
-                      <div>
-                        <span className={`mobile-card-tag ${actu.tagClass}`}>
-                          {actu.category}
-                        </span>
-                        <h3 className="mobile-card-title">{actu.title}</h3>
-                        <p className="mobile-card-desc">{actu.excerpt}</p>
+              {/* Disposition 2 colonnes avec barre latérale contextuelle droite */}
+              <div className="mobile-section-layout">
+                {/* Colonne Principale : Grille des actualités */}
+                <div className="mobile-main-column">
+                  <div className="mobile-content-grid">
+                    {mobileNews
+                      .filter(n => mobileNewsFilter === 'TOUT' || n.category === mobileNewsFilter)
+                      .filter(n => n.title.toLowerCase().includes(mobileSearch.toLowerCase()) || n.excerpt.toLowerCase().includes(mobileSearch.toLowerCase()))
+                      .map((actu) => (
+                        <div key={actu.id} className="mobile-feature-card">
+                          <div>
+                            <span className={`mobile-card-tag ${actu.tagClass}`}>
+                              {actu.category}
+                            </span>
+                            <h3 className="mobile-card-title">{actu.title}</h3>
+                            <p className="mobile-card-desc">{actu.excerpt}</p>
+                          </div>
+                          <div className="mobile-card-meta">
+                            <span>{actu.date} • {actu.source}</span>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--ft-blue-primary)', fontWeight: 600 }}>
+                              Lire <ArrowRight size={13} />
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Colonne Droite Contextuelle */}
+                <aside className="mobile-context-sidebar">
+                  <div className="context-widget-card">
+                    <div className="context-widget-title">
+                      <Sparkles size={16} color="var(--ft-blue-primary)" />
+                      <span>Points Clés du Mois</span>
+                    </div>
+                    <div className="context-quick-list">
+                      <div className="context-quick-item" onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}>
+                        <div>
+                          <strong>Nouveau SMIG : 75 000 FCFA</strong>
+                          <span>Impact direct sur le calcul des indemnités de rupture et cotisations.</span>
+                        </div>
                       </div>
-                      <div className="mobile-card-meta">
-                        <span>{actu.date} • {actu.source}</span>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--ft-blue-primary)', fontWeight: 600 }}>
-                          Lire <ArrowRight size={13} />
-                        </span>
+                      <div className="context-quick-item" onClick={() => setActiveTab('resources')}>
+                        <div>
+                          <strong>Plafond des 20 mois</strong>
+                          <span>Art. 18 Loi 2015-532 : limite impérative des dommages et intérêts pour rupture abusive.</span>
+                        </div>
                       </div>
                     </div>
-                  ))}
+                  </div>
+
+                  <div className="context-widget-card">
+                    <div className="context-widget-title">
+                      <Scale size={16} color="var(--ft-blue-primary)" />
+                      <span>Accès Rapide Simulateur</span>
+                    </div>
+                    <p style={{ fontSize: '12.5px', color: 'var(--ft-text-muted)', lineHeight: '1.45', marginBottom: '14px' }}>
+                      Évaluez l'impact financier d'une rupture selon les décrets 96-200 et la convention CCIB.
+                    </p>
+                    <button 
+                      className="socialeg-btn-pill primary sm" 
+                      style={{ width: '100%', justifyContent: 'center' }}
+                      onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
+                    >
+                      <span>Lancer une simulation</span>
+                      <ArrowRight size={13} />
+                    </button>
+                  </div>
+                </aside>
               </div>
             </div>
           )}
 
           {/* =========================================================================
-              VUE MOBILE 2 : TEXTES DE LOIS & CODES IVOIRIENS
+              VUE 2 : TEXTES DE LOIS & CODES IVOIRIENS
              ========================================================================= */}
           {activeTab === 'resources' && (
             <div className="tab-fade-in" key="tab-resources">
@@ -1439,47 +1481,113 @@ export default function WorkspaceApp() {
                       Accédez aux textes officiels de la République de Côte d'Ivoire : Code du travail, Code de prévoyance sociale, conventions et décrets d'application.
                     </p>
                   </div>
-
-                  <span className="badge-mobile-sync" style={{ padding: '6px 12px', fontSize: '11px', borderRadius: '8px' }}>
-                    Disponible sur Mobile & Web
-                  </span>
                 </div>
               </div>
 
-              {/* Grille des textes officiels */}
-              <div className="mobile-content-grid">
-                {mobileResources.map((res) => (
-                  <div key={res.id} className="mobile-feature-card">
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                        <span className="mobile-card-tag legislation">
-                          {res.type}
-                        </span>
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ft-accent-green)', background: 'var(--ft-accent-green-bg)', padding: '2px 8px', borderRadius: '4px' }}>
-                          {res.status}
-                        </span>
-                      </div>
-                      <h3 className="mobile-card-title">{res.title}</h3>
-                      <p className="mobile-card-desc">{res.desc}</p>
+              {/* Barre de recherche et filtres */}
+              <div className="mobile-features-toolbar">
+                <div className="mobile-features-search">
+                  <Search size={16} />
+                  <input 
+                    type="text" 
+                    placeholder="Rechercher une loi, un décret ou un article..." 
+                    value={mobileSearch}
+                    onChange={(e) => setMobileSearch(e.target.value)}
+                  />
+                </div>
+
+                <div className="mobile-filter-pills">
+                  {['TOUT', 'Travail & Emploi', 'Conventions', 'Sécurité Sociale', 'Indemnités', 'Préavis'].map((cat) => (
+                    <button
+                      key={cat}
+                      className={`filter-pill ${mobileResourcesFilter === cat ? 'active' : ''}`}
+                      onClick={() => setMobileResourcesFilter(cat)}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Disposition 2 colonnes avec barre latérale contextuelle droite */}
+              <div className="mobile-section-layout">
+                {/* Colonne Principale */}
+                <div className="mobile-main-column">
+                  <div className="mobile-content-grid">
+                    {mobileResources
+                      .filter(r => mobileResourcesFilter === 'TOUT' || r.category === mobileResourcesFilter)
+                      .filter(r => r.title.toLowerCase().includes(mobileSearch.toLowerCase()) || r.desc.toLowerCase().includes(mobileSearch.toLowerCase()))
+                      .map((res) => (
+                        <div key={res.id} className="mobile-feature-card">
+                          <div>
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                              <span className="mobile-card-tag legislation">
+                                {res.type}
+                              </span>
+                              <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ft-accent-green)', background: 'var(--ft-accent-green-bg)', padding: '2px 8px', borderRadius: '4px' }}>
+                                {res.status}
+                              </span>
+                            </div>
+                            <h3 className="mobile-card-title">{res.title}</h3>
+                            <p className="mobile-card-desc">{res.desc}</p>
+                          </div>
+                          <div className="mobile-card-meta">
+                            <span>{res.articlesCount} • {res.category}</span>
+                            <button 
+                              className="socialeg-btn-pill sm"
+                              style={{ border: '1px solid var(--ft-border-subtle)', background: '#ffffff', padding: '4px 10px' }}
+                            >
+                              <BookOpen size={13} />
+                              <span>Consulter</span>
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Colonne Droite Contextuelle */}
+                <aside className="mobile-context-sidebar">
+                  <div className="context-widget-card">
+                    <div className="context-widget-title">
+                      <BookOpen size={16} color="var(--ft-blue-primary)" />
+                      <span>Textes de Référence</span>
                     </div>
-                    <div className="mobile-card-meta">
-                      <span>{res.articlesCount} • {res.category}</span>
-                      <button 
-                        className="socialeg-btn-pill sm"
-                        style={{ border: '1px solid var(--ft-border-subtle)', background: '#ffffff', padding: '4px 10px' }}
-                      >
-                        <BookOpen size={13} />
-                        <span>Consulter</span>
-                      </button>
+                    <div className="context-stat-box">
+                      <span className="context-stat-label">Code du Travail</span>
+                      <span className="context-stat-val">Loi 2015-532</span>
+                    </div>
+                    <div className="context-stat-box">
+                      <span className="context-stat-label">Convention Cadre</span>
+                      <span className="context-stat-val">CCIB 1977</span>
+                    </div>
+                    <div className="context-stat-box">
+                      <span className="context-stat-label">Prévoyance Sociale</span>
+                      <span className="context-stat-val">Loi 99-477</span>
                     </div>
                   </div>
-                ))}
+
+                  <div className="context-widget-card">
+                    <div className="context-widget-title">
+                      <Scale size={16} color="var(--ft-blue-primary)" />
+                      <span>Barème de Licenciement</span>
+                    </div>
+                    <p style={{ fontSize: '12px', color: 'var(--ft-text-muted)', lineHeight: '1.45', marginBottom: '10px' }}>
+                      Règles des décrets 96-200 :
+                    </p>
+                    <div style={{ fontSize: '12px', color: 'var(--ft-text-body)', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                      <div>• <strong>1re à 5e année</strong> : 30% du SMM</div>
+                      <div>• <strong>6e à 10e année</strong> : 35% du SMM</div>
+                      <div>• <strong>Au-delà de 10 ans</strong> : 40% du SMM</div>
+                    </div>
+                  </div>
+                </aside>
               </div>
             </div>
           )}
 
           {/* =========================================================================
-              VUE MOBILE 3 : ANALYSES & DÉCRYPTAGES
+              VUE 3 : ANALYSES & DÉCRYPTAGES
              ========================================================================= */}
           {activeTab === 'analyses' && (
             <div className="tab-fade-in" key="tab-analyses">
@@ -1497,41 +1605,105 @@ export default function WorkspaceApp() {
                       Études approfondies, cas pratiques et avis d'avocats pour sécuriser vos procédures RH et contentieux sociaux.
                     </p>
                   </div>
-
-                  <span className="badge-mobile-sync" style={{ padding: '6px 12px', fontSize: '11px', borderRadius: '8px' }}>
-                    Disponible sur Mobile & Web
-                  </span>
                 </div>
               </div>
 
-              {/* Grille des analyses */}
-              <div className="mobile-content-grid">
-                {mobileAnalyses.map((ana) => (
-                  <div key={ana.id} className="mobile-feature-card">
-                    <div>
-                      <span className="mobile-card-tag jurisprudence">
-                        {ana.tag}
-                      </span>
-                      <h3 className="mobile-card-title">{ana.title}</h3>
-                      <p className="mobile-card-desc">{ana.summary}</p>
+              {/* Barre de recherche et filtres */}
+              <div className="mobile-features-toolbar">
+                <div className="mobile-features-search">
+                  <Search size={16} />
+                  <input 
+                    type="text" 
+                    placeholder="Rechercher une analyse ou un sujet d'expert..." 
+                    value={mobileSearch}
+                    onChange={(e) => setMobileSearch(e.target.value)}
+                  />
+                </div>
+
+                <div className="mobile-filter-pills">
+                  {['TOUT', 'Audit Social', 'Procédure RH', 'Contrats de travail'].map((cat) => (
+                    <button
+                      key={cat}
+                      className={`filter-pill ${mobileAnalysesFilter === cat ? 'active' : ''}`}
+                      onClick={() => setMobileAnalysesFilter(cat)}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Disposition 2 colonnes avec barre latérale contextuelle droite */}
+              <div className="mobile-section-layout">
+                {/* Colonne Principale */}
+                <div className="mobile-main-column">
+                  <div className="mobile-content-grid">
+                    {mobileAnalyses
+                      .filter(a => mobileAnalysesFilter === 'TOUT' || a.tag === mobileAnalysesFilter)
+                      .filter(a => a.title.toLowerCase().includes(mobileSearch.toLowerCase()) || a.summary.toLowerCase().includes(mobileSearch.toLowerCase()))
+                      .map((ana) => (
+                        <div key={ana.id} className="mobile-feature-card">
+                          <div>
+                            <span className="mobile-card-tag jurisprudence">
+                              {ana.tag}
+                            </span>
+                            <h3 className="mobile-card-title">{ana.title}</h3>
+                            <p className="mobile-card-desc">{ana.summary}</p>
+                          </div>
+                          <div className="mobile-card-meta">
+                            <div>
+                              <div style={{ fontWeight: 700, color: 'var(--ft-text-title)' }}>{ana.author}</div>
+                              <div style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>{ana.role} • {ana.readTime}</div>
+                            </div>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--ft-blue-primary)', fontWeight: 600 }}>
+                              Lire <ArrowRight size={13} />
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Colonne Droite Contextuelle */}
+                <aside className="mobile-context-sidebar">
+                  <div className="context-widget-card">
+                    <div className="context-widget-title">
+                      <FileText size={16} color="var(--ft-blue-primary)" />
+                      <span>Comité Scientifique</span>
                     </div>
-                    <div className="mobile-card-meta">
-                      <div>
-                        <div style={{ fontWeight: 700, color: 'var(--ft-text-title)' }}>{ana.author}</div>
-                        <div style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>{ana.role} • {ana.readTime}</div>
-                      </div>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--ft-blue-primary)', fontWeight: 600 }}>
-                        Lire l'article <ArrowRight size={13} />
-                      </span>
+                    <p style={{ fontSize: '12.5px', color: 'var(--ft-text-muted)', lineHeight: '1.45', marginBottom: '12px' }}>
+                      Les analyses Socialeg sont corédigées avec des praticiens inscrits au Barreau et des directeurs des ressources humaines.
+                    </p>
+                    <div className="context-stat-box">
+                      <span className="context-stat-label">Articles certifiés</span>
+                      <span className="context-stat-val">100% Conformes</span>
                     </div>
                   </div>
-                ))}
+
+                  <div className="context-widget-card">
+                    <div className="context-widget-title">
+                      <CheckCircle2 size={16} color="var(--ft-accent-green)" />
+                      <span>Cas Pratique Certifié</span>
+                    </div>
+                    <p style={{ fontSize: '12.5px', color: 'var(--ft-text-muted)', lineHeight: '1.45', marginBottom: '12px' }}>
+                      Testez immédiatement l'exemple type : Cadre/Comptable 14 ans, 475 000 FCFA.
+                    </p>
+                    <button 
+                      className="socialeg-btn-pill primary sm" 
+                      style={{ width: '100%', justifyContent: 'center' }}
+                      onClick={chargerCasPratiqueOfficiel}
+                    >
+                      <Sparkles size={13} />
+                      <span>Charger le cas type</span>
+                    </button>
+                  </div>
+                </aside>
               </div>
             </div>
           )}
 
           {/* =========================================================================
-              VUE MOBILE 4 : FICHES PRATIQUES & MODÈLES DE CONTRATS
+              VUE 4 : FICHES PRATIQUES & MODÈLES DE CONTRATS
              ========================================================================= */}
           {activeTab === 'guides' && (
             <div className="tab-fade-in" key="tab-guides">
@@ -1549,15 +1721,21 @@ export default function WorkspaceApp() {
                       Téléchargez des modèles prêts à l'emploi et certifiés conformes au droit ivoirien pour sécuriser vos embauches et ruptures.
                     </p>
                   </div>
-
-                  <span className="badge-mobile-sync" style={{ padding: '6px 12px', fontSize: '11px', borderRadius: '8px' }}>
-                    Disponible sur Mobile & Web
-                  </span>
                 </div>
               </div>
 
-              {/* Barre de filtres */}
+              {/* Barre de recherche et filtres */}
               <div className="mobile-features-toolbar">
+                <div className="mobile-features-search">
+                  <Search size={16} />
+                  <input 
+                    type="text" 
+                    placeholder="Rechercher un modèle de contrat ou une fiche..." 
+                    value={mobileSearch}
+                    onChange={(e) => setMobileSearch(e.target.value)}
+                  />
+                </div>
+
                 <div className="mobile-filter-pills">
                   {['TOUT', 'MODÈLES & CONTRATS', 'FICHE D\'EXPERT'].map((cat) => (
                     <button
@@ -1571,36 +1749,83 @@ export default function WorkspaceApp() {
                 </div>
               </div>
 
-              {/* Grille des outils */}
-              <div className="mobile-content-grid">
-                {mobileTools
-                  .filter(t => mobileToolsFilter === 'TOUT' || t.type === mobileToolsFilter)
-                  .map((tool) => (
-                    <div key={tool.id} className="mobile-feature-card">
-                      <div>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                          <span className="mobile-card-tag social">
-                            {tool.type}
-                          </span>
-                          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ft-text-muted)' }}>
-                            {tool.format}
-                          </span>
+              {/* Disposition 2 colonnes avec barre latérale contextuelle droite */}
+              <div className="mobile-section-layout">
+                {/* Colonne Principale */}
+                <div className="mobile-main-column">
+                  <div className="mobile-content-grid">
+                    {mobileTools
+                      .filter(t => mobileToolsFilter === 'TOUT' || t.type === mobileToolsFilter)
+                      .filter(t => t.title.toLowerCase().includes(mobileSearch.toLowerCase()) || t.desc.toLowerCase().includes(mobileSearch.toLowerCase()))
+                      .map((tool) => (
+                        <div key={tool.id} className="mobile-feature-card">
+                          <div>
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                              <span className="mobile-card-tag social">
+                                {tool.type}
+                              </span>
+                              <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ft-text-muted)' }}>
+                                {tool.format}
+                              </span>
+                            </div>
+                            <h3 className="mobile-card-title">{tool.title}</h3>
+                            <p className="mobile-card-desc">{tool.desc}</p>
+                          </div>
+                          <div className="mobile-card-meta">
+                            <span>{tool.downloads} téléchargements</span>
+                            <button 
+                              className="socialeg-btn-pill primary sm"
+                              style={{ padding: '6px 14px' }}
+                            >
+                              <Download size={13} />
+                              <span>Télécharger</span>
+                            </button>
+                          </div>
                         </div>
-                        <h3 className="mobile-card-title">{tool.title}</h3>
-                        <p className="mobile-card-desc">{tool.desc}</p>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Colonne Droite Contextuelle */}
+                <aside className="mobile-context-sidebar">
+                  <div className="context-widget-card">
+                    <div className="context-widget-title">
+                      <FileSpreadsheet size={16} color="var(--ft-blue-primary)" />
+                      <span>Modèles Prêts à l'Emploi</span>
+                    </div>
+                    <div className="context-quick-list">
+                      <div className="context-quick-item">
+                        <div>
+                          <strong>Contrat CDI Cadre</strong>
+                          <span>Avec clause d'essai de 3 mois et mobilité.</span>
+                        </div>
                       </div>
-                      <div className="mobile-card-meta">
-                        <span>{tool.downloads} téléchargements</span>
-                        <button 
-                          className="socialeg-btn-pill primary sm"
-                          style={{ padding: '6px 14px' }}
-                        >
-                          <Download size={13} />
-                          <span>Télécharger</span>
-                        </button>
+                      <div className="context-quick-item">
+                        <div>
+                          <strong>Notification de rupture</strong>
+                          <span>Lettre officielle conforme Art. 18.</span>
+                        </div>
                       </div>
                     </div>
-                  ))}
+                  </div>
+
+                  <div className="context-widget-card">
+                    <div className="context-widget-title">
+                      <FolderOpen size={16} color="var(--ft-blue-primary)" />
+                      <span>Dossiers Salariés</span>
+                    </div>
+                    <p style={{ fontSize: '12px', color: 'var(--ft-text-muted)', lineHeight: '1.45', marginBottom: '12px' }}>
+                      {dossiersSalaries.length} dossiers déjà archivés et conformes CCIB.
+                    </p>
+                    <button 
+                      className="socialeg-btn-pill sm"
+                      style={{ width: '100%', justifyContent: 'center', border: '1px solid var(--ft-border-subtle)', background: '#ffffff' }}
+                      onClick={() => setActiveTab('dossiers')}
+                    >
+                      <span>Voir les dossiers</span>
+                    </button>
+                  </div>
+                </aside>
               </div>
             </div>
           )}
@@ -1617,7 +1842,7 @@ export default function WorkspaceApp() {
               <input 
                 type="text" 
                 className="socialeg-cmd-input" 
-                placeholder="Rechercher un simulateur ou une action..."
+                placeholder="Rechercher un simulateur, une loi ou une action..."
                 value={cmdSearch}
                 onChange={(e) => setCmdSearch(e.target.value)}
                 autoFocus
@@ -1634,7 +1859,7 @@ export default function WorkspaceApp() {
                   <Calculator size={16} />
                   <span>Catalogue des simulateurs RH</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Pro Web</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Simulateurs</span>
               </div>
 
               <div 
@@ -1645,7 +1870,7 @@ export default function WorkspaceApp() {
                   <Scale size={16} />
                   <span>Simulateur d'indemnités de licenciement</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Pro Web</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Calculs</span>
               </div>
 
               <div 
@@ -1656,7 +1881,7 @@ export default function WorkspaceApp() {
                   <Newspaper size={16} />
                   <span>Actualités & Réformes sociales</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Mobile & Web</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Veille</span>
               </div>
 
               <div 
@@ -1667,7 +1892,7 @@ export default function WorkspaceApp() {
                   <BookOpen size={16} />
                   <span>Textes officiels & Codes du travail</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Mobile & Web</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Législation</span>
               </div>
 
               <div 
@@ -1678,7 +1903,7 @@ export default function WorkspaceApp() {
                   <FileText size={16} />
                   <span>Analyses d'experts & Jurisprudence</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Mobile & Web</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Doctrine</span>
               </div>
 
               <div 
@@ -1689,7 +1914,7 @@ export default function WorkspaceApp() {
                   <FileSpreadsheet size={16} />
                   <span>Fiches d'expert & Modèles de contrats</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Mobile & Web</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Modèles</span>
               </div>
 
               <div 
