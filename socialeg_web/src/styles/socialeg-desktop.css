@@ -1,45 +1,62 @@
 /* ==========================================================================
-   SOCIALEG ENTERPRISE WORKSPACE (PREMIUM NOTION & REVOLUT HYBRID AESTHETIC)
-   Harmonized with Landing Page Section 1:
-   - Warm stone color tokens: #efece6, #f7f5f0, #ffffff
-   - Brand typography: 'Plus Jakarta Sans', -apple-system, sans-serif
-   - Resizable sidebar with drag handle
-   - Simulators Hub Catalog & Stepper UX
-   - Contextual pill buttons
+   SOCIALEG ENTERPRISE WORKSPACE
+   Design épuré inspiré de France Travail :
+   - Fond global gris très clair sobre (#f4f6f9 / #f8f9fb)
+   - Cartes au fond blanc ou gris neutre ultra-doux (#ffffff / #f8f9fb)
+   - Coins arrondis doux (16px - 18px)
+   - Bordures très discrètes (#e2e8f0 / #e5e7eb)
+   - Ombres légères voire absentes (box-shadow subtile ou inexistante)
+   - Typographie gris foncé (#1e293b / #334155)
+   - Touches de bleu France Travail (#0245a4 / #0f4fc6 / #1d5fc4) pour les icônes,
+     liens, badges et actions principales
    ========================================================================== */
 
 :root {
-  --ws-stone-bg: #efece6;
-  --ws-stone-light: #f7f5f0;
-  --ws-stone-card: rgba(220, 216, 208, 0.45);
-  --ws-stone-border: rgba(0, 0, 0, 0.08);
-  --ws-text-black: #0c0d0e;
-  --ws-text-muted: #555b63;
-  --ws-accent-green: #059669;
-  --ws-accent-green-bg: #ecfdf5;
-  --ws-accent-green-border: #a7f3d0;
+  /* Palette neutre & douce France Travail */
+  --ft-bg-main: #f4f6fa;
+  --ft-bg-card: #ffffff;
+  --ft-bg-card-subtle: #f8f9fb;
+  --ft-bg-sidebar: #f8f9fb;
+  
+  --ft-border-subtle: #e2e8f0;
+  --ft-border-light: #eaecf0;
+  
+  --ft-text-title: #1e293b;       /* Gris foncé titres */
+  --ft-text-body: #334155;        /* Gris foncé corps */
+  --ft-text-muted: #64748b;       /* Gris moyen légendes */
+  
+  /* Touches de bleu républicain / France Travail */
+  --ft-blue-primary: #0245a4;     /* Bleu institutionnel profond */
+  --ft-blue-hover: #03367e;
+  --ft-blue-light: #eef4fc;       /* Fond d'icônes & badges bleus */
+  --ft-blue-border: #c8dcfa;
+  
+  /* Statuts */
+  --ft-accent-green: #059669;
+  --ft-accent-green-bg: #ecfdf5;
+  --ft-accent-green-border: #a7f3d0;
 }
 
 .socialeg-desktop-app {
   display: flex;
   height: 100vh;
   width: 100vw;
-  background-color: var(--ws-stone-light);
-  color: var(--ws-text-black);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--ft-bg-main);
+  color: var(--ft-text-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
   overflow: hidden;
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
 
 /* ==========================================================================
-   1. RESIZABLE SIDEBAR
+   1. RESIZABLE SIDEBAR (SOBRE ET CLAIRE)
    ========================================================================== */
 .socialeg-desktop-sidebar {
   position: relative;
   height: 100vh;
-  background-color: var(--ws-stone-bg);
-  border-right: 1px solid var(--ws-stone-border);
+  background-color: var(--ft-bg-sidebar);
+  border-right: 1px solid var(--ft-border-subtle);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -64,7 +81,7 @@
 
 .sidebar-resizer-handle:hover,
 .sidebar-resizer-handle.is-resizing {
-  background-color: rgba(12, 13, 14, 0.25);
+  background-color: rgba(2, 69, 164, 0.25);
 }
 
 .socialeg-sidebar-scroll {
@@ -74,7 +91,6 @@
   padding-right: 2px;
 }
 
-/* Custom discreet scrollbar for sidebar */
 .socialeg-sidebar-scroll::-webkit-scrollbar {
   width: 4px;
 }
@@ -90,24 +106,25 @@
   justify-content: space-between;
   padding: 0 6px 18px 6px;
   margin-bottom: 14px;
+  border-bottom: 1px solid var(--ft-border-subtle);
 }
 
 .socialeg-brand-title {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
-  color: var(--ws-text-black);
+  color: var(--ft-text-title);
   text-decoration: none;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 .socialeg-brand-logo-icon {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--ws-text-black);
+  background: var(--ft-blue-primary);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -118,11 +135,11 @@
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  background-color: var(--ws-accent-green-bg);
-  color: var(--ws-accent-green);
+  background-color: var(--ft-blue-light);
+  color: var(--ft-blue-primary);
   padding: 3px 8px;
-  border-radius: 9999px;
-  border: 1px solid var(--ws-accent-green-border);
+  border-radius: 6px;
+  border: 1px solid var(--ft-blue-border);
 }
 
 /* Command Palette Trigger Button (⌘K) */
@@ -131,12 +148,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid var(--ws-stone-border);
-  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 10px;
   padding: 8px 12px;
   font-size: 13px;
-  color: var(--ws-text-muted);
+  color: var(--ft-text-muted);
   cursor: pointer;
   margin-bottom: 22px;
   transition: all 0.2s ease;
@@ -145,18 +162,18 @@
 
 .socialeg-cmd-trigger:hover {
   background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.18);
-  color: var(--ws-text-black);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border-color: var(--ft-blue-primary);
+  color: var(--ft-text-title);
 }
 
 .socialeg-cmd-kbd {
   font-size: 10.5px;
   font-weight: 700;
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--ft-bg-main);
   padding: 2px 6px;
-  border-radius: 6px;
-  color: var(--ws-text-black);
+  border-radius: 5px;
+  color: var(--ft-text-body);
+  border: 1px solid var(--ft-border-subtle);
   font-family: -apple-system, BlinkMacSystemFont, monospace;
 }
 
@@ -173,27 +190,9 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #787f89;
+  color: var(--ft-text-muted);
   padding: 0 8px;
   margin-bottom: 8px;
-}
-
-.socialeg-group-action-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: #787f89;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px;
-  border-radius: 4px;
-  transition: all 0.15s ease;
-}
-
-.socialeg-group-action-btn:hover {
-  background: rgba(0, 0, 0, 0.08);
-  color: var(--ws-text-black);
 }
 
 .socialeg-sidebar-item {
@@ -204,7 +203,7 @@
   border-radius: 10px;
   font-size: 13.5px;
   font-weight: 500;
-  color: #3b4047;
+  color: var(--ft-text-body);
   cursor: pointer;
   transition: all 0.15s ease;
   margin-bottom: 3px;
@@ -212,14 +211,18 @@
 }
 
 .socialeg-sidebar-item:hover {
-  background-color: rgba(220, 216, 208, 0.55);
-  color: var(--ws-text-black);
+  background-color: #eef2f7;
+  color: var(--ft-blue-primary);
 }
 
 .socialeg-sidebar-item.active {
-  background-color: var(--ws-text-black);
+  background-color: var(--ft-blue-primary);
   color: #ffffff;
   font-weight: 600;
+}
+
+.socialeg-sidebar-item.active svg {
+  color: #ffffff;
 }
 
 .socialeg-sidebar-item-left {
@@ -231,24 +234,32 @@
   white-space: nowrap;
 }
 
+.socialeg-sidebar-item-left svg {
+  color: var(--ft-blue-primary);
+}
+
+.socialeg-sidebar-item.active .socialeg-sidebar-item-left svg {
+  color: #ffffff;
+}
+
 .socialeg-item-badge {
   font-size: 10.5px;
   font-weight: 700;
   padding: 2px 7px;
-  border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.07);
-  color: #4b525d;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--ft-text-muted);
   flex-shrink: 0;
 }
 
 .socialeg-sidebar-item.active .socialeg-item-badge {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.25);
   color: #ffffff;
 }
 
-/* Sidebar Footer (Profile) */
+/* Sidebar Footer */
 .socialeg-sidebar-footer {
-  border-top: 1px solid var(--ws-stone-border);
+  border-top: 1px solid var(--ft-border-subtle);
   padding-top: 14px;
   margin-top: 8px;
 }
@@ -264,7 +275,7 @@
 }
 
 .socialeg-profile-card:hover {
-  background-color: rgba(220, 216, 208, 0.55);
+  background-color: #eef2f7;
 }
 
 .socialeg-profile-info {
@@ -276,37 +287,36 @@
 .socialeg-avatar {
   width: 32px;
   height: 32px;
-  border-radius: 9px;
-  background: var(--ws-text-black);
+  border-radius: 8px;
+  background: var(--ft-blue-primary);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .socialeg-user-name {
   font-size: 13px;
   font-weight: 700;
-  color: var(--ws-text-black);
+  color: var(--ft-text-title);
   line-height: 1.2;
 }
 
 .socialeg-user-role {
   font-size: 11.5px;
-  color: var(--ws-text-muted);
+  color: var(--ft-text-muted);
 }
 
 /* ==========================================================================
-   2. MAIN VIEWPORT & CENTERED WORKSPACE CONTENT
+   2. MAIN WORKSPACE VIEWPORT & CENTERED CONTAINER
    ========================================================================== */
 .socialeg-main-viewport {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: var(--ws-stone-light);
+  background-color: var(--ft-bg-main);
   overflow-y: auto;
   overflow-x: hidden;
   position: relative;
@@ -322,15 +332,15 @@
 
 @media (max-width: 992px) {
   .socialeg-content-centered {
-    padding: 28px 24px 60px 24px;
+    padding: 24px 20px 60px 20px;
   }
 }
 
 /* ==========================================================================
-   3. SEAMLESS INLINE BREADCRUMB & HEADER
+   3. BREADCRUMBS & TITRES STYLE FRANCE TRAVAIL
    ========================================================================== */
 .socialeg-seamless-header {
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .socialeg-breadcrumbs-inline {
@@ -339,23 +349,24 @@
   gap: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ws-text-muted);
+  color: var(--ft-text-muted);
   margin-bottom: 12px;
 }
 
 .socialeg-breadcrumb-link {
-  color: var(--ws-text-muted);
-  text-decoration: none;
+  color: var(--ft-blue-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: opacity 0.15s ease;
 }
 
 .socialeg-breadcrumb-link:hover {
-  color: var(--ws-text-black);
+  opacity: 0.8;
 }
 
 .socialeg-breadcrumb-active {
-  color: var(--ws-text-black);
+  color: var(--ft-text-title);
   font-weight: 700;
 }
 
@@ -368,69 +379,68 @@
 }
 
 .socialeg-page-title {
-  font-size: clamp(26px, 3vw, 36px);
+  font-size: clamp(24px, 2.8vw, 32px);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  color: var(--ws-text-black);
+  letter-spacing: -0.03em;
+  color: var(--ft-text-title);
   margin: 0;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .socialeg-page-desc {
-  font-size: 15px;
-  color: var(--ws-text-muted);
+  font-size: 14.5px;
+  color: var(--ft-text-muted);
   margin: 8px 0 0 0;
-  max-width: 680px;
-  line-height: 1.5;
+  max-width: 700px;
+  line-height: 1.55;
 }
 
 /* ==========================================================================
-   4. CONTEXTUAL ACTIONS & PILL BUTTONS
+   4. ACTIONS & BOUTONS STYLE FRANCE TRAVAIL (TOUCHES DE BLEU)
    ========================================================================== */
 .socialeg-btn-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  border-radius: 9999px;
+  padding: 9px 18px;
+  border-radius: 8px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.15s ease;
   text-decoration: none;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background-color: rgba(220, 216, 208, 0.6);
-  color: var(--ws-text-black);
+  border: 1px solid var(--ft-border-subtle);
+  background-color: #ffffff;
+  color: var(--ft-blue-primary);
   white-space: nowrap;
 }
 
 .socialeg-btn-pill:hover {
-  background-color: #ffffff;
-  border-color: rgba(0, 0, 0, 0.18);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background-color: var(--ft-blue-light);
+  border-color: var(--ft-blue-border);
 }
 
 .socialeg-btn-pill.primary {
-  background-color: var(--ws-text-black);
+  background-color: var(--ft-blue-primary);
   color: #ffffff;
-  border-color: var(--ws-text-black);
+  border-color: var(--ft-blue-primary);
 }
 
 .socialeg-btn-pill.primary:hover {
-  background-color: #272a2e;
-  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.2);
+  background-color: var(--ft-blue-hover);
 }
 
 .socialeg-btn-pill.outline {
   background-color: transparent;
-  border-color: rgba(0, 0, 0, 0.15);
-  color: var(--ws-text-black);
+  border-color: var(--ft-border-subtle);
+  color: var(--ft-text-body);
 }
 
 .socialeg-btn-pill.outline:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: #ffffff;
+  color: var(--ft-blue-primary);
+  border-color: var(--ft-blue-primary);
 }
 
 .socialeg-btn-pill.sm {
@@ -439,12 +449,12 @@
 }
 
 /* ==========================================================================
-   5. HUB CATALOGUE DES SIMULATEURS (GRID DE CARTES METIER)
+   5. CARTES STYLE FRANCE TRAVAIL (FOND DOUX, BORDURES DISCRÈTES, SANS OMBRE)
    ========================================================================== */
 .sim-catalog-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+  gap: 18px;
   margin-top: 24px;
 }
 
@@ -454,56 +464,52 @@
   }
 }
 
+/* Carte style France Travail : fond blanc, bordure subtile, coins arrondis 16px, ombre quasi nulle */
 .sim-catalog-card {
-  background: #ffffff;
-  border: 1px solid var(--ws-stone-border);
-  border-radius: 20px;
-  padding: 28px;
+  background: var(--ft-bg-card);
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
   position: relative;
-  overflow: hidden;
 }
 
 .sim-catalog-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(0, 0, 0, 0.16);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+  border-color: var(--ft-blue-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(2, 69, 164, 0.06);
 }
 
-.sim-catalog-card.soon {
-  opacity: 0.85;
-  background: rgba(255, 255, 255, 0.7);
-}
-
+/* Icône dans son carré bleu clair France Travail */
 .sim-catalog-card-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: var(--ws-stone-bg);
-  color: var(--ws-text-black);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ft-blue-light);
+  color: var(--ft-blue-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .sim-catalog-card-title {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ws-text-black);
-  margin: 0 0 8px 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ft-text-title);
+  margin: 0 0 6px 0;
 }
 
 .sim-catalog-card-desc {
-  font-size: 14px;
-  color: var(--ws-text-muted);
+  font-size: 13.5px;
+  color: var(--ft-text-muted);
   line-height: 1.5;
-  margin: 0 0 24px 0;
+  margin: 0 0 20px 0;
   flex: 1;
 }
 
@@ -512,38 +518,38 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 16px;
+  border-top: 1px solid var(--ft-border-light);
 }
 
 .sim-catalog-card-badge {
   font-size: 11px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 9999px;
-  background: var(--ws-stone-bg);
-  color: var(--ws-text-muted);
-  border: 1px solid var(--ws-stone-border);
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--ft-bg-main);
+  color: var(--ft-text-muted);
+  border: 1px solid var(--ft-border-subtle);
 }
 
 .sim-catalog-card-badge.ready {
-  background: var(--ws-accent-green-bg);
-  color: var(--ws-accent-green);
-  border-color: var(--ws-accent-green-border);
+  background: var(--ft-blue-light);
+  color: var(--ft-blue-primary);
+  border-color: var(--ft-blue-border);
 }
 
 /* ==========================================================================
-   6. STEPPER PROGRESSIF (ETAPES DE SAISIE MINIMALISTE)
+   6. STEPPER PROGRESSIF STYLE FRANCE TRAVAIL
    ========================================================================== */
 .stepper-progress-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 32px;
-  background: #ffffff;
-  border: 1px solid var(--ws-stone-border);
-  border-radius: 16px;
-  padding: 12px 20px;
+  margin-bottom: 24px;
+  background: var(--ft-bg-card);
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 14px;
+  padding: 12px 18px;
 }
 
 .stepper-step-item {
@@ -552,18 +558,18 @@
   gap: 10px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ws-text-muted);
+  color: var(--ft-text-muted);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .stepper-step-item.active {
-  color: var(--ws-text-black);
-  font-weight: 800;
+  color: var(--ft-blue-primary);
+  font-weight: 700;
 }
 
 .stepper-step-item.completed {
-  color: var(--ws-accent-green);
+  color: var(--ft-text-title);
 }
 
 .stepper-step-number {
@@ -575,25 +581,28 @@
   justify-content: center;
   font-size: 12px;
   font-weight: 700;
-  background: var(--ws-stone-bg);
-  color: var(--ws-text-muted);
+  background: var(--ft-bg-main);
+  color: var(--ft-text-muted);
+  border: 1px solid var(--ft-border-subtle);
 }
 
 .stepper-step-item.active .stepper-step-number {
-  background: var(--ws-text-black);
+  background: var(--ft-blue-primary);
   color: #ffffff;
+  border-color: var(--ft-blue-primary);
 }
 
 .stepper-step-item.completed .stepper-step-number {
-  background: var(--ws-accent-green-bg);
-  color: var(--ws-accent-green);
+  background: var(--ft-blue-light);
+  color: var(--ft-blue-primary);
+  border-color: var(--ft-blue-border);
 }
 
 .stepper-step-divider {
   flex: 1;
   height: 1px;
-  background: rgba(0, 0, 0, 0.08);
-  margin: 0 14px;
+  background: var(--ft-border-light);
+  margin: 0 12px;
 }
 
 @media (max-width: 850px) {
@@ -603,55 +612,55 @@
 }
 
 /* ==========================================================================
-   7. FORMULAIRES & ACCORDÉON OPTIONS AVANCÉES
+   7. FORMULAIRES ET CARTES DE SAISIE
    ========================================================================== */
 .socialeg-card {
-  background: #ffffff;
-  border: 1px solid var(--ws-stone-border);
-  border-radius: 20px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.025);
-  margin-bottom: 28px;
+  background: var(--ft-bg-card);
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  margin-bottom: 24px;
 }
 
 .socialeg-card-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   gap: 16px;
   flex-wrap: wrap;
 }
 
 .socialeg-card-title {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ws-text-black);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ft-text-title);
   margin: 0;
 }
 
 .socialeg-card-subtitle {
-  font-size: 13.5px;
-  color: var(--ws-text-muted);
+  font-size: 13px;
+  color: var(--ft-text-muted);
   margin: 4px 0 0 0;
 }
 
 .socialeg-law-badge {
   font-size: 11px;
-  font-weight: 700;
-  background: var(--ws-stone-bg);
-  color: var(--ws-text-black);
-  padding: 5px 12px;
-  border-radius: 9999px;
-  border: 1px solid var(--ws-stone-border);
+  font-weight: 600;
+  background: var(--ft-blue-light);
+  color: var(--ft-blue-primary);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ft-blue-border);
 }
 
 .socialeg-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin-bottom: 28px;
+  gap: 20px;
+  margin-bottom: 24px;
 }
 
 @media (max-width: 768px) {
@@ -663,13 +672,13 @@
 .socialeg-input-group {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .socialeg-label {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ws-text-black);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ft-text-title);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -677,29 +686,28 @@
 
 .socialeg-input,
 .socialeg-select {
-  height: 48px;
-  border-radius: 12px;
-  border: 1px solid var(--ws-stone-border);
-  padding: 0 16px;
-  font-size: 14.5px;
-  color: var(--ws-text-black);
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--ft-border-subtle);
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--ft-text-title);
   outline: none;
-  background-color: var(--ws-stone-light);
+  background-color: #ffffff;
   font-family: inherit;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .socialeg-input:focus,
 .socialeg-select:focus {
-  background-color: #ffffff;
-  border-color: var(--ws-text-black);
-  box-shadow: 0 0 0 3px rgba(12, 13, 14, 0.06);
+  border-color: var(--ft-blue-primary);
+  box-shadow: 0 0 0 3px rgba(2, 69, 164, 0.1);
 }
 
 .socialeg-helper-text {
   font-size: 12px;
-  color: var(--ws-text-muted);
-  margin-top: 3px;
+  color: var(--ft-text-muted);
+  margin-top: 2px;
   line-height: 1.4;
 }
 
@@ -708,58 +716,58 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 18px;
-  background: var(--ws-stone-bg);
-  border-radius: 12px;
-  border: 1px solid var(--ws-stone-border);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ws-text-black);
+  padding: 12px 16px;
+  background: var(--ft-bg-main);
+  border-radius: 8px;
+  border: 1px solid var(--ft-border-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ft-blue-primary);
   cursor: pointer;
   margin-top: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   transition: background 0.15s ease;
 }
 
 .socialeg-advanced-toggle:hover {
-  background: rgba(220, 216, 208, 0.6);
+  background: var(--ft-blue-light);
 }
 
 .socialeg-stepper-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ft-border-light);
 }
 
 /* ==========================================================================
-   8. RESULTATS DU CALCUL (VUE ETAPE 5 ET RECAPITULATIF)
+   8. ENCART RÉSULTAT DU CALCUL (STYLE FRANCE TRAVAIL)
    ========================================================================== */
 .socialeg-result-box {
-  background: var(--ws-stone-bg);
-  border: 1px solid var(--ws-stone-border);
-  border-radius: 18px;
-  padding: 28px;
+  background: var(--ft-bg-card-subtle);
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 14px;
+  padding: 24px;
 }
 
 .socialeg-result-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--ws-stone-border);
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ft-border-subtle);
   gap: 16px;
   flex-wrap: wrap;
 }
 
 .socialeg-total-amount {
-  font-size: 38px;
+  font-size: 34px;
   font-weight: 800;
-  color: var(--ws-text-black);
-  letter-spacing: -0.04em;
+  color: var(--ft-blue-primary);
+  letter-spacing: -0.03em;
   margin-top: 4px;
 }
 
@@ -767,10 +775,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 0;
-  font-size: 14px;
-  color: var(--ws-text-muted);
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+  padding: 10px 0;
+  font-size: 13.5px;
+  color: var(--ft-text-body);
+  border-bottom: 1px dashed var(--ft-border-subtle);
 }
 
 .socialeg-breakdown-row:last-child {
@@ -778,31 +786,30 @@
 }
 
 /* ==========================================================================
-   9. TABLE DOSSIERS RECENTS
+   9. TABLE DOSSIERS RÉCENTS
    ========================================================================== */
 .socialeg-section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   flex-wrap: wrap;
   gap: 12px;
 }
 
 .socialeg-section-title {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ws-text-black);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ft-text-title);
   margin: 0;
 }
 
 .socialeg-table-card {
-  background: #ffffff;
-  border: 1px solid var(--ws-stone-border);
-  border-radius: 18px;
+  background: var(--ft-bg-card);
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.025);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 }
 
 .socialeg-table {
@@ -812,25 +819,25 @@
 }
 
 .socialeg-table th {
-  background: var(--ws-stone-bg);
-  padding: 14px 22px;
+  background: var(--ft-bg-card-subtle);
+  padding: 12px 18px;
   font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #64748b;
-  border-bottom: 1px solid var(--ws-stone-border);
+  letter-spacing: 0.05em;
+  color: var(--ft-text-muted);
+  border-bottom: 1px solid var(--ft-border-subtle);
 }
 
 .socialeg-table td {
-  padding: 16px 22px;
-  font-size: 13.5px;
-  color: #334155;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--ft-text-body);
+  border-bottom: 1px solid var(--ft-border-light);
 }
 
 .socialeg-table tr:hover td {
-  background-color: var(--ws-stone-light);
+  background-color: var(--ft-bg-main);
 }
 
 .socialeg-status-pill {
@@ -838,15 +845,15 @@
   align-items: center;
   gap: 5px;
   font-size: 11.5px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 9999px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
 }
 
 .socialeg-status-pill.success {
-  background-color: var(--ws-accent-green-bg);
-  color: var(--ws-accent-green);
-  border: 1px solid var(--ws-accent-green-border);
+  background-color: var(--ft-accent-green-bg);
+  color: var(--ft-accent-green);
+  border: 1px solid var(--ft-accent-green-border);
 }
 
 /* ==========================================================================
@@ -855,8 +862,8 @@
 .socialeg-cmd-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(12, 13, 14, 0.35);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(4px);
   z-index: 200;
   display: flex;
   align-items: flex-start;
@@ -868,9 +875,9 @@
   width: 100%;
   max-width: 580px;
   background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--ft-border-subtle);
   overflow: hidden;
   animation: cmdAppear 0.15s ease-out;
 }
@@ -884,39 +891,39 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--ws-stone-border);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ft-border-subtle);
 }
 
 .socialeg-cmd-input {
   flex: 1;
   border: none;
   outline: none;
-  font-size: 15px;
-  color: var(--ws-text-black);
+  font-size: 14.5px;
+  color: var(--ft-text-title);
   font-family: inherit;
 }
 
 .socialeg-cmd-results {
   max-height: 320px;
   overflow-y: auto;
-  padding: 8px;
+  padding: 6px;
 }
 
 .socialeg-cmd-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
   font-size: 13.5px;
   font-weight: 500;
-  color: #3b4047;
+  color: var(--ft-text-body);
   cursor: pointer;
   transition: all 0.1s ease;
 }
 
 .socialeg-cmd-item:hover {
-  background-color: var(--ws-stone-bg);
-  color: var(--ws-text-black);
+  background-color: var(--ft-blue-light);
+  color: var(--ft-blue-primary);
 }
