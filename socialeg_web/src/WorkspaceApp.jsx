@@ -570,140 +570,71 @@ export default function WorkspaceApp() {
 
   return (
     <div className="socialeg-desktop-app">
-      {/* 2. ESPACE DE TRAVAIL PRINCIPAL (PLEIN ÉCRAN - SANS BARRE LATÉRALE GAUCHE) */}
+      {/* ESPACE DE TRAVAIL PRINCIPAL (PLEIN ÉCRAN - DESIGN OFFICIEL MINIMALISTE) */}
       <main className="socialeg-main-viewport">
-        {/* Navigation supérieure élégante & institutionnelle */}
-        <header className="fc-desktop-topbar">
-          <div className="fc-desktop-topbar__inner">
-            <Link to="/" className="socialeg-brand-title" style={{ fontSize: '18px' }}>
-              <div className="socialeg-brand-logo-icon" style={{ width: '28px', height: '28px' }}>
-                <Scale size={16} />
-              </div>
-              <span>Socialeg</span>
-              <span className="socialeg-brand-badge" style={{ fontSize: '10px' }}>Officiel</span>
-            </Link>
-
-            <nav className="fc-desktop-nav">
-              <button 
-                className={`fc-nav-btn ${activeTab === 'hub' ? 'active' : ''}`}
-                onClick={() => setActiveTab('hub')}
-              >
-                Simulateurs & Droits
-              </button>
-              <button 
-                className={`fc-nav-btn ${activeTab === 'resources' ? 'active' : ''}`}
-                onClick={() => setActiveTab('resources')}
-              >
-                Textes & Codes
-              </button>
-              <button 
-                className={`fc-nav-btn ${activeTab === 'news' ? 'active' : ''}`}
-                onClick={() => setActiveTab('news')}
-              >
-                Actualités & Réformes
-              </button>
-              <button 
-                className={`fc-nav-btn ${activeTab === 'analyses' ? 'active' : ''}`}
-                onClick={() => setActiveTab('analyses')}
-              >
-                Revues & Analyses
-              </button>
-              <button 
-                className={`fc-nav-btn ${activeTab === 'dossiers' ? 'active' : ''}`}
-                onClick={() => setActiveTab('dossiers')}
-              >
-                Dossiers Salariés ({dossiersSalaries.length})
-              </button>
-            </nav>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <button 
-                className="socialeg-cmd-trigger"
-                onClick={() => setIsCmdOpen(true)}
-                style={{ padding: '6px 14px', borderRadius: '8px' }}
-              >
-                <Search size={14} />
-                <span>Rechercher...</span>
-                <span className="socialeg-cmd-kbd">⌘K</span>
-              </button>
-              <div className="socialeg-avatar" style={{ width: '30px', height: '30px', fontSize: '11.5px' }}>
-                DRH
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <div className="socialeg-content-centered">
+        
+        <div className="socialeg-content-centered" style={{ paddingTop: '28px' }}>
           
           {/* =========================================================================
-              VUE 1 : PAGE D'ACCUEIL DES SIMULATEURS (HUB & CATALOGUE STYLE FRANCE COMPÉTENCES)
+              VUE 1 : PAGE D'ACCUEIL DES SIMULATEURS (HUB STYLE FRANCE COMPÉTENCES PUR)
              ========================================================================= */}
           {activeTab === 'hub' && (
             <div className="tab-fade-in" key="tab-hub" style={{ paddingBottom: '60px' }}>
               
-              {/* 1. BANNIÈRE GÉNÉRIQUE (Header bleu institutionnel avec ligne cyan) */}
-              <div className="fc-banner-generic">
-                <div className="fc-banner-generic__filter"></div>
-                <div className="fc-title-banner">
-                  <h1 className="fc-title-banner__text">Plateforme Juridique & Simulateurs Officiels</h1>
-                  <div className="fc-title-banner__line"></div>
-                </div>
+              {/* 1. BREADCRUMB CENTRÉ EN HAUT DE PAGE */}
+              <div className="fc-breadcrumb-centered">
+                <span className="fc-breadcrumb__link" onClick={() => setActiveTab('hub')}>Accueil</span>
+                <span className="fc-breadcrumb__sep">›</span>
+                <span className="fc-breadcrumb__link" onClick={() => setActiveTab('resources')}>Trouver une ressource</span>
+                <span className="fc-breadcrumb__sep">›</span>
+                <span className="fc-breadcrumb__link" onClick={() => setActiveTab('hub')}>Répertoire des textes & simulateurs professionnels</span>
+                <span className="fc-breadcrumb__sep">›</span>
+                <span className="fc-breadcrumb__current">Simulateur & Ruptures de contrat de travail</span>
               </div>
 
-              {/* 2. FICHE CERTIFICATION / BANDEAU INFOS CLÉS */}
-              <div className="fc-banner-certification">
-                {/* Fil d'Ariane officiel */}
-                <div className="fc-breadcrumb">
-                  <span className="fc-breadcrumb__link" onClick={() => setActiveTab('hub')}>Accueil</span>
-                  <span className="fc-breadcrumb__sep">›</span>
-                  <span className="fc-breadcrumb__link" onClick={() => setActiveTab('resources')}>Ressources Légales</span>
-                  <span className="fc-breadcrumb__sep">›</span>
-                  <span className="fc-breadcrumb__link" onClick={() => setActiveTab('hub')}>Répertoire des Simulateurs</span>
-                  <span className="fc-breadcrumb__sep">›</span>
-                  <span style={{ color: '#0c0d0e', fontWeight: 700 }}>Droit du travail & Prévoyance sociale</span>
+              {/* 2. EN-TÊTE DE FICHE OFFICIELLE (EXACT IMAGE 2) */}
+              <div className="fc-fiche-header">
+                <h1 className="fc-fiche-title">
+                  Simulateur - Ruptures du contrat de travail & indemnités légales
+                </h1>
+
+                {/* Blocs d'état avec bordure en pointillés (Image 2) */}
+                <div className="fc-dashed-tags-row">
+                  <div className="fc-dashed-tag black">
+                    <span className="fc-dashed-tag__label">Code de la fiche :</span>
+                    <span className="fc-dashed-tag__val">SOCIALEG-CI-2026</span>
+                  </div>
+                  <div className="fc-dashed-tag green">
+                    <span className="fc-dashed-tag__label">Etat :</span>
+                    <span className="fc-dashed-tag__val">Active</span>
+                  </div>
                 </div>
 
-                <div className="fc-banner-body">
-                  <div className="fc-banner-body__main">
-                    <h2 className="fc-title-page">
-                      Fiche Officielle : Simulateurs RH, Ruptures de Contrat & Indemnités Légales
-                    </h2>
-                    <div className="fc-tags-row">
-                      <div className="fc-tag black">
-                        <span>Code de la fiche :</span>
-                        <span className="fc-tag__status">SOCIALEG-CI-2026</span>
-                      </div>
-                      <div className="fc-tag green">
-                        <span>État :</span>
-                        <span className="fc-tag__status">Active & Conforme</span>
-                      </div>
-                      <div className="fc-tag blue">
-                        <span>Niveau de référence :</span>
-                        <span style={{ fontWeight: 800 }}>Loi n° 2015-532 & CCIB</span>
-                      </div>
-                    </div>
-                  </div>
+                {/* Actions sous la fiche (Télécharger, Aide en ligne, Référence) */}
+                <div className="fc-fiche-subactions">
+                  <button 
+                    className="fc-text-action-btn"
+                    onClick={() => window.print()}
+                  >
+                    <Download size={14} />
+                    <span>Télécharger la fiche</span>
+                  </button>
 
-                  <div className="fc-banner-actions">
-                    <button 
-                      className="fc-btn-icon-text"
-                      onClick={() => window.print()}
-                      title="Imprimer ou enregistrer la fiche"
-                    >
-                      <Download size={15} />
-                      <span>Télécharger la fiche</span>
-                    </button>
-                    <button 
-                      className="fc-btn-icon-text primary"
-                      onClick={chargerCasPratiqueOfficiel}
-                      title="Charger un cas type : Cadre 14 ans, 475 000 FCFA"
-                    >
-                      <BookOpen size={15} />
-                      <span>Charger cas pratique type</span>
-                    </button>
+                  <button 
+                    className="fc-text-action-btn"
+                    onClick={() => setIsCmdOpen(true)}
+                  >
+                    <Search size={14} />
+                    <span>Rechercher (⌘K)</span>
+                  </button>
+
+                  <div className="fc-text-action-ref">
+                    <span style={{ fontWeight: 700, color: '#0c0d0e' }}>Référence officielle :</span>
+                    <span>Loi n° 2015-532 • CCIB 1977</span>
                   </div>
                 </div>
               </div>
+
 
               {/* 3. CARTE "L'ESSENTIEL" (Bandeau latéral bleu France Compétences) */}
               <div className="fc-card-essential__wrapper">
@@ -765,72 +696,74 @@ export default function WorkspaceApp() {
                 
                 {/* Colonne de gauche : Sommaire Sticky à ancre */}
                 <aside className="fc-certification-layout__left">
-                  <nav className="fc-anchors-menu" aria-label="Sommaire de la fiche">
+                  <nav className="fc-anchors-menu" aria-label="Navigation principale">
                     <div className="fc-anchors-menu__header">
-                      Sommaire de la fiche
+                      Navigation & Espaces
                     </div>
                     
                     <a 
-                      className={`fc-anchor-link ${activeAnchor === 'anchor1' ? 'is-active' : ''}`}
-                      onClick={() => scrollToAnchor('anchor1')}
+                      className={`fc-anchor-link ${activeTab === 'hub' ? 'is-active' : ''}`}
+                      onClick={() => { setActiveTab('hub'); scrollToAnchor('anchor3'); }}
                     >
-                      <span>1. Autorité & Textes officiels</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <Calculator size={16} />
+                        <span>Simulateurs & Droits</span>
+                      </div>
                       <ArrowRight size={14} className="fc-anchor-link__icon" />
                     </a>
 
                     <a 
-                      className={`fc-anchor-link ${activeAnchor === 'anchor2' ? 'is-active' : ''}`}
-                      onClick={() => scrollToAnchor('anchor2')}
+                      className={`fc-anchor-link ${activeTab === 'resources' ? 'is-active' : ''}`}
+                      onClick={() => setActiveTab('resources')}
                     >
-                      <span>2. Résumé des simulateurs</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <BookOpen size={16} />
+                        <span>Textes & Codes Ivoiriens</span>
+                      </div>
                       <ArrowRight size={14} className="fc-anchor-link__icon" />
                     </a>
 
                     <a 
-                      className={`fc-anchor-link ${activeAnchor === 'anchor3' ? 'is-active' : ''}`}
-                      onClick={() => scrollToAnchor('anchor3')}
+                      className={`fc-anchor-link ${activeTab === 'news' ? 'is-active' : ''}`}
+                      onClick={() => setActiveTab('news')}
                     >
-                      <span>3. Simulateurs & Modules de calcul</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <Newspaper size={16} />
+                        <span>Actualités & Réformes</span>
+                      </div>
                       <ArrowRight size={14} className="fc-anchor-link__icon" />
                     </a>
 
                     <a 
-                      className={`fc-anchor-link ${activeAnchor === 'anchor4' ? 'is-active' : ''}`}
-                      onClick={() => scrollToAnchor('anchor4')}
+                      className={`fc-anchor-link ${activeTab === 'analyses' ? 'is-active' : ''}`}
+                      onClick={() => setActiveTab('analyses')}
                     >
-                      <span>4. Catégories & Statuts professionnels</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <FileText size={16} />
+                        <span>Revues & Décryptages</span>
+                      </div>
                       <ArrowRight size={14} className="fc-anchor-link__icon" />
                     </a>
 
                     <a 
-                      className={`fc-anchor-link ${activeAnchor === 'anchor5' ? 'is-active' : ''}`}
-                      onClick={() => scrollToAnchor('anchor5')}
+                      className={`fc-anchor-link ${activeTab === 'guides' ? 'is-active' : ''}`}
+                      onClick={() => setActiveTab('guides')}
                     >
-                      <span>5. Modalités de rupture de contrat</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <Layers size={16} />
+                        <span>Fiches Pratiques & Modèles</span>
+                      </div>
                       <ArrowRight size={14} className="fc-anchor-link__icon" />
                     </a>
 
                     <a 
-                      className={`fc-anchor-link ${activeAnchor === 'anchor6' ? 'is-active' : ''}`}
-                      onClick={() => scrollToAnchor('anchor6')}
+                      className={`fc-anchor-link ${activeTab === 'dossiers' ? 'is-active' : ''}`}
+                      onClick={() => setActiveTab('dossiers')}
                     >
-                      <span>6. Liens et jurisprudences associées</span>
-                      <ArrowRight size={14} className="fc-anchor-link__icon" />
-                    </a>
-
-                    <a 
-                      className={`fc-anchor-link ${activeAnchor === 'anchor7' ? 'is-active' : ''}`}
-                      onClick={() => scrollToAnchor('anchor7')}
-                    >
-                      <span>7. Base légale & Décrets d'application</span>
-                      <ArrowRight size={14} className="fc-anchor-link__icon" />
-                    </a>
-
-                    <a 
-                      className={`fc-anchor-link ${activeAnchor === 'anchor8' ? 'is-active' : ''}`}
-                      onClick={() => scrollToAnchor('anchor8')}
-                    >
-                      <span>8. Données statistiques & Références</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <FolderOpen size={16} />
+                        <span>Dossiers Salariés ({dossiersSalaries.length})</span>
+                      </div>
                       <ArrowRight size={14} className="fc-anchor-link__icon" />
                     </a>
                   </nav>
