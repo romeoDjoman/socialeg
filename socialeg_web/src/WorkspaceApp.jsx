@@ -874,52 +874,57 @@ export default function WorkspaceApp() {
                       </div>
                     </div>
 
-                    {/* Corps dynamique de l'actualité Flash */}
-                    {(() => {
-                      const flash = flashLegalNews[activeFlashIndex];
-                      return (
-                        <div className="fc-flash-item-body" key={flash.id}>
-                          <div className="fc-flash-meta-line">
-                            <span className="fc-flash-tag">{flash.tag}</span>
-                            <span className="fc-flash-dot">•</span>
-                            <span className="fc-flash-source">{flash.source}</span>
-                            <span className="fc-flash-dot">•</span>
-                            <span className="fc-flash-date">{flash.date}</span>
-                          </div>
-
-                          <h3 
-                            className="fc-flash-title"
-                            onClick={() => setActiveTab(flash.actionTab)}
+                    {/* Corps dynamique de l'actualité Flash avec animation de slide de droite à gauche */}
+                    <div className="fc-flash-slider-viewport">
+                      {(() => {
+                        const flash = flashLegalNews[activeFlashIndex];
+                        return (
+                          <div 
+                            className="fc-flash-item-body fc-slide-in-right" 
+                            key={`flash-slide-${activeFlashIndex}`}
                           >
-                            {flash.title}
-                          </h3>
+                            <div className="fc-flash-meta-line">
+                              <span className="fc-flash-tag">{flash.tag}</span>
+                              <span className="fc-flash-dot">•</span>
+                              <span className="fc-flash-source">{flash.source}</span>
+                              <span className="fc-flash-dot">•</span>
+                              <span className="fc-flash-date">{flash.date}</span>
+                            </div>
 
-                          <p className="fc-flash-details">
-                            {flash.details}
-                          </p>
-
-                          <div className="fc-flash-footer">
-                            <button 
-                              className="fc-flash-link-btn"
+                            <h3 
+                              className="fc-flash-title"
                               onClick={() => setActiveTab(flash.actionTab)}
                             >
-                              <span>Consulter le texte de loi & la veille complète</span>
-                              <ArrowRight size={13} />
-                            </button>
-                            
-                            <div className="fc-flash-dots-indicator">
-                              {flashLegalNews.map((_, idx) => (
-                                <span 
-                                  key={idx}
-                                  className={`fc-flash-dot-item ${activeFlashIndex === idx ? 'is-active' : ''}`}
-                                  onClick={() => setActiveFlashIndex(idx)}
-                                />
-                              ))}
-                            </div>
+                              {flash.title}
+                            </h3>
+
+                            <p className="fc-flash-details">
+                              {flash.details}
+                            </p>
                           </div>
-                        </div>
-                      );
-                    })()}
+                        );
+                      })()}
+                    </div>
+
+                    <div className="fc-flash-footer">
+                      <button 
+                        className="fc-flash-link-btn"
+                        onClick={() => setActiveTab(flashLegalNews[activeFlashIndex].actionTab)}
+                      >
+                        <span>Consulter le texte de loi & la veille complète</span>
+                        <ArrowRight size={13} />
+                      </button>
+                      
+                      <div className="fc-flash-dots-indicator">
+                        {flashLegalNews.map((_, idx) => (
+                          <span 
+                            key={idx}
+                            className={`fc-flash-dot-item ${activeFlashIndex === idx ? 'is-active' : ''}`}
+                            onClick={() => setActiveFlashIndex(idx)}
+                          />
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
