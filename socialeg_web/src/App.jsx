@@ -8,32 +8,35 @@ export default function App() {
   const isElectron = navigator.userAgent.toLowerCase().indexOf('electron') > -1;
 
   if (isElectron) {
-    // Mode Electron : Contourne le routeur et affiche l'application directement
+    // Mode Electron : Enveloppé dans BrowserRouter pour supporter Link et navigation sans crash
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
-        {/* TitleBar custom pour macOS/Windows en mode Electron */}
-        <div 
-          className="electron-titlebar"
-          style={{ 
-            height: '28px', 
-            WebkitAppRegion: 'drag', 
-            backgroundColor: 'var(--vscode-titleBar-activeBackground, #333)', 
-            color: 'var(--vscode-titleBar-activeForeground, #ccc)', 
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            fontSize: '12px',
-            flexShrink: 0
-          }}
-        >
-          Socialeg Workspace
+      <BrowserRouter>
+        <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+          {/* TitleBar custom pour macOS/Windows en mode Electron */}
+          <div 
+            className="electron-titlebar"
+            style={{ 
+              height: '28px', 
+              WebkitAppRegion: 'drag', 
+              backgroundColor: 'var(--vscode-titleBar-activeBackground, #333)', 
+              color: 'var(--vscode-titleBar-activeForeground, #ccc)', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center',
+              fontSize: '12px',
+              flexShrink: 0
+            }}
+          >
+            Socialeg Workspace
+          </div>
+          <div style={{ flex: 1, overflow: 'hidden' }}>
+            <WorkspaceApp />
+          </div>
         </div>
-        <div style={{ flex: 1, overflow: 'hidden' }}>
-          <WorkspaceApp />
-        </div>
-      </div>
+      </BrowserRouter>
     );
   }
+
 
   // Mode Web : Utilise le routeur (TitleBar native du navigateur)
   return (
