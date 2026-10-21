@@ -23,6 +23,7 @@ import {
   Sparkles,
   Layers,
   FileText,
+  FileCheck,
   Newspaper,
   FileSpreadsheet,
   Bookmark,
