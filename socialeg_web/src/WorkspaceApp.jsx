@@ -239,6 +239,7 @@ export default function WorkspaceApp() {
 
   // Données de Veille Juridique Flash Info Côte d'Ivoire
   const [activeFlashIndex, setActiveFlashIndex] = useState(0);
+  const [isFlashPaused, setIsFlashPaused] = useState(false);
   const flashLegalNews = [
     {
       id: 1,
@@ -277,6 +278,15 @@ export default function WorkspaceApp() {
       actionTab: "news"
     }
   ];
+
+  // Défilement automatique du flash info toutes les 4,5 secondes (en pause si l'utilisateur survole)
+  useEffect(() => {
+    if (isFlashPaused) return;
+    const interval = setInterval(() => {
+      setActiveFlashIndex((prev) => (prev < flashLegalNews.length - 1 ? prev + 1 : 0));
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [isFlashPaused, flashLegalNews.length]);
 
   // Données de parité avec la version Mobile (Côte d'Ivoire)
   const [mobileNews] = useState([
@@ -820,8 +830,13 @@ export default function WorkspaceApp() {
               </div>
 
 
-              {/* 3. ZONE PROFESSIONNELLE FLASH INFO JURIDIQUE IVOIRIEN */}
-              <div className="fc-flash-info__wrapper">
+              {/* 3. ZONE PROFESSIONNELLE FLASH INFO JURIDIQUE IVOIRIEN (DÉFILEMENT AUTOMATIQUE) */}
+              <div 
+                className="fc-flash-info__wrapper"
+                onMouseEnter={() => setIsFlashPaused(true)}
+                onMouseLeave={() => setIsFlashPaused(false)}
+                title="Défilement automatique (pause au survol)"
+              >
                 <div className="fc-flash-info">
                   <div className="fc-flash-info__strip"></div>
                   
@@ -830,7 +845,7 @@ export default function WorkspaceApp() {
                     <div className="fc-flash-info__header">
                       <div className="fc-flash-badge-row">
                         <span className="fc-flash-pill">
-                          <Zap size={13} fill="#dc2626" color="#dc2626" />
+                          <Zap size={13} fill="#059669" color="#059669" />
                           <span>FLASH INFO SOCIALEG</span>
                         </span>
                         <span className="fc-flash-jurisdiction">
