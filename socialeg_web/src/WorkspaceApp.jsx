@@ -42,9 +42,12 @@ import {
   User,
   Bell
 } from 'lucide-react';
+import { useAuthStore } from './store/useAuthStore';
 import './styles/socialeg-desktop.css';
 
 export default function WorkspaceApp() {
+  const { user, isAuthenticated } = useAuthStore();
+
   // Navigation du Workspace :
   // 'hub' : Catalogue d'accueil des simulateurs
   // 'sim-licenciement' : Parcours pas-à-pas du simulateur d'indemnités de licenciement
@@ -709,15 +712,11 @@ export default function WorkspaceApp() {
               {/* 2. EN-TÊTE DU TABLEAU DE BORD (BOUTONS D'ACCÈS DISCONTINUS & RECHERCHE FRANCE COMPÉTENCES) */}
               <div className="fc-fiche-header">
                 
-                {/* Ligne supérieure : Boutons d'accès discontinus (Boîte, Connexion/Profil, Notifications) */}
+                {/* Ligne supérieure : Titre "Tableau de bord" et Boutons d'accès discontinus (Boîte, Notifications, Profil / Connexion) */}
                 <div className="fc-header-top-row">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ fontSize: '13px', fontWeight: 800, color: '#0c0d0e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                      Espace {currentProfileConfig.shortLabel}
-                    </span>
-                    <span style={{ fontSize: '12px', color: '#64748b' }}>•</span>
-                    <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>{currentProfileConfig.ficheCode}</span>
-                  </div>
+                  <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#0c0d0e', margin: 0, letterSpacing: '-0.02em' }}>
+                    Tableau de bord
+                  </h2>
 
                   <div className="fc-header-user-actions">
                     {/* Bouton 1 : Boîte de réception / Messagerie */}
@@ -726,7 +725,7 @@ export default function WorkspaceApp() {
                       onClick={() => setActiveTab('dossiers')}
                       title="Accéder à ma boîte et dossiers"
                     >
-                      <Inbox size={16} />
+                      <Inbox size={14} />
                       <span>Ma Boîte</span>
                       <span className="fc-dashed-badge">{dossiersSalaries.length}</span>
                     </button>
@@ -737,58 +736,28 @@ export default function WorkspaceApp() {
                       onClick={() => setActiveTab('news')}
                       title="Voir les alertes et réformes récentes"
                     >
-                      <Bell size={16} />
+                      <Bell size={14} />
                       <span>Notifications</span>
                       <span className="fc-dashed-badge">3</span>
                     </button>
 
-                    {/* Bouton 3 : Connexion / Profil utilisateur (avec menu de profil) */}
-                    <div style={{ position: 'relative' }}>
-                      <button 
-                        className="fc-dashed-action-btn green"
-                        onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
-                        title="Gérer mon compte & profil"
-                      >
-                        <User size={16} />
-                        <span>Connexion / {currentProfileConfig.shortLabel}</span>
-                        <ChevronDown size={14} />
-                      </button>
-
-                      {/* Menu déroulant de profil utilisateur */}
-                      {isProfileDropdownOpen && (
-                        <div className="fc-profile-dropdown" onClick={(e) => e.stopPropagation()}>
-                          <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b', padding: '6px 10px 8px 10px', borderBottom: '1px solid #f1f5f9' }}>
-                            Changer de profil actif
-                          </div>
-                          {Object.entries(profileConfigs).map(([key, conf]) => (
-                            <div 
-                              key={key}
-                              className={`fc-profile-dropdown__item ${userProfile === key ? 'is-selected' : ''}`}
-                              onClick={() => {
-                                setUserProfile(key);
-                                setIsProfileDropdownOpen(false);
-                              }}
-                            >
-                              <div style={{ marginTop: '2px' }}>
-                                {key === 'Lawyer' && <Scale size={16} color="#0c0d0e" />}
-                                {key === 'Enterprise' && <ShieldCheck size={16} color="#0245a4" />}
-                                {key === 'Particular' && <FileCheck size={16} color="#468000" />}
-                                {key === 'Student' && <BookOpen size={16} color="#d97706" />}
-                              </div>
-                              <div>
-                                <div className="fc-profile-dropdown__item-title">{conf.label}</div>
-                                <div className="fc-profile-dropdown__item-desc">{conf.reference}</div>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                    {/* Bouton 3 : Connexion ou Profil selon état de connexion (sans menu déroulant) */}
+                    <button 
+                      className="fc-dashed-action-btn green"
+                      onClick={() => {
+                        // Bascule simple vers la page profil ou modale
+                        setActiveTab('dossiers');
+                      }}
+                      title={isAuthenticated ? "Voir mon Profil" : "Se connecter"}
+                    >
+                      <User size={14} />
+                      <span>{isAuthenticated ? 'Profil' : 'Connexion'}</span>
+                    </button>
                   </div>
                 </div>
 
                 {/* 3. BARRE DE RECHERCHE CENTRÉE BAS (EXACT FRANCE COMPÉTENCES IMAGE 2) */}
-                <div className="fc-search-container">
+                <div className="fc-search-container" style={{ margin: '12px 0 0 0' }}>
                   <div 
                     className="fc-search-pill" 
                     onClick={() => setIsCmdOpen(true)}
@@ -810,30 +779,6 @@ export default function WorkspaceApp() {
                     >
                       <Search size={18} />
                     </button>
-                  </div>
-                </div>
-
-                {/* Ligne d'actions sous la recherche (Télécharger la synthèse, Référence officielle) */}
-                <div className="fc-fiche-subactions">
-                  <button 
-                    className="fc-text-action-btn"
-                    onClick={() => window.print()}
-                  >
-                    <Download size={14} />
-                    <span>Télécharger la synthèse</span>
-                  </button>
-
-                  <button 
-                    className="fc-text-action-btn"
-                    onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
-                  >
-                    <Scale size={14} />
-                    <span>Lancer un calcul d'indemnité</span>
-                  </button>
-
-                  <div className="fc-text-action-ref">
-                    <span style={{ fontWeight: 700, color: '#0c0d0e' }}>Référence officielle :</span>
-                    <span>{currentProfileConfig.reference}</span>
                   </div>
                 </div>
               </div>
