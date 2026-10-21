@@ -107,6 +107,94 @@ export default function WorkspaceApp() {
   const [readerActiveNodeId, setReaderActiveNodeId] = useState(null);
   const [readerSearchQuery, setReaderSearchQuery] = useState('');
 
+  // Profil de l'utilisateur actif (Parité avec l'inscription Mobile Socialeg : Particular, Enterprise, Lawyer, Student)
+  const [userProfile, setUserProfile] = useState('Lawyer');
+  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+
+  // Configuration métier selon le profil
+  const profileConfigs = {
+    Lawyer: {
+      label: 'Avocat / Juriste',
+      shortLabel: 'Avocat / Juriste',
+      ficheCode: 'SOCIALEG-JUR-2026',
+      title: 'Tableau de Bord Juridique — Veille, Simulateurs & Contentieux RH',
+      reference: 'Loi n° 2015-532 • CCIB 1977 • Jurisprudence Sociale',
+      stat1Label: 'Dossiers en cours',
+      stat1Val: '12 dossiers',
+      stat1Sub: 'Actifs & opposables',
+      stat2Label: 'Jurisprudences & Textes',
+      stat2Val: '184 articles',
+      stat2Sub: 'Code du travail annoté',
+      stat3Label: 'Plafond légal abusif',
+      stat3Val: '20 mois max',
+      stat3Sub: 'Article 18 (Barème CI)',
+      stat4Label: 'Certification',
+      stat4Val: 'Conforme MEPS',
+      stat4Sub: 'Mise à jour 2026',
+      recommendedAction: 'Consulter la jurisprudence et les barèmes de licenciement abusif',
+    },
+    Enterprise: {
+      label: 'Entreprise / DRH',
+      shortLabel: 'Entreprise / DRH',
+      ficheCode: 'SOCIALEG-DRH-2026',
+      title: 'Tableau de Bord DRH — Gestion Sociale, Ruptures & Conformité',
+      reference: 'Loi n° 2015-532 • Décrets 96-200/201 • CCIB',
+      stat1Label: 'Effectif sous veille',
+      stat1Val: '48 salariés',
+      stat1Sub: 'Grilles CCIB suivies',
+      stat2Label: 'Simulations RH',
+      stat2Val: '6 ce mois',
+      stat2Sub: 'Licenciements & STC',
+      stat3Label: 'Règle Préavis CCIB',
+      stat3Val: '1 à 3 mois',
+      stat3Sub: 'Selon ancienneté & statut',
+      stat4Label: 'Conformité sociale',
+      stat4Val: '100% Conforme',
+      stat4Sub: 'Déclarations CNPS à jour',
+      recommendedAction: 'Générer une simulation de solde de tout compte conforme',
+    },
+    Particular: {
+      label: 'Particulier / Salarié',
+      shortLabel: 'Salarié / Particulier',
+      ficheCode: 'SOCIALEG-SAL-2026',
+      title: 'Tableau de Bord Salarié — Droits Sociaux & Calcul des Indemnités',
+      reference: 'Code du Travail Ivoirien • Vos droits garantis',
+      stat1Label: 'Mes droits légaux',
+      stat1Val: 'CDI / CDD',
+      stat1Sub: 'Statut vérifié',
+      stat2Label: 'Simulateur direct',
+      stat2Val: 'Indemnités',
+      stat2Sub: 'Calcul en 5 étapes',
+      stat3Label: 'Congés payés',
+      stat3Val: '2,2 j / mois',
+      stat3Sub: 'Règle légale ivoirienne',
+      stat4Label: 'Protection',
+      stat4Val: 'Inspection',
+      stat4Sub: 'Recours & Modèles',
+      recommendedAction: 'Vérifier vos indemnités de départ et préavis de rupture',
+    },
+    Student: {
+      label: 'Étudiant / Chercheur',
+      shortLabel: 'Étudiant / Chercheur',
+      ficheCode: 'SOCIALEG-ACAD-2026',
+      title: 'Tableau de Bord Académique — Textes de Lois, Codes & Doctrine Sociale',
+      reference: 'Université FHB • Faculté de Droit • Lois 2015-532',
+      stat1Label: 'Textes référencés',
+      stat1Val: '394 articles',
+      stat1Sub: 'Législation intégrale',
+      stat2Label: 'Fiches de synthèse',
+      stat2Val: '32 fiches',
+      stat2Sub: 'Ruptures, Salaires, CNPS',
+      stat3Label: 'Méthodes de calcul',
+      stat3Val: 'Déc. 96-200',
+      stat3Sub: 'Exemples commentés',
+      stat4Label: 'Accès libre',
+      stat4Val: 'Open Legal',
+      stat4Sub: 'Socialeg Recherche',
+      recommendedAction: 'Explorer les textes officiels et analyses de jurisprudence',
+    }
+  };
+
   // États Dashboard Fiche France Compétences (Simulateurs & Textes de Lois)
   const [activeAnchor, setActiveAnchor] = useState('anchor1');
   const [openAccordions, setOpenAccordions] = useState({
@@ -137,6 +225,9 @@ export default function WorkspaceApp() {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+
+  const currentProfileConfig = profileConfigs[userProfile] || profileConfigs.Lawyer;
+
 
 
   // Données de parité avec la version Mobile (Côte d'Ivoire)
@@ -612,18 +703,64 @@ export default function WorkspaceApp() {
                 </span>
               </div>
 
-              {/* 2. EN-TÊTE DE FICHE OFFICIELLE (EXACT IMAGE 2) */}
+              {/* 2. EN-TÊTE DU TABLEAU DE BORD ADAPTÉ AU PROFIL (EXACT IMAGE 2) */}
               <div className="fc-fiche-header">
                 <h1 className="fc-fiche-title">
-                  Simulateur - Ruptures du contrat de travail & indemnités légales
+                  {currentProfileConfig.title}
                 </h1>
 
                 {/* Blocs d'état avec bordure en pointillés (Image 2) */}
                 <div className="fc-dashed-tags-row">
+                  {/* Tag 1 : Profil utilisateur avec menu de changement direct */}
+                  <div 
+                    className="fc-dashed-tag black clickable"
+                    onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+                    title="Cliquez pour changer de profil utilisateur"
+                  >
+                    <span className="fc-dashed-tag__label">
+                      <span>Profil actif :</span>
+                      <ChevronDown size={12} />
+                    </span>
+                    <span className="fc-dashed-tag__val">{currentProfileConfig.shortLabel}</span>
+
+                    {/* Menu déroulant pour basculer de profil */}
+                    {isProfileDropdownOpen && (
+                      <div className="fc-profile-dropdown" onClick={(e) => e.stopPropagation()}>
+                        <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b', padding: '6px 10px 8px 10px', borderBottom: '1px solid #f1f5f9' }}>
+                          Sélectionnez votre profil
+                        </div>
+                        {Object.entries(profileConfigs).map(([key, conf]) => (
+                          <div 
+                            key={key}
+                            className={`fc-profile-dropdown__item ${userProfile === key ? 'is-selected' : ''}`}
+                            onClick={() => {
+                              setUserProfile(key);
+                              setIsProfileDropdownOpen(false);
+                            }}
+                          >
+                            <div style={{ marginTop: '2px' }}>
+                              {key === 'Lawyer' && <Scale size={16} color="#0c0d0e" />}
+                              {key === 'Enterprise' && <ShieldCheck size={16} color="#0245a4" />}
+                              {key === 'Particular' && <FileCheck size={16} color="#468000" />}
+                              {key === 'Student' && <BookOpen size={16} color="#d97706" />}
+                            </div>
+                            <div>
+                              <div className="fc-profile-dropdown__item-title">{conf.label}</div>
+                              <div className="fc-profile-dropdown__item-desc">{conf.reference}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Tag 2 : Code de la fiche officielle */}
                   <div className="fc-dashed-tag black">
                     <span className="fc-dashed-tag__label">Code de la fiche :</span>
-                    <span className="fc-dashed-tag__val">SOCIALEG-CI-2026</span>
+                    <span className="fc-dashed-tag__val">{currentProfileConfig.ficheCode}</span>
                   </div>
+
+                  {/* Tag 3 : État du compte / conformité */}
                   <div className="fc-dashed-tag green">
                     <span className="fc-dashed-tag__label">Etat :</span>
                     <span className="fc-dashed-tag__val">Active</span>
@@ -637,7 +774,7 @@ export default function WorkspaceApp() {
                     onClick={() => window.print()}
                   >
                     <Download size={14} />
-                    <span>Télécharger la fiche</span>
+                    <span>Télécharger la synthèse</span>
                   </button>
 
                   <button 
@@ -645,32 +782,32 @@ export default function WorkspaceApp() {
                     onClick={() => setIsCmdOpen(true)}
                   >
                     <Search size={14} />
-                    <span>Rechercher (⌘K)</span>
+                    <span>Rechercher dans Socialeg (⌘K)</span>
                   </button>
 
                   <div className="fc-text-action-ref">
                     <span style={{ fontWeight: 700, color: '#0c0d0e' }}>Référence officielle :</span>
-                    <span>Loi n° 2015-532 • CCIB 1977</span>
+                    <span>{currentProfileConfig.reference}</span>
                   </div>
                 </div>
               </div>
 
 
-              {/* 3. CARTE "L'ESSENTIEL" (Bandeau latéral bleu France Compétences) */}
+              {/* 3. CARTE "L'ESSENTIEL" DYNAMIQUE (Bandeau latéral bleu France Compétences) */}
               <div className="fc-card-essential__wrapper">
                 <div className="fc-card-essential">
                   <div className="fc-card-essential__strip"></div>
                   <div className="fc-card-essential__content">
-                    <p className="fc-card-essential__title">L'essentiel</p>
+                    <p className="fc-card-essential__title">L'essentiel du profil</p>
                     <div className="fc-essential-grid">
                       <div className="fc-essential-item">
                         <div className="fc-essential-item__icon">
                           <Scale size={20} />
                         </div>
                         <div>
-                          <div className="fc-essential-item__label">Nomenclature légale</div>
-                          <div className="fc-essential-item__value">Code du Travail Ivoirien</div>
-                          <div className="fc-essential-item__sub">Loi n° 2015-532 consolidée</div>
+                          <div className="fc-essential-item__label">{currentProfileConfig.stat1Label}</div>
+                          <div className="fc-essential-item__value">{currentProfileConfig.stat1Val}</div>
+                          <div className="fc-essential-item__sub">{currentProfileConfig.stat1Sub}</div>
                         </div>
                       </div>
 
@@ -679,9 +816,9 @@ export default function WorkspaceApp() {
                           <FileCheck size={20} />
                         </div>
                         <div>
-                          <div className="fc-essential-item__label">Convention de référence</div>
-                          <div className="fc-essential-item__value">CCIB Interprofessionnelle</div>
-                          <div className="fc-essential-item__sub">Barèmes & Grilles applicables</div>
+                          <div className="fc-essential-item__label">{currentProfileConfig.stat2Label}</div>
+                          <div className="fc-essential-item__value">{currentProfileConfig.stat2Val}</div>
+                          <div className="fc-essential-item__sub">{currentProfileConfig.stat2Sub}</div>
                         </div>
                       </div>
 
@@ -690,9 +827,9 @@ export default function WorkspaceApp() {
                           <Coins size={20} />
                         </div>
                         <div>
-                          <div className="fc-essential-item__label">Plafond indemnitaire</div>
-                          <div className="fc-essential-item__value">20 mois de salaire brut</div>
-                          <div className="fc-essential-item__sub">Article 18 (Licenciement abusif)</div>
+                          <div className="fc-essential-item__label">{currentProfileConfig.stat3Label}</div>
+                          <div className="fc-essential-item__value">{currentProfileConfig.stat3Val}</div>
+                          <div className="fc-essential-item__sub">{currentProfileConfig.stat3Sub}</div>
                         </div>
                       </div>
 
@@ -701,9 +838,9 @@ export default function WorkspaceApp() {
                           <ShieldCheck size={20} />
                         </div>
                         <div>
-                          <div className="fc-essential-item__label">Validité & Certification</div>
-                          <div className="fc-essential-item__value">Décrets 96-200 / 96-201</div>
-                          <div className="fc-essential-item__sub">Mise à jour certifiée 2026</div>
+                          <div className="fc-essential-item__label">{currentProfileConfig.stat4Label}</div>
+                          <div className="fc-essential-item__value">{currentProfileConfig.stat4Val}</div>
+                          <div className="fc-essential-item__sub">{currentProfileConfig.stat4Sub}</div>
                         </div>
                       </div>
                     </div>

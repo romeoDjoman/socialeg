@@ -1659,6 +1659,16 @@
   border: 1.5px dashed;
   min-width: 150px;
   background-color: #ffffff;
+  position: relative;
+}
+
+.fc-dashed-tag.clickable {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fc-dashed-tag.clickable:hover {
+  background-color: #f8fafc;
 }
 
 .fc-dashed-tag.black {
@@ -1669,11 +1679,18 @@
   border-color: #468000;
 }
 
+.fc-dashed-tag.blue {
+  border-color: #0245a4;
+}
+
 .fc-dashed-tag__label {
   font-size: 12.5px;
   color: #64748b;
   font-weight: 500;
   margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .fc-dashed-tag.black .fc-dashed-tag__val {
@@ -1688,6 +1705,57 @@
   font-weight: 800;
   color: #468000;
   letter-spacing: -0.01em;
+}
+
+.fc-dashed-tag.blue .fc-dashed-tag__val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0245a4;
+  letter-spacing: -0.01em;
+}
+
+/* Menu déroulant de changement de profil utilisateur */
+.fc-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 12px;
+  padding: 8px;
+  width: 290px;
+  z-index: 120;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+.fc-profile-dropdown__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.fc-profile-dropdown__item:hover {
+  background-color: #f1f5f9;
+}
+
+.fc-profile-dropdown__item.is-selected {
+  background-color: #eef4fc;
+}
+
+.fc-profile-dropdown__item-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0c0d0e;
+}
+
+.fc-profile-dropdown__item-desc {
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 2px;
 }
 
 /* Ligne d'actions sous les tags (Télécharger la fiche, Aide, Référence) */
