@@ -1624,104 +1624,167 @@
   font-weight: 600;
 }
 
-/* 2. En-tête Fiche Officielle (Image 2) */
+/* 2. En-tête Fiche Officielle & Actions Utilisateur (Style France Compétences) */
 .fc-fiche-header {
   background: #ffffff;
   border-bottom: 1px solid var(--ft-border-subtle);
-  padding: 10px 0 24px 0;
+  padding: 12px 0 24px 0;
   margin-bottom: 28px;
 }
 
-.fc-fiche-title {
-  font-size: 34px;
-  font-weight: 800;
-  color: #0c0d0e;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
-  margin: 0 0 24px 0;
-}
-
-/* Blocs d'état avec bordure pointillée (exact Image 2) */
-.fc-dashed-tags-row {
+/* Ligne supérieure de l'en-tête : Boutons utilisateur à contour discontinu (Boîte, Profil, Notifications) */
+.fc-header-top-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
-.fc-dashed-tag {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 14px 22px;
-  border-radius: 14px;
-  border: 1.5px dashed;
-  min-width: 150px;
-  background-color: #ffffff;
-  position: relative;
-}
-
-.fc-dashed-tag.clickable {
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.fc-dashed-tag.clickable:hover {
-  background-color: #f8fafc;
-}
-
-.fc-dashed-tag.black {
-  border-color: #0c0d0e;
-}
-
-.fc-dashed-tag.green {
-  border-color: #468000;
-}
-
-.fc-dashed-tag.blue {
-  border-color: #0245a4;
-}
-
-.fc-dashed-tag__label {
-  font-size: 12.5px;
-  color: #64748b;
-  font-weight: 500;
-  margin-bottom: 4px;
+.fc-header-user-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
-.fc-dashed-tag.black .fc-dashed-tag__val {
-  font-size: 20px;
-  font-weight: 800;
+/* Boutons d'action utilisateur avec contours discontinus (exact style dashed tag) */
+.fc-dashed-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  border: 1.5px dashed #0c0d0e;
+  background-color: #ffffff;
   color: #0c0d0e;
-  letter-spacing: -0.01em;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+  text-decoration: none;
 }
 
-.fc-dashed-tag.green .fc-dashed-tag__val {
-  font-size: 20px;
-  font-weight: 800;
-  color: #468000;
-  letter-spacing: -0.01em;
-}
-
-.fc-dashed-tag.blue .fc-dashed-tag__val {
-  font-size: 20px;
-  font-weight: 800;
+.fc-dashed-action-btn:hover {
+  background-color: #f8fafc;
+  border-color: #0245a4;
   color: #0245a4;
-  letter-spacing: -0.01em;
+}
+
+.fc-dashed-action-btn.green {
+  border-color: #468000;
+  color: #468000;
+}
+
+.fc-dashed-action-btn.green:hover {
+  background-color: #f4fbf4;
+}
+
+.fc-dashed-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  background-color: #0c0d0e;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  line-height: 1.3;
+}
+
+.fc-dashed-action-btn.green .fc-dashed-badge {
+  background-color: #468000;
+}
+
+/* 3. Barre de recherche centrale France Compétences (Pilule avec bouton loupe bleu royal, Image 2) */
+.fc-search-container {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 20px 0;
+  width: 100%;
+}
+
+.fc-search-pill {
+  width: 100%;
+  max-width: 680px;
+  background-color: #f1f3f7;
+  border-radius: 9999px;
+  padding: 5px 6px 5px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  border: 1.5px solid transparent;
+}
+
+.fc-search-pill:focus-within {
+  background-color: #ffffff;
+  border-color: #0245a4;
+  box-shadow: 0 0 0 3px rgba(2, 69, 164, 0.1);
+}
+
+.fc-search-pill__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #0c0d0e;
+  padding: 8px 12px 8px 0;
+  font-family: inherit;
+}
+
+.fc-search-pill__input::placeholder {
+  color: #718096;
+  font-size: 14px;
+}
+
+.fc-search-pill__shortcut {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  background-color: #e2e8f0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-right: 10px;
+  user-select: none;
+  cursor: pointer;
+}
+
+.fc-search-pill__submit {
+  width: 68px;
+  height: 38px;
+  border-radius: 9999px;
+  background-color: #000887;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+  flex-shrink: 0;
+}
+
+.fc-search-pill__submit:hover {
+  background-color: #0245a4;
+  transform: scale(1.02);
+}
+
+.fc-search-pill__submit:active {
+  transform: scale(0.98);
 }
 
 /* Menu déroulant de changement de profil utilisateur */
 .fc-profile-dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  left: 0;
+  right: 0;
   background: #ffffff;
   border: 1px solid var(--ft-border-subtle);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 8px;
   width: 290px;
   z-index: 120;

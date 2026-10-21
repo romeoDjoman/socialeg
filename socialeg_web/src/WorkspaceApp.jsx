@@ -37,7 +37,10 @@ import {
   Sun,
   Moon,
   Type,
-  ListTree
+  ListTree,
+  Inbox,
+  User,
+  Bell
 } from 'lucide-react';
 import './styles/socialeg-desktop.css';
 
@@ -703,71 +706,114 @@ export default function WorkspaceApp() {
                 </span>
               </div>
 
-              {/* 2. EN-TÊTE DU TABLEAU DE BORD ADAPTÉ AU PROFIL (EXACT IMAGE 2) */}
+              {/* 2. EN-TÊTE DU TABLEAU DE BORD (BOUTONS D'ACCÈS DISCONTINUS & RECHERCHE FRANCE COMPÉTENCES) */}
               <div className="fc-fiche-header">
-                <h1 className="fc-fiche-title">
-                  {currentProfileConfig.title}
-                </h1>
-
-                {/* Blocs d'état avec bordure en pointillés (Image 2) */}
-                <div className="fc-dashed-tags-row">
-                  {/* Tag 1 : Profil utilisateur avec menu de changement direct */}
-                  <div 
-                    className="fc-dashed-tag black clickable"
-                    onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
-                    title="Cliquez pour changer de profil utilisateur"
-                  >
-                    <span className="fc-dashed-tag__label">
-                      <span>Profil actif :</span>
-                      <ChevronDown size={12} />
+                
+                {/* Ligne supérieure : Boutons d'accès discontinus (Boîte, Connexion/Profil, Notifications) */}
+                <div className="fc-header-top-row">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 800, color: '#0c0d0e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      Espace {currentProfileConfig.shortLabel}
                     </span>
-                    <span className="fc-dashed-tag__val">{currentProfileConfig.shortLabel}</span>
+                    <span style={{ fontSize: '12px', color: '#64748b' }}>•</span>
+                    <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>{currentProfileConfig.ficheCode}</span>
+                  </div>
 
-                    {/* Menu déroulant pour basculer de profil */}
-                    {isProfileDropdownOpen && (
-                      <div className="fc-profile-dropdown" onClick={(e) => e.stopPropagation()}>
-                        <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b', padding: '6px 10px 8px 10px', borderBottom: '1px solid #f1f5f9' }}>
-                          Sélectionnez votre profil
-                        </div>
-                        {Object.entries(profileConfigs).map(([key, conf]) => (
-                          <div 
-                            key={key}
-                            className={`fc-profile-dropdown__item ${userProfile === key ? 'is-selected' : ''}`}
-                            onClick={() => {
-                              setUserProfile(key);
-                              setIsProfileDropdownOpen(false);
-                            }}
-                          >
-                            <div style={{ marginTop: '2px' }}>
-                              {key === 'Lawyer' && <Scale size={16} color="#0c0d0e" />}
-                              {key === 'Enterprise' && <ShieldCheck size={16} color="#0245a4" />}
-                              {key === 'Particular' && <FileCheck size={16} color="#468000" />}
-                              {key === 'Student' && <BookOpen size={16} color="#d97706" />}
-                            </div>
-                            <div>
-                              <div className="fc-profile-dropdown__item-title">{conf.label}</div>
-                              <div className="fc-profile-dropdown__item-desc">{conf.reference}</div>
-                            </div>
+                  <div className="fc-header-user-actions">
+                    {/* Bouton 1 : Boîte de réception / Messagerie */}
+                    <button 
+                      className="fc-dashed-action-btn"
+                      onClick={() => setActiveTab('dossiers')}
+                      title="Accéder à ma boîte et dossiers"
+                    >
+                      <Inbox size={16} />
+                      <span>Ma Boîte</span>
+                      <span className="fc-dashed-badge">{dossiersSalaries.length}</span>
+                    </button>
+
+                    {/* Bouton 2 : Notifications sociales / légales */}
+                    <button 
+                      className="fc-dashed-action-btn"
+                      onClick={() => setActiveTab('news')}
+                      title="Voir les alertes et réformes récentes"
+                    >
+                      <Bell size={16} />
+                      <span>Notifications</span>
+                      <span className="fc-dashed-badge">3</span>
+                    </button>
+
+                    {/* Bouton 3 : Connexion / Profil utilisateur (avec menu de profil) */}
+                    <div style={{ position: 'relative' }}>
+                      <button 
+                        className="fc-dashed-action-btn green"
+                        onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+                        title="Gérer mon compte & profil"
+                      >
+                        <User size={16} />
+                        <span>Connexion / {currentProfileConfig.shortLabel}</span>
+                        <ChevronDown size={14} />
+                      </button>
+
+                      {/* Menu déroulant de profil utilisateur */}
+                      {isProfileDropdownOpen && (
+                        <div className="fc-profile-dropdown" onClick={(e) => e.stopPropagation()}>
+                          <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b', padding: '6px 10px 8px 10px', borderBottom: '1px solid #f1f5f9' }}>
+                            Changer de profil actif
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Tag 2 : Code de la fiche officielle */}
-                  <div className="fc-dashed-tag black">
-                    <span className="fc-dashed-tag__label">Code de la fiche :</span>
-                    <span className="fc-dashed-tag__val">{currentProfileConfig.ficheCode}</span>
-                  </div>
-
-                  {/* Tag 3 : État du compte / conformité */}
-                  <div className="fc-dashed-tag green">
-                    <span className="fc-dashed-tag__label">Etat :</span>
-                    <span className="fc-dashed-tag__val">Active</span>
+                          {Object.entries(profileConfigs).map(([key, conf]) => (
+                            <div 
+                              key={key}
+                              className={`fc-profile-dropdown__item ${userProfile === key ? 'is-selected' : ''}`}
+                              onClick={() => {
+                                setUserProfile(key);
+                                setIsProfileDropdownOpen(false);
+                              }}
+                            >
+                              <div style={{ marginTop: '2px' }}>
+                                {key === 'Lawyer' && <Scale size={16} color="#0c0d0e" />}
+                                {key === 'Enterprise' && <ShieldCheck size={16} color="#0245a4" />}
+                                {key === 'Particular' && <FileCheck size={16} color="#468000" />}
+                                {key === 'Student' && <BookOpen size={16} color="#d97706" />}
+                              </div>
+                              <div>
+                                <div className="fc-profile-dropdown__item-title">{conf.label}</div>
+                                <div className="fc-profile-dropdown__item-desc">{conf.reference}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
-                {/* Actions sous la fiche (Télécharger, Aide en ligne, Référence) */}
+                {/* 3. BARRE DE RECHERCHE CENTRÉE BAS (EXACT FRANCE COMPÉTENCES IMAGE 2) */}
+                <div className="fc-search-container">
+                  <div 
+                    className="fc-search-pill" 
+                    onClick={() => setIsCmdOpen(true)}
+                  >
+                    <input 
+                      type="text" 
+                      className="fc-search-pill__input"
+                      placeholder="Rechercher une certification, un article du code, une simulation..."
+                      readOnly
+                    />
+                    <span className="fc-search-pill__shortcut">⌘K</span>
+                    <button 
+                      className="fc-search-pill__submit" 
+                      aria-label="Lancer la recherche"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setIsCmdOpen(true);
+                      }}
+                    >
+                      <Search size={18} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Ligne d'actions sous la recherche (Télécharger la synthèse, Référence officielle) */}
                 <div className="fc-fiche-subactions">
                   <button 
                     className="fc-text-action-btn"
@@ -779,10 +825,10 @@ export default function WorkspaceApp() {
 
                   <button 
                     className="fc-text-action-btn"
-                    onClick={() => setIsCmdOpen(true)}
+                    onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
                   >
-                    <Search size={14} />
-                    <span>Rechercher dans Socialeg (⌘K)</span>
+                    <Scale size={14} />
+                    <span>Lancer un calcul d'indemnité</span>
                   </button>
 
                   <div className="fc-text-action-ref">
