@@ -709,15 +709,10 @@ export default function WorkspaceApp() {
                 </span>
               </div>
 
-              {/* 2. EN-TÊTE DU TABLEAU DE BORD (BOUTONS D'ACCÈS DISCONTINUS & RECHERCHE FRANCE COMPÉTENCES) */}
+              {/* 2. EN-TÊTE DU TABLEAU DE BORD (BOUTONS D'ACCÈS À GAUCHE & RECHERCHE À DROITE SUR LA MÊME LIGNE) */}
               <div className="fc-fiche-header">
-                
-                {/* Ligne supérieure : Titre "Tableau de bord" et Boutons d'accès discontinus (Boîte, Notifications, Profil / Connexion) */}
-                <div className="fc-header-top-row">
-                  <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#0c0d0e', margin: 0, letterSpacing: '-0.02em' }}>
-                    Tableau de bord
-                  </h2>
-
+                <div className="fc-header-single-row">
+                  {/* Boutons d'accès utilisateur à gauche */}
                   <div className="fc-header-user-actions">
                     {/* Bouton 1 : Boîte de réception / Messagerie */}
                     <button 
@@ -741,11 +736,10 @@ export default function WorkspaceApp() {
                       <span className="fc-dashed-badge">3</span>
                     </button>
 
-                    {/* Bouton 3 : Connexion ou Profil selon état de connexion (sans menu déroulant) */}
+                    {/* Bouton 3 : Connexion ou Profil selon état de connexion */}
                     <button 
                       className="fc-dashed-action-btn green"
                       onClick={() => {
-                        // Bascule simple vers la page profil ou modale
                         setActiveTab('dossiers');
                       }}
                       title={isAuthenticated ? "Voir mon Profil" : "Se connecter"}
@@ -754,31 +748,31 @@ export default function WorkspaceApp() {
                       <span>{isAuthenticated ? 'Profil' : 'Connexion'}</span>
                     </button>
                   </div>
-                </div>
 
-                {/* 3. BARRE DE RECHERCHE CENTRÉE BAS (EXACT FRANCE COMPÉTENCES IMAGE 2) */}
-                <div className="fc-search-container" style={{ margin: '12px 0 0 0' }}>
-                  <div 
-                    className="fc-search-pill" 
-                    onClick={() => setIsCmdOpen(true)}
-                  >
-                    <input 
-                      type="text" 
-                      className="fc-search-pill__input"
-                      placeholder="Rechercher une certification, un article du code, une simulation..."
-                      readOnly
-                    />
-                    <span className="fc-search-pill__shortcut">⌘K</span>
-                    <button 
-                      className="fc-search-pill__submit" 
-                      aria-label="Lancer la recherche"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setIsCmdOpen(true);
-                      }}
+                  {/* Zone de recherche à droite avec hauteur cohérente */}
+                  <div className="fc-search-container-inline">
+                    <div 
+                      className="fc-search-pill" 
+                      onClick={() => setIsCmdOpen(true)}
                     >
-                      <Search size={18} />
-                    </button>
+                      <input 
+                        type="text" 
+                        className="fc-search-pill__input"
+                        placeholder="Rechercher une certification, un article du code, une simulation..."
+                        readOnly
+                      />
+                      <span className="fc-search-pill__shortcut">⌘K</span>
+                      <button 
+                        className="fc-search-pill__submit" 
+                        aria-label="Lancer la recherche"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsCmdOpen(true);
+                        }}
+                      >
+                        <Search size={16} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
