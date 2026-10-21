@@ -361,9 +361,9 @@
 
 .socialeg-content-centered {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 40px 48px 80px 48px;
+  padding: 32px 32px 80px 32px;
   box-sizing: border-box;
 }
 
@@ -1578,10 +1578,62 @@
    Inspiré directement de la fiche officielle France Compétences RNCP
    ========================================================================== */
 
+/* ==========================================================================
+   TOPBAR HORIZONTALE PLEIN ÉCRAN (REMPLACE LA SIDEBAR GAUCHE)
+   ========================================================================== */
+.fc-desktop-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--ft-border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.fc-desktop-topbar__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  height: 64px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fc-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fc-nav-btn {
+  background: transparent;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fc-nav-btn:hover {
+  background-color: #f1f5f9;
+  color: #0c0d0e;
+}
+
+.fc-nav-btn.active {
+  background-color: #0c0d0e;
+  color: #ffffff;
+  font-weight: 700;
+}
+
 /* 1. Header Banner & Titre générique */
 .fc-banner-generic {
   position: relative;
   background: linear-gradient(135deg, #0a192f 0%, #0f3d2e 60%, #173f35 100%);
+
   padding: 36px 48px 30px 48px;
   border-radius: 16px 16px 0 0;
   color: #ffffff;

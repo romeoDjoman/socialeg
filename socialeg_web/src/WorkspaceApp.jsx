@@ -570,156 +570,69 @@ export default function WorkspaceApp() {
 
   return (
     <div className="socialeg-desktop-app">
-      {/* 1. SIDEBAR ÉPURÉE */}
-      <aside 
-        className="socialeg-desktop-sidebar"
-        style={{ width: `${sidebarWidth}px` }}
-      >
-        <div 
-          ref={resizerRef}
-          className={`sidebar-resizer-handle ${isResizing ? 'is-resizing' : ''}`}
-          onMouseDown={startResizing}
-          title="Faire glisser pour redimensionner"
-        />
-
-        <div className="socialeg-sidebar-scroll">
-          {/* Brand header */}
-          <div className="socialeg-app-brand">
-            <Link to="/" className="socialeg-brand-title">
-              <div className="socialeg-brand-logo-icon">
+      {/* 2. ESPACE DE TRAVAIL PRINCIPAL (PLEIN ÉCRAN - SANS BARRE LATÉRALE GAUCHE) */}
+      <main className="socialeg-main-viewport">
+        {/* Navigation supérieure élégante & institutionnelle */}
+        <header className="fc-desktop-topbar">
+          <div className="fc-desktop-topbar__inner">
+            <Link to="/" className="socialeg-brand-title" style={{ fontSize: '18px' }}>
+              <div className="socialeg-brand-logo-icon" style={{ width: '28px', height: '28px' }}>
                 <Scale size={16} />
               </div>
               <span>Socialeg</span>
+              <span className="socialeg-brand-badge" style={{ fontSize: '10px' }}>Officiel</span>
             </Link>
-            <span className="socialeg-brand-badge">Entreprise</span>
-          </div>
 
-          {/* Trigger ⌘K */}
-          <button 
-            className="socialeg-cmd-trigger"
-            onClick={() => setIsCmdOpen(true)}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Search size={14} />
-              <span>Rechercher un simulateur...</span>
-            </div>
-            <kbd className="socialeg-cmd-kbd">⌘K</kbd>
-          </button>
+            <nav className="fc-desktop-nav">
+              <button 
+                className={`fc-nav-btn ${activeTab === 'hub' ? 'active' : ''}`}
+                onClick={() => setActiveTab('hub')}
+              >
+                Simulateurs & Droits
+              </button>
+              <button 
+                className={`fc-nav-btn ${activeTab === 'resources' ? 'active' : ''}`}
+                onClick={() => setActiveTab('resources')}
+              >
+                Textes & Codes
+              </button>
+              <button 
+                className={`fc-nav-btn ${activeTab === 'news' ? 'active' : ''}`}
+                onClick={() => setActiveTab('news')}
+              >
+                Actualités & Réformes
+              </button>
+              <button 
+                className={`fc-nav-btn ${activeTab === 'analyses' ? 'active' : ''}`}
+                onClick={() => setActiveTab('analyses')}
+              >
+                Revues & Analyses
+              </button>
+              <button 
+                className={`fc-nav-btn ${activeTab === 'dossiers' ? 'active' : ''}`}
+                onClick={() => setActiveTab('dossiers')}
+              >
+                Dossiers Salariés ({dossiersSalaries.length})
+              </button>
+            </nav>
 
-          {/* Navigation Latérale */}
-          
-          {/* SECTION 1 : APPLICATION SOCIALEG */}
-          <div className="socialeg-sidebar-group">
-            <div className="socialeg-group-title">Application Socialeg</div>
-            
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'news' ? 'active' : ''}`}
-              onClick={() => setActiveTab('news')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <Newspaper size={16} />
-                <span>Actualités & Réformes</span>
-              </div>
-              <span className="socialeg-item-badge">{mobileNews.length}</span>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'resources' ? 'active' : ''}`}
-              onClick={() => setActiveTab('resources')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <BookOpen size={16} />
-                <span>Textes & Codes Ivoiriens</span>
-              </div>
-              <span className="socialeg-item-badge">{mobileResources.length}</span>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'analyses' ? 'active' : ''}`}
-              onClick={() => setActiveTab('analyses')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <FileText size={16} />
-                <span>Analyses & Décryptages</span>
-              </div>
-              <span className="socialeg-item-badge">{mobileAnalyses.length}</span>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'guides' ? 'active' : ''}`}
-              onClick={() => setActiveTab('guides')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <FileSpreadsheet size={16} />
-                <span>Fiches & Modèles Types</span>
-              </div>
-              <span className="socialeg-item-badge">{mobileTools.length}</span>
-            </div>
-          </div>
-
-          {/* SECTION 2 : OUTILS PRO & SIMULATEURS */}
-          <div className="socialeg-sidebar-group" style={{ marginTop: '16px' }}>
-            <div className="socialeg-group-title">Outils & Simulateurs Pro</div>
-            
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'hub' ? 'active' : ''}`}
-              onClick={() => { setActiveTab('hub'); setCurrentStep(1); }}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <Calculator size={16} />
-                <span>Catalogue des Simulateurs</span>
-              </div>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'sim-licenciement' ? 'active' : ''}`}
-              onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <Scale size={16} />
-                <span>Simulateur Licenciement & STC</span>
-              </div>
-            </div>
-
-            <div 
-              className={`socialeg-sidebar-item ${activeTab === 'dossiers' ? 'active' : ''}`}
-              onClick={() => setActiveTab('dossiers')}
-            >
-              <div className="socialeg-sidebar-item-left">
-                <FolderOpen size={16} />
-                <span>Dossiers Salariés & Calculs</span>
-              </div>
-              <span className="socialeg-item-badge">{dossiersSalaries.length}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="socialeg-sidebar-footer">
-          <div className="socialeg-profile-card">
-            <div className="socialeg-profile-info">
-              <div className="socialeg-avatar">DRH</div>
-              <div>
-                <div className="socialeg-user-name">Cabinet & Société CI</div>
-                <div className="socialeg-user-role">Licence Entreprise Active</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <button 
+                className="socialeg-cmd-trigger"
+                onClick={() => setIsCmdOpen(true)}
+                style={{ padding: '6px 14px', borderRadius: '8px' }}
+              >
+                <Search size={14} />
+                <span>Rechercher...</span>
+                <span className="socialeg-cmd-kbd">⌘K</span>
+              </button>
+              <div className="socialeg-avatar" style={{ width: '30px', height: '30px', fontSize: '11.5px' }}>
+                DRH
               </div>
             </div>
           </div>
+        </header>
 
-          <div style={{ marginTop: '12px', padding: '0 6px' }}>
-            <Link 
-              to="/" 
-              style={{ fontSize: '12.5px', color: '#555b63', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 600 }}
-            >
-              <span>Voir la page d'accueil</span>
-              <ArrowUpRight size={13} />
-            </Link>
-          </div>
-        </div>
-      </aside>
-
-      {/* 2. ESPACE DE TRAVAIL PRINCIPAL */}
-      <main className="socialeg-main-viewport">
         <div className="socialeg-content-centered">
           
           {/* =========================================================================
