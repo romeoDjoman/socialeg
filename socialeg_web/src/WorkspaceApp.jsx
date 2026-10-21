@@ -845,7 +845,7 @@ export default function WorkspaceApp() {
                     <div className="fc-flash-info__header">
                       <div className="fc-flash-badge-row">
                         <span className="fc-flash-pill">
-                          <Zap size={13} fill="#059669" color="#059669" />
+                          <Zap size={13} fill="#10b981" color="#10b981" />
                           <span>FLASH INFO SOCIALEG</span>
                         </span>
                         <span className="fc-flash-jurisdiction">
