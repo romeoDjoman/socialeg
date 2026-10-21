@@ -40,7 +40,8 @@ import {
   ListTree,
   Inbox,
   User,
-  Bell
+  Bell,
+  Zap
 } from 'lucide-react';
 import { useAuthStore } from './store/useAuthStore';
 import './styles/socialeg-desktop.css';
@@ -235,6 +236,47 @@ export default function WorkspaceApp() {
   const currentProfileConfig = profileConfigs[userProfile] || profileConfigs.Lawyer;
 
 
+
+  // Données de Veille Juridique Flash Info Côte d'Ivoire
+  const [activeFlashIndex, setActiveFlashIndex] = useState(0);
+  const flashLegalNews = [
+    {
+      id: 1,
+      tag: "SMIG 2026",
+      title: "Revalorisation du SMIG à 75 000 FCFA & révision de la grille conventionnelle interprofessionnelle",
+      source: "Décret exécutif • Ministère de l'Emploi",
+      date: "14 Oct. 2026",
+      details: "Application stricte de la revalorisation du SMIG à 75 000 FCFA. Les employeurs sont tenus de réajuster les salaires de base sous peine de sanctions des inspecteurs du travail.",
+      actionTab: "news"
+    },
+    {
+      id: 2,
+      tag: "JURISPRUDENCE SOCIALE",
+      title: "Cour d'Appel d'Abidjan : rappel impératif du plafond légal de 20 mois pour licenciement abusif",
+      source: "Arrêt n° 412/2026 • Chambre Sociale",
+      date: "08 Oct. 2026",
+      details: "L'article 18 du Code du travail interdit expressément toute allocation de dommages et intérêts excédant 20 mois de salaire brut, y compris en cas de rupture vexatoire.",
+      actionTab: "analyses"
+    },
+    {
+      id: 3,
+      tag: "CONFORMITÉ CNPS",
+      title: "Dématérialisation obligatoire des déclarations e-CNPS et attestations de régularité sociale",
+      source: "Circulaire générale CNPS Côte d'Ivoire",
+      date: "02 Oct. 2026",
+      details: "Toutes les cotisations retraite, accidents du travail et prestations familiales doivent être certifiées et télédéclarées en ligne sans délai de grâce.",
+      actionTab: "resources"
+    },
+    {
+      id: 4,
+      tag: "RÉFORME CONTRACTUELLE",
+      title: "Encadrement du télétravail : obligation de prise en charge des charges d'énergie et de connexion",
+      source: "Commission Paritaire Mixte CGECI - Syndicats",
+      date: "26 Sept. 2026",
+      details: "Les avenants télétravail doivent mentionner l'indemnité forfaitaire de connexion et garantir le respect effectif du repos légal hebdomadaire.",
+      actionTab: "news"
+    }
+  ];
 
   // Données de parité avec la version Mobile (Côte d'Ivoire)
   const [mobileNews] = useState([
@@ -778,57 +820,91 @@ export default function WorkspaceApp() {
               </div>
 
 
-              {/* 3. CARTE "L'ESSENTIEL" DYNAMIQUE (Bandeau latéral bleu France Compétences) */}
-              <div className="fc-card-essential__wrapper">
-                <div className="fc-card-essential">
-                  <div className="fc-card-essential__strip"></div>
-                  <div className="fc-card-essential__content">
-                    <p className="fc-card-essential__title">L'essentiel du profil</p>
-                    <div className="fc-essential-grid">
-                      <div className="fc-essential-item">
-                        <div className="fc-essential-item__icon">
-                          <Scale size={20} />
-                        </div>
-                        <div>
-                          <div className="fc-essential-item__label">{currentProfileConfig.stat1Label}</div>
-                          <div className="fc-essential-item__value">{currentProfileConfig.stat1Val}</div>
-                          <div className="fc-essential-item__sub">{currentProfileConfig.stat1Sub}</div>
-                        </div>
+              {/* 3. ZONE PROFESSIONNELLE FLASH INFO JURIDIQUE IVOIRIEN */}
+              <div className="fc-flash-info__wrapper">
+                <div className="fc-flash-info">
+                  <div className="fc-flash-info__strip"></div>
+                  
+                  <div className="fc-flash-info__content">
+                    {/* En-tête de la zone Flash Info */}
+                    <div className="fc-flash-info__header">
+                      <div className="fc-flash-badge-row">
+                        <span className="fc-flash-pill">
+                          <Zap size={13} fill="#dc2626" color="#dc2626" />
+                          <span>FLASH INFO SOCIALEG</span>
+                        </span>
+                        <span className="fc-flash-jurisdiction">
+                          RÉPUBLIQUE DE CÔTE D'IVOIRE • DROIT SOCIAL & DU TRAVAIL
+                        </span>
                       </div>
 
-                      <div className="fc-essential-item">
-                        <div className="fc-essential-item__icon">
-                          <FileCheck size={20} />
-                        </div>
-                        <div>
-                          <div className="fc-essential-item__label">{currentProfileConfig.stat2Label}</div>
-                          <div className="fc-essential-item__value">{currentProfileConfig.stat2Val}</div>
-                          <div className="fc-essential-item__sub">{currentProfileConfig.stat2Sub}</div>
-                        </div>
-                      </div>
-
-                      <div className="fc-essential-item">
-                        <div className="fc-essential-item__icon">
-                          <Coins size={20} />
-                        </div>
-                        <div>
-                          <div className="fc-essential-item__label">{currentProfileConfig.stat3Label}</div>
-                          <div className="fc-essential-item__value">{currentProfileConfig.stat3Val}</div>
-                          <div className="fc-essential-item__sub">{currentProfileConfig.stat3Sub}</div>
-                        </div>
-                      </div>
-
-                      <div className="fc-essential-item">
-                        <div className="fc-essential-item__icon">
-                          <ShieldCheck size={20} />
-                        </div>
-                        <div>
-                          <div className="fc-essential-item__label">{currentProfileConfig.stat4Label}</div>
-                          <div className="fc-essential-item__value">{currentProfileConfig.stat4Val}</div>
-                          <div className="fc-essential-item__sub">{currentProfileConfig.stat4Sub}</div>
-                        </div>
+                      <div className="fc-flash-nav-controls">
+                        <span className="fc-flash-counter">
+                          {activeFlashIndex + 1} / {flashLegalNews.length}
+                        </span>
+                        <button 
+                          className="fc-flash-arrow-btn"
+                          aria-label="Flash précédent"
+                          onClick={() => setActiveFlashIndex((prev) => (prev > 0 ? prev - 1 : flashLegalNews.length - 1))}
+                        >
+                          <ArrowLeft size={13} />
+                        </button>
+                        <button 
+                          className="fc-flash-arrow-btn"
+                          aria-label="Flash suivant"
+                          onClick={() => setActiveFlashIndex((prev) => (prev < flashLegalNews.length - 1 ? prev + 1 : 0))}
+                        >
+                          <ArrowRight size={13} />
+                        </button>
                       </div>
                     </div>
+
+                    {/* Corps dynamique de l'actualité Flash */}
+                    {(() => {
+                      const flash = flashLegalNews[activeFlashIndex];
+                      return (
+                        <div className="fc-flash-item-body" key={flash.id}>
+                          <div className="fc-flash-meta-line">
+                            <span className="fc-flash-tag">{flash.tag}</span>
+                            <span className="fc-flash-dot">•</span>
+                            <span className="fc-flash-source">{flash.source}</span>
+                            <span className="fc-flash-dot">•</span>
+                            <span className="fc-flash-date">{flash.date}</span>
+                          </div>
+
+                          <h3 
+                            className="fc-flash-title"
+                            onClick={() => setActiveTab(flash.actionTab)}
+                          >
+                            {flash.title}
+                          </h3>
+
+                          <p className="fc-flash-details">
+                            {flash.details}
+                          </p>
+
+                          <div className="fc-flash-footer">
+                            <button 
+                              className="fc-flash-link-btn"
+                              onClick={() => setActiveTab(flash.actionTab)}
+                            >
+                              <span>Consulter le texte de loi & la veille complète</span>
+                              <ArrowRight size={13} />
+                            </button>
+                            
+                            <div className="fc-flash-dots-indicator">
+                              {flashLegalNews.map((_, idx) => (
+                                <span 
+                                  key={idx}
+                                  className={`fc-flash-dot-item ${activeFlashIndex === idx ? 'is-active' : ''}`}
+                                  onClick={() => setActiveFlashIndex(idx)}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
               </div>

@@ -1865,7 +1865,210 @@
   margin-left: auto;
 }
 
-/* 3. Carte "L'essentiel" (Bandeau latéral bleu France Compétences, sans ombre) */
+/* 3. Zone Professionnelle Flash Info Juridique Ivoirien (Style France Compétences épuré) */
+.fc-flash-info__wrapper {
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 14px;
+  margin-bottom: 28px;
+  box-shadow: none !important;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.fc-flash-info__wrapper:hover {
+  border-color: #cbd5e1;
+}
+
+.fc-flash-info {
+  display: flex;
+  position: relative;
+}
+
+.fc-flash-info__strip {
+  width: 8px;
+  background: linear-gradient(180deg, #dc2626 0%, #0245a4 100%);
+  flex-shrink: 0;
+}
+
+.fc-flash-info__content {
+  flex: 1;
+  padding: 18px 24px;
+}
+
+.fc-flash-info__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.fc-flash-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fc-flash-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.fc-flash-jurisdiction {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.fc-flash-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fc-flash-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+  margin-right: 4px;
+}
+
+.fc-flash-arrow-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--ft-border-subtle);
+  background-color: #ffffff;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fc-flash-arrow-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+  color: #0c0d0e;
+}
+
+.fc-flash-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.fc-flash-tag {
+  color: #0245a4;
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.fc-flash-dot {
+  color: #cbd5e1;
+}
+
+.fc-flash-source {
+  font-weight: 600;
+  color: #475569;
+}
+
+.fc-flash-date {
+  color: #64748b;
+}
+
+.fc-flash-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0c0d0e;
+  line-height: 1.35;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.fc-flash-title:hover {
+  color: #0245a4;
+}
+
+.fc-flash-details {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.55;
+  margin: 0 0 14px 0;
+}
+
+.fc-flash-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #f8fafc;
+}
+
+.fc-flash-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #0245a4;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  transition: gap 0.15s ease;
+}
+
+.fc-flash-link-btn:hover {
+  gap: 9px;
+  text-decoration: underline;
+}
+
+.fc-flash-dots-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fc-flash-dot-item {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fc-flash-dot-item.is-active {
+  width: 18px;
+  background-color: #0245a4;
+}
+
+/* 4. Carte "L'essentiel" (Conserve les utilitaires grid si nécessaire) */
 .fc-card-essential__wrapper {
   background: #ffffff;
   border: 1px solid var(--ft-border-subtle);
@@ -1873,41 +2076,6 @@
   margin-bottom: 32px;
   box-shadow: none !important;
   overflow: hidden;
-}
-
-.fc-card-essential {
-  display: flex;
-  position: relative;
-}
-
-.fc-card-essential__strip {
-  width: 10px;
-  background: linear-gradient(180deg, #00b5e2 0%, #0245a4 100%);
-  flex-shrink: 0;
-}
-
-.fc-card-essential__content {
-  flex: 1;
-  padding: 24px 32px;
-}
-
-.fc-card-essential__title {
-  font-size: 18px;
-  font-weight: 800;
-  color: #0c0d0e;
-  margin: 0 0 20px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.fc-card-essential__title::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #e2e8f0;
 }
 
 .fc-essential-grid {
