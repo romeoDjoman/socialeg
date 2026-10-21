@@ -581,15 +581,35 @@ export default function WorkspaceApp() {
           {activeTab === 'hub' && (
             <div className="tab-fade-in" key="tab-hub" style={{ paddingBottom: '60px' }}>
               
-              {/* 1. BREADCRUMB CENTRÉ EN HAUT DE PAGE */}
-              <div className="fc-breadcrumb-centered">
-                <span className="fc-breadcrumb__link" onClick={() => setActiveTab('hub')}>Accueil</span>
+              {/* 1. LIENS PRINCIPAUX CENTRÉS EN HAUT DE PAGE (STYLE BREADCRUMB FRANCE COMPÉTENCES) */}
+              <div className="fc-breadcrumb-centered" role="navigation" aria-label="Navigation principale">
+                <span 
+                  className={`fc-breadcrumb__link ${activeTab === 'hub' ? 'is-active' : ''}`}
+                  onClick={() => setActiveTab('hub')}
+                >
+                  Accueil
+                </span>
                 <span className="fc-breadcrumb__sep">›</span>
-                <span className="fc-breadcrumb__link" onClick={() => setActiveTab('resources')}>Trouver une ressource</span>
+                <span 
+                  className={`fc-breadcrumb__link ${activeTab === 'resources' ? 'is-active' : ''}`}
+                  onClick={() => setActiveTab('resources')}
+                >
+                  Textes Officiels
+                </span>
                 <span className="fc-breadcrumb__sep">›</span>
-                <span className="fc-breadcrumb__link" onClick={() => setActiveTab('hub')}>Répertoire des textes & simulateurs professionnels</span>
+                <span 
+                  className={`fc-breadcrumb__link ${activeTab === 'analyses' ? 'is-active' : ''}`}
+                  onClick={() => setActiveTab('analyses')}
+                >
+                  Décryptages
+                </span>
                 <span className="fc-breadcrumb__sep">›</span>
-                <span className="fc-breadcrumb__current">Simulateur & Ruptures de contrat de travail</span>
+                <span 
+                  className={`fc-breadcrumb__link ${activeTab === 'fiches' ? 'is-active' : ''}`}
+                  onClick={() => setActiveTab('fiches')}
+                >
+                  Fiches Pratiques
+                </span>
               </div>
 
               {/* 2. EN-TÊTE DE FICHE OFFICIELLE (EXACT IMAGE 2) */}

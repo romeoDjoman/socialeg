@@ -1600,7 +1600,7 @@
   text-decoration: none;
   font-weight: 500;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: all 0.15s ease;
 }
 
 .fc-breadcrumb__link:hover {
@@ -1608,9 +1608,15 @@
   text-decoration: underline;
 }
 
+.fc-breadcrumb__link.is-active {
+  color: #0c0d0e;
+  font-weight: 700;
+}
+
 .fc-breadcrumb__sep {
   color: #94a3b8;
   font-size: 13px;
+  user-select: none;
 }
 
 .fc-breadcrumb__current {
