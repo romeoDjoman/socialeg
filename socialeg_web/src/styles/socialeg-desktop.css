@@ -2395,6 +2395,309 @@
   }
 }
 
+/* ==========================================================================
+   COCKPIT SOCIALEG : WIDGETS REPÈRES LÉGAUX, DOMAINES ET BENTO GRID
+   ========================================================================== */
 
+/* Carte des Repères Officiels CI dans la sidebar */
+.sc-key-indicators-card {
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: none !important;
+}
 
+.sc-card-badge-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0c0d0e;
+  margin-bottom: 14px;
+}
 
+.sc-indicator-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background-color: #0c0d0e;
+  color: #4ade80;
+}
+
+.sc-indicator-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sc-indicator-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.sc-indicator-item:hover {
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+.sc-indicator-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.sc-indicator-val {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0c0d0e;
+  letter-spacing: -0.01em;
+}
+
+.sc-indicator-val.green {
+  color: #059669;
+}
+
+/* Section centrale : Titre de section épuré */
+.sc-section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  margin-top: 4px;
+}
+
+.sc-section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-section-bar {
+  width: 4px;
+  height: 18px;
+  background-color: #0c0d0e;
+  border-radius: 2px;
+}
+
+.sc-section-title {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0c0d0e;
+  margin: 0;
+}
+
+.sc-section-link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0245a4;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: gap 0.15s ease;
+}
+
+.sc-section-link-more:hover {
+  gap: 7px;
+  text-decoration: underline;
+}
+
+/* Grille Bento Centrale des 4 Outils Phares */
+.sc-bento-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+@media (max-width: 650px) {
+  .sc-bento-tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sc-bento-tool-card {
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.sc-bento-tool-card:hover {
+  border-color: #94a3b8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px rgba(12, 13, 14, 0.08);
+}
+
+.sc-bento-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sc-bento-icon-wrapper {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: #f1f5f9;
+  color: #0c0d0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.sc-bento-tool-card:hover .sc-bento-icon-wrapper {
+  background-color: #0c0d0e;
+  color: #ffffff;
+}
+
+.sc-bento-card-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.sc-bento-card-badge.neutral {
+  background-color: #f8fafc;
+  color: #475569;
+  border-color: #e2e8f0;
+}
+
+.sc-bento-tool-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0c0d0e;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin: 0 0 6px 0;
+}
+
+.sc-bento-tool-desc {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+
+.sc-bento-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid #f8fafc;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0c0d0e;
+}
+
+.sc-bento-tool-card:hover .sc-bento-card-action {
+  color: #0245a4;
+}
+
+/* Grille Dual-Feed Inférieure : Actualités Récentes & Modèles Clés */
+.sc-dual-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 800px) {
+  .sc-dual-feed-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sc-feed-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sc-feed-item-card {
+  background: #ffffff;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sc-feed-item-card:hover {
+  background-color: #fbfcfe;
+  border-color: #cbd5e1;
+}
+
+.sc-feed-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sc-feed-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0245a4;
+}
+
+.sc-feed-date {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.sc-feed-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0c0d0e;
+  line-height: 1.4;
+  margin: 0 0 6px 0;
+}
+
+.sc-feed-desc {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

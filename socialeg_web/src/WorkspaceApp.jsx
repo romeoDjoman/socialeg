@@ -936,547 +936,347 @@ export default function WorkspaceApp() {
               {/* 4. LAYOUT 2 COLONNES (Sommaire interactif à gauche, 8 Blocs/Accordéons à droite) */}
               <div className="fc-certification-layout">
                 
-                {/* Colonne de gauche : Sommaire Sticky à ancre */}
+                {/* Colonne de gauche : Repères Clés CI, Navigation par Domaines & Accompagnement */}
                 <aside className="fc-certification-layout__left">
-                  <nav className="fc-anchors-menu" aria-label="Navigation principale">
+                  
+                  {/* WIDGET 1 : REPÈRES OFFICIELS CÔTE D'IVOIRE */}
+                  <div className="sc-key-indicators-card">
+                    <div className="sc-card-badge-header">
+                      <span className="sc-indicator-pill-badge">
+                        <Scale size={11} />
+                      </span>
+                      <span>Repères Clés CI (2026)</span>
+                    </div>
+
+                    <div className="sc-indicator-list">
+                      <div className="sc-indicator-item">
+                        <span className="sc-indicator-label">SMIG Officiel</span>
+                        <span className="sc-indicator-val green">75 000 FCFA</span>
+                      </div>
+                      <div className="sc-indicator-item">
+                        <span className="sc-indicator-label">Plafond Rupture</span>
+                        <span className="sc-indicator-val">20 mois max</span>
+                      </div>
+                      <div className="sc-indicator-item">
+                        <span className="sc-indicator-label">Durée Travail</span>
+                        <span className="sc-indicator-val">40h / semaine</span>
+                      </div>
+                      <div className="sc-indicator-item">
+                        <span className="sc-indicator-label">Congés Payés</span>
+                        <span className="sc-indicator-val">2,2 j / mois</span>
+                      </div>
+                      <div className="sc-indicator-item">
+                        <span className="sc-indicator-label">Plancher CCIB</span>
+                        <span className="sc-indicator-val">30% à 40%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* WIDGET 2 : DOMAINES JURIDIQUES PHARES (Issus du Mobile) */}
+                  <nav className="fc-anchors-menu" aria-label="Domaines juridiques">
                     <div className="fc-anchors-menu__header">
-                      Navigation & Espaces
+                      Domaines & Bibliothèques
                     </div>
                     
                     <a 
                       className={`fc-anchor-link ${activeTab === 'hub' ? 'is-active' : ''}`}
-                      onClick={() => { setActiveTab('hub'); scrollToAnchor('anchor3'); }}
+                      onClick={() => setActiveTab('hub')}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <Calculator size={16} />
-                        <span>Simulateurs & Droits</span>
+                        <Calculator size={15} />
+                        <span>Simulateurs Opérationnels</span>
                       </div>
-                      <ArrowRight size={14} className="fc-anchor-link__icon" />
+                      <ArrowRight size={13} className="fc-anchor-link__icon" />
                     </a>
 
                     <a 
-                      className={`fc-anchor-link ${activeTab === 'resources' ? 'is-active' : ''}`}
+                      className="fc-anchor-link"
                       onClick={() => setActiveTab('resources')}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <BookOpen size={16} />
-                        <span>Textes & Codes Ivoiriens</span>
+                        <BookOpen size={15} />
+                        <span>Code du Travail 2026</span>
                       </div>
-                      <ArrowRight size={14} className="fc-anchor-link__icon" />
+                      <ArrowRight size={13} className="fc-anchor-link__icon" />
                     </a>
 
                     <a 
-                      className={`fc-anchor-link ${activeTab === 'news' ? 'is-active' : ''}`}
-                      onClick={() => setActiveTab('news')}
+                      className="fc-anchor-link"
+                      onClick={() => setActiveTab('resources')}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <Newspaper size={16} />
-                        <span>Actualités & Réformes</span>
+                        <Briefcase size={15} />
+                        <span>Convention CCIB Cadre</span>
                       </div>
-                      <ArrowRight size={14} className="fc-anchor-link__icon" />
+                      <ArrowRight size={13} className="fc-anchor-link__icon" />
                     </a>
 
                     <a 
-                      className={`fc-anchor-link ${activeTab === 'analyses' ? 'is-active' : ''}`}
-                      onClick={() => setActiveTab('analyses')}
+                      className="fc-anchor-link"
+                      onClick={() => setActiveTab('resources')}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <FileText size={16} />
-                        <span>Revues & Décryptages</span>
+                        <ShieldCheck size={15} />
+                        <span>Prévoyance & CNPS</span>
                       </div>
-                      <ArrowRight size={14} className="fc-anchor-link__icon" />
+                      <ArrowRight size={13} className="fc-anchor-link__icon" />
                     </a>
 
                     <a 
-                      className={`fc-anchor-link ${activeTab === 'guides' ? 'is-active' : ''}`}
-                      onClick={() => setActiveTab('guides')}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <Layers size={16} />
-                        <span>Fiches Pratiques & Modèles</span>
-                      </div>
-                      <ArrowRight size={14} className="fc-anchor-link__icon" />
-                    </a>
-
-                    <a 
-                      className={`fc-anchor-link ${activeTab === 'dossiers' ? 'is-active' : ''}`}
+                      className="fc-anchor-link"
                       onClick={() => setActiveTab('dossiers')}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <FolderOpen size={16} />
-                        <span>Dossiers Salariés ({dossiersSalaries.length})</span>
+                        <FolderOpen size={15} />
+                        <span>Ma Boîte ({dossiersSalaries.length})</span>
                       </div>
-                      <ArrowRight size={14} className="fc-anchor-link__icon" />
+                      <ArrowRight size={13} className="fc-anchor-link__icon" />
                     </a>
                   </nav>
 
-                  {/* Carte d'action d'aide rapide */}
-                  <div style={{ marginTop: '20px', padding: '20px', background: '#ffffff', border: '1px solid var(--ft-border-subtle)', borderRadius: '12px' }}>
-                    <div style={{ fontSize: '13px', fontWeight: 800, color: '#0c0d0e', marginBottom: '8px' }}>
-                      Besoin d'un accompagnement ?
+                  {/* WIDGET 3 : DOSSIERS RÉCENTS & AUDIT RAPIDE */}
+                  <div style={{ marginTop: '20px', padding: '18px', background: '#ffffff', border: '1px solid var(--ft-border-subtle)', borderRadius: '14px' }}>
+                    <div style={{ fontSize: '13px', fontWeight: 800, color: '#0c0d0e', marginBottom: '6px' }}>
+                      Audit & Sécurisation RH
                     </div>
                     <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.5, margin: '0 0 14px 0' }}>
-                      Accédez aux dossiers sauvegardés ou lancez une analyse sur un contrat spécifique.
+                      Vérifiez immédiatement un décompte d'indemnités ou téléchargez un modèle conforme.
                     </p>
                     <button 
-                      className="fc-btn-icon-text"
+                      className="fc-btn-icon-text primary"
                       style={{ width: '100%', justifyContent: 'center' }}
-                      onClick={() => setActiveTab('dossiers')}
+                      onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
                     >
-                      <FolderOpen size={14} />
-                      <span>Mes dossiers récents</span>
+                      <Scale size={14} />
+                      <span>Nouveau calcul certifié</span>
                     </button>
                   </div>
                 </aside>
 
-                {/* Colonne de droite : Les 8 Sections / Accordéons officiels */}
+                {/* Colonne Centrale : Bento Grid des Simulateurs + Flux d'Actualités & Modèles */}
                 <div className="fc-certification-layout__right">
 
-                  {/* ANCRE 1 : AUTORITÉ & TEXTES OFFICIELS */}
-                  <div className={`fc-accordion ${openAccordions.anchor1 ? 'is-open' : ''}`} id="anchor1">
-                    <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor1')}>
-                      <div className="fc-accordion__title-row">
-                        <span className="fc-accordion__num">1</span>
-                        <span>Autorité émettrice & Textes officiels</span>
+                  {/* SECTION 1 : BENTO DES 4 SIMULATEURS CERTIFIÉS (ISSU DE TOOLS_TAB MOBILE) */}
+                  <div>
+                    <div className="sc-section-title-row">
+                      <div className="sc-section-title-wrap">
+                        <div className="sc-section-bar"></div>
+                        <h2 className="sc-section-title">Calculs & Simulateurs Métiers Officiels</h2>
                       </div>
-                      <div className="fc-accordion__toggle-icon">
-                        <ChevronDown size={18} />
-                      </div>
-                    </button>
-                    {openAccordions.anchor1 && (
-                      <div className="fc-accordion__content">
-                        <p style={{ marginBottom: '16px' }}>
-                          Les règles de calcul et de simulation présentées dans ce répertoire sont directement issues des textes adoptés par la <strong>République de Côte d'Ivoire</strong> et des accords collectifs paritaires en vigueur.
-                        </p>
+                      <span style={{ fontSize: '12px', fontWeight: 600, color: '#64748b' }}>
+                        Conforme Loi n° 2015-532 & CCIB
+                      </span>
+                    </div>
 
-                        <div className="fc-table-wrapper">
-                          <table className="fc-table fc-table--vertical">
-                            <tbody>
-                              <tr>
-                                <th>Autorité compétente</th>
-                                <td>Ministère de l'Emploi et de la Protection Sociale (MEPS) / Tribunal du Travail</td>
-                              </tr>
-                              <tr>
-                                <th>Texte législatif socle</th>
-                                <td>Loi n° 2015-532 du 20 juillet 2015 portant Code du travail</td>
-                              </tr>
-                              <tr>
-                                <th>Accords conventionnels</th>
-                                <td>Convention Collective Interprofessionnelle du 20 juillet 1977 (CCIB) et avenants</td>
-                              </tr>
-                              <tr>
-                                <th>Contrôle et conformité</th>
-                                <td>Inspection Générale du Travail et des Lois Sociales (Abidjan & Régions)</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ANCRE 2 : RÉSUMÉ DES SIMULATEURS */}
-                  <div className={`fc-accordion ${openAccordions.anchor2 ? 'is-open' : ''}`} id="anchor2">
-                    <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor2')}>
-                      <div className="fc-accordion__title-row">
-                        <span className="fc-accordion__num">2</span>
-                        <span>Résumé des objectifs et portée des simulateurs</span>
-                      </div>
-                      <div className="fc-accordion__toggle-icon">
-                        <ChevronDown size={18} />
-                      </div>
-                    </button>
-                    {openAccordions.anchor2 && (
-                      <div className="fc-accordion__content">
-                        <h4 style={{ fontSize: '15px', fontWeight: 700, color: '#0c0d0e', margin: '0 0 10px 0' }}>
-                          Objectifs et contexte d'utilisation :
-                        </h4>
-                        <p style={{ marginBottom: '14px' }}>
-                          L'outil permet aux directions des ressources humaines, juristes d'entreprise, délégués du personnel et salariés de simuler en toute transparence l'intégralité des sommes dues lors de la rupture d'un contrat de travail (CDI/CDD) en Côte d'Ivoire.
-                        </p>
-                        <p style={{ marginBottom: '14px' }}>
-                          Il intègre de manière automatisée la règle du Salaire Moyen Mensuel (SMM des 12 derniers mois), l'application des tranches dégressives d'ancienneté, le calcul au trentième des congés payés acquis (règle des 2,2 jours/mois) et la prise en compte du préavis conventionnel.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ANCRE 3 : SIMULATEURS & MODULES DE CALCUL */}
-                  <div className={`fc-accordion ${openAccordions.anchor3 ? 'is-open' : ''}`} id="anchor3">
-                    <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor3')}>
-                      <div className="fc-accordion__title-row">
-                        <span className="fc-accordion__num">3</span>
-                        <span>Simulateurs & Modules de calcul disponibles</span>
-                      </div>
-                      <div className="fc-accordion__toggle-icon">
-                        <ChevronDown size={18} />
-                      </div>
-                    </button>
-                    {openAccordions.anchor3 && (
-                      <div className="fc-accordion__content">
-                        <p style={{ marginBottom: '20px' }}>
-                          Chaque module correspond à un composant de calcul précis et opposable, conforme à la réglementation ivoirienne :
-                        </p>
-
-                        <div className="sim-catalog-grid" style={{ marginTop: 0 }}>
-                          
-                          {/* Module 1 */}
-                          <div 
-                            className="sim-catalog-card"
-                            onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
-                          >
-                            <div>
-                              <div className="sim-catalog-card-icon">
-                                <Scale size={22} />
-                              </div>
-                              <h3 className="sim-catalog-card-title">1°) Indemnité de licenciement</h3>
-                              <p className="sim-catalog-card-desc">
-                                Calcul officiel par tranches : 30% (1re à 5e année), 35% (6e à 10e année) et 40% (au-delà de 10 ans).
-                              </p>
+                    <div className="sc-bento-tools-grid">
+                      {/* Carte 1 : Indemnités de Licenciement & STC */}
+                      <div 
+                        className="sc-bento-tool-card"
+                        onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
+                      >
+                        <div>
+                          <div className="sc-bento-card-header">
+                            <div className="sc-bento-icon-wrapper">
+                              <Scale size={20} />
                             </div>
-                            <div className="sim-catalog-card-footer">
-                              <span className="sim-catalog-card-badge ready">Loi 2015-532 • Décret 96-200</span>
-                              <button 
-                                className="socialeg-btn-pill primary sm"
-                                onClick={(e) => { e.stopPropagation(); setActiveTab('sim-licenciement'); setCurrentStep(1); }}
-                              >
-                                Lancer la simulation
-                              </button>
-                            </div>
+                            <span className="sc-bento-card-badge">Certifié Décret 96-200</span>
                           </div>
+                          <h3 className="sc-bento-tool-title">Indemnités de Licenciement & STC</h3>
+                          <p className="sc-bento-tool-desc">
+                            Décompte complet par tranches d'ancienneté (30%, 35%, 40%), salaire moyen SMM et congés acquis au trentième.
+                          </p>
+                        </div>
+                        <div className="sc-bento-card-action">
+                          <span>Démarrer le calcul (5 étapes)</span>
+                          <ArrowRight size={14} />
+                        </div>
+                      </div>
 
-                          {/* Module 2 */}
-                          <div 
-                            className="sim-catalog-card"
-                            onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(3); }}
-                          >
-                            <div>
-                              <div className="sim-catalog-card-icon">
-                                <Clock size={22} />
-                              </div>
-                              <h3 className="sim-catalog-card-title">2°) Indemnité compensatrice de préavis</h3>
-                              <p className="sim-catalog-card-desc">
-                                Salaire Moyen Mensuel (SMM) multiplié par la durée de préavis non exécuté selon la classification CCIB.
-                              </p>
+                      {/* Carte 2 : Congés Payés & Gratification */}
+                      <div 
+                        className="sc-bento-tool-card"
+                        onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(4); }}
+                      >
+                        <div>
+                          <div className="sc-bento-card-header">
+                            <div className="sc-bento-icon-wrapper">
+                              <Calendar size={20} />
                             </div>
-                            <div className="sim-catalog-card-footer">
-                              <span className="sim-catalog-card-badge ready">CCIB • Décret 96-201</span>
-                              <button 
-                                className="socialeg-btn-pill primary sm"
-                                onClick={(e) => { e.stopPropagation(); setActiveTab('sim-licenciement'); setCurrentStep(3); }}
-                              >
-                                Simuler le préavis
-                              </button>
-                            </div>
+                            <span className="sc-bento-card-badge">2,2 jours / mois</span>
                           </div>
+                          <h3 className="sc-bento-tool-title">Congés Payés & Gratification</h3>
+                          <p className="sc-bento-tool-desc">
+                            Calcul automatisé de l'indemnité compensatrice de congés, majorations d'ancienneté et prorata de gratification.
+                          </p>
+                        </div>
+                        <div className="sc-bento-card-action">
+                          <span>Simuler les droits</span>
+                          <ArrowRight size={14} />
+                        </div>
+                      </div>
 
-                          {/* Module 3 */}
-                          <div 
-                            className="sim-catalog-card"
-                            onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(4); }}
-                          >
-                            <div>
-                              <div className="sim-catalog-card-icon">
-                                <Coins size={22} />
-                              </div>
-                              <h3 className="sim-catalog-card-title">3°) Congés payés & Salaire de présence</h3>
-                              <p className="sim-catalog-card-desc">
-                                Règle impérative des 2,2 jours ouvrables par mois et rémunération journalière basée sur 30 jours calendaires.
-                              </p>
+                      {/* Carte 3 : Préavis & Délais de Rupture */}
+                      <div 
+                        className="sc-bento-tool-card"
+                        onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(3); }}
+                      >
+                        <div>
+                          <div className="sc-bento-card-header">
+                            <div className="sc-bento-icon-wrapper">
+                              <Clock size={20} />
                             </div>
-                            <div className="sim-catalog-card-footer">
-                              <span className="sim-catalog-card-badge ready">Règle 2,2j/m • Art. 25</span>
-                              <button 
-                                className="socialeg-btn-pill primary sm"
-                                onClick={(e) => { e.stopPropagation(); setActiveTab('sim-licenciement'); setCurrentStep(4); }}
-                              >
-                                Simuler les congés
-                              </button>
-                            </div>
+                            <span className="sc-bento-card-badge neutral">Art. 38 CCIB</span>
                           </div>
+                          <h3 className="sc-bento-tool-title">Préavis Légal & Conventionnel</h3>
+                          <p className="sc-bento-tool-desc">
+                            Vérification des durées impératives de préavis pour employés, agents de maîtrise et cadres (1 à 3 mois).
+                          </p>
+                        </div>
+                        <div className="sc-bento-card-action">
+                          <span>Vérifier le délai</span>
+                          <ArrowRight size={14} />
+                        </div>
+                      </div>
 
-                          {/* Module 4 */}
-                          <div 
-                            className="sim-catalog-card"
-                            onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
-                          >
-                            <div>
-                              <div className="sim-catalog-card-icon">
-                                <ShieldCheck size={22} />
-                              </div>
-                              <h3 className="sim-catalog-card-title">4°) Licenciement abusif & Démission</h3>
-                              <p className="sim-catalog-card-desc">
-                                Dommages et intérêts pour préjudice (plafond strict de 20 mois), retenues pour préavis salarié et démission.
-                              </p>
+                      {/* Carte 4 : Plafond Licenciement Abusif */}
+                      <div 
+                        className="sc-bento-tool-card"
+                        onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(5); }}
+                      >
+                        <div>
+                          <div className="sc-bento-card-header">
+                            <div className="sc-bento-icon-wrapper">
+                              <ShieldCheck size={20} />
                             </div>
-                            <div className="sim-catalog-card-footer">
-                              <span className="sim-catalog-card-badge ready">Plafond 20 mois • Art. 18</span>
-                              <button 
-                                className="socialeg-btn-pill primary sm"
-                                onClick={(e) => { e.stopPropagation(); setActiveTab('sim-licenciement'); setCurrentStep(1); }}
-                              >
-                                Simuler le préjudice
-                              </button>
-                            </div>
+                            <span className="sc-bento-card-badge">Plafond 20 Mois</span>
                           </div>
-
+                          <h3 className="sc-bento-tool-title">Riscomètre Rupture Abusive</h3>
+                          <p className="sc-bento-tool-desc">
+                            Baromètre d'exposition juridique selon l'article 18 du Code du travail et jurisprudence de la Cour d'Appel.
+                          </p>
+                        </div>
+                        <div className="sc-bento-card-action">
+                          <span>Évaluer le risque</span>
+                          <ArrowRight size={14} />
                         </div>
                       </div>
-                    )}
+                    </div>
                   </div>
 
-                  {/* ANCRE 4 : CATÉGORIES & STATUTS PROFESSIONNELS */}
-                  <div className={`fc-accordion ${openAccordions.anchor4 ? 'is-open' : ''}`} id="anchor4">
-                    <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor4')}>
-                      <div className="fc-accordion__title-row">
-                        <span className="fc-accordion__num">4</span>
-                        <span>Catégories professionnelles et durées de préavis applicables</span>
-                      </div>
-                      <div className="fc-accordion__toggle-icon">
-                        <ChevronDown size={18} />
-                      </div>
-                    </button>
-                    {openAccordions.anchor4 && (
-                      <div className="fc-accordion__content">
-                        <p style={{ marginBottom: '14px' }}>
-                          Le préavis en droit ivoirien dépend directement du statut socioprofessionnel et de l'ancienneté du collaborateur au sein de l'entreprise :
-                        </p>
-                        
-                        <div className="fc-table-wrapper">
-                          <table className="fc-table">
-                            <thead>
-                              <tr>
-                                <th>Statut professionnel</th>
-                                <th>Ancienneté requise</th>
-                                <th>Durée légale / conventionnelle</th>
-                                <th>Texte d'appui</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td><strong>Cadres & Assimilés</strong></td>
-                                <td>Moins de 6 ans</td>
-                                <td>3 mois</td>
-                                <td>CCIB Art. 34</td>
-                              </tr>
-                              <tr>
-                                <td><strong>Cadres & Assimilés</strong></td>
-                                <td>6 à 11 ans</td>
-                                <td>4 mois</td>
-                                <td>CCIB Art. 34</td>
-                              </tr>
-                              <tr>
-                                <td><strong>Employés & Ouvriers (mensuels)</strong></td>
-                                <td>Jusqu'à 6 ans</td>
-                                <td>1 mois</td>
-                                <td>Décret 96-201</td>
-                              </tr>
-                              <tr>
-                                <td><strong>Employés & Ouvriers (mensuels)</strong></td>
-                                <td>Plus de 6 ans</td>
-                                <td>2 mois</td>
-                                <td>Décret 96-201</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ANCRE 5 : VOIES D'ACCÈS & MOTIFS DE RUPTURE */}
-                  <div className={`fc-accordion ${openAccordions.anchor5 ? 'is-open' : ''}`} id="anchor5">
-                    <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor5')}>
-                      <div className="fc-accordion__title-row">
-                        <span className="fc-accordion__num">5</span>
-                        <span>Modalités de rupture et éligibilité aux indemnités</span>
-                      </div>
-                      <div className="fc-accordion__toggle-icon">
-                        <ChevronDown size={18} />
-                      </div>
-                    </button>
-                    {openAccordions.anchor5 && (
-                      <div className="fc-accordion__content">
-                        <div className="fc-table-wrapper">
-                          <table className="fc-table">
-                            <thead>
-                              <tr>
-                                <th>Motif de rupture</th>
-                                <th>Indemnité de licenciement</th>
-                                <th>Préavis</th>
-                                <th>Congés payés</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td><strong>Licenciement légitime (motif éco/personnel)</strong></td>
-                                <td>✅ Oui (dès 1 an d'ancienneté)</td>
-                                <td>✅ Oui (si non exécuté)</td>
-                                <td>✅ Dû dans tous les cas</td>
-                              </tr>
-                              <tr>
-                                <td><strong>Licenciement pour faute lourde</strong></td>
-                                <td>❌ Exclue (déchéance)</td>
-                                <td>❌ Non dû</td>
-                                <td>✅ Dû dans tous les cas</td>
-                              </tr>
-                              <tr>
-                                <td><strong>Démission du salarié</strong></td>
-                                <td>❌ Non due</td>
-                                <td>Dû par le salarié à l'employeur</td>
-                                <td>✅ Dû dans tous les cas</td>
-                              </tr>
-                              <tr>
-                                <td><strong>Rupture conventionnelle</strong></td>
-                                <td>✅ Au moins égale à l'indemnité légale</td>
-                                <td>Selon accord des parties</td>
-                                <td>✅ Dû dans tous les cas</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ANCRE 6 : LIENS AVEC D'AUTRES DISPOSITIFS */}
-                  <div className={`fc-accordion ${openAccordions.anchor6 ? 'is-open' : ''}`} id="anchor6">
-                    <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor6')}>
-                      <div className="fc-accordion__title-row">
-                        <span className="fc-accordion__num">6</span>
-                        <span>Liens avec d'autres dispositifs & Prévoyance CNPS</span>
-                      </div>
-                      <div className="fc-accordion__toggle-icon">
-                        <ChevronDown size={18} />
-                      </div>
-                    </button>
-                    {openAccordions.anchor6 && (
-                      <div className="fc-accordion__content">
-                        <p style={{ marginBottom: '14px' }}>
-                          Les indemnités de rupture interagissent directement avec les régimes sociaux et fiscaux ivoiriens :
-                        </p>
-                        <ul style={{ paddingLeft: '20px', lineHeight: 1.8 }}>
-                          <li><strong>Régime de retraite CNPS :</strong> L'indemnité de départ à la retraite obéit à la majoration conventionnelle progressive selon l'âge et la carrière.</li>
-                          <li><strong>Certificat de travail & reçu pour solde de tout compte :</strong> Obligation de délivrance sous peine de sanctions civiles (Art. 19 du Code du travail).</li>
-                          <li><strong>Exonération fiscale :</strong> Les indemnités légales de licenciement bénéficient des régimes d'exonération de l'impôt sur les traitements et salaires (ITS) dans la limite des barèmes légaux.</li>
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ANCRE 7 : BASE LÉGALE & DÉCRETS D'APPLICATION */}
-                  <div className={`fc-accordion ${openAccordions.anchor7 ? 'is-open' : ''}`} id="anchor7">
-                    <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor7')}>
-                      <div className="fc-accordion__title-row">
-                        <span className="fc-accordion__num">7</span>
-                        <span>Base légale et décrets d'application</span>
-                      </div>
-                      <div className="fc-accordion__toggle-icon">
-                        <ChevronDown size={18} />
-                      </div>
-                    </button>
-                    {openAccordions.anchor7 && (
-                      <div className="fc-accordion__content">
-                        <div className="fc-table-wrapper">
-                          <table className="fc-table fc-table--vertical">
-                            <tbody>
-                              <tr>
-                                <th>Loi n° 2015-532</th>
-                                <td>Loi du 20 juillet 2015 portant Code du travail ivoirien (Articles 16 à 38)</td>
-                              </tr>
-                              <tr>
-                                <th>Décret n° 96-200</th>
-                                <td>Fixant les modalités de calcul et de versement de l'indemnité de licenciement</td>
-                              </tr>
-                              <tr>
-                                <th>Décret n° 96-201</th>
-                                <td>Déterminant les durées de préavis et conditions d'exécution de la rupture</td>
-                              </tr>
-                              <tr>
-                                <th>Date d'échéance de l'enregistrement</th>
-                                <td><strong>31-12-2028</strong> (Certification continue Socialeg)</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ANCRE 8 : POUR PLUS D'INFORMATIONS & STATISTIQUES */}
-                  <div className={`fc-accordion ${openAccordions.anchor8 ? 'is-open' : ''}`} id="anchor8">
-                    <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor8')}>
-                      <div className="fc-accordion__title-row">
-                        <span className="fc-accordion__num">8</span>
-                        <span>Pour plus d'informations & Données d'usage</span>
-                      </div>
-                      <div className="fc-accordion__toggle-icon">
-                        <ChevronDown size={18} />
-                      </div>
-                    </button>
-                    {openAccordions.anchor8 && (
-                      <div className="fc-accordion__content">
-                        <h4 style={{ fontSize: '15px', fontWeight: 700, color: '#0c0d0e', margin: '0 0 12px 0' }}>
-                          Statistiques d'utilisation des simulateurs :
-                        </h4>
-
-                        <div className="fc-table-wrapper">
-                          <table className="fc-table">
-                            <thead>
-                              <tr>
-                                <th>Année</th>
-                                <th>Simulations générées</th>
-                                <th>Dossiers certifiés conformes</th>
-                                <th>Taux de résolution amiable (en %)</th>
-                                <th>Économie contentieuse moyenne</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td><strong>2026 (En cours)</strong></td>
-                                <td>4 820</td>
-                                <td>4 190</td>
-                                <td>89%</td>
-                                <td>2 450 000 FCFA</td>
-                              </tr>
-                              <tr>
-                                <td><strong>2025</strong></td>
-                                <td>3 640</td>
-                                <td>3 120</td>
-                                <td>86%</td>
-                                <td>2 100 000 FCFA</td>
-                              </tr>
-                              <tr>
-                                <td><strong>2024</strong></td>
-                                <td>1 950</td>
-                                <td>1 680</td>
-                                <td>82%</td>
-                                <td>1 850 000 FCFA</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-
-                        <div style={{ marginTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                  {/* SECTION 2 : DUAL-FEED (ACTUALITÉS & RÉFORMES + FICHES & MODÈLES DU MOBILE) */}
+                  <div>
+                    <div className="sc-dual-feed-grid">
+                      
+                      {/* Colonne Gauche : Dernières Réformes & Actualités (mobileNews) */}
+                      <div className="sc-feed-column">
+                        <div className="sc-section-title-row">
+                          <div className="sc-section-title-wrap">
+                            <div className="sc-section-bar" style={{ backgroundColor: '#0245a4' }}></div>
+                            <h3 className="sc-section-title">Actualités & Réformes CI</h3>
+                          </div>
                           <button 
-                            className="fc-btn-icon-text primary"
-                            onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
+                            className="sc-section-link-more"
+                            onClick={() => setActiveTab('news')}
                           >
-                            <Scale size={15} />
-                            <span>Démarrer un nouveau calcul</span>
-                          </button>
-                          <button 
-                            className="fc-btn-icon-text"
-                            onClick={() => setActiveTab('resources')}
-                          >
-                            <BookOpen size={15} />
-                            <span>Consulter les textes intégraux</span>
+                            <span>Voir tout</span>
+                            <ArrowRight size={13} />
                           </button>
                         </div>
+
+                        {mobileNews.slice(0, 3).map((actu) => (
+                          <div 
+                            key={actu.id} 
+                            className="sc-feed-item-card"
+                            onClick={() => setSelectedArticleForReader(actu)}
+                          >
+                            <div className="sc-feed-tag-row">
+                              <span className="sc-feed-tag">{actu.category}</span>
+                              <span className="sc-feed-date">{actu.date}</span>
+                            </div>
+                            <h4 className="sc-feed-title">{actu.title}</h4>
+                            <p className="sc-feed-desc">{actu.excerpt}</p>
+                          </div>
+                        ))}
                       </div>
-                    )}
+
+                      {/* Colonne Droite : Fiches Pratiques & Modèles de Contrats (mobileTools) */}
+                      <div className="sc-feed-column">
+                        <div className="sc-section-title-row">
+                          <div className="sc-section-title-wrap">
+                            <div className="sc-section-bar" style={{ backgroundColor: '#059669' }}></div>
+                            <h3 className="sc-section-title">Modèles & Guides Pratiques</h3>
+                          </div>
+                          <button 
+                            className="sc-section-link-more"
+                            onClick={() => setActiveTab('guides')}
+                          >
+                            <span>Bibliothèque</span>
+                            <ArrowRight size={13} />
+                          </button>
+                        </div>
+
+                        {mobileTools.slice(0, 3).map((tool) => (
+                          <div 
+                            key={tool.id} 
+                            className="sc-feed-item-card"
+                            onClick={() => setActiveTab('guides')}
+                          >
+                            <div className="sc-feed-tag-row">
+                              <span className="sc-feed-tag" style={{ color: '#059669' }}>{tool.type}</span>
+                              <span className="sc-feed-date">{tool.format}</span>
+                            </div>
+                            <h4 className="sc-feed-title">{tool.title}</h4>
+                            <p className="sc-feed-desc">{tool.desc}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                    </div>
                   </div>
 
+                  {/* SECTION 3 : ACCORDÉON DÉTAILLÉ DE LÉGITIMITÉ OFFICIELLE */}
+                  <div style={{ marginTop: '24px' }}>
+                    <div className={`fc-accordion ${openAccordions.anchor1 ? 'is-open' : ''}`} id="anchor1">
+                      <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor1')}>
+                        <div className="fc-accordion__title-row">
+                          <span className="fc-accordion__num">🏛️</span>
+                          <span>Autorités de Référence, Textes Officiels & Bases Légales</span>
+                        </div>
+                        <div className="fc-accordion__toggle-icon">
+                          <ChevronDown size={18} />
+                        </div>
+                      </button>
+                      {openAccordions.anchor1 && (
+                        <div className="fc-accordion__content">
+                          <p style={{ marginBottom: '14px' }}>
+                            Les règles de calcul et de conformité Socialeg sont directement issues des textes adoptés par la <strong>République de Côte d'Ivoire</strong> :
+                          </p>
+                          <div className="fc-table-wrapper">
+                            <table className="fc-table fc-table--vertical">
+                              <tbody>
+                                <tr>
+                                  <th>Autorité compétente</th>
+                                  <td>Ministère de l'Emploi et de la Protection Sociale (MEPS) / Tribunal du Travail</td>
+                                </tr>
+                                <tr>
+                                  <th>Texte législatif socle</th>
+                                  <td>Loi n° 2015-532 du 20 juillet 2015 portant Code du travail</td>
+                                </tr>
+                                <tr>
+                                  <th>Accords conventionnels</th>
+                                  <td>Convention Collective Interprofessionnelle du 20 juillet 1977 (CCIB) et avenants</td>
+                                </tr>
+                                <tr>
+                                  <th>Barème d'indemnité</th>
+                                  <td>Décret n° 96-200 du 7 mars 1996 (tranches 30%, 35%, 40%)</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
 
