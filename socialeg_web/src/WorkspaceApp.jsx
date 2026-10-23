@@ -42,7 +42,9 @@ import {
   User,
   Bell,
   Zap,
-  Briefcase
+  Briefcase,
+  Command,
+  HelpCircle
 } from 'lucide-react';
 import { useAuthStore } from './store/useAuthStore';
 import './styles/socialeg-desktop.css';
@@ -67,6 +69,9 @@ export default function WorkspaceApp() {
   // Palette de commandes ⌘K
   const [isCmdOpen, setIsCmdOpen] = useState(false);
   const [cmdSearch, setCmdSearch] = useState('');
+
+  // Modal des raccourcis clavier (?)
+  const [isShortcutsModalOpen, setIsShortcutsModalOpen] = useState(false);
 
   // Barre latérale redimensionnable (220px à 420px)
   const [sidebarWidth, setSidebarWidth] = useState(260);
@@ -645,20 +650,93 @@ export default function WorkspaceApp() {
 
   const totalSTC = salairePresence + indemniteLicenciement + indemnitePreavis + indemniteCongesPayes + gratification + indemnitesAbusives;
 
-  // Raccourci clavier ⌘K
+  // =========================================================================
+  // RACCOURCIS CLAVIER GLOBAUX DU LOGICIEL (NATIVE DESKTOP SHORTCUTS)
+  // =========================================================================
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        setIsCmdOpen((prev) => !prev);
-      }
+      const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+      const isModifier = e.metaKey || e.ctrlKey;
+
+      // 1. Touche ESC : Fermeture globale des modales, lecteurs et menus
       if (e.key === 'Escape') {
         setIsCmdOpen(false);
+        setIsShortcutsModalOpen(false);
+        setSelectedDocForReader(null);
+        setSelectedArticleForReader(null);
+        setIsProfileDropdownOpen(false);
+        return;
+      }
+
+      // 2. Touche '?' (Shift + /) : Ouvrir le centre d'aide des raccourcis clavier
+      if ((e.key === '?' || (e.shiftKey && e.key === '/')) && !isInput) {
+        e.preventDefault();
+        setIsShortcutsModalOpen((prev) => !prev);
+        return;
+      }
+
+      // 3. ⌘K ou Ctrl+K : Ouvrir/Fermer la palette de commande universelle
+      if (isModifier && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCmdOpen((prev) => !prev);
+        return;
+      }
+
+      // 4. ⌘B ou Ctrl+B : Basculer / replier la sidebar latérale
+      if (isModifier && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        setSidebarWidth((prev) => (prev > 0 ? 0 : 260));
+        return;
+      }
+
+      // 5. ⌘N ou Ctrl+N : Nouveau calcul / simulateur immédiat
+      if (isModifier && e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        setActiveTab('sim-licenciement');
+        setCurrentStep(1);
+        return;
+      }
+
+      // 6. ⌘/ ou Ctrl+/ : Ouvrir l'aide des raccourcis
+      if (isModifier && e.key === '/') {
+        e.preventDefault();
+        setIsShortcutsModalOpen((prev) => !prev);
+        return;
+      }
+
+      // 7. Navigation par onglets numériques : ⌘1 à ⌘5 (quand on n'est pas dans un champ texte)
+      if (isModifier && ['1', '2', '3', '4', '5'].includes(e.key)) {
+        e.preventDefault();
+        const tabMap = {
+          '1': 'hub',
+          '2': 'resources',
+          '3': 'analyses',
+          '4': 'guides',
+          '5': 'dossiers'
+        };
+        const targetTab = tabMap[e.key];
+        if (targetTab) {
+          setActiveTab(targetTab);
+        }
+        return;
+      }
+
+      // 8. Navigation dans le simulateur pas-à-pas (Alt + ArrowRight / ArrowLeft)
+      if (e.altKey && e.key === 'ArrowRight' && activeTab === 'sim-licenciement') {
+        e.preventDefault();
+        setCurrentStep((s) => Math.min(s + 1, 5));
+        return;
+      }
+      if (e.altKey && e.key === 'ArrowLeft' && activeTab === 'sim-licenciement') {
+        e.preventDefault();
+        setCurrentStep((s) => Math.max(s - 1, 1));
+        return;
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [activeTab]);
 
   // Redimensionnement de la sidebar
   const startResizing = (e) => {
@@ -765,6 +843,18 @@ export default function WorkspaceApp() {
                 >
                   <User size={14} />
                   <span>{isAuthenticated ? 'Profil' : 'Connexion'}</span>
+                </button>
+
+                {/* Bouton 4 : Raccourcis Clavier du Logiciel (?) */}
+                <button 
+                  className="fc-dashed-action-btn"
+                  onClick={() => setIsShortcutsModalOpen(true)}
+                  title="Raccourcis Clavier du Logiciel (?)"
+                  style={{ gap: '6px' }}
+                >
+                  <Command size={13} />
+                  <span>Raccourcis</span>
+                  <span className="fc-dashed-badge" style={{ background: '#f1f5f9', color: '#475569', fontWeight: 800 }}>?</span>
                 </button>
               </div>
 
@@ -2679,13 +2769,105 @@ export default function WorkspaceApp() {
 
               <div 
                 className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('dossiers'); setIsCmdOpen(false); }}
+                onClick={() => { setIsCmdOpen(false); setIsShortcutsModalOpen(true); }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <FolderOpen size={16} />
-                  <span>Consulter les dossiers salariés enregistrés</span>
+                  <HelpCircle size={16} />
+                  <span>Afficher tous les raccourcis clavier du logiciel</span>
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Historique</span>
+                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Aide ( ? )</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 3. BIS : MODALE DES RACCOURCIS CLAVIER LOGICIEL (NATIVE SHORTCUTS DIALOG) */}
+      {isShortcutsModalOpen && (
+        <div className="sc-shortcuts-overlay" onClick={() => setIsShortcutsModalOpen(false)}>
+          <div className="sc-shortcuts-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="sc-shortcuts-header">
+              <h3 className="sc-shortcuts-title">
+                <Command size={18} color="var(--ft-blue-primary)" />
+                <span>Raccourcis Clavier du Logiciel Socialeg</span>
+              </h3>
+              <button 
+                className="reader-btn-icon" 
+                onClick={() => setIsShortcutsModalOpen(false)}
+                title="Fermer (ESC)"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="sc-shortcuts-body">
+              {/* Groupe 1 : Navigation Globale */}
+              <div>
+                <div className="sc-shortcuts-group-title">Navigation Globale & Onglets</div>
+                <div className="sc-shortcuts-grid">
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Accueil & Cockpit</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">1</kbd></div>
+                  </div>
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Textes Officiels & Codes</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">2</kbd></div>
+                  </div>
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Analyses & Jurisprudence</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">3</kbd></div>
+                  </div>
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Fiches & Guides Pratiques</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">4</kbd></div>
+                  </div>
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Dossiers Salariés & Boîte</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">5</kbd></div>
+                  </div>
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Palette de Commandes Rapides</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">K</kbd></div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Groupe 2 : Actions Métier & Moteur RH */}
+              <div>
+                <div className="sc-shortcuts-group-title">Simulateurs & Actions Métier</div>
+                <div className="sc-shortcuts-grid">
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Nouveau calcul / Simulation</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">N</kbd></div>
+                  </div>
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Replier / Ouvrir la Sidebar</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">B</kbd></div>
+                  </div>
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Étape suivante du calcul</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">Alt</kbd><kbd className="sc-kbd">→</kbd></div>
+                  </div>
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Étape précédente du calcul</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">Alt</kbd><kbd className="sc-kbd">←</kbd></div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Groupe 3 : Contrôles d'Interface */}
+              <div>
+                <div className="sc-shortcuts-group-title">Fenêtres, Lecteur & Aide</div>
+                <div className="sc-shortcuts-grid">
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Fermer toute modale / lecteur</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">ESC</kbd></div>
+                  </div>
+                  <div className="sc-shortcut-item">
+                    <span className="sc-shortcut-label">Afficher ce panneau d'aide</span>
+                    <div className="sc-kbd-combo"><kbd className="sc-kbd">?</kbd> <span style={{ fontSize: '11px', color: '#94a3b8' }}>ou</span> <kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">/</kbd></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
