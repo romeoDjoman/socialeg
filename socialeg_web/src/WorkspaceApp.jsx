@@ -41,7 +41,8 @@ import {
   Inbox,
   User,
   Bell,
-  Zap
+  Zap,
+  Briefcase
 } from 'lucide-react';
 import { useAuthStore } from './store/useAuthStore';
 import './styles/socialeg-desktop.css';
