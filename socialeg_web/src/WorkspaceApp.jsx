@@ -106,6 +106,7 @@ export default function WorkspaceApp() {
   const [mobileResourcesFilter, setMobileResourcesFilter] = useState('TOUT');
   const [mobileAnalysesFilter, setMobileAnalysesFilter] = useState('TOUT');
   const [mobileToolsFilter, setMobileToolsFilter] = useState('TOUT');
+  const [selectedLegalDomain, setSelectedLegalDomain] = useState('travail'); // 'travail' | 'prevoyance' | 'fiscalite'
 
   // États du Lecteur Interactif & Immersif (Parité Mobile)
   const [selectedDocForReader, setSelectedDocForReader] = useState(null);
@@ -2060,133 +2061,264 @@ export default function WorkspaceApp() {
              ========================================================================= */}
           {activeTab === 'resources' && (
             <div className="tab-fade-in" key="tab-resources">
+              {/* En-tête Cockpit & Fil d'Ariane */}
               <div className="socialeg-seamless-header">
                 <div className="socialeg-breadcrumbs-inline">
                   <span className="socialeg-breadcrumb-link" onClick={() => setActiveTab('hub')}>Socialeg</span>
                   <span>/</span>
-                  <span className="socialeg-breadcrumb-active">Textes de Lois & Codes</span>
+                  <span className="socialeg-breadcrumb-active">Textes Officiels & Codes</span>
                 </div>
 
                 <div className="socialeg-page-title-row">
                   <div>
-                    <h1 className="socialeg-page-title">Bibliothèque Juridique Intégrale</h1>
+                    <h1 className="socialeg-page-title">Corpus Juridique Officiel de Côte d'Ivoire</h1>
                     <p className="socialeg-page-desc">
-                      Accédez aux textes officiels de la République de Côte d'Ivoire : Code du travail, Code de prévoyance sociale, conventions et décrets d'application.
+                      Base légale exhaustive et certifiée : Code du travail, CCIB, Code de prévoyance sociale (CNPS) et décrets d'application.
                     </p>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, padding: '5px 12px', borderRadius: '6px', background: '#eef4fc', color: '#0245a4' }}>
+                      <ShieldCheck size={14} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '4px' }} />
+                      Textes Consolidés 2026
+                    </span>
                   </div>
                 </div>
               </div>
 
-              {/* Barre de recherche et filtres */}
-              <div className="mobile-features-toolbar">
-                <div className="mobile-features-search">
-                  <Search size={16} />
-                  <input 
-                    type="text" 
-                    placeholder="Rechercher une loi, un décret ou un article..." 
-                    value={mobileSearch}
-                    onChange={(e) => setMobileSearch(e.target.value)}
-                  />
-                </div>
+              {/* Disposition en 2 colonnes Cockpit (Sidebar gauche d'orientation + Centre d'action) */}
+              <div className="sc-cockpit-layout">
+                {/* Colonne Gauche : Navigation Thématique & Indicateurs Légaux Clés */}
+                <aside className="sc-cockpit-sidebar">
+                  {/* Widget 1 : Sélecteur de Domaines Juridiques (Parité Mobile) */}
+                  <div className="sc-sidebar-widget">
+                    <div className="sc-widget-header">
+                      <Layers size={16} />
+                      <span>Domaines Juridiques</span>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      {[
+                        { id: 'travail', name: 'Droit du Travail', icon: Briefcase, count: '3 textes', color: '#0245a4' },
+                        { id: 'prevoyance', name: 'Prévoyance Sociale', icon: ShieldCheck, count: '1 code', color: '#10b981' },
+                        { id: 'fiscalite', name: 'Fiscalité Sociale & Paie', icon: Calculator, count: '2 décrets', color: '#f59e0b' }
+                      ].map((dom) => {
+                        const IconComp = dom.icon;
+                        const isSelected = selectedLegalDomain === dom.id;
+                        return (
+                          <div
+                            key={dom.id}
+                            className={`sc-domain-selector-card ${isSelected ? 'is-active' : ''}`}
+                            style={{ padding: '12px 14px', borderRadius: '10px' }}
+                            onClick={() => {
+                              setSelectedLegalDomain(dom.id);
+                              if (dom.id === 'travail') setMobileResourcesFilter('Travail & Emploi');
+                              else if (dom.id === 'prevoyance') setMobileResourcesFilter('Sécurité Sociale');
+                              else setMobileResourcesFilter('TOUT');
+                            }}
+                          >
+                            <div className="sc-domain-icon-box" style={{ width: '36px', height: '36px', background: `${dom.color}15`, color: dom.color }}>
+                              <IconComp size={18} />
+                            </div>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div style={{ fontSize: '13.5px', fontWeight: 800, color: isSelected ? '#0245a4' : '#0c0d0e' }}>
+                                {dom.name}
+                              </div>
+                              <div style={{ fontSize: '11px', color: '#64748b' }}>
+                                {dom.count}
+                              </div>
+                            </div>
+                            {isSelected && (
+                              <CheckCircle2 size={16} color="#0245a4" />
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
 
-                <div className="mobile-filter-pills">
-                  {['TOUT', 'Travail & Emploi', 'Conventions', 'Sécurité Sociale', 'Indemnités', 'Préavis'].map((cat) => (
-                    <button
-                      key={cat}
-                      className={`filter-pill ${mobileResourcesFilter === cat ? 'active' : ''}`}
-                      onClick={() => setMobileResourcesFilter(cat)}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
+                  {/* Widget 2 : Raccourcis Normatifs & Hiérarchie des Normes */}
+                  <div className="sc-sidebar-widget">
+                    <div className="sc-widget-header">
+                      <Scale size={16} />
+                      <span>Hiérarchie des Normes</span>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12.5px' }}>
+                      <div style={{ padding: '8px 10px', background: '#f8fafc', borderRadius: '6px', borderLeft: '3px solid #0245a4' }}>
+                        <strong style={{ color: '#0c0d0e', display: 'block' }}>1. Lois Fondamentales</strong>
+                        <span style={{ color: '#64748b', fontSize: '11.5px' }}>Loi n° 2015-532 (Code du Travail)</span>
+                      </div>
+                      <div style={{ padding: '8px 10px', background: '#f8fafc', borderRadius: '6px', borderLeft: '3px solid #10b981' }}>
+                        <strong style={{ color: '#0c0d0e', display: 'block' }}>2. Conventions Collectives</strong>
+                        <span style={{ color: '#64748b', fontSize: '11.5px' }}>CCIB du 19 juillet 1977</span>
+                      </div>
+                      <div style={{ padding: '8px 10px', background: '#f8fafc', borderRadius: '6px', borderLeft: '3px solid #f59e0b' }}>
+                        <strong style={{ color: '#0c0d0e', display: 'block' }}>3. Décrets d'Application</strong>
+                        <span style={{ color: '#64748b', fontSize: '11.5px' }}>Décrets 96-200 et 96-201</span>
+                      </div>
+                    </div>
+                  </div>
 
-              {/* Disposition 2 colonnes avec barre latérale contextuelle droite */}
-              <div className="mobile-section-layout">
-                {/* Colonne Principale */}
-                <div className="mobile-main-column">
-                  <div className="mobile-content-grid">
-                    {mobileResources
-                      .filter(r => mobileResourcesFilter === 'TOUT' || r.category === mobileResourcesFilter)
-                      .filter(r => r.title.toLowerCase().includes(mobileSearch.toLowerCase()) || r.desc.toLowerCase().includes(mobileSearch.toLowerCase()))
-                      .map((res) => (
+                  {/* Widget 3 : Veille Récemment Consultés */}
+                  <div className="sc-sidebar-widget">
+                    <div className="sc-widget-header">
+                      <Clock size={16} />
+                      <span>Articles Fréquemment Cités</span>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      {[
+                        { num: 'Art. 18', text: 'Licenciement abusif (plafond 20 mois)', doc: 'Code du Travail' },
+                        { num: 'Art. 36', text: 'Barème indemnité licenciement (30%-40%)', doc: 'CCIB 1977' },
+                        { num: 'Art. 38', text: 'Délais de préavis cadres & employés', doc: 'CCIB 1977' }
+                      ].map((item, idx) => (
                         <div 
-                          key={res.id} 
-                          className="mobile-feature-card"
+                          key={idx}
+                          style={{ padding: '8px 10px', borderRadius: '6px', background: '#ffffff', border: '1px solid #f1f5f9', cursor: 'pointer' }}
                           onClick={() => {
+                            const res = mobileResources[0];
                             setSelectedDocForReader(res);
                             setReaderActiveNodeId(res.nodes?.[0]?.id || null);
                           }}
                         >
-                          <div>
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                              <span className="mobile-card-tag legislation">
-                                {res.type}
-                              </span>
-                              <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ft-accent-green)', background: 'var(--ft-accent-green-bg)', padding: '2px 8px', borderRadius: '4px' }}>
-                                {res.status}
-                              </span>
-                            </div>
-                            <h3 className="mobile-card-title">{res.title}</h3>
-                            <p className="mobile-card-desc">{res.desc}</p>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2px' }}>
+                            <span style={{ fontSize: '11.5px', fontWeight: 800, color: '#0245a4' }}>{item.num}</span>
+                            <span style={{ fontSize: '10.5px', color: '#94a3b8' }}>{item.doc}</span>
                           </div>
-                          <div className="mobile-card-meta">
-                            <span>{res.articlesCount} • {res.category}</span>
-                            <button 
-                              className="socialeg-btn-pill sm"
-                              style={{ border: '1px solid var(--ft-border-subtle)', background: '#ffffff', padding: '4px 10px' }}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedDocForReader(res);
-                                setReaderActiveNodeId(res.nodes?.[0]?.id || null);
-                              }}
-                            >
-                              <BookOpen size={13} />
-                              <span>Ouvrir dans le Lecteur</span>
-                            </button>
-                          </div>
+                          <p style={{ fontSize: '11.5px', color: '#475569', margin: 0, lineHeight: 1.3 }}>{item.text}</p>
                         </div>
                       ))}
-                  </div>
-                </div>
-
-                {/* Colonne Droite Contextuelle */}
-                <aside className="mobile-context-sidebar">
-                  <div className="context-widget-card">
-                    <div className="context-widget-title">
-                      <BookOpen size={16} color="var(--ft-blue-primary)" />
-                      <span>Textes de Référence</span>
-                    </div>
-                    <div className="context-stat-box">
-                      <span className="context-stat-label">Code du Travail</span>
-                      <span className="context-stat-val">Loi 2015-532</span>
-                    </div>
-                    <div className="context-stat-box">
-                      <span className="context-stat-label">Convention Cadre</span>
-                      <span className="context-stat-val">CCIB 1977</span>
-                    </div>
-                    <div className="context-stat-box">
-                      <span className="context-stat-label">Prévoyance Sociale</span>
-                      <span className="context-stat-val">Loi 99-477</span>
-                    </div>
-                  </div>
-
-                  <div className="context-widget-card">
-                    <div className="context-widget-title">
-                      <Scale size={16} color="var(--ft-blue-primary)" />
-                      <span>Barème de Licenciement</span>
-                    </div>
-                    <p style={{ fontSize: '12px', color: 'var(--ft-text-muted)', lineHeight: '1.45', marginBottom: '10px' }}>
-                      Règles des décrets 96-200 :
-                    </p>
-                    <div style={{ fontSize: '12px', color: 'var(--ft-text-body)', display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                      <div>• <strong>1re à 5e année</strong> : 30% du SMM</div>
-                      <div>• <strong>6e à 10e année</strong> : 35% du SMM</div>
-                      <div>• <strong>Au-delà de 10 ans</strong> : 40% du SMM</div>
                     </div>
                   </div>
                 </aside>
+
+                {/* Colonne Centrale : Moteur de Recherche, Filtres & Cartes Juridiques */}
+                <main className="sc-cockpit-main">
+                  {/* Barre d'outils de recherche intégrée */}
+                  <div className="mobile-features-toolbar" style={{ margin: 0 }}>
+                    <div className="mobile-features-search" style={{ flex: 1 }}>
+                      <Search size={16} />
+                      <input 
+                        type="text" 
+                        placeholder="Rechercher un mot-clé (ex: préavis, faute lourde, CNPS, indemnité)..." 
+                        value={mobileSearch}
+                        onChange={(e) => setMobileSearch(e.target.value)}
+                      />
+                      {mobileSearch && (
+                        <button 
+                          onClick={() => setMobileSearch('')} 
+                          style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', padding: '0 4px' }}
+                        >
+                          <X size={14} />
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="mobile-filter-pills">
+                      {['TOUT', 'Travail & Emploi', 'Conventions', 'Sécurité Sociale', 'Indemnités', 'Préavis'].map((cat) => (
+                        <button
+                          key={cat}
+                          className={`filter-pill ${mobileResourcesFilter === cat ? 'active' : ''}`}
+                          onClick={() => setMobileResourcesFilter(cat)}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Bannière Domaine Actif */}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 18px', background: '#ffffff', borderRadius: '10px', border: '1px solid var(--ft-border-subtle)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <BookOpen size={18} color="#0245a4" />
+                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: '#0c0d0e' }}>
+                        {mobileResourcesFilter === 'TOUT' ? 'Tous les textes et codes répertoriés' : `Filtre actif : ${mobileResourcesFilter}`}
+                      </span>
+                    </div>
+                    <span style={{ fontSize: '12px', color: '#64748b' }}>
+                      {mobileResources
+                        .filter(r => mobileResourcesFilter === 'TOUT' || r.category === mobileResourcesFilter)
+                        .filter(r => r.title.toLowerCase().includes(mobileSearch.toLowerCase()) || r.desc.toLowerCase().includes(mobileSearch.toLowerCase()))
+                        .length} document(s) disponible(s)
+                    </span>
+                  </div>
+
+                  {/* Liste des Cartes Légales avec Aperçu des Livres / Chapitres */}
+                  <div className="sc-legal-cards-grid">
+                    {mobileResources
+                      .filter(r => mobileResourcesFilter === 'TOUT' || r.category === mobileResourcesFilter)
+                      .filter(r => r.title.toLowerCase().includes(mobileSearch.toLowerCase()) || r.desc.toLowerCase().includes(mobileSearch.toLowerCase()))
+                      .map((res) => {
+                        const isCode = res.type.includes('Code') || res.type.includes('Loi');
+                        const isConvention = res.type.includes('Convention');
+                        const badgeClass = isCode ? 'code' : isConvention ? 'convention' : 'decret';
+
+                        return (
+                          <div 
+                            key={res.id} 
+                            className="sc-legal-doc-card"
+                            onClick={() => {
+                              setSelectedDocForReader(res);
+                              setReaderActiveNodeId(res.nodes?.[0]?.id || null);
+                            }}
+                          >
+                            <div className="sc-legal-doc-header">
+                              <div className="sc-legal-doc-main">
+                                <div className="sc-legal-doc-icon">
+                                  {isCode ? <BookOpen size={22} /> : isConvention ? <Scale size={22} /> : <FileText size={22} />}
+                                </div>
+                                <div style={{ flex: 1 }}>
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                    <span className={`sc-legal-type-badge ${badgeClass}`}>
+                                      {res.type}
+                                    </span>
+                                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#059669', background: '#ecfdf5', padding: '2px 8px', borderRadius: '4px' }}>
+                                      {res.status}
+                                    </span>
+                                    <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>
+                                      • {res.articlesCount}
+                                    </span>
+                                  </div>
+                                  <h3 className="sc-legal-doc-title">{res.title}</h3>
+                                  <p className="sc-legal-doc-desc">{res.desc}</p>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Aperçu des Livres / Titres disponibles (Parité avec la structure mobile) */}
+                            {res.nodes && res.nodes.length > 0 && (
+                              <div className="sc-legal-nodes-preview">
+                                {res.nodes.map((node) => (
+                                  <span key={node.id} className="sc-legal-node-chip">
+                                    <Layers size={11} color="#0245a4" />
+                                    <span>{node.title}</span>
+                                    <strong>({(node.articles || []).length} art.)</strong>
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+
+                            {/* Pied de Carte & Action d'Ouverture du Lecteur Interactif */}
+                            <div className="sc-legal-doc-footer">
+                              <div className="sc-legal-doc-meta">
+                                <span>{res.category}</span>
+                                <span>• Journal Officiel RCI</span>
+                              </div>
+                              <button 
+                                className="sc-legal-doc-btn primary"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedDocForReader(res);
+                                  setReaderActiveNodeId(res.nodes?.[0]?.id || null);
+                                }}
+                              >
+                                <BookOpen size={14} />
+                                <span>Consulter dans le Lecteur</span>
+                                <ArrowRight size={13} />
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                  </div>
+                </main>
               </div>
             </div>
           )}
