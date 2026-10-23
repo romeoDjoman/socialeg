@@ -46,21 +46,22 @@
 }
 
 /* ==========================================================================
-   ANIMATIONS GLOBALES DE TRANSITION
+   ANIMATIONS GLOBALES DE TRANSITION (EFFET VELOUTÉ & FLUIDE STYLE LINEAR/APPLE)
    ========================================================================== */
-@keyframes fadeInUp {
-  from {
+@keyframes tabSmoothEnter {
+  0% {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(4px);
   }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
 .tab-fade-in {
-  animation: fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tabSmoothEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
 }
 
 .socialeg-desktop-app {
