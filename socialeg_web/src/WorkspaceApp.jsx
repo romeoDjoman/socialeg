@@ -725,109 +725,113 @@ export default function WorkspaceApp() {
         <div className="socialeg-content-centered" style={{ paddingTop: '28px' }}>
           
           {/* =========================================================================
+              BARRE PERMANENTE D'ACTIONS & RECHERCHE (STYLE FRANCE COMPÉTENCES)
+             ========================================================================= */}
+          <div className="fc-fiche-header">
+            <div className="fc-header-single-row">
+              {/* Boutons d'accès utilisateur à gauche */}
+              <div className="fc-header-user-actions">
+                {/* Bouton 1 : Boîte de réception / Messagerie */}
+                <button 
+                  className="fc-dashed-action-btn"
+                  onClick={() => setActiveTab('dossiers')}
+                  title="Accéder à ma boîte et dossiers"
+                >
+                  <Inbox size={14} />
+                  <span>Ma Boîte</span>
+                  <span className="fc-dashed-badge">{dossiersSalaries.length}</span>
+                </button>
+
+                {/* Bouton 2 : Notifications sociales / légales */}
+                <button 
+                  className="fc-dashed-action-btn"
+                  onClick={() => setActiveTab('news')}
+                  title="Voir les alertes et réformes récentes"
+                >
+                  <Bell size={14} />
+                  <span>Notifications</span>
+                  <span className="fc-dashed-badge">3</span>
+                </button>
+
+                {/* Bouton 3 : Connexion ou Profil selon état de connexion */}
+                <button 
+                  className="fc-dashed-action-btn green"
+                  onClick={() => {
+                    setActiveTab('dossiers');
+                  }}
+                  title={isAuthenticated ? "Voir mon Profil" : "Se connecter"}
+                >
+                  <User size={14} />
+                  <span>{isAuthenticated ? 'Profil' : 'Connexion'}</span>
+                </button>
+              </div>
+
+              {/* Zone de recherche à droite avec hauteur cohérente */}
+              <div className="fc-search-container-inline">
+                <div 
+                  className="fc-search-pill" 
+                  onClick={() => setIsCmdOpen(true)}
+                >
+                  <input 
+                    type="text" 
+                    className="fc-search-pill__input"
+                    placeholder="Rechercher une certification, un article du code, une simulation..."
+                    readOnly
+                  />
+                  <span className="fc-search-pill__shortcut">⌘K</span>
+                  <button 
+                    className="fc-search-pill__submit" 
+                    aria-label="Lancer la recherche"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsCmdOpen(true);
+                    }}
+                  >
+                    <Search size={16} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* =========================================================================
+              NAVIGATION SPA CENTRÉE : ONGLETS PRINCIPAUX (COMMENCENT APRÈS LA BARRE)
+             ========================================================================= */}
+          <div className="fc-breadcrumb-centered" role="navigation" aria-label="Navigation principale">
+            <span 
+              className={`fc-breadcrumb__link ${activeTab === 'hub' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('hub')}
+            >
+              Accueil
+            </span>
+            <span className="fc-breadcrumb__sep">•</span>
+            <span 
+              className={`fc-breadcrumb__link ${activeTab === 'resources' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('resources')}
+            >
+              Textes Officiels
+            </span>
+            <span className="fc-breadcrumb__sep">•</span>
+            <span 
+              className={`fc-breadcrumb__link ${activeTab === 'analyses' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('analyses')}
+            >
+              Décryptages
+            </span>
+            <span className="fc-breadcrumb__sep">•</span>
+            <span 
+              className={`fc-breadcrumb__link ${activeTab === 'guides' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('guides')}
+            >
+              Fiches Pratiques
+            </span>
+          </div>
+
+          {/* =========================================================================
               VUE 1 : PAGE D'ACCUEIL DES SIMULATEURS (HUB STYLE FRANCE COMPÉTENCES PUR)
              ========================================================================= */}
           {activeTab === 'hub' && (
             <div className="tab-fade-in" key="tab-hub" style={{ paddingBottom: '60px' }}>
-              
-              {/* 1. LIENS PRINCIPAUX CENTRÉS EN HAUT DE PAGE (STYLE BREADCRUMB FRANCE COMPÉTENCES) */}
-              <div className="fc-breadcrumb-centered" role="navigation" aria-label="Navigation principale">
-                <span 
-                  className={`fc-breadcrumb__link ${activeTab === 'hub' ? 'is-active' : ''}`}
-                  onClick={() => setActiveTab('hub')}
-                >
-                  Accueil
-                </span>
-                <span className="fc-breadcrumb__sep">›</span>
-                <span 
-                  className={`fc-breadcrumb__link ${activeTab === 'resources' ? 'is-active' : ''}`}
-                  onClick={() => setActiveTab('resources')}
-                >
-                  Textes Officiels
-                </span>
-                <span className="fc-breadcrumb__sep">›</span>
-                <span 
-                  className={`fc-breadcrumb__link ${activeTab === 'analyses' ? 'is-active' : ''}`}
-                  onClick={() => setActiveTab('analyses')}
-                >
-                  Décryptages
-                </span>
-                <span className="fc-breadcrumb__sep">›</span>
-                <span 
-                  className={`fc-breadcrumb__link ${activeTab === 'fiches' ? 'is-active' : ''}`}
-                  onClick={() => setActiveTab('fiches')}
-                >
-                  Fiches Pratiques
-                </span>
-              </div>
-
-              {/* 2. EN-TÊTE DU TABLEAU DE BORD (BOUTONS D'ACCÈS À GAUCHE & RECHERCHE À DROITE SUR LA MÊME LIGNE) */}
-              <div className="fc-fiche-header">
-                <div className="fc-header-single-row">
-                  {/* Boutons d'accès utilisateur à gauche */}
-                  <div className="fc-header-user-actions">
-                    {/* Bouton 1 : Boîte de réception / Messagerie */}
-                    <button 
-                      className="fc-dashed-action-btn"
-                      onClick={() => setActiveTab('dossiers')}
-                      title="Accéder à ma boîte et dossiers"
-                    >
-                      <Inbox size={14} />
-                      <span>Ma Boîte</span>
-                      <span className="fc-dashed-badge">{dossiersSalaries.length}</span>
-                    </button>
-
-                    {/* Bouton 2 : Notifications sociales / légales */}
-                    <button 
-                      className="fc-dashed-action-btn"
-                      onClick={() => setActiveTab('news')}
-                      title="Voir les alertes et réformes récentes"
-                    >
-                      <Bell size={14} />
-                      <span>Notifications</span>
-                      <span className="fc-dashed-badge">3</span>
-                    </button>
-
-                    {/* Bouton 3 : Connexion ou Profil selon état de connexion */}
-                    <button 
-                      className="fc-dashed-action-btn green"
-                      onClick={() => {
-                        setActiveTab('dossiers');
-                      }}
-                      title={isAuthenticated ? "Voir mon Profil" : "Se connecter"}
-                    >
-                      <User size={14} />
-                      <span>{isAuthenticated ? 'Profil' : 'Connexion'}</span>
-                    </button>
-                  </div>
-
-                  {/* Zone de recherche à droite avec hauteur cohérente */}
-                  <div className="fc-search-container-inline">
-                    <div 
-                      className="fc-search-pill" 
-                      onClick={() => setIsCmdOpen(true)}
-                    >
-                      <input 
-                        type="text" 
-                        className="fc-search-pill__input"
-                        placeholder="Rechercher une certification, un article du code, une simulation..."
-                        readOnly
-                      />
-                      <span className="fc-search-pill__shortcut">⌘K</span>
-                      <button 
-                        className="fc-search-pill__submit" 
-                        aria-label="Lancer la recherche"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setIsCmdOpen(true);
-                        }}
-                      >
-                        <Search size={16} />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
 
 
               {/* 3. ZONE PROFESSIONNELLE FLASH INFO JURIDIQUE IVOIRIEN (DÉFILEMENT AUTOMATIQUE) */}
