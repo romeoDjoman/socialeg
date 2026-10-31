@@ -48,6 +48,9 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from './store/useAuthStore';
 import './styles/socialeg-desktop.css';
+import MobbinNavbar from './components/mobbin/MobbinNavbar';
+import { MobbinHeroIndex, MobbinFilterBar, MobbinShowcaseGrid } from './components/mobbin/MobbinExplore';
+import { MobbinSpotlight, MobbinSavedView, MobbinProModal } from './components/mobbin/MobbinOverlays';
 
 export default function WorkspaceApp() {
   const { user, isAuthenticated } = useAuthStore();
@@ -797,584 +800,171 @@ export default function WorkspaceApp() {
     { number: 5, title: 'Résultat' }
   ];
 
+  // =========================================================================
+  // ÉTATS & NAVIGATION DU DASHBOARD STYLE MOBBIN
+  // =========================================================================
+  const shellRef = useRef(null);
+  const [themeMode, setThemeMode] = useState(() => localStorage.getItem('socialeg-theme') || 'light');
+  const [systemPrefersDark, setSystemPrefersDark] = useState(
+    () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+  );
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isProOpen, setIsProOpen] = useState(false);
+  const [exploreDomain, setExploreDomain] = useState('travail');
+  const [exploreSort, setExploreSort] = useState('top');
+  const [pausedCards, setPausedCards] = useState([]);
+
+  useEffect(() => {
+    localStorage.setItem('socialeg-theme', themeMode);
+  }, [themeMode]);
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e) => setSystemPrefersDark(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const isDarkTheme = themeMode === 'dark' || (themeMode === 'system' && systemPrefersDark);
+
+  // ESC : ferme aussi la modale Pro et le menu utilisateur
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setIsProOpen(false);
+        setIsUserMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  // Routeur d'actions unique utilisé par la navbar, le méga-index, le spotlight et les cartes
+  const handleNavigate = (action = {}) => {
+    setIsUserMenuOpen(false);
+    if (typeof action.reader === 'number') {
+      const doc = mobileResources[action.reader];
+      if (doc) {
+        setSelectedDocForReader(doc);
+        setReaderActiveNodeId(doc.nodes?.[0]?.id || null);
+      }
+      return;
+    }
+    if (typeof action.sim === 'number') {
+      setActiveTab('sim-licenciement');
+      setCurrentStep(action.sim);
+    } else if (action.tab) {
+      if (action.domain) {
+        setSelectedLegalDomain(action.domain);
+        setMobileResourcesFilter(
+          action.domain === 'travail' ? 'Travail & Emploi' : action.domain === 'prevoyance' ? 'Sécurité Sociale' : 'TOUT'
+        );
+      }
+      if (action.filter) setMobileResourcesFilter(action.filter);
+      setActiveTab(action.tab);
+    }
+    if (shellRef.current) shellRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleKeywordSearch = (keyword) => {
+    setMobileSearch(keyword);
+    setMobileResourcesFilter('TOUT');
+    setActiveTab('resources');
+    if (shellRef.current) shellRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Cartes vitrines construites à partir des données Socialeg (parité mobile)
+  const toNumber = (s) => Number(String(s).replace(/\D/g, '')) || 0;
+  const allShowcaseCards = [
+    {
+      id: 'card-sim', title: 'Simulateur indemnités & STC', screen: 'simulator', domains: ['travail'],
+      kind: 'tool', rating: '4.92', popularity: 9999, order: 2, animated: true, locked: false,
+      data: { total: totalSTC, salary: salaireBase, years: ancienneteAnnees }, action: { sim: 1 }
+    },
+    {
+      id: 'card-news', title: 'Veille sociale & réformes', screen: 'news', domains: ['travail', 'prevoyance'],
+      kind: 'news', rating: '4.86', popularity: 5000, order: 0, animated: false, locked: false,
+      data: { items: mobileNews.slice(0, 4) }, action: { tab: 'news' }
+    },
+    ...mobileResources.map((doc, i) => ({
+      id: `card-doc-${doc.id}`, title: doc.title, screen: 'reader',
+      domains: doc.category === 'Sécurité Sociale' ? ['prevoyance'] : ['travail'],
+      kind: 'text', rating: (4.9 - i * 0.03).toFixed(2), popularity: toNumber(doc.articlesCount) * 5, order: 3 + i,
+      animated: false, locked: i > 1, data: { doc }, action: { reader: i }
+    })),
+    ...mobileTools.map((tool, i) => ({
+      id: `card-tool-${tool.id}`, title: tool.title, screen: 'template', domains: ['travail'],
+      kind: 'tool', rating: (4.8 - i * 0.04).toFixed(2), popularity: toNumber(tool.downloads), order: 1 + i,
+      animated: false, locked: i % 2 === 1, data: { tool }, action: { tab: 'guides' }
+    }))
+  ];
+
+  const showcaseCards = allShowcaseCards
+    .filter((c) => c.domains.includes(exploreDomain))
+    .filter((c) => exploreSort !== 'tools' || c.kind === 'tool')
+    .sort((a, b) => {
+      if (exploreSort === 'latest') return a.order - b.order;
+      if (exploreSort === 'popular') return b.popularity - a.popularity;
+      return Number(b.rating) - Number(a.rating);
+    })
+    .map((c) => (exploreSort === 'popular' ? { ...c, rating: null } : c));
+
+
   return (
-    <div className="socialeg-desktop-app">
-      {/* ESPACE DE TRAVAIL PRINCIPAL (PLEIN ÉCRAN - DESIGN OFFICIEL MINIMALISTE) */}
-      <main className="socialeg-main-viewport">
-        
-        <div className="socialeg-content-centered" style={{ paddingTop: '28px' }}>
-          
-          {/* =========================================================================
-              BARRE PERMANENTE D'ACTIONS & RECHERCHE (STYLE FRANCE COMPÉTENCES)
-             ========================================================================= */}
-          <div className="fc-fiche-header">
-            <div className="fc-header-single-row">
-              {/* Boutons d'accès utilisateur à gauche */}
-              <div className="fc-header-user-actions">
-                {/* Bouton 1 : Boîte de réception / Messagerie */}
-                <button 
-                  className="fc-dashed-action-btn"
-                  onClick={() => setActiveTab('dossiers')}
-                  title="Accéder à ma boîte et dossiers"
-                >
-                  <Inbox size={14} />
-                  <span>Ma Boîte</span>
-                  <span className="fc-dashed-badge">{dossiersSalaries.length}</span>
-                </button>
+    <div className={`mb-app-shell ${isDarkTheme ? 'mb-dark' : ''}`} ref={shellRef}>
+      {/* BARRE DE NAVIGATION SUPÉRIEURE (STYLE MOBBIN) */}
+      <MobbinNavbar
+        activeTab={activeTab}
+        onNavigate={handleNavigate}
+        onOpenSearch={() => setIsCmdOpen(true)}
+        onOpenPro={() => setIsProOpen(true)}
+        onOpenShortcuts={() => setIsShortcutsModalOpen(true)}
+        isMenuOpen={isUserMenuOpen}
+        setIsMenuOpen={setIsUserMenuOpen}
+        themeMode={themeMode}
+        setThemeMode={setThemeMode}
+        userName={user?.name || user?.username || 'Utilisateur Socialeg'}
+        userEmail={user?.email || 'Mode invité'}
+        isAuthenticated={isAuthenticated}
+      />
 
-                {/* Bouton 2 : Notifications sociales / légales */}
-                <button 
-                  className="fc-dashed-action-btn"
-                  onClick={() => setActiveTab('news')}
-                  title="Voir les alertes et réformes récentes"
-                >
-                  <Bell size={14} />
-                  <span>Notifications</span>
-                  <span className="fc-dashed-badge">3</span>
-                </button>
-
-                {/* Bouton 3 : Connexion ou Profil selon état de connexion */}
-                <button 
-                  className="fc-dashed-action-btn green"
-                  onClick={() => {
-                    setActiveTab('dossiers');
-                  }}
-                  title={isAuthenticated ? "Voir mon Profil" : "Se connecter"}
-                >
-                  <User size={14} />
-                  <span>{isAuthenticated ? 'Profil' : 'Connexion'}</span>
-                </button>
-
-                {/* Bouton 4 : Raccourcis Clavier du Logiciel (?) */}
-                <button 
-                  className="fc-dashed-action-btn"
-                  onClick={() => setIsShortcutsModalOpen(true)}
-                  title="Raccourcis Clavier du Logiciel (?)"
-                  style={{ gap: '6px' }}
-                >
-                  <Command size={13} />
-                  <span>Raccourcis</span>
-                  <span className="fc-dashed-badge" style={{ background: '#f1f5f9', color: '#475569', fontWeight: 800 }}>?</span>
-                </button>
-              </div>
-
-              {/* Zone de recherche à droite avec hauteur cohérente */}
-              <div className="fc-search-container-inline">
-                <div 
-                  className="fc-search-pill" 
-                  onClick={() => setIsCmdOpen(true)}
-                >
-                  <input 
-                    type="text" 
-                    className="fc-search-pill__input"
-                    placeholder="Rechercher une certification, un article du code, une simulation..."
-                    readOnly
-                  />
-                  <span className="fc-search-pill__shortcut">⌘K</span>
-                  <button 
-                    className="fc-search-pill__submit" 
-                    aria-label="Lancer la recherche"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsCmdOpen(true);
-                    }}
-                  >
-                    <Search size={16} />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+      <main className="mb-container">
 
           {/* =========================================================================
-              NAVIGATION SPA CENTRÉE : ONGLETS PRINCIPAUX (COMMENCENT APRÈS LA BARRE)
-             ========================================================================= */}
-          <div className="fc-breadcrumb-centered" role="navigation" aria-label="Navigation principale">
-            <span 
-              className={`fc-breadcrumb__link ${activeTab === 'hub' ? 'is-active' : ''}`}
-              onClick={() => setActiveTab('hub')}
-            >
-              Accueil
-            </span>
-            <span className="fc-breadcrumb__sep">•</span>
-            <span 
-              className={`fc-breadcrumb__link ${activeTab === 'resources' ? 'is-active' : ''}`}
-              onClick={() => setActiveTab('resources')}
-            >
-              Textes Officiels
-            </span>
-            <span className="fc-breadcrumb__sep">•</span>
-            <span 
-              className={`fc-breadcrumb__link ${activeTab === 'analyses' ? 'is-active' : ''}`}
-              onClick={() => setActiveTab('analyses')}
-            >
-              Décryptages
-            </span>
-            <span className="fc-breadcrumb__sep">•</span>
-            <span 
-              className={`fc-breadcrumb__link ${activeTab === 'guides' ? 'is-active' : ''}`}
-              onClick={() => setActiveTab('guides')}
-            >
-              Fiches Pratiques
-            </span>
-          </div>
-
-          {/* =========================================================================
-              VUE 1 : PAGE D'ACCUEIL DES SIMULATEURS (HUB STYLE FRANCE COMPÉTENCES PUR)
+              VUE EXPLORER : MÉGA-INDEX, FILTRES ET VITRINE DES CONTENUS (STYLE MOBBIN)
              ========================================================================= */}
           {activeTab === 'hub' && (
-            <div className="tab-fade-in" key="tab-hub" style={{ paddingBottom: '60px' }}>
-
-
-              {/* 3. ZONE PROFESSIONNELLE FLASH INFO JURIDIQUE IVOIRIEN (DÉFILEMENT AUTOMATIQUE) */}
-              <div 
-                className="fc-flash-info__wrapper"
-                onMouseEnter={() => setIsFlashPaused(true)}
-                onMouseLeave={() => setIsFlashPaused(false)}
-                title="Défilement automatique (pause au survol)"
-              >
-                <div className="fc-flash-info">
-                  <div className="fc-flash-info__strip"></div>
-                  
-                  <div className="fc-flash-info__content">
-                    {/* En-tête de la zone Flash Info */}
-                    <div className="fc-flash-info__header">
-                      <div className="fc-flash-badge-row">
-                        <span className="fc-flash-pill">
-                          <Zap size={13} fill="#4ade80" color="#4ade80" />
-                          <span>FLASH</span>
-                        </span>
-                        <span className="fc-flash-jurisdiction">
-                          RÉPUBLIQUE DE CÔTE D'IVOIRE • DROIT SOCIAL & DU TRAVAIL
-                        </span>
-                      </div>
-
-                      <div className="fc-flash-nav-controls">
-                        <span className="fc-flash-counter">
-                          {activeFlashIndex + 1} / {flashLegalNews.length}
-                        </span>
-                        <button 
-                          className="fc-flash-arrow-btn"
-                          aria-label="Flash précédent"
-                          onClick={() => setActiveFlashIndex((prev) => (prev > 0 ? prev - 1 : flashLegalNews.length - 1))}
-                        >
-                          <ArrowLeft size={13} />
-                        </button>
-                        <button 
-                          className="fc-flash-arrow-btn"
-                          aria-label="Flash suivant"
-                          onClick={() => setActiveFlashIndex((prev) => (prev < flashLegalNews.length - 1 ? prev + 1 : 0))}
-                        >
-                          <ArrowRight size={13} />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Corps dynamique de l'actualité Flash avec animation de slide de droite à gauche */}
-                    <div className="fc-flash-slider-viewport">
-                      {(() => {
-                        const flash = flashLegalNews[activeFlashIndex];
-                        return (
-                          <div 
-                            className="fc-flash-item-body fc-slide-in-right" 
-                            key={`flash-slide-${activeFlashIndex}`}
-                          >
-                            <div className="fc-flash-meta-line">
-                              <span className="fc-flash-tag">{flash.tag}</span>
-                              <span className="fc-flash-dot">•</span>
-                              <span className="fc-flash-source">{flash.source}</span>
-                              <span className="fc-flash-dot">•</span>
-                              <span className="fc-flash-date">{flash.date}</span>
-                            </div>
-
-                            <h3 
-                              className="fc-flash-title"
-                              onClick={() => setActiveTab(flash.actionTab)}
-                            >
-                              {flash.title}
-                            </h3>
-
-                            <p className="fc-flash-details">
-                              {flash.details}
-                            </p>
-                          </div>
-                        );
-                      })()}
-                    </div>
-
-                    <div className="fc-flash-footer">
-                      <button 
-                        className="fc-flash-link-btn"
-                        onClick={() => setActiveTab(flashLegalNews[activeFlashIndex].actionTab)}
-                      >
-                        <span>Consulter le texte de loi & la veille complète</span>
-                        <ArrowRight size={13} />
-                      </button>
-                      
-                      <div className="fc-flash-dots-indicator">
-                        {flashLegalNews.map((_, idx) => (
-                          <span 
-                            key={idx}
-                            className={`fc-flash-dot-item ${activeFlashIndex === idx ? 'is-active' : ''}`}
-                            onClick={() => setActiveFlashIndex(idx)}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* 4. LAYOUT 2 COLONNES (Sommaire interactif à gauche, 8 Blocs/Accordéons à droite) */}
-              <div className="fc-certification-layout">
-                
-                {/* Colonne de gauche : Repères Clés CI, Navigation par Domaines & Accompagnement */}
-                <aside className="fc-certification-layout__left">
-                  
-                  {/* WIDGET 1 : REPÈRES OFFICIELS CÔTE D'IVOIRE */}
-                  <div className="sc-key-indicators-card">
-                    <div className="sc-card-badge-header">
-                      <span className="sc-indicator-pill-badge">
-                        <Scale size={11} />
-                      </span>
-                      <span>Repères Clés CI (2026)</span>
-                    </div>
-
-                    <div className="sc-indicator-list">
-                      <div className="sc-indicator-item">
-                        <span className="sc-indicator-label">SMIG Officiel</span>
-                        <span className="sc-indicator-val green">75 000 FCFA</span>
-                      </div>
-                      <div className="sc-indicator-item">
-                        <span className="sc-indicator-label">Plafond Rupture</span>
-                        <span className="sc-indicator-val">20 mois max</span>
-                      </div>
-                      <div className="sc-indicator-item">
-                        <span className="sc-indicator-label">Durée Travail</span>
-                        <span className="sc-indicator-val">40h / semaine</span>
-                      </div>
-                      <div className="sc-indicator-item">
-                        <span className="sc-indicator-label">Congés Payés</span>
-                        <span className="sc-indicator-val">2,2 j / mois</span>
-                      </div>
-                      <div className="sc-indicator-item">
-                        <span className="sc-indicator-label">Plancher CCIB</span>
-                        <span className="sc-indicator-val">30% à 40%</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* WIDGET 2 : DOMAINES JURIDIQUES PHARES (Issus du Mobile) */}
-                  <nav className="fc-anchors-menu" aria-label="Domaines juridiques">
-                    <div className="fc-anchors-menu__header">
-                      Domaines & Bibliothèques
-                    </div>
-                    
-                    <a 
-                      className={`fc-anchor-link ${activeTab === 'hub' ? 'is-active' : ''}`}
-                      onClick={() => setActiveTab('hub')}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <Calculator size={15} />
-                        <span>Simulateurs Opérationnels</span>
-                      </div>
-                      <ArrowRight size={13} className="fc-anchor-link__icon" />
-                    </a>
-
-                    <a 
-                      className="fc-anchor-link"
-                      onClick={() => setActiveTab('resources')}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <BookOpen size={15} />
-                        <span>Code du Travail 2026</span>
-                      </div>
-                      <ArrowRight size={13} className="fc-anchor-link__icon" />
-                    </a>
-
-                    <a 
-                      className="fc-anchor-link"
-                      onClick={() => setActiveTab('resources')}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <Briefcase size={15} />
-                        <span>Convention CCIB Cadre</span>
-                      </div>
-                      <ArrowRight size={13} className="fc-anchor-link__icon" />
-                    </a>
-
-                    <a 
-                      className="fc-anchor-link"
-                      onClick={() => setActiveTab('resources')}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <ShieldCheck size={15} />
-                        <span>Prévoyance & CNPS</span>
-                      </div>
-                      <ArrowRight size={13} className="fc-anchor-link__icon" />
-                    </a>
-
-                    <a 
-                      className="fc-anchor-link"
-                      onClick={() => setActiveTab('dossiers')}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <FolderOpen size={15} />
-                        <span>Ma Boîte ({dossiersSalaries.length})</span>
-                      </div>
-                      <ArrowRight size={13} className="fc-anchor-link__icon" />
-                    </a>
-                  </nav>
-
-                  {/* WIDGET 3 : DOSSIERS RÉCENTS & AUDIT RAPIDE */}
-                  <div style={{ marginTop: '20px', padding: '18px', background: '#ffffff', border: '1px solid var(--ft-border-subtle)', borderRadius: '14px' }}>
-                    <div style={{ fontSize: '13px', fontWeight: 800, color: '#0c0d0e', marginBottom: '6px' }}>
-                      Audit & Sécurisation RH
-                    </div>
-                    <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.5, margin: '0 0 14px 0' }}>
-                      Vérifiez immédiatement un décompte d'indemnités ou téléchargez un modèle conforme.
-                    </p>
-                    <button 
-                      className="fc-btn-icon-text primary"
-                      style={{ width: '100%', justifyContent: 'center' }}
-                      onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
-                    >
-                      <Scale size={14} />
-                      <span>Nouveau calcul certifié</span>
-                    </button>
-                  </div>
-                </aside>
-
-                {/* Colonne Centrale : Bento Grid des Simulateurs + Flux d'Actualités & Modèles */}
-                <div className="fc-certification-layout__right">
-
-                  {/* SECTION 1 : BENTO DES 4 SIMULATEURS CERTIFIÉS (ISSU DE TOOLS_TAB MOBILE) */}
-                  <div>
-                    <div className="sc-section-title-row">
-                      <div className="sc-section-title-wrap">
-                        <div className="sc-section-bar"></div>
-                        <h2 className="sc-section-title">Calculs & Simulateurs Métiers Officiels</h2>
-                      </div>
-                      <span style={{ fontSize: '12px', fontWeight: 600, color: '#64748b' }}>
-                        Conforme Loi n° 2015-532 & CCIB
-                      </span>
-                    </div>
-
-                    <div className="sc-bento-tools-grid">
-                      {/* Carte 1 : Indemnités de Licenciement & STC */}
-                      <div 
-                        className="sc-bento-tool-card"
-                        onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); }}
-                      >
-                        <div>
-                          <div className="sc-bento-card-header">
-                            <div className="sc-bento-icon-wrapper">
-                              <Scale size={20} />
-                            </div>
-                            <span className="sc-bento-card-badge">Certifié Décret 96-200</span>
-                          </div>
-                          <h3 className="sc-bento-tool-title">Indemnités de Licenciement & STC</h3>
-                          <p className="sc-bento-tool-desc">
-                            Décompte complet par tranches d'ancienneté (30%, 35%, 40%), salaire moyen SMM et congés acquis au trentième.
-                          </p>
-                        </div>
-                        <div className="sc-bento-card-action">
-                          <span>Démarrer le calcul (5 étapes)</span>
-                          <ArrowRight size={14} />
-                        </div>
-                      </div>
-
-                      {/* Carte 2 : Congés Payés & Gratification */}
-                      <div 
-                        className="sc-bento-tool-card"
-                        onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(4); }}
-                      >
-                        <div>
-                          <div className="sc-bento-card-header">
-                            <div className="sc-bento-icon-wrapper">
-                              <Calendar size={20} />
-                            </div>
-                            <span className="sc-bento-card-badge">2,2 jours / mois</span>
-                          </div>
-                          <h3 className="sc-bento-tool-title">Congés Payés & Gratification</h3>
-                          <p className="sc-bento-tool-desc">
-                            Calcul automatisé de l'indemnité compensatrice de congés, majorations d'ancienneté et prorata de gratification.
-                          </p>
-                        </div>
-                        <div className="sc-bento-card-action">
-                          <span>Simuler les droits</span>
-                          <ArrowRight size={14} />
-                        </div>
-                      </div>
-
-                      {/* Carte 3 : Préavis & Délais de Rupture */}
-                      <div 
-                        className="sc-bento-tool-card"
-                        onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(3); }}
-                      >
-                        <div>
-                          <div className="sc-bento-card-header">
-                            <div className="sc-bento-icon-wrapper">
-                              <Clock size={20} />
-                            </div>
-                            <span className="sc-bento-card-badge neutral">Art. 38 CCIB</span>
-                          </div>
-                          <h3 className="sc-bento-tool-title">Préavis Légal & Conventionnel</h3>
-                          <p className="sc-bento-tool-desc">
-                            Vérification des durées impératives de préavis pour employés, agents de maîtrise et cadres (1 à 3 mois).
-                          </p>
-                        </div>
-                        <div className="sc-bento-card-action">
-                          <span>Vérifier le délai</span>
-                          <ArrowRight size={14} />
-                        </div>
-                      </div>
-
-                      {/* Carte 4 : Plafond Licenciement Abusif */}
-                      <div 
-                        className="sc-bento-tool-card"
-                        onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(5); }}
-                      >
-                        <div>
-                          <div className="sc-bento-card-header">
-                            <div className="sc-bento-icon-wrapper">
-                              <ShieldCheck size={20} />
-                            </div>
-                            <span className="sc-bento-card-badge">Plafond 20 Mois</span>
-                          </div>
-                          <h3 className="sc-bento-tool-title">Riscomètre Rupture Abusive</h3>
-                          <p className="sc-bento-tool-desc">
-                            Baromètre d'exposition juridique selon l'article 18 du Code du travail et jurisprudence de la Cour d'Appel.
-                          </p>
-                        </div>
-                        <div className="sc-bento-card-action">
-                          <span>Évaluer le risque</span>
-                          <ArrowRight size={14} />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* SECTION 2 : DUAL-FEED (ACTUALITÉS & RÉFORMES + FICHES & MODÈLES DU MOBILE) */}
-                  <div>
-                    <div className="sc-dual-feed-grid">
-                      
-                      {/* Colonne Gauche : Dernières Réformes & Actualités (mobileNews) */}
-                      <div className="sc-feed-column">
-                        <div className="sc-section-title-row">
-                          <div className="sc-section-title-wrap">
-                            <div className="sc-section-bar" style={{ backgroundColor: '#0245a4' }}></div>
-                            <h3 className="sc-section-title">Actualités & Réformes CI</h3>
-                          </div>
-                          <button 
-                            className="sc-section-link-more"
-                            onClick={() => setActiveTab('news')}
-                          >
-                            <span>Voir tout</span>
-                            <ArrowRight size={13} />
-                          </button>
-                        </div>
-
-                        {mobileNews.slice(0, 3).map((actu) => (
-                          <div 
-                            key={actu.id} 
-                            className="sc-feed-item-card"
-                            onClick={() => setSelectedArticleForReader(actu)}
-                          >
-                            <div className="sc-feed-tag-row">
-                              <span className="sc-feed-tag">{actu.category}</span>
-                              <span className="sc-feed-date">{actu.date}</span>
-                            </div>
-                            <h4 className="sc-feed-title">{actu.title}</h4>
-                            <p className="sc-feed-desc">{actu.excerpt}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Colonne Droite : Fiches Pratiques & Modèles de Contrats (mobileTools) */}
-                      <div className="sc-feed-column">
-                        <div className="sc-section-title-row">
-                          <div className="sc-section-title-wrap">
-                            <div className="sc-section-bar" style={{ backgroundColor: '#059669' }}></div>
-                            <h3 className="sc-section-title">Modèles & Guides Pratiques</h3>
-                          </div>
-                          <button 
-                            className="sc-section-link-more"
-                            onClick={() => setActiveTab('guides')}
-                          >
-                            <span>Bibliothèque</span>
-                            <ArrowRight size={13} />
-                          </button>
-                        </div>
-
-                        {mobileTools.slice(0, 3).map((tool) => (
-                          <div 
-                            key={tool.id} 
-                            className="sc-feed-item-card"
-                            onClick={() => setActiveTab('guides')}
-                          >
-                            <div className="sc-feed-tag-row">
-                              <span className="sc-feed-tag" style={{ color: '#059669' }}>{tool.type}</span>
-                              <span className="sc-feed-date">{tool.format}</span>
-                            </div>
-                            <h4 className="sc-feed-title">{tool.title}</h4>
-                            <p className="sc-feed-desc">{tool.desc}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                    </div>
-                  </div>
-
-                  {/* SECTION 3 : ACCORDÉON DÉTAILLÉ DE LÉGITIMITÉ OFFICIELLE */}
-                  <div style={{ marginTop: '24px' }}>
-                    <div className={`fc-accordion ${openAccordions.anchor1 ? 'is-open' : ''}`} id="anchor1">
-                      <button className="fc-accordion__button" onClick={() => toggleAccordion('anchor1')}>
-                        <div className="fc-accordion__title-row">
-                          <span className="fc-accordion__num">🏛️</span>
-                          <span>Autorités de Référence, Textes Officiels & Bases Légales</span>
-                        </div>
-                        <div className="fc-accordion__toggle-icon">
-                          <ChevronDown size={18} />
-                        </div>
-                      </button>
-                      {openAccordions.anchor1 && (
-                        <div className="fc-accordion__content">
-                          <p style={{ marginBottom: '14px' }}>
-                            Les règles de calcul et de conformité Socialeg sont directement issues des textes adoptés par la <strong>République de Côte d'Ivoire</strong> :
-                          </p>
-                          <div className="fc-table-wrapper">
-                            <table className="fc-table fc-table--vertical">
-                              <tbody>
-                                <tr>
-                                  <th>Autorité compétente</th>
-                                  <td>Ministère de l'Emploi et de la Protection Sociale (MEPS) / Tribunal du Travail</td>
-                                </tr>
-                                <tr>
-                                  <th>Texte législatif socle</th>
-                                  <td>Loi n° 2015-532 du 20 juillet 2015 portant Code du travail</td>
-                                </tr>
-                                <tr>
-                                  <th>Accords conventionnels</th>
-                                  <td>Convention Collective Interprofessionnelle du 20 juillet 1977 (CCIB) et avenants</td>
-                                </tr>
-                                <tr>
-                                  <th>Barème d'indemnité</th>
-                                  <td>Décret n° 96-200 du 7 mars 1996 (tranches 30%, 35%, 40%)</td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
+            <div className="tab-fade-in" key="tab-hub">
+              <MobbinHeroIndex onNavigate={handleNavigate} />
+              <MobbinFilterBar
+                domain={exploreDomain}
+                setDomain={setExploreDomain}
+                sort={exploreSort}
+                setSort={setExploreSort}
+                onOpenFilter={() => setIsCmdOpen(true)}
+                onOpenPro={() => setIsProOpen(true)}
+              />
+              <MobbinShowcaseGrid
+                cards={showcaseCards}
+                onOpenCard={(card) => handleNavigate(card.action)}
+                pausedIds={pausedCards}
+                togglePause={(id) => setPausedCards((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])}
+              />
             </div>
           )}
 
+          {/* VUE ENREGISTRÉS (COLLECTIONS) */}
+          {activeTab === 'saved' && (
+            <MobbinSavedView
+              dossiers={dossiersSalaries}
+              resources={mobileResources}
+              news={mobileNews}
+              onNavigate={handleNavigate}
+            />
+          )}
+
+        <div className="mb-inner-views" style={{ paddingTop: activeTab === 'hub' || activeTab === 'saved' ? 0 : '28px' }}>
 
           {/* =========================================================================
               VUE 2 : PARCOURS PROGRESSIF EN 5 ÉTAPES (SIMULATEUR DE LICENCIEMENT & STC)
@@ -2672,115 +2262,17 @@ export default function WorkspaceApp() {
         </div>
       </main>
 
-      {/* 3. PALETTE DE COMMANDES ⌘K */}
+      {/* 3. RECHERCHE UNIVERSELLE ⌘K (SPOTLIGHT STYLE MOBBIN) */}
       {isCmdOpen && (
-        <div className="socialeg-cmd-overlay" onClick={() => setIsCmdOpen(false)}>
-          <div className="socialeg-cmd-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="socialeg-cmd-header">
-              <Search size={18} color="var(--ws-text-muted)" />
-              <input 
-                type="text" 
-                className="socialeg-cmd-input" 
-                placeholder="Rechercher un simulateur, une loi ou une action..."
-                value={cmdSearch}
-                onChange={(e) => setCmdSearch(e.target.value)}
-                autoFocus
-              />
-              <kbd className="socialeg-cmd-kbd">ESC</kbd>
-            </div>
-
-            <div className="socialeg-cmd-results">
-              <div 
-                className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('hub'); setIsCmdOpen(false); }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <Calculator size={16} />
-                  <span>Catalogue des simulateurs RH</span>
-                </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Simulateurs</span>
-              </div>
-
-              <div 
-                className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('sim-licenciement'); setCurrentStep(1); setIsCmdOpen(false); }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <Scale size={16} />
-                  <span>Simulateur d'indemnités de licenciement</span>
-                </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Calculs</span>
-              </div>
-
-              <div 
-                className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('news'); setIsCmdOpen(false); }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <Newspaper size={16} />
-                  <span>Actualités & Réformes sociales</span>
-                </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Veille</span>
-              </div>
-
-              <div 
-                className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('resources'); setIsCmdOpen(false); }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <BookOpen size={16} />
-                  <span>Textes officiels & Codes du travail</span>
-                </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Législation</span>
-              </div>
-
-              <div 
-                className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('analyses'); setIsCmdOpen(false); }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <FileText size={16} />
-                  <span>Analyses d'experts & Jurisprudence</span>
-                </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Doctrine</span>
-              </div>
-
-              <div 
-                className="socialeg-cmd-item"
-                onClick={() => { setActiveTab('guides'); setIsCmdOpen(false); }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <FileSpreadsheet size={16} />
-                  <span>Fiches d'expert & Modèles de contrats</span>
-                </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Modèles</span>
-              </div>
-
-              <div 
-                className="socialeg-cmd-item"
-                onClick={() => { chargerCasPratiqueOfficiel(); setIsCmdOpen(false); }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <Sparkles size={16} />
-                  <span>Charger l'exemple type : Comptable 14 ans, 475 000 FCFA</span>
-                </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-text-muted)' }}>Cas pratique</span>
-              </div>
-
-              <div 
-                className="socialeg-cmd-item"
-                onClick={() => { setIsCmdOpen(false); setIsShortcutsModalOpen(true); }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <HelpCircle size={16} />
-                  <span>Afficher tous les raccourcis clavier du logiciel</span>
-                </div>
-                <span style={{ fontSize: '11px', color: 'var(--ft-blue-primary)' }}>Aide ( ? )</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <MobbinSpotlight
+          onClose={() => setIsCmdOpen(false)}
+          onNavigate={handleNavigate}
+          onKeyword={handleKeywordSearch}
+        />
       )}
+
+      {/* MODALE PASSER PRO */}
+      {isProOpen && <MobbinProModal onClose={() => setIsProOpen(false)} />}
 
       {/* 3. BIS : MODALE DES RACCOURCIS CLAVIER LOGICIEL (NATIVE SHORTCUTS DIALOG) */}
       {isShortcutsModalOpen && (
