@@ -49,13 +49,6 @@ export default function MobbinNavbar({
     return () => document.removeEventListener('mousedown', handler);
   }, [isMenuOpen, setIsMenuOpen]);
 
-  const links = [
-    { id: 'hub', label: 'Explorer' },
-    { id: 'resources', label: 'Textes' },
-    { id: 'analyses', label: 'Décryptages' },
-    { id: 'guides', label: 'Fiches' }
-  ];
-
   const initial = (userName || 'S').trim().charAt(0).toUpperCase();
 
   return (
@@ -63,18 +56,8 @@ export default function MobbinNavbar({
       <div className="mb-navbar-left">
         <button className="mb-logo-btn" onClick={() => onNavigate({ tab: 'hub' })} aria-label="Accueil Socialeg">
           <SocialegMark />
+          <span className="mb-logo-title">Socialeg</span>
         </button>
-        <nav className="mb-nav-links" aria-label="Navigation principale">
-          {links.map((l) => (
-            <button
-              key={l.id}
-              className={`mb-nav-link ${activeTab === l.id ? 'is-active' : ''}`}
-              onClick={() => onNavigate({ tab: l.id })}
-            >
-              {l.label}
-            </button>
-          ))}
-        </nav>
       </div>
 
       <div className="mb-navbar-center">
@@ -181,4 +164,3 @@ export default function MobbinNavbar({
     </header>
   );
 }
-

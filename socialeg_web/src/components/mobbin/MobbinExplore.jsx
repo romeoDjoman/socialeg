@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, Pause, Play, SlidersHorizontal, Signal, Wifi, BatteryFull, ArrowRight, Scale, BookOpen, Newspaper, FileText } from 'lucide-react';
+import { Lock, Pause, Play, SlidersHorizontal, Signal, Wifi, BatteryFull, ArrowRight, Scale, BookOpen, Newspaper, FileText, Zap } from 'lucide-react';
 import { heroColumns } from './mobbinData';
 
 /* -------------------------------------------------------------------------
@@ -82,15 +82,29 @@ export function MobbinHeroIndex({ onNavigate }) {
 }
 
 /* -------------------------------------------------------------------------
-   Barre de filtres : segment domaine + onglets + bouton Filtrer + bannière Pro
+   Barre de navigation principale du site (comme dans le mobile) & Barre Flash
    ------------------------------------------------------------------------- */
-export function MobbinFilterBar({ domain, setDomain, sort, setSort, onOpenFilter, onOpenPro }) {
-  const tabs = [
-    { id: 'latest', label: 'Récents' },
-    { id: 'popular', label: 'Populaires' },
-    { id: 'top', label: 'Mieux notés' },
-    { id: 'tools', label: 'Simulateurs' }
+export function MobbinFilterBar({
+  activeTab,
+  onNavigate,
+  domain,
+  setDomain,
+  onOpenFilter,
+  flashNews
+}) {
+  // Navigation principale du site (comme dans l'application mobile Socialeg)
+  const navTabs = [
+    { id: 'news', label: 'Actualité' },
+    { id: 'resources', label: 'Textes officiels' },
+    { id: 'analyses', label: 'Décryptages' },
+    { id: 'guides', label: 'Modèles' }
   ];
+
+  const currentFlash = flashNews || {
+    title: "Revalorisation du SMIG à 75 000 FCFA & révision de la grille conventionnelle",
+    actionTab: "news"
+  };
+
   return (
     <>
       <div className="mb-filterbar">
@@ -106,29 +120,43 @@ export function MobbinFilterBar({ domain, setDomain, sort, setSort, onOpenFilter
               </button>
             ))}
           </div>
-          <div className="mb-tabs-list" role="tablist">
-            {tabs.map((t) => (
+
+          <div className="mb-filterbar-divider" />
+
+          {/* Navigation principale du site */}
+          <nav className="mb-tabs-list" role="tablist" aria-label="Navigation principale Socialeg">
+            {navTabs.map((t) => (
               <button
                 key={t.id}
-                className={`mb-tab-btn ${sort === t.id ? 'is-active' : ''}`}
-                onClick={() => setSort(t.id)}
+                className={`mb-tab-btn ${activeTab === t.id ? 'is-active' : ''}`}
+                onClick={() => onNavigate({ tab: t.id })}
               >
                 {t.label}
               </button>
             ))}
-          </div>
+          </nav>
         </div>
+
         <button className="mb-filter-action-btn" onClick={onOpenFilter}>
           <SlidersHorizontal size={17} />
           <span>Filtrer</span>
         </button>
       </div>
 
-      <div className="mb-pro-banner">
-        <span className="mb-pro-badge-inline">Pro</span>
-        <span>
-          Passez Pro pour accéder à tous les textes annotés et aux exports certifiés —{' '}
-          <button className="mb-pro-banner-link" onClick={onOpenPro}>Passer Pro</button>
+      {/* Barre Flash Info (remplace la barre Pro) */}
+      <div className="mb-pro-banner mb-flash-banner">
+        <span className="mb-flash-badge-inline">
+          <Zap size={11} fill="currentColor" color="currentColor" />
+          <span>FLASH</span>
+        </span>
+        <span className="mb-flash-banner-text">
+          {currentFlash.title} —{' '}
+          <button
+            className="mb-pro-banner-link"
+            onClick={() => onNavigate({ tab: currentFlash.actionTab || 'news' })}
+          >
+            Consulter l'information
+          </button>
         </span>
       </div>
     </>
@@ -279,4 +307,3 @@ export function MobbinShowcaseGrid({ cards, onOpenCard, pausedIds, togglePause }
     </div>
   );
 }
-

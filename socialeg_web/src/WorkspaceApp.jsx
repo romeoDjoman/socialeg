@@ -938,12 +938,15 @@ export default function WorkspaceApp() {
             <div className="tab-fade-in" key="tab-hub">
               <MobbinHeroIndex onNavigate={handleNavigate} />
               <MobbinFilterBar
+                activeTab={activeTab}
+                onNavigate={handleNavigate}
                 domain={exploreDomain}
-                setDomain={setExploreDomain}
-                sort={exploreSort}
-                setSort={setExploreSort}
+                setDomain={(d) => {
+                  setExploreDomain(d);
+                  setSelectedLegalDomain(d);
+                }}
                 onOpenFilter={() => setIsCmdOpen(true)}
-                onOpenPro={() => setIsProOpen(true)}
+                flashNews={flashLegalNews[activeFlashIndex]}
               />
               <MobbinShowcaseGrid
                 cards={showcaseCards}
@@ -963,6 +966,23 @@ export default function WorkspaceApp() {
               onNavigate={handleNavigate}
             />
           )}
+
+        {/* Barre de navigation principale Socialeg persistante sur les sections de contenu */}
+        {['news', 'resources', 'analyses', 'guides'].includes(activeTab) && (
+          <div style={{ marginTop: '16px' }}>
+            <MobbinFilterBar
+              activeTab={activeTab}
+              onNavigate={handleNavigate}
+              domain={exploreDomain}
+              setDomain={(d) => {
+                setExploreDomain(d);
+                setSelectedLegalDomain(d);
+              }}
+              onOpenFilter={() => setIsCmdOpen(true)}
+              flashNews={flashLegalNews[activeFlashIndex]}
+            />
+          </div>
+        )}
 
         <div className="mb-inner-views" style={{ paddingTop: activeTab === 'hub' || activeTab === 'saved' ? 0 : '28px' }}>
 
