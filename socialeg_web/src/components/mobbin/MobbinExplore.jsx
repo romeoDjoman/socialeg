@@ -90,7 +90,8 @@ export function MobbinFilterBar({
   domain,
   setDomain,
   onOpenFilter,
-  flashNews
+  flashNews,
+  showFlash = true
 }) {
   // Navigation principale du site (comme dans l'application mobile Socialeg)
   const navTabs = [
@@ -144,21 +145,23 @@ export function MobbinFilterBar({
       </div>
 
       {/* Barre Flash Info (remplace la barre Pro) */}
-      <div className="mb-pro-banner mb-flash-banner">
-        <span className="mb-flash-badge-inline">
-          <Zap size={11} fill="currentColor" color="currentColor" />
-          <span>FLASH</span>
-        </span>
-        <span className="mb-flash-banner-text">
-          {currentFlash.title} —{' '}
-          <button
-            className="mb-pro-banner-link"
-            onClick={() => onNavigate({ tab: currentFlash.actionTab || 'news' })}
-          >
-            Consulter l'information
-          </button>
-        </span>
-      </div>
+      {showFlash && (
+        <div className="mb-pro-banner mb-flash-banner">
+          <span className="mb-flash-badge-inline">
+            <Zap size={11} fill="currentColor" color="currentColor" />
+            <span>FLASH</span>
+          </span>
+          <span className="mb-flash-banner-text">
+            {currentFlash.title} —{' '}
+            <button
+              className="mb-pro-banner-link"
+              onClick={() => onNavigate({ tab: currentFlash.actionTab || 'news' })}
+            >
+              Consulter l'information
+            </button>
+          </span>
+        </div>
+      )}
     </>
   );
 }
