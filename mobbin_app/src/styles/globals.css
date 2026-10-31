@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --max-content-width: 1920px;
+  --max-nav-width: 1728px;
+  --navbar-height: 101px;
+  --filterbar-height: 52px;
+  --container-x-padding: 20px;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --container-x-padding: 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --container-x-padding: 40px;
+  }
+}
+
+body {
+  color: #141414;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hairline inset border measured directly from Mobbin retina devices */
+.screen-inset-border {
+  position: relative;
+}
+
+.screen-inset-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 0px 0.5px inset;
+}
+
+.mobile-screen-border-radius {
+  border-radius: 12.22% / 5.65%;
+}
+
+/* Hide scrollbar for clean filter pill carousels */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
