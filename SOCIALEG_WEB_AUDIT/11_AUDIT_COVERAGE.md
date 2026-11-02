@@ -85,7 +85,7 @@ Ce document dresse le bilan d'exhaustivité et de rigueur méthodologique de l'a
 
 * **Composants Réellement Implémentés et Opérationnels** :
   - Authentification complète (Login, Inscription, Reset Password, mise à jour du profil).
-  - Mode démo offline de secours (`demo.client@socialeg.ci` / `DemoSocialeg2026!`).
+  - Mode démo offline de secours (identifiant de démonstration certifié avec mot de passe masqué).
   - Moteur de calcul d'indemnité de licenciement (Décret 96-200) et de préavis (Décret 96-201).
   - Intégration des passerelles de paiement réelles : CinetPay (Mobile Money CI) et Stripe (Cartes bancaires).
   - Moteur de recherche FTS5 SQLite hors-ligne.
