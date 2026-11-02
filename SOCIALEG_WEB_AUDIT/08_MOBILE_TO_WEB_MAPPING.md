@@ -66,3 +66,4 @@ Ce document établit la correspondance exhaustive, écran par écran et fonction
 5. **Gestion du Défilement & Virtualisation** :
    - *Mobile* : `ListView.builder` de Flutter avec recyclage d'éléments.
    - *Web* : `@tanstack/react-virtual` sur les composants de lecture volumineux (ex: Codes complets de plus de 500 articles) pour éviter l'engorgement du DOM.
+

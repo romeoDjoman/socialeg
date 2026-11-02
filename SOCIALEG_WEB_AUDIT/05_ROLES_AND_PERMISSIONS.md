@@ -152,3 +152,4 @@ Dans l'architecture Socialeg (Strapi & Flutter), il existe deux dimensions ortho
 3. **Persistance Sécurisée des Sessions** :
    - Remplacement de `FlutterSecureStorage` par un cookie HTTP-Only sécurisé (`SameSite=Strict; Secure`) ou `localStorage` chiffré pour le token JWT sur le Web.
    - Détection de l'expiration du token (HTTP 401) avec redirection fluide vers la page d'authentification sans perte du contexte de lecture en cours.
+

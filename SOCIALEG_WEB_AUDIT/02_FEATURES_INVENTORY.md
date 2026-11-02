@@ -1,9 +1,17 @@
 # 📋 02_FEATURES_INVENTORY.md
-## Inventaire Fonctionnel Exhaustif de Socialeg Mobile
+## Inventaire Fonctionnel Exhaustif de Socialeg Mobile (Revue Qualité)
 
-**Date de réalisation :** 2 Novembre 2026  
-**Source analysée :** Code source Flutter (`socialeg_mobile/lib/`)  
-**Objectif :** Documenter chaque fonctionnalité de manière rigoureuse, en décrivant ses règles métier, ses permissions, ses validations, ses données et ses dépendances pour une implémentation exacte sur Socialeg Web.
+**Date de réalisation :** 2 Novembre 2026 (Revu le 2 Novembre 2026)  
+**Source analysée :** Code source Flutter (`socialeg_mobile/lib/`) et Backend Laravel (`socialeg_laravel/`)  
+**Objectif :** Documenter chaque fonctionnalité de manière rigoureuse, en distinguant impérativement ce qui est réellement opérationnel dans le code de ce qui est simulé ou prévu pour le Web.
+
+> [!IMPORTANT]
+> **Légende des Statuts de Mise en Œuvre :**
+> - 🟢 **Opérationnel** : Code complet, logique métier active et vérifiée dans le code source.
+> - 🟡 **Partiellement Implémenté** : Interface présente mais dépendances backend incomplètes ou actions partielles.
+> - 🟠 **Simulé (Mock)** : Données factices ou service bouchonné (`MockPaymentService`, `isSubscribed => true`).
+> - 🔵 **Prévu pour Socialeg Web** : Spécification métier établie (ex: Décrets STC) mais non codée en tant que calculateur interactif dans l'application mobile.
+> - ⚪ **Non Vérifié** : Dépendance externe (passerelle bancaire réelle) non vérifiable sans clés de production actives.
 
 ---
 
@@ -196,11 +204,12 @@
 
 ### DOMAINE 7 : Outils Pratiques & Simulateurs RH
 
-#### 7.1 Fiches Pratiques & Guides d'Experts
+#### 7.1 Fiches Pratiques & Guides d'Experts `[🟢 Opérationnel]`
 - **Point d'entrée :** `ToolsTab` (Catégorie `FICHE D'EXPERT`).
 - **Contenu :** Guides pas-à-pas pour la gestion du personnel : procédure disciplinaire, gestion des congés maternité, calcul des heures supplémentaires.
+- **Modèle sous-jacent :** `Tool` (`contentHtml`, `description`, `author`).
 
-#### 7.2 Modèles de Contrats & Courriers Téléchargeables
+#### 7.2 Modèles de Contrats & Courriers Téléchargeables `[🟢 Opérationnel]`
 - **Catégorie :** `MODÈLES & CONTRATS`.
 - **Modèles disponibles :**
   - Contrat de travail à durée indéterminée (CDI standard CI)
@@ -209,10 +218,13 @@
   - Lettre de licenciement avec préavis
   - Protocole d'accord de rupture conventionnelle
   - Certificat de travail officiel
-- **Formats supportés :** DOCX et PDF.
+- **Formats supportés :** Fichiers externes ou URLs distantes (DOCX et PDF via `fileUrl`).
 - **Règles d'accès :** Accès réservé aux abonnés (badge Pro/Business).
 
-#### 7.3 Simulateur d'Indemnités de Licenciement (Décret n° 96-200)
+#### 7.3 Simulateur d'Indemnités de Licenciement (Décret n° 96-200) `[🔵 Prévu pour Socialeg Web]`
+> [!NOTE]
+> **Précision Critique d'Audit :**
+> Dans l'application Socialeg Mobile, il **n'existe aucun formulaire réactif interactif** pour calculer l'indemnité de licenciement. Les règles ci-dessous sont issues des décrets légaux ivoiriens référencés dans la base documentaire et constituent le cahier des charges du calculateur à développer pour Socialeg Web.
 - **Règles de Calcul Officielles Ivoiriennes :**
   - **Salaire de référence :** Moyenne des 12 derniers mois de salaires bruts précédant la rupture (primes et gratifications incluses au prorata).
   - **Barème légal d'ancienneté (Décret 96-200) :**
@@ -221,7 +233,10 @@
     - Au-delà de 10 ans : **40%** du salaire global mensuel moyen par année d'ancienneté.
   - Calcul au prorata exact des mois et jours d'ancienneté.
 
-#### 7.4 Simulateur de Préavis (Décret n° 96-201)
+#### 7.4 Simulateur de Préavis (Décret n° 96-201) `[🔵 Prévu pour Socialeg Web]`
+> [!NOTE]
+> **Précision Critique d'Audit :**
+> Ce simulateur fait partie de la suite métier à intégrer sur le Web (Split-screen Workbench), mais n'est pas codé comme interface interactive dans Socialeg Mobile.
 - **Règles métier :** Durée du préavis déterminée par la catégorie professionnelle et l'ancienneté :
   - Ouvriers / Employés : 1 mois (jusqu'à 6 ans), 2 mois (de 6 à 11 ans), 3 mois (au-delà).
   - Agents de maîtrise / Techniciens : 2 mois (jusqu'à 6 ans), 3 mois (au-delà).
@@ -289,14 +304,19 @@
 
 ### DOMAINE 11 : Monétisation, Abonnements & Paiements Locaux
 
-#### 11.1 Grille Tarifaire & Plans
+#### 11.1 Grille Tarifaire & Plans `[🟢 Opérationnel (UI)]`
 - **Point d'entrée :** `SubscriptionScreen` ou déclenchement d'un `PremiumPaywall`.
 - **Plans Disponibles :**
   1. **Starter** : 5 000 FCFA / mois (accès complet aux textes officiels, veille sociale).
   2. **Professionnel** : 15 000 FCFA / trimestre (-15%, accès aux simulateurs et modèles de contrats).
   3. **Business** : 50 000 FCFA / an (-20%, 3 accès simultanés, support 24/7).
 
-#### 11.2 Passerelles de Paiement Intégrées
+#### 11.2 Passerelles de Paiement Intégrées `[🟠 Simulé en Local / ⚪ Non Vérifié en Prod]`
+> [!WARNING]
+> **Précision Critique d'Audit :**
+> - Le service `payment_service.dart` utilise la classe `MockPaymentService` qui simule une réponse de succès après un `Future.delayed(Duration(seconds: 2))`.
+> - Dans `subscription_provider.dart`, les endpoints `/payments/initiate` et `/subscriptions/subscribe` sont appelés, mais ne sont pas enregistrés dans le backend Laravel local (seul Stripe Checkout existe dans `SubscriptionController.php`).
+> - Dans `auth_provider.dart`, la propriété `isSubscribed` est hardcodée à `true` (`// Bypass subscription check for development/testing`).
 - **Paiement Mobile Money via CinetPay :**
   - Orange Money Côte d'Ivoire
   - MTN Mobile Money Côte d'Ivoire
@@ -353,3 +373,4 @@
   - Liste des actualités avec filtre de statut (Brouillon, Publié, Archivé).
   - Formulaire de création et édition d'actualité : Titre, extrait, corps de texte, catégorie, upload d'image, date de publication, switch de mise en avant "À la une".
   - Suppression et archivage d'articles.
+
