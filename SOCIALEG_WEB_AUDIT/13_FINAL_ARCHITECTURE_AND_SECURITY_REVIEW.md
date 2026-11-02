@@ -172,3 +172,4 @@ Afin d'éviter tout concept stylistique inventé et d'assurer une expérience co
 > Aucune ligne de code de `socialeg_web` n'a été rédigée.
 > Ce document est consigné dans `SOCIALEG_WEB_AUDIT/13_FINAL_ARCHITECTURE_AND_SECURITY_REVIEW.md`.
 > **J'attends votre validation finale pour lancer la Phase 1 d'implémentation.**
+
