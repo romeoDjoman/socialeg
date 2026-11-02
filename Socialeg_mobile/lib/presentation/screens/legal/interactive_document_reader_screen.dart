@@ -94,7 +94,8 @@ class _InteractiveDocumentReaderScreenState
     if (firstVisibleIndex == 9999) return;
 
     final provider = context.read<LegalResourceProvider>();
-    if (firstVisibleIndex > 0 && firstVisibleIndex <= provider.flattenedDocument.length) {
+    if (firstVisibleIndex > 0 &&
+        firstVisibleIndex <= provider.flattenedDocument.length) {
       final item = provider.flattenedDocument[firstVisibleIndex - 1];
       if (item is StructureDocumentModel) {
         if (_currentNode?.id != item.id) {
@@ -207,7 +208,9 @@ class _InteractiveDocumentReaderScreenState
         : (prefs.isDarkMode ? const Color(0xFF0F172A) : Colors.white);
     final textColor = prefs.readerThemeMode == 'sepia'
         ? const Color(0xFF5F4B32)
-        : (prefs.isDarkMode ? const Color(0xFFF1F5F9) : const Color(0xFF1E293B));
+        : (prefs.isDarkMode
+            ? const Color(0xFFF1F5F9)
+            : const Color(0xFF1E293B));
     final accentColor = Theme.of(context).primaryColor;
 
     return Scaffold(
@@ -310,8 +313,7 @@ class _InteractiveDocumentReaderScreenState
                         fontSize: 16,
                         fontWeight: FontWeight.bold)),
                 Text(widget.document.officialSource ?? "Texte officiel",
-                    style: TextStyle(
-                        color: Colors.grey[600], fontSize: 11)),
+                    style: TextStyle(color: Colors.grey[600], fontSize: 11)),
               ],
             ),
       actions: [
@@ -330,7 +332,6 @@ class _InteractiveDocumentReaderScreenState
                 setState(() => _isSearching = true);
               }),
         ],
-
         Consumer<BoxStateProvider>(
           builder: (context, boxProvider, child) {
             final isBookmarked = boxProvider.isBookmarked(
@@ -349,7 +350,8 @@ class _InteractiveDocumentReaderScreenState
                     itemId: widget.document.id,
                     type: BookmarkType.document,
                     title: widget.document.title,
-                    subtitle: widget.document.officialSource ?? "Texte Juridique",
+                    subtitle:
+                        widget.document.officialSource ?? "Texte Juridique",
                   ),
                 );
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -512,13 +514,13 @@ class _InteractiveDocumentReaderScreenState
     );
   }
 
-  Widget _buildToCArticle(LegalArticle article, Color textColor,
-      Color accentColor, int depth) {
+  Widget _buildToCArticle(
+      LegalArticle article, Color textColor, Color accentColor, int depth) {
     return ListTile(
       dense: true,
       contentPadding: EdgeInsets.only(left: 12.0 + (depth * 20), right: 12),
-      leading:
-          Icon(LucideIcons.fileText, size: 14, color: textColor.withOpacity(0.3)),
+      leading: Icon(LucideIcons.fileText,
+          size: 14, color: textColor.withOpacity(0.3)),
       title: Text(article.number,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -605,7 +607,8 @@ class _InteractiveDocumentReaderScreenState
         if (index == items.length + 1) return _buildLegalFooter(textColor);
         final item = items[index - 1];
         if (item is StructureDocumentModel) {
-          return _buildNodeHeader(item, textColor, accentColor, prefs.fontFamily);
+          return _buildNodeHeader(
+              item, textColor, accentColor, prefs.fontFamily);
         }
         if (item is ArticleJuridiqueModel) {
           return _buildArticle(item, textColor, accentColor, prefs);
@@ -615,8 +618,8 @@ class _InteractiveDocumentReaderScreenState
     );
   }
 
-  Widget _buildNodeHeader(
-      StructureDocumentModel node, Color textColor, Color accentColor, String fontFamily) {
+  Widget _buildNodeHeader(StructureDocumentModel node, Color textColor,
+      Color accentColor, String fontFamily) {
     double size = 14;
     double topPadding = 16;
     double bottomPadding = 6;
@@ -657,7 +660,9 @@ class _InteractiveDocumentReaderScreenState
               fontFamily: fontFamily,
               fontSize: size,
               fontWeight: weight,
-              color: node.levelType == 'LIVRE' ? accentColor : textColor.withOpacity(0.9),
+              color: node.levelType == 'LIVRE'
+                  ? accentColor
+                  : textColor.withOpacity(0.9),
               letterSpacing: letterSpacing,
             ),
           ),
@@ -666,7 +671,8 @@ class _InteractiveDocumentReaderScreenState
               width: 40,
               height: 3,
               decoration: BoxDecoration(
-                  color: accentColor.withOpacity(0.7), borderRadius: BorderRadius.circular(2))),
+                  color: accentColor.withOpacity(0.7),
+                  borderRadius: BorderRadius.circular(2))),
         ],
       ),
     );
@@ -678,7 +684,7 @@ class _InteractiveDocumentReaderScreenState
     final query = _searchController.text.trim();
 
     // Basic markdown to HTML list parsing
-    String _markdownToHtml(String text) {
+    String markdownToHtml(String text) {
       final lines = text.split('\n');
       final htmlLines = <String>[];
       bool inList = false;
@@ -711,7 +717,7 @@ class _InteractiveDocumentReaderScreenState
       return htmlLines.join('\n');
     }
 
-    String htmlContent = _markdownToHtml(article.content);
+    String htmlContent = markdownToHtml(article.content);
 
     // In-text highlighting logic
     if (query.isNotEmpty && (query.length > 2 || int.tryParse(query) != null)) {
@@ -727,7 +733,8 @@ class _InteractiveDocumentReaderScreenState
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       decoration: BoxDecoration(
-        color: isBookmarked ? accentColor.withOpacity(0.04) : Colors.transparent,
+        color:
+            isBookmarked ? accentColor.withOpacity(0.04) : Colors.transparent,
         borderRadius: BorderRadius.circular(8),
         border: Border(
           left: BorderSide(
@@ -1128,9 +1135,7 @@ class _InteractiveDocumentReaderScreenState
               ),
               Center(
                 child: _buildDocumentMockup(context).animate().scale(
-                    delay: 100.ms,
-                    duration: 400.ms,
-                    curve: Curves.easeOutBack),
+                    delay: 100.ms, duration: 400.ms, curve: Curves.easeOutBack),
               ),
             ],
           ),
@@ -1182,8 +1187,7 @@ class _InteractiveDocumentReaderScreenState
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
             border: Border.symmetric(
-              horizontal: BorderSide(
-                  color: colors.onSurface.withOpacity(0.08)),
+              horizontal: BorderSide(color: colors.onSurface.withOpacity(0.08)),
             ),
           ),
           child: Row(
@@ -1227,7 +1231,8 @@ class _InteractiveDocumentReaderScreenState
         ),
         const SizedBox(height: 24),
         Divider(color: colors.onSurface.withOpacity(0.08), thickness: 1),
-        if (document.description != null && document.description!.isNotEmpty) ...[
+        if (document.description != null &&
+            document.description!.isNotEmpty) ...[
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -1263,8 +1268,8 @@ class _InteractiveDocumentReaderScreenState
     );
   }
 
-  Widget _buildMetaItem(
-      BuildContext context, IconData icon, String label, String value, String fontFamily) {
+  Widget _buildMetaItem(BuildContext context, IconData icon, String label,
+      String value, String fontFamily) {
     final colors = Theme.of(context).colorScheme;
 
     return Column(

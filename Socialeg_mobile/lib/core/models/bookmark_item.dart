@@ -1,14 +1,6 @@
-import 'dart:convert';
 import 'package:uuid/uuid.dart';
 
-enum BookmarkType {
-  article,
-  document,
-  news,
-  analysis,
-  tool,
-  magazine
-}
+enum BookmarkType { article, document, news, analysis, tool, magazine }
 
 class BookmarkItem {
   final String id;
@@ -49,7 +41,7 @@ class BookmarkItem {
       ),
       title: json['title'] ?? '',
       subtitle: json['subtitle'] ?? '',
-      dateAdded: json['dateAdded'] != null 
+      dateAdded: json['dateAdded'] != null
           ? DateTime.tryParse(json['dateAdded']) ?? DateTime.now()
           : DateTime.now(),
     );

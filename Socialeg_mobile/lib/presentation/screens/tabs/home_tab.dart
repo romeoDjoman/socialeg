@@ -6,13 +6,8 @@ import 'package:provider/provider.dart';
 import '../../../core/theme/app_design_system.dart';
 import '../../../contexts/resource_provider.dart';
 import '../../../contexts/news_provider.dart';
-import '../../../contexts/tools_provider.dart';
-import '../../../contexts/auth_provider.dart';
-import '../../../core/api_constants.dart';
 import '../main_tab_screen.dart';
 import '../details/news_detail_screen.dart';
-import '../search/global_search_screen.dart';
-import '../lexicon/lexicon_screen.dart';
 import '../legal/legal_domain_screen.dart';
 
 class HomeTab extends StatefulWidget {
@@ -135,11 +130,17 @@ class _HomeTabState extends State<HomeTab> {
 
   Color _getCategoryColor(dynamic category, Color defaultColor) {
     final name = _getCategoryName(category).toLowerCase();
-    if (name.contains('loi') || name.contains('légis') || name.contains('legis')) {
+    if (name.contains('loi') ||
+        name.contains('légis') ||
+        name.contains('legis')) {
       return const Color(0xFF0C66E4);
-    } else if (name.contains('juris') || name.contains('décision') || name.contains('decision')) {
+    } else if (name.contains('juris') ||
+        name.contains('décision') ||
+        name.contains('decision')) {
       return const Color(0xFF22C55E);
-    } else if (name.contains('fiscal') || name.contains('impôt') || name.contains('impot')) {
+    } else if (name.contains('fiscal') ||
+        name.contains('impôt') ||
+        name.contains('impot')) {
       return const Color(0xFFF97316);
     } else if (name.contains('social') || name.contains('travail')) {
       return const Color(0xFFEC4899);
@@ -180,7 +181,8 @@ class _HomeTabState extends State<HomeTab> {
     final articles = newsProvider.articles;
 
     final double screenWidth = MediaQuery.of(context).size.width;
-    final int crossAxisCount = screenWidth > 900 ? 3 : (screenWidth > 600 ? 2 : 1);
+    final int crossAxisCount =
+        screenWidth > 900 ? 3 : (screenWidth > 600 ? 2 : 1);
 
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
@@ -188,7 +190,8 @@ class _HomeTabState extends State<HomeTab> {
         // Title & Search Header
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
+            padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -236,7 +239,8 @@ class _HomeTabState extends State<HomeTab> {
         // Legal Resources Header
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xl, AppSpacing.lg, AppSpacing.md),
+            padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg, AppSpacing.xl, AppSpacing.lg, AppSpacing.md),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -264,7 +268,9 @@ class _HomeTabState extends State<HomeTab> {
                 ),
                 InkWell(
                   onTap: () {
-                    context.read<ResourceProvider>().setSelectedLegalDomain(null);
+                    context
+                        .read<ResourceProvider>()
+                        .setSelectedLegalDomain(null);
                     MainTabScreen.setTabIndex(1);
                   },
                   borderRadius: AppRadius.borderSm,
@@ -278,7 +284,8 @@ class _HomeTabState extends State<HomeTab> {
                         ),
                       ),
                       const SizedBox(width: 2),
-                      Icon(LucideIcons.chevronRight, size: 16, color: colors.primary),
+                      Icon(LucideIcons.chevronRight,
+                          size: 16, color: colors.primary),
                     ],
                   ),
                 ),
@@ -305,7 +312,8 @@ class _HomeTabState extends State<HomeTab> {
                         (context, index) {
                           final domain = domains[index];
                           return Padding(
-                            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                            padding:
+                                const EdgeInsets.only(bottom: AppSpacing.md),
                             child: _buildDomainCard(context, domain, index),
                           );
                         },
@@ -341,7 +349,8 @@ class _HomeTabState extends State<HomeTab> {
     final textTheme = Theme.of(context).textTheme;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md, vertical: AppSpacing.sm),
       decoration: BoxDecoration(
         color: colors.primary.withValues(alpha: 0.06),
         borderRadius: AppRadius.borderMd,
@@ -372,7 +381,8 @@ class _HomeTabState extends State<HomeTab> {
           ),
           InkWell(
             onTap: () => setState(() => _showTicker = false),
-            child: Icon(LucideIcons.x, size: 16, color: colors.onSurface.withValues(alpha: 0.5)),
+            child: Icon(LucideIcons.x,
+                size: 16, color: colors.onSurface.withValues(alpha: 0.5)),
           ),
         ],
       ),
@@ -425,7 +435,8 @@ class _HomeTabState extends State<HomeTab> {
                     ),
                   ),
                   const SizedBox(width: 2),
-                  Icon(LucideIcons.chevronRight, size: 16, color: colors.primary),
+                  Icon(LucideIcons.chevronRight,
+                      size: 16, color: colors.primary),
                 ],
               ),
             ),
@@ -440,7 +451,8 @@ class _HomeTabState extends State<HomeTab> {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: AppRadius.borderLg,
-              border: Border.all(color: colors.onSurface.withValues(alpha: 0.08)),
+              border:
+                  Border.all(color: colors.onSurface.withValues(alpha: 0.08)),
             ),
             child: const Center(
               child: Text('Aucune actualité récente disponible.'),
@@ -482,7 +494,8 @@ class _HomeTabState extends State<HomeTab> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.sm, vertical: 2),
                             decoration: BoxDecoration(
                               color: colors.primary.withValues(alpha: 0.1),
                               borderRadius: AppRadius.borderSm,
@@ -513,10 +526,12 @@ class _HomeTabState extends State<HomeTab> {
                                 _formatDate(article['publishedAt']?.toString()),
                                 style: textTheme.bodySmall?.copyWith(
                                   fontSize: 12,
-                                  color: colors.onSurface.withValues(alpha: 0.6),
+                                  color:
+                                      colors.onSurface.withValues(alpha: 0.6),
                                 ),
                               ),
-                              Icon(LucideIcons.arrowRight, size: 16, color: colors.primary),
+                              Icon(LucideIcons.arrowRight,
+                                  size: 16, color: colors.primary),
                             ],
                           ),
                         ],

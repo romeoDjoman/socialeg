@@ -115,7 +115,7 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
   List<String> _getCategories(List<LegalDocument> docs) {
     final Set<String> categories = {'TOUT'};
     for (var doc in docs) {
-      if (doc.type != null && doc.type!.isNotEmpty) {
+      if (doc.type.isNotEmpty) {
         categories.add(_normalizeType(doc.type));
       }
     }
@@ -134,7 +134,8 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
       filtered = filtered
           .where((doc) =>
               doc.title.toLowerCase().contains(query) ||
-              (doc.description != null && doc.description!.toLowerCase().contains(query)))
+              (doc.description != null &&
+                  doc.description!.toLowerCase().contains(query)))
           .toList();
     }
     return filtered;
@@ -174,7 +175,8 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                     color: colors.surfaceContainerHighest.withOpacity(0.5),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(LucideIcons.arrowLeft, size: 20, color: colors.onSurface),
+                  child: Icon(LucideIcons.arrowLeft,
+                      size: 20, color: colors.onSurface),
                 ),
               ),
             ),
@@ -187,8 +189,11 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                         padding: const EdgeInsets.only(right: 24.0),
                         child: GestureDetector(
                           onTap: () {
-                            _scrollController.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
-                            Future.delayed(const Duration(milliseconds: 300), () {
+                            _scrollController.animateTo(0,
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.easeOut);
+                            Future.delayed(const Duration(milliseconds: 300),
+                                () {
                               _searchFocusNode.requestFocus();
                             });
                           },
@@ -198,7 +203,8 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                               color: colors.primary.withOpacity(0.1),
                               shape: BoxShape.circle,
                             ),
-                            child: Icon(LucideIcons.search, size: 20, color: colors.primary),
+                            child: Icon(LucideIcons.search,
+                                size: 20, color: colors.primary),
                           ),
                         ),
                       )
@@ -235,7 +241,10 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                         ),
                       ),
                     ],
-                  ).animate().fadeIn(duration: 400.ms).slideX(begin: -0.1, end: 0),
+                  )
+                      .animate()
+                      .fadeIn(duration: 400.ms)
+                      .slideX(begin: -0.1, end: 0),
                   const SizedBox(height: 16),
                   Text(
                     'Explorez les textes légaux, codes et décrets liés à ce domaine.',
@@ -268,10 +277,15 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                           fontSize: 14.5,
                           fontWeight: FontWeight.w500,
                         ),
-                        prefixIcon: Icon(LucideIcons.search, color: colors.onSurface.withValues(alpha: 0.4), size: 20),
+                        prefixIcon: Icon(LucideIcons.search,
+                            color: colors.onSurface.withValues(alpha: 0.4),
+                            size: 20),
                         suffixIcon: _searchQuery.isNotEmpty
                             ? IconButton(
-                                icon: Icon(LucideIcons.x, color: colors.onSurface.withValues(alpha: 0.5), size: 20),
+                                icon: Icon(LucideIcons.x,
+                                    color:
+                                        colors.onSurface.withValues(alpha: 0.5),
+                                    size: 20),
                                 onPressed: () {
                                   _searchController.clear();
                                   setState(() {
@@ -281,7 +295,8 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                               )
                             : null,
                         border: InputBorder.none,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 14),
                       ),
                     ),
                   ).animate().fadeIn(delay: 150.ms).slideX(begin: -0.1, end: 0),
@@ -343,7 +358,7 @@ class _LegalDomainScreenState extends State<LegalDomainScreen> {
                         size: 64, color: colors.onSurface.withOpacity(0.2)),
                     const SizedBox(height: 16),
                     Text(
-                      _selectedCategory == 'TOUT' 
+                      _selectedCategory == 'TOUT'
                           ? "Aucun document trouvé"
                           : "Aucun document pour cette catégorie",
                       style: textTheme.bodyLarge?.copyWith(

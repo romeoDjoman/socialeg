@@ -215,7 +215,6 @@ class _LoginViewState extends State<_LoginView> {
             subtitle: 'Connectez-vous à votre espace juridique',
           ),
           const SizedBox(height: AppSpacing.xl),
-
           Text('Email', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
@@ -223,11 +222,11 @@ class _LoginViewState extends State<_LoginView> {
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
               hintText: 'votre@email.com',
-              prefixIcon: Icon(LucideIcons.mail, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.mail,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-
           Text('Mot de passe', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
@@ -235,7 +234,8 @@ class _LoginViewState extends State<_LoginView> {
             obscureText: !_showPassword,
             decoration: InputDecoration(
               hintText: '••••••••',
-              prefixIcon: Icon(LucideIcons.lock, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.lock,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
               suffixIcon: IconButton(
                 icon: Icon(
                   _showPassword ? LucideIcons.eyeOff : LucideIcons.eye,
@@ -246,7 +246,6 @@ class _LoginViewState extends State<_LoginView> {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
@@ -255,19 +254,18 @@ class _LoginViewState extends State<_LoginView> {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-
           ElevatedButton(
             onPressed: auth.isLoading ? null : _handleSubmit,
             child: auth.isLoading
                 ? const SizedBox(
                     width: 24,
                     height: 24,
-                    child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                    child: CircularProgressIndicator(
+                        color: Colors.white, strokeWidth: 2),
                   )
                 : const Text('Se connecter'),
           ),
           const SizedBox(height: AppSpacing.xl),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -333,7 +331,8 @@ class _RegisterViewState extends State<_RegisterView> {
     if (!_acceptsTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Veuillez accepter les conditions générales d\'utilisation.'),
+          content: Text(
+              'Veuillez accepter les conditions générales d\'utilisation.'),
         ),
       );
       return;
@@ -341,7 +340,8 @@ class _RegisterViewState extends State<_RegisterView> {
 
     if (_passwordController.text != _confirmPasswordController.text) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Les mots de passe ne correspondent pas.')),
+        const SnackBar(
+            content: Text('Les mots de passe ne correspondent pas.')),
       );
       return;
     }
@@ -361,7 +361,8 @@ class _RegisterViewState extends State<_RegisterView> {
         widget.onSuccess();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Erreur lors de la création du compte.')),
+          const SnackBar(
+              content: Text('Erreur lors de la création du compte.')),
         );
       }
     } catch (e) {
@@ -389,21 +390,21 @@ class _RegisterViewState extends State<_RegisterView> {
         children: [
           const _AuthHeader(
             title: 'Créer un compte',
-            subtitle: 'Rejoignez la première plateforme juridique de Côte d\'Ivoire',
+            subtitle:
+                'Rejoignez la première plateforme juridique de Côte d\'Ivoire',
           ),
           const SizedBox(height: AppSpacing.xl),
-
           Text('Nom d\'utilisateur', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
             controller: _usernameController,
             decoration: InputDecoration(
               hintText: 'Jean Dupont',
-              prefixIcon: Icon(LucideIcons.user, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.user,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-
           Text('Email professionnel ou personnel', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
@@ -411,29 +412,29 @@ class _RegisterViewState extends State<_RegisterView> {
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
               hintText: 'jean.dupont@email.ci',
-              prefixIcon: Icon(LucideIcons.mail, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.mail,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-
           Text('Numéro de téléphone', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           IntlPhoneField(
             initialCountryCode: 'CI',
             decoration: InputDecoration(
               hintText: '07 00 00 00 00',
-              prefixIcon: Icon(LucideIcons.phone, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.phone,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
             ),
             onChanged: (phone) {
               _phoneNumber = phone.completeNumber;
             },
           ),
           const SizedBox(height: AppSpacing.md),
-
           Text('Profil utilisateur', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           DropdownButtonFormField<String>(
-            value: _selectedProfileType,
+            initialValue: _selectedProfileType,
             decoration: const InputDecoration(
               prefixIcon: Icon(LucideIcons.briefcase),
             ),
@@ -448,7 +449,6 @@ class _RegisterViewState extends State<_RegisterView> {
             },
           ),
           const SizedBox(height: AppSpacing.md),
-
           Text('Mot de passe', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
@@ -456,7 +456,8 @@ class _RegisterViewState extends State<_RegisterView> {
             obscureText: !_showPassword,
             decoration: InputDecoration(
               hintText: '••••••••',
-              prefixIcon: Icon(LucideIcons.lock, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.lock,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
               suffixIcon: IconButton(
                 icon: Icon(
                   _showPassword ? LucideIcons.eyeOff : LucideIcons.eye,
@@ -467,7 +468,6 @@ class _RegisterViewState extends State<_RegisterView> {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-
           Text('Confirmer le mot de passe', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
@@ -475,16 +475,17 @@ class _RegisterViewState extends State<_RegisterView> {
             obscureText: !_showPassword,
             decoration: InputDecoration(
               hintText: '••••••••',
-              prefixIcon: Icon(LucideIcons.lock, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.lock,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-
           Row(
             children: [
               Checkbox(
                 value: _acceptsTerms,
-                onChanged: (val) => setState(() => _acceptsTerms = val ?? false),
+                onChanged: (val) =>
+                    setState(() => _acceptsTerms = val ?? false),
                 activeColor: colors.primary,
               ),
               Expanded(
@@ -496,19 +497,18 @@ class _RegisterViewState extends State<_RegisterView> {
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
-
           ElevatedButton(
             onPressed: auth.isLoading ? null : _handleSubmit,
             child: auth.isLoading
                 ? const SizedBox(
                     width: 24,
                     height: 24,
-                    child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                    child: CircularProgressIndicator(
+                        color: Colors.white, strokeWidth: 2),
                   )
                 : const Text('Créer mon compte'),
           ),
           const SizedBox(height: AppSpacing.xl),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -561,7 +561,8 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
       if (success) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Un code de réinitialisation a été envoyé sur votre email.'),
+            content: Text(
+                'Un code de réinitialisation a été envoyé sur votre email.'),
           ),
         );
         widget.onReset();
@@ -603,10 +604,10 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
           const SizedBox(height: AppSpacing.sm),
           const _AuthHeader(
             title: 'Mot de passe oublié',
-            subtitle: 'Saisissez votre email pour recevoir le code de réinitialisation',
+            subtitle:
+                'Saisissez votre email pour recevoir le code de réinitialisation',
           ),
           const SizedBox(height: AppSpacing.xl),
-
           Text('Email', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
@@ -614,18 +615,19 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
               hintText: 'votre@email.com',
-              prefixIcon: Icon(LucideIcons.mail, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.mail,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-
           ElevatedButton(
             onPressed: auth.isLoading ? null : _handleSubmit,
             child: auth.isLoading
                 ? const SizedBox(
                     width: 24,
                     height: 24,
-                    child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                    child: CircularProgressIndicator(
+                        color: Colors.white, strokeWidth: 2),
                   )
                 : const Text('Envoyer le code'),
           ),
@@ -666,7 +668,8 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
   Future<void> _handleSubmit() async {
     if (_passwordController.text != _confirmPasswordController.text) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Les mots de passe ne correspondent pas.')),
+        const SnackBar(
+            content: Text('Les mots de passe ne correspondent pas.')),
       );
       return;
     }
@@ -682,7 +685,8 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
       if (!mounted) return;
       if (success) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Mot de passe réinitialisé avec succès !')),
+          const SnackBar(
+              content: Text('Mot de passe réinitialisé avec succès !')),
         );
         widget.onSuccess();
       } else {
@@ -723,10 +727,10 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
           const SizedBox(height: AppSpacing.sm),
           const _AuthHeader(
             title: 'Nouveau mot de passe',
-            subtitle: 'Entrez le code reçu par email ainsi que votre nouveau mot de passe',
+            subtitle:
+                'Entrez le code reçu par email ainsi que votre nouveau mot de passe',
           ),
           const SizedBox(height: AppSpacing.xl),
-
           Text('Code de confirmation', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
@@ -734,11 +738,11 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
               hintText: '123456',
-              prefixIcon: Icon(LucideIcons.key, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.key,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-
           Text('Nouveau mot de passe', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
@@ -746,7 +750,8 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
             obscureText: !_showPassword,
             decoration: InputDecoration(
               hintText: '••••••••',
-              prefixIcon: Icon(LucideIcons.lock, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.lock,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
               suffixIcon: IconButton(
                 icon: Icon(
                   _showPassword ? LucideIcons.eyeOff : LucideIcons.eye,
@@ -757,7 +762,6 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-
           Text('Confirmer le mot de passe', style: textTheme.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           TextField(
@@ -765,18 +769,19 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
             obscureText: !_showPassword,
             decoration: InputDecoration(
               hintText: '••••••••',
-              prefixIcon: Icon(LucideIcons.lock, color: colors.onSurface.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.lock,
+                  color: colors.onSurface.withValues(alpha: 0.5)),
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-
           ElevatedButton(
             onPressed: auth.isLoading ? null : _handleSubmit,
             child: auth.isLoading
                 ? const SizedBox(
                     width: 24,
                     height: 24,
-                    child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                    child: CircularProgressIndicator(
+                        color: Colors.white, strokeWidth: 2),
                   )
                 : const Text('Réinitialiser le mot de passe'),
           ),

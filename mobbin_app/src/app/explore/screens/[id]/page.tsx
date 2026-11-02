@@ -237,3 +237,4 @@ export default function ScreenDetailPage({ params }: { params: { id: string } })
     </div>
   );
 }
+

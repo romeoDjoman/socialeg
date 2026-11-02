@@ -83,3 +83,4 @@ export function ProModal({ isOpen, onClose }: ProModalProps) {
     </div>
   );
 }
+

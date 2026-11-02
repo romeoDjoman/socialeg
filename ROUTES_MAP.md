@@ -51,3 +51,4 @@
 | `/login` | User Login | OAuth button (Google), Email magic link/password input, continue CTA |
 | `/signup` | User Registration | Signup flow, plan onboarding selection |
 | `/settings` | User Account & Preferences | Profile details, subscription management, theme preference |
+

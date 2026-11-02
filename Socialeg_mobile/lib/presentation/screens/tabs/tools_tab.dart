@@ -52,10 +52,12 @@ class _ToolsTabState extends State<ToolsTab> {
 
     if (requestedName != null) {
       String normalized = requestedName.toUpperCase();
-      if (normalized == 'CONTRATS' || normalized == 'MODÈLES' || normalized == 'MODELES') {
+      if (normalized == 'CONTRATS' ||
+          normalized == 'MODÈLES' ||
+          normalized == 'MODELES') {
         normalized = 'MODÈLES & CONTRATS';
       }
-      
+
       if (_categories.contains(normalized)) {
         setState(() {
           _selectedCategory = normalized;
@@ -95,15 +97,19 @@ class _ToolsTabState extends State<ToolsTab> {
     if (_selectedCategory == 'TOUT') {
       categoryFiltered = List<Tool>.from(docs);
     } else {
-      categoryFiltered = docs.where((doc) => _normalizeType(doc.category) == _selectedCategory).toList();
+      categoryFiltered = docs
+          .where((doc) => _normalizeType(doc.category) == _selectedCategory)
+          .toList();
     }
-    
+
     if (_searchQuery.isNotEmpty) {
       final query = _searchQuery.toLowerCase();
       categoryFiltered = categoryFiltered.where((doc) {
         final titleMatch = doc.title.toLowerCase().contains(query);
-        final categoryMatch = doc.category?.toLowerCase().contains(query) ?? false;
-        final descriptionMatch = doc.description?.toLowerCase().contains(query) ?? false;
+        final categoryMatch =
+            doc.category.toLowerCase().contains(query) ?? false;
+        final descriptionMatch =
+            doc.description?.toLowerCase().contains(query) ?? false;
         return titleMatch || categoryMatch || descriptionMatch;
       }).toList();
     }
@@ -140,7 +146,10 @@ class _ToolsTabState extends State<ToolsTab> {
                     fontWeight: FontWeight.w900,
                     letterSpacing: -0.5,
                   ),
-                ).animate().fadeIn(duration: 400.ms).slideX(begin: -0.1, end: 0),
+                )
+                    .animate()
+                    .fadeIn(duration: 400.ms)
+                    .slideX(begin: -0.1, end: 0),
                 const SizedBox(height: 8),
                 Text(
                   'Votre bibliothèque de fiches, modèles et simulateurs.',
@@ -174,10 +183,15 @@ class _ToolsTabState extends State<ToolsTab> {
                         fontSize: 14.5,
                         fontWeight: FontWeight.w500,
                       ),
-                      prefixIcon: Icon(LucideIcons.search, color: colors.onSurface.withValues(alpha: 0.4), size: 20),
+                      prefixIcon: Icon(LucideIcons.search,
+                          color: colors.onSurface.withValues(alpha: 0.4),
+                          size: 20),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
-                              icon: Icon(LucideIcons.x, color: colors.onSurface.withValues(alpha: 0.5), size: 20),
+                              icon: Icon(LucideIcons.x,
+                                  color:
+                                      colors.onSurface.withValues(alpha: 0.5),
+                                  size: 20),
                               onPressed: () {
                                 _searchController.clear();
                                 setState(() {
@@ -187,7 +201,8 @@ class _ToolsTabState extends State<ToolsTab> {
                             )
                           : null,
                       border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
                     ),
                   ),
                 ).animate().fadeIn(delay: 150.ms).slideX(begin: -0.1, end: 0),
@@ -245,7 +260,7 @@ class _ToolsTabState extends State<ToolsTab> {
                         size: 64, color: colors.onSurface.withOpacity(0.2)),
                     const SizedBox(height: 16),
                     Text(
-                      _selectedCategory == 'TOUT' 
+                      _selectedCategory == 'TOUT'
                           ? "Aucun élément trouvé"
                           : "Aucun élément pour cette catégorie",
                       style: textTheme.bodyLarge?.copyWith(
@@ -279,7 +294,8 @@ class _ToolsTabState extends State<ToolsTab> {
     );
   }
 
-  Widget _buildCategoryTag(BuildContext context, String label, {bool isSelected = false}) {
+  Widget _buildCategoryTag(BuildContext context, String label,
+      {bool isSelected = false}) {
     final colors = Theme.of(context).colorScheme;
     return Container(
       margin: const EdgeInsets.only(right: 8),
@@ -310,12 +326,12 @@ class _ToolsTabState extends State<ToolsTab> {
     final textTheme = Theme.of(context).textTheme;
     final auth = context.read<AuthStateProvider>();
     final isLocked = tool.isPremium && !auth.isSubscribed;
-    
+
     final normalizedType = _normalizeType(tool.category);
     final isFichePratique = normalizedType == 'FICHE D\'EXPERT';
 
     final categoryColor = colors.primary;
-    final iconData = LucideIcons.fileText;
+    const iconData = LucideIcons.fileText;
 
     return GestureDetector(
       onTap: () {
@@ -328,7 +344,8 @@ class _ToolsTabState extends State<ToolsTab> {
               height: MediaQuery.of(context).size.height * 0.7,
               decoration: BoxDecoration(
                 color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(32)),
               ),
               child: const PremiumPaywall(),
             ),
@@ -336,7 +353,8 @@ class _ToolsTabState extends State<ToolsTab> {
         } else {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => ToolDetailScreen(tool: tool)),
+            MaterialPageRoute(
+                builder: (context) => ToolDetailScreen(tool: tool)),
           );
         }
       },
@@ -364,13 +382,17 @@ class _ToolsTabState extends State<ToolsTab> {
                   width: 56,
                   height: 56,
                   decoration: BoxDecoration(
-                    color: isLocked ? colors.onSurface.withOpacity(0.05) : categoryColor.withOpacity(0.1),
+                    color: isLocked
+                        ? colors.onSurface.withOpacity(0.05)
+                        : categoryColor.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   alignment: Alignment.center,
                   child: Icon(
-                    isLocked ? LucideIcons.lock : iconData, 
-                    color: isLocked ? colors.onSurface.withOpacity(0.3) : categoryColor,
+                    isLocked ? LucideIcons.lock : iconData,
+                    color: isLocked
+                        ? colors.onSurface.withOpacity(0.3)
+                        : categoryColor,
                     size: 28,
                   ),
                 ),
@@ -380,7 +402,8 @@ class _ToolsTabState extends State<ToolsTab> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
                           color: colors.onSurface.withOpacity(0.05),
                           borderRadius: BorderRadius.circular(6),
@@ -399,7 +422,8 @@ class _ToolsTabState extends State<ToolsTab> {
                             ),
                             if (tool.isPremium) ...[
                               const SizedBox(width: 8),
-                              Icon(LucideIcons.crown, size: 14, color: colors.primary),
+                              Icon(LucideIcons.crown,
+                                  size: 14, color: colors.primary),
                             ]
                           ],
                         ),
@@ -412,7 +436,8 @@ class _ToolsTabState extends State<ToolsTab> {
                           height: 1.2,
                         ),
                       ),
-                      if (tool.description != null && tool.description!.isNotEmpty) ...[
+                      if (tool.description != null &&
+                          tool.description!.isNotEmpty) ...[
                         const SizedBox(height: 6),
                         Text(
                           tool.description!,
@@ -428,14 +453,16 @@ class _ToolsTabState extends State<ToolsTab> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Icon(LucideIcons.chevronRight, color: colors.onSurface.withOpacity(0.2)),
+                Icon(LucideIcons.chevronRight,
+                    color: colors.onSurface.withOpacity(0.2)),
               ],
             ),
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.only(top: 12),
               decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: colors.onSurface.withOpacity(0.06))),
+                border: Border(
+                    top: BorderSide(color: colors.onSurface.withOpacity(0.06))),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -465,8 +492,11 @@ class _ToolsTabState extends State<ToolsTab> {
                     Row(
                       children: [
                         Icon(
-                          tool.fileFormat?.toLowerCase() == 'pdf' ? LucideIcons.fileText : 
-                          tool.fileFormat?.toLowerCase() == 'excel' ? LucideIcons.sheet : LucideIcons.fileEdit,
+                          tool.fileFormat?.toLowerCase() == 'pdf'
+                              ? LucideIcons.fileText
+                              : tool.fileFormat?.toLowerCase() == 'excel'
+                                  ? LucideIcons.sheet
+                                  : LucideIcons.fileEdit,
                           size: 14,
                           color: colors.onSurface.withOpacity(0.5),
                         ),
@@ -486,11 +516,12 @@ class _ToolsTabState extends State<ToolsTab> {
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      Icon(LucideIcons.calendar, size: 14, color: colors.onSurface.withOpacity(0.5)),
+                      Icon(LucideIcons.calendar,
+                          size: 14, color: colors.onSurface.withOpacity(0.5)),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          isFichePratique 
+                          isFichePratique
                               ? 'Publié le ${_formatDate(tool.publishedAt)}'
                               : 'Mis à jour le ${_formatDate(tool.publishedAt)}',
                           style: textTheme.labelSmall?.copyWith(
@@ -514,6 +545,9 @@ class _ToolsTabState extends State<ToolsTab> {
           ],
         ),
       ),
-    ).animate().fadeIn(delay: Duration(milliseconds: 100 + (index * 50))).slideY(begin: 0.1, end: 0);
+    )
+        .animate()
+        .fadeIn(delay: Duration(milliseconds: 100 + (index * 50)))
+        .slideY(begin: 0.1, end: 0);
   }
 }

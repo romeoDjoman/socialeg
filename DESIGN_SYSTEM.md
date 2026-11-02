@@ -90,3 +90,4 @@ Font Family: `saans, "saans Fallback", -apple-system, BlinkMacSystemFont, "Segoe
 - Standard ease: `cubic-bezier(0.16, 1, 0.3, 1)` (out-quad/cubic) **[Measured]**
 - Segmented control glide: `transition-[width,translate] duration-200ms` **[Measured]**
 - Card hover zoom / preview: `scale(1.02)` or soft border transition **[Measured]**
+

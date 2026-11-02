@@ -196,3 +196,4 @@ export function NavBar({ onOpenSearch }: NavBarProps) {
     </header>
   );
 }
+

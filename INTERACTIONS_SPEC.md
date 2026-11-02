@@ -68,3 +68,4 @@
 - **Pro Modal Trigger**:
   - Displayed when clicking "Export", "Copy high-res", or browsing deep locked content.
   - Clean modal displaying plan comparison, $15/mo value, and "Upgrade to Pro" CTA.
+

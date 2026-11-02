@@ -89,7 +89,7 @@ class _AnalysesTabState extends State<AnalysesTab> {
               ],
             ),
           ),
-          
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: TabBar(
@@ -106,7 +106,7 @@ class _AnalysesTabState extends State<AnalysesTab> {
               ],
             ),
           ),
-          
+
           Expanded(
             child: TabBarView(
               children: [
@@ -125,22 +125,25 @@ class _AnalysesTabState extends State<AnalysesTab> {
     var analyses = provider.analyses;
 
     if (_selectedCategory != 'TOUT') {
-      analyses = analyses.where((a) => a.category?.name.toUpperCase() == _selectedCategory).toList();
+      analyses = analyses
+          .where((a) => a.category?.name.toUpperCase() == _selectedCategory)
+          .toList();
     }
-    
+
     if (_searchQuery.isNotEmpty) {
       final q = _searchQuery.toLowerCase();
-      analyses = analyses.where((a) => 
-        a.title.toLowerCase().contains(q) || 
-        (a.excerpt?.toLowerCase().contains(q) ?? false)
-      ).toList();
+      analyses = analyses
+          .where((a) =>
+              a.title.toLowerCase().contains(q) ||
+              (a.excerpt.toLowerCase().contains(q) ?? false))
+          .toList();
     }
 
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
       slivers: [
         const SliverToBoxAdapter(child: SizedBox(height: 16)),
-        
+
         // Search Bar
         SliverToBoxAdapter(
           child: Padding(
@@ -162,13 +165,15 @@ class _AnalysesTabState extends State<AnalysesTab> {
                 decoration: InputDecoration(
                   hintText: 'Rechercher une analyse...',
                   hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: colors.onSurface.withValues(alpha: 0.5),
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  prefixIcon: Icon(LucideIcons.search, color: colors.onSurface.withValues(alpha: 0.4), size: 20),
+                        color: colors.onSurface.withValues(alpha: 0.5),
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w500,
+                      ),
+                  prefixIcon: Icon(LucideIcons.search,
+                      color: colors.onSurface.withValues(alpha: 0.4), size: 20),
                   border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
               ),
             ),
@@ -183,10 +188,14 @@ class _AnalysesTabState extends State<AnalysesTab> {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               scrollDirection: Axis.horizontal,
               children: [
-                _buildCategoryTag(context, 'TOUT', isSelected: _selectedCategory == 'TOUT'),
-                _buildCategoryTag(context, 'DOCTRINE', isSelected: _selectedCategory == 'DOCTRINE'),
-                _buildCategoryTag(context, 'JURISPRUDENCE', isSelected: _selectedCategory == 'JURISPRUDENCE'),
-                _buildCategoryTag(context, 'CONSEILS', isSelected: _selectedCategory == 'CONSEILS'),
+                _buildCategoryTag(context, 'TOUT',
+                    isSelected: _selectedCategory == 'TOUT'),
+                _buildCategoryTag(context, 'DOCTRINE',
+                    isSelected: _selectedCategory == 'DOCTRINE'),
+                _buildCategoryTag(context, 'JURISPRUDENCE',
+                    isSelected: _selectedCategory == 'JURISPRUDENCE'),
+                _buildCategoryTag(context, 'CONSEILS',
+                    isSelected: _selectedCategory == 'CONSEILS'),
               ],
             ),
           ),
@@ -205,7 +214,8 @@ class _AnalysesTabState extends State<AnalysesTab> {
           SliverFillRemaining(
             child: SocialegEmptyState(
               title: "Aucune analyse",
-              message: "Nos experts préparent de nouveaux décryptages juridiques pour vous.",
+              message:
+                  "Nos experts préparent de nouveaux décryptages juridiques pour vous.",
               icon: LucideIcons.feather,
               actionLabel: "Actualiser",
               onAction: () => provider.loadAnalyses(),
@@ -213,7 +223,8 @@ class _AnalysesTabState extends State<AnalysesTab> {
           )
         else
           SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
@@ -230,7 +241,8 @@ class _AnalysesTabState extends State<AnalysesTab> {
                     padding: const EdgeInsets.only(top: 24.0),
                     child: _buildStandardAnalysisCard(context, analysis)
                         .animate()
-                        .fadeIn(delay: Duration(milliseconds: 150 + (index * 50)))
+                        .fadeIn(
+                            delay: Duration(milliseconds: 150 + (index * 50)))
                         .slideY(begin: 0.1, end: 0),
                   );
                 },
@@ -248,13 +260,14 @@ class _AnalysesTabState extends State<AnalysesTab> {
     final magazines = provider.magazines;
 
     if (provider.isLoading && magazines.isEmpty) {
-      return const Center(child: SocialegLoading(message: "Chargement des revues..."));
+      return const Center(
+          child: SocialegLoading(message: "Chargement des revues..."));
     }
-    
+
     if (provider.error != null && magazines.isEmpty) {
       return Center(child: Text("Erreur: ${provider.error}"));
     }
-    
+
     if (magazines.isEmpty) {
       return Center(
         child: SocialegEmptyState(
@@ -280,7 +293,8 @@ class _AnalysesTabState extends State<AnalysesTab> {
       itemBuilder: (context, index) {
         final magazine = magazines[index];
         final textTheme = Theme.of(context).textTheme;
-        final isLocked = magazine.isPremium && !context.read<AuthStateProvider>().isSubscribed;
+        final isLocked = magazine.isPremium &&
+            !context.read<AuthStateProvider>().isSubscribed;
 
         return GestureDetector(
           onTap: () {
@@ -293,7 +307,8 @@ class _AnalysesTabState extends State<AnalysesTab> {
                   height: MediaQuery.of(context).size.height * 0.7,
                   decoration: BoxDecoration(
                     color: Theme.of(context).scaffoldBackgroundColor,
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+                    borderRadius:
+                        const BorderRadius.vertical(top: Radius.circular(32)),
                   ),
                   child: const PremiumPaywall(),
                 ),
@@ -309,7 +324,10 @@ class _AnalysesTabState extends State<AnalysesTab> {
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    color: Theme.of(context).colorScheme.secondaryContainer.withOpacity(0.3),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .secondaryContainer
+                        .withOpacity(0.3),
                     image: magazine.coverImageUrl != null
                         ? DecorationImage(
                             image: NetworkImage(magazine.coverImageUrl!),
@@ -325,7 +343,13 @@ class _AnalysesTabState extends State<AnalysesTab> {
                     ],
                   ),
                   child: magazine.coverImageUrl == null
-                      ? Center(child: Icon(LucideIcons.bookOpen, size: 40, color: Theme.of(context).colorScheme.primary.withOpacity(0.5)))
+                      ? Center(
+                          child: Icon(LucideIcons.bookOpen,
+                              size: 40,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .primary
+                                  .withOpacity(0.5)))
                       : null,
                 ),
               ),
@@ -350,7 +374,8 @@ class _AnalysesTabState extends State<AnalysesTab> {
                   ),
                   const Spacer(),
                   if (magazine.isPremium) ...[
-                    Icon(LucideIcons.crown, size: 14, color: Theme.of(context).colorScheme.primary),
+                    Icon(LucideIcons.crown,
+                        size: 14, color: Theme.of(context).colorScheme.primary),
                     const SizedBox(width: 8),
                   ],
                   BookmarkButton(
@@ -363,7 +388,10 @@ class _AnalysesTabState extends State<AnalysesTab> {
                 ],
               )
             ],
-          ).animate().fadeIn(delay: Duration(milliseconds: 100 + (index * 50))).slideY(begin: 0.1, end: 0),
+          )
+              .animate()
+              .fadeIn(delay: Duration(milliseconds: 100 + (index * 50)))
+              .slideY(begin: 0.1, end: 0),
         );
       },
     );
@@ -430,7 +458,8 @@ class _AnalysesTabState extends State<AnalysesTab> {
                     child: analysis.imageUrl == null
                         ? Center(
                             child: Icon(LucideIcons.bookOpen,
-                                size: 64, color: colors.primary.withOpacity(0.5)),
+                                size: 64,
+                                color: colors.primary.withOpacity(0.5)),
                           )
                         : null,
                   ),
@@ -723,7 +752,8 @@ class _AnalysesTabState extends State<AnalysesTab> {
     );
   }
 
-  Widget _buildCategoryTag(BuildContext context, String label, {bool isSelected = false}) {
+  Widget _buildCategoryTag(BuildContext context, String label,
+      {bool isSelected = false}) {
     final colors = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: () {
@@ -735,7 +765,9 @@ class _AnalysesTabState extends State<AnalysesTab> {
         margin: const EdgeInsets.only(right: 8),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
-          color: isSelected ? colors.secondary : colors.surfaceContainerHighest.withOpacity(0.5),
+          color: isSelected
+              ? colors.secondary
+              : colors.surfaceContainerHighest.withOpacity(0.5),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? colors.secondary : colors.outlineVariant,

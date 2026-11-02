@@ -106,3 +106,4 @@
 - **Providers**: "Continue with Google" button, divider "OR".
 - **Fields**: Email input, Password input / Code input, "Continue" CTA button.
 - **Footer**: Terms & Privacy links.
+

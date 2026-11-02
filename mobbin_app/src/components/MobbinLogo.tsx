@@ -16,3 +16,4 @@ export function MobbinLogo({ className = "h-[20px] w-[43px] text-text-primary" }
     </svg>
   );
 }
+

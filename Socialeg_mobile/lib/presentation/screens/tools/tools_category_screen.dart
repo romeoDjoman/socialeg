@@ -4,7 +4,6 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../contexts/tools_provider.dart';
 import '../../../contexts/auth_provider.dart';
-import '../../components/premium_paywall.dart';
 import 'tool_detail_screen.dart';
 
 class ToolsCategoryScreen extends StatefulWidget {
@@ -124,8 +123,8 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                         size: 64, color: colors.onSurface.withOpacity(0.2)),
                     const SizedBox(height: 16),
                     Text("Aucun outil trouvé",
-                        style: textTheme.bodyLarge?.copyWith(
-                            color: Colors.grey[800])),
+                        style: textTheme.bodyLarge
+                            ?.copyWith(color: Colors.grey[800])),
                   ],
                 ),
               ),
@@ -161,15 +160,17 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                               ),
                             ).then((_) {
                               if (context.mounted) {
-                                context.read<AuthStateProvider>().refreshSubscriptionStatus();
+                                context
+                                    .read<AuthStateProvider>()
+                                    .refreshSubscriptionStatus();
                               }
                             });
                           } else {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => ToolDetailScreen(
-                                      tool: tool)),
+                                  builder: (context) =>
+                                      ToolDetailScreen(tool: tool)),
                             );
                           }
                         },
@@ -193,7 +194,7 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                               Container(
                                 width: 56,
                                 height: 56,
-                                 decoration: BoxDecoration(
+                                decoration: BoxDecoration(
                                   color: isLocked
                                       ? colors.onSurface.withOpacity(0.05)
                                       : colors.primary.withOpacity(0.1),
@@ -275,7 +276,8 @@ class _ToolsCategoryScreenState extends State<ToolsCategoryScreen> {
                                         if (tool.fileFormat != null)
                                           Text(
                                             '${tool.fileFormat!.toUpperCase()} • ${tool.fileSize ?? ""}',
-                                            style: textTheme.labelSmall?.copyWith(
+                                            style:
+                                                textTheme.labelSmall?.copyWith(
                                               color: Colors.grey[800],
                                               fontSize: 9,
                                             ),

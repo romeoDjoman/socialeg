@@ -73,3 +73,4 @@ export function ContentTypeNavigation({ platform = 'mobile' }: { platform?: 'mob
     </nav>
   );
 }
+

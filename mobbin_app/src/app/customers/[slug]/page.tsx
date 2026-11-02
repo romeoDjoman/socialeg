@@ -80,3 +80,4 @@ export default function CustomerStoryDetailPage({ params }: { params: { slug: st
     </article>
   );
 }
+

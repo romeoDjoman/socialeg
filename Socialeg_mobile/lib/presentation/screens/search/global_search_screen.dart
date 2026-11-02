@@ -123,9 +123,8 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) =>
-                    InteractiveDocumentReaderScreen(
-                      document: doc, 
+                builder: (_) => InteractiveDocumentReaderScreen(
+                      document: doc,
                     )));
         break;
       case SearchResultType.article:
@@ -137,13 +136,12 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         }
 
         final LegalDocument doc = LegalDocument.fromJson(rawDoc);
-        
+
         Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) =>
-                    InteractiveDocumentReaderScreen(
-                      document: doc, 
+                builder: (_) => InteractiveDocumentReaderScreen(
+                      document: doc,
                       initialArticleNumber: targetArticleId,
                     )));
         break;
@@ -250,22 +248,26 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
           }
 
           // Group results by type
-          final Map<SearchResultType, List<SearchResultItem>> allGroupedResults =
-              {};
+          final Map<SearchResultType, List<SearchResultItem>>
+              allGroupedResults = {};
           for (var item in searchProvider.results) {
             allGroupedResults.putIfAbsent(item.type, () => []).add(item);
           }
 
-          final Map<SearchResultType, List<SearchResultItem>> displayResults = 
-              _selectedFilter == null 
-                  ? allGroupedResults 
-                  : {_selectedFilter!: allGroupedResults[_selectedFilter!] ?? []};
+          final Map<SearchResultType, List<SearchResultItem>> displayResults =
+              _selectedFilter == null
+                  ? allGroupedResults
+                  : {
+                      _selectedFilter!:
+                          allGroupedResults[_selectedFilter!] ?? []
+                    };
 
           return Column(
             children: [
               // Filter Chips
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Wrap(
                   spacing: 8.0,
                   runSpacing: 8.0,
@@ -278,8 +280,12 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                       },
                       selectedColor: colors.primary.withOpacity(0.2),
                       labelStyle: TextStyle(
-                        color: _selectedFilter == null ? colors.primary : colors.onSurface,
-                        fontWeight: _selectedFilter == null ? FontWeight.bold : FontWeight.normal,
+                        color: _selectedFilter == null
+                            ? colors.primary
+                            : colors.onSurface,
+                        fontWeight: _selectedFilter == null
+                            ? FontWeight.bold
+                            : FontWeight.normal,
                       ),
                     ),
                     ...allGroupedResults.keys.map((type) {
@@ -289,21 +295,24 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                         label: Text("${_getLabelForType(type)} ($count)"),
                         selected: isSelected,
                         onSelected: (selected) {
-                          setState(() => _selectedFilter = selected ? type : null);
+                          setState(
+                              () => _selectedFilter = selected ? type : null);
                         },
                         selectedColor: colors.primary.withOpacity(0.2),
                         labelStyle: TextStyle(
                           color: isSelected ? colors.primary : colors.onSurface,
-                          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                          fontWeight:
+                              isSelected ? FontWeight.bold : FontWeight.normal,
                         ),
                       );
-                    }).toList(),
+                    }),
                   ],
                 ),
               ),
               Expanded(
                 child: ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   itemCount: displayResults.length,
                   itemBuilder: (context, index) {
                     final type = displayResults.keys.elementAt(index);
@@ -332,7 +341,8 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 side: BorderSide(
-                                    color: colors.outlineVariant.withOpacity(0.3)),
+                                    color:
+                                        colors.outlineVariant.withOpacity(0.3)),
                               ),
                               child: ListTile(
                                 contentPadding: const EdgeInsets.symmetric(
@@ -356,16 +366,20 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(item.subtitle,
-                                        style: textTheme.bodySmall?.copyWith(
-                                            color: colors.primary)),
-                                    if (item.excerpt != null && item.excerpt!.isNotEmpty)
+                                        style: textTheme.bodySmall
+                                            ?.copyWith(color: colors.primary)),
+                                    if (item.excerpt != null &&
+                                        item.excerpt!.isNotEmpty)
                                       Padding(
-                                        padding: const EdgeInsets.only(top: 4.0),
+                                        padding:
+                                            const EdgeInsets.only(top: 4.0),
                                         child: RichText(
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
                                           text: TextSpan(
-                                            style: textTheme.bodySmall?.copyWith(color: Colors.grey[700]),
+                                            style: textTheme.bodySmall
+                                                ?.copyWith(
+                                                    color: Colors.grey[700]),
                                             children: _getHighlightedSpans(
                                               item.excerpt!,
                                               searchProvider.currentQuery,
@@ -408,8 +422,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
               const SizedBox(width: 8),
               Text('RECHERCHES POPULAIRES',
                   style: textTheme.labelMedium?.copyWith(
-                      color: Colors.grey[800],
-                      fontWeight: FontWeight.bold)),
+                      color: Colors.grey[800], fontWeight: FontWeight.bold)),
             ],
           ),
           const SizedBox(height: 16),

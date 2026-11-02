@@ -122,3 +122,4 @@ export function ScreenCard({ screen, onSave, onRequirePro }: ScreenCardProps) {
     </div>
   );
 }
+

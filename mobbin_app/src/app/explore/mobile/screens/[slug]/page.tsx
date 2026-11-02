@@ -64,3 +64,4 @@ export default function ScreenCategoryGalleryPage({ params }: { params: { slug: 
     </div>
   );
 }
+

@@ -3,13 +3,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../contexts/resource_provider.dart';
-import '../../../contexts/legal_resource_provider.dart';
 import '../legal/legal_domain_screen.dart';
-import '../../../core/models/legal_models.dart';
-import '../legal/interactive_document_reader_screen.dart';
-import '../../../contexts/auth_provider.dart';
 import '../../components/skeletons.dart';
-import '../../components/legal_document_card.dart';
 
 class LegalResourcesTab extends StatefulWidget {
   const LegalResourcesTab({super.key});
@@ -19,8 +14,6 @@ class LegalResourcesTab extends StatefulWidget {
 }
 
 class _LegalResourcesTabState extends State<LegalResourcesTab> {
-
-
   Color _getColor(String? hexCode) {
     if (hexCode == null || !hexCode.startsWith('#')) return Colors.blue;
     try {
@@ -59,7 +52,8 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
       color: colors.primary,
       backgroundColor: colors.surface,
       child: CustomScrollView(
-        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+        physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           // Header Modern
           SliverToBoxAdapter(
@@ -90,7 +84,7 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
               ),
             ),
           ),
-  
+
           // Domains (Categories) Section
           SliverToBoxAdapter(
             child: Padding(
@@ -99,14 +93,15 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-
                   if (rProvider.isLoading)
                     ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: 4,
-                      separatorBuilder: (context, index) => const SizedBox(height: 12),
-                      itemBuilder: (context, index) => const ResourceCardSkeleton(),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 12),
+                      itemBuilder: (context, index) =>
+                          const ResourceCardSkeleton(),
                     )
                   else
                     ListView.separated(
@@ -124,9 +119,7 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
               ),
             ),
           ),
-  
 
-  
           const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
         ],
       ),
@@ -137,7 +130,8 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final pColor = _getColor(domain['color']);
-    final iconData = _getIconData(domain['icon']);    return GestureDetector(
+    final iconData = _getIconData(domain['icon']);
+    return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
@@ -208,6 +202,4 @@ class _LegalResourcesTabState extends State<LegalResourcesTab> {
         .fadeIn(delay: Duration(milliseconds: 150 + (index * 50)))
         .slideY(begin: 0.1, end: 0);
   }
-
-
 }
