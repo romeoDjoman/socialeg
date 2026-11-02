@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { 
   Calculator, 
   Scale, 
@@ -52,9 +52,12 @@ import MobbinNavbar from './components/mobbin/MobbinNavbar';
 import { MobbinHeroIndex, MobbinFilterBar, MobbinShowcaseGrid } from './components/mobbin/MobbinExplore';
 import { MobbinSpotlight, MobbinSavedView, MobbinProModal } from './components/mobbin/MobbinOverlays';
 import MobbinSectionView from './components/mobbin/MobbinSectionView';
+import ShortcutsModal from './components/mobbin/ShortcutsModal';
 
 export default function WorkspaceApp() {
   const { user, isAuthenticated } = useAuthStore();
+
+  const [searchParams] = useSearchParams();
 
   // Navigation du Workspace :
   // 'hub' : Catalogue d'accueil des simulateurs
@@ -62,7 +65,7 @@ export default function WorkspaceApp() {
   // 'sim-preavis' : Simulateur de préavis (dérivé spécialisé)
   // 'sim-stc' : Simulateur de solde de tout compte
   // 'dossiers' : Historique des calculs & dossiers salariés
-  const [activeTab, setActiveTab] = useState('hub');
+  const [activeTab, setActiveTab] = useState(() => searchParams.get('tab') || 'hub');
   
   // Étape courante du parcours progressif (1 à 5)
   const [currentStep, setCurrentStep] = useState(1);
@@ -1811,94 +1814,7 @@ export default function WorkspaceApp() {
 
       {/* 3. BIS : MODALE DES RACCOURCIS CLAVIER LOGICIEL (NATIVE SHORTCUTS DIALOG) */}
       {isShortcutsModalOpen && (
-        <div className="sc-shortcuts-overlay" onClick={() => setIsShortcutsModalOpen(false)}>
-          <div className="sc-shortcuts-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="sc-shortcuts-header">
-              <h3 className="sc-shortcuts-title">
-                <Command size={18} color="var(--ft-blue-primary)" />
-                <span>Raccourcis Clavier du Logiciel Socialeg</span>
-              </h3>
-              <button 
-                className="reader-btn-icon" 
-                onClick={() => setIsShortcutsModalOpen(false)}
-                title="Fermer (ESC)"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <div className="sc-shortcuts-body">
-              {/* Groupe 1 : Navigation Globale */}
-              <div>
-                <div className="sc-shortcuts-group-title">Navigation Globale & Onglets</div>
-                <div className="sc-shortcuts-grid">
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Accueil & Cockpit</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">1</kbd></div>
-                  </div>
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Textes Officiels & Codes</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">2</kbd></div>
-                  </div>
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Analyses & Jurisprudence</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">3</kbd></div>
-                  </div>
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Fiches & Guides Pratiques</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">4</kbd></div>
-                  </div>
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Dossiers Salariés & Boîte</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">5</kbd></div>
-                  </div>
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Palette de Commandes Rapides</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">K</kbd></div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Groupe 2 : Actions Métier & Moteur RH */}
-              <div>
-                <div className="sc-shortcuts-group-title">Simulateurs & Actions Métier</div>
-                <div className="sc-shortcuts-grid">
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Nouveau calcul / Simulation</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">N</kbd></div>
-                  </div>
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Replier / Ouvrir la Sidebar</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">B</kbd></div>
-                  </div>
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Étape suivante du calcul</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">Alt</kbd><kbd className="sc-kbd">→</kbd></div>
-                  </div>
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Étape précédente du calcul</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">Alt</kbd><kbd className="sc-kbd">←</kbd></div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Groupe 3 : Contrôles d'Interface */}
-              <div>
-                <div className="sc-shortcuts-group-title">Fenêtres, Lecteur & Aide</div>
-                <div className="sc-shortcuts-grid">
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Fermer toute modale / lecteur</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">ESC</kbd></div>
-                  </div>
-                  <div className="sc-shortcut-item">
-                    <span className="sc-shortcut-label">Afficher ce panneau d'aide</span>
-                    <div className="sc-kbd-combo"><kbd className="sc-kbd">?</kbd> <span style={{ fontSize: '11px', color: '#94a3b8' }}>ou</span> <kbd className="sc-kbd">⌘</kbd><kbd className="sc-kbd">/</kbd></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ShortcutsModal onClose={() => setIsShortcutsModalOpen(false)} />
       )}
 
       {/* 4. LECTEUR INTERACTIF DE TEXTE JURIDIQUE (PARITÉ MOBILE AVEC ARBORESCENCE & THEMES) */}

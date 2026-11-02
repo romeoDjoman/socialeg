@@ -253,3 +253,4 @@ export function MobbinSpotlight({ isOpen, onClose, onNavigate }: MobbinSpotlight
     </div>
   );
 }
+

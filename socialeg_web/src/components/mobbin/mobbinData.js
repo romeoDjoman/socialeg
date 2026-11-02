@@ -143,3 +143,97 @@ export const spotlightGroups = {
   ]
 };
 
+export const showcaseCards = [
+  {
+    id: 'card-sim',
+    title: 'Simulateur Solde de Tout Compte',
+    category: 'Outils',
+    screen: 'simulator',
+    domains: ['travail'],
+    kind: 'tool',
+    locked: false,
+    rating: '4.9',
+    popularity: 9999,
+    order: 2,
+    animated: true,
+    action: { sim: 1 },
+    data: {
+      total: 3850000,
+      salary: 650000,
+      years: 5
+    }
+  },
+  {
+    id: 'card-news',
+    title: 'Veille juridique & Réformes 2026',
+    category: 'Actualités',
+    screen: 'news',
+    domains: ['travail', 'prevoyance'],
+    kind: 'news',
+    locked: false,
+    rating: '4.8',
+    popularity: 5000,
+    order: 0,
+    action: { tab: 'news' },
+    data: {
+      items: [
+        { id: 1, category: 'LÉGISLATION', title: 'Revalorisation du SMIG à 75 000 FCFA', date: 'Oct 2026', tagClass: 'legislation' },
+        { id: 2, category: 'ÉCONOMIE & SOCIAL', title: 'Modernisation des cotisations e-CNPS', date: 'Sep 2026', tagClass: 'social' },
+        { id: 3, category: 'JURISPRUDENCE', title: 'Cour d’Appel : Qualification de faute lourde', date: 'Août 2026', tagClass: 'jurisprudence' }
+      ]
+    }
+  },
+  {
+    id: 'card-reader',
+    title: 'Code du Travail Ivoirien — Art. 18',
+    category: 'Textes officiels',
+    screen: 'reader',
+    domains: ['travail'],
+    kind: 'text',
+    locked: false,
+    rating: '5.0',
+    popularity: 4280,
+    order: 3,
+    action: { reader: 0 },
+    data: {
+      doc: {
+        type: 'LOI N° 2015-532',
+        articlesCount: '428 articles',
+        status: 'En vigueur consolidé',
+        nodes: [
+          {
+            articles: [
+              {
+                number: 'Article 18.1',
+                title: 'Rupture du contrat de travail',
+                content: 'Le contrat de travail à durée indéterminée peut toujours cesser par la volonté de l\'une des parties. Cette résiliation est subordonnée à un préavis notifié par écrit avec indication du motif légitime...'
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    id: 'card-template',
+    title: 'Modèle Certifié : Lettre de Licenciement',
+    category: 'Modèles',
+    screen: 'template',
+    domains: ['travail'],
+    kind: 'tool',
+    locked: false,
+    rating: '4.7',
+    popularity: 1240,
+    order: 1,
+    action: { tab: 'guides' },
+    data: {
+      tool: {
+        title: 'Lettre de notification de licenciement avec préavis',
+        format: 'DOCX & PDF',
+        downloads: '1 240'
+      }
+    }
+  }
+];
+
+

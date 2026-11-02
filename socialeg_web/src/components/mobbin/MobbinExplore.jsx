@@ -288,7 +288,7 @@ export function MobbinShowcaseGrid({ cards, onOpenCard, pausedIds, togglePause }
                 onClick={(e) => { e.stopPropagation(); togglePause(card.id); }}
                 aria-label="Pause / lecture"
               >
-                {pausedIds.includes(card.id) ? <Play size={11} /> : <Pause size={11} />}
+                {(Array.isArray(pausedIds) ? pausedIds.includes(card.id) : !!pausedIds?.[card.id]) ? <Play size={11} /> : <Pause size={11} />}
               </button>
             )}
           </div>

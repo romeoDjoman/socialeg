@@ -106,3 +106,4 @@ export function MobbinHeroIndex({ onNavigate }: { onNavigate?: (action: NavActio
     </section>
   );
 }
+
