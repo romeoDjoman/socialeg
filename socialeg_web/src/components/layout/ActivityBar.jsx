@@ -1,132 +1,113 @@
 import React from 'react';
 import {
-  Newspaper,
+  LayoutDashboard,
   Scale,
+  Calculator,
+  Newspaper,
   Library,
-  Wrench,
-  Sparkles,
-  BookMarked,
+  BookOpen,
   Bookmark,
-  Grid,
+  Keyboard,
   Settings,
-  PanelLeftOpen,
-  PanelLeftClose,
-  Sun,
-  Moon
+  User
 } from 'lucide-react';
-import { useApp } from '../../context/AppContext';
+import { useUIStore } from '../../store/useUIStore';
+import { Tooltip } from '../ui/Tooltip';
 
-export default function ActivityBar() {
-  const {
-    activeActivity,
-    setActiveActivity,
-    setCurrentView,
-    isActivityBarExpanded,
-    toggleActivityBar,
-    setTheme,
-    effectiveTheme
-  } = useApp();
+/**
+ * ActivityBar (56px) — Rail de navigation vertical persistant
+ * Référence : Linear Web Workspace Navigation Rail
+ */
+export function ActivityBar() {
+  const activeModule = useUIStore((state) => state.activeModule);
+  const setActiveModule = useUIStore((state) => state.setActiveModule);
+  const toggleShortcutsModal = useUIStore((state) => state.toggleShortcutsModal);
 
-  const handleNav = (id) => {
-    if (id === 'settings') {
-      setCurrentView('settings');
-    } else {
-      setCurrentView('main');
-      setActiveActivity(id);
-    }
-  };
-
-  // Onglets Principaux (Alignés sur l'expérience Mobile Socialeg)
-  const mainTabs = [
-    { id: 'news', label: 'Actualités', icon: Newspaper, title: 'Actualités Juridiques & Sociales Côte d\'Ivoire' },
-    { id: 'explorer', label: 'Textes officiels', icon: Scale, title: 'Textes Officiels, Code du Travail & Conventions' },
-    { id: 'revues', label: 'Revues', icon: Library, title: 'Revues, Doctrine & Analyses d\'experts' },
-    { id: 'tools', label: 'Outils Pratiques', icon: Wrench, title: 'Outils Pratiques & Simulateurs RH' }
-  ];
-
-  // Outils Secondaires & Assistant IA
-  const secondaryTabs = [
-    { id: 'task', label: 'Assistant IA', icon: Sparkles, title: 'Assistant IA Socialeg (Analyse & Rédaction)' },
-    { id: 'lexicon', label: 'Lexique', icon: BookMarked, title: 'Lexique & Dictionnaire Juridique' },
-    { id: 'box', label: 'Ma Box', icon: Bookmark, title: 'Ma Box (Favoris & Téléchargements)' },
-    { id: 'plugins', label: 'Plugins', icon: Grid, title: 'Boutique de Plugins' }
+  const mainModules = [
+    { id: 'dashboard', label: 'Vue d\'ensemble', icon: LayoutDashboard },
+    { id: 'legal', label: 'Textes Officiels', icon: Scale },
+    { id: 'tools', label: 'Simulateurs RH', icon: Calculator },
+    { id: 'news', label: 'Actualités & Veille', icon: Newspaper },
+    { id: 'revues', label: 'Doctrine & Revues', icon: Library },
+    { id: 'lexicon', label: 'Lexique Juridique', icon: BookOpen },
+    { id: 'box', label: 'Ma Box (Favoris)', icon: Bookmark },
   ];
 
   return (
-    <div className={`activity-bar ${isActivityBarExpanded ? 'expanded' : ''}`}>
-      <div className="activity-top-group">
+    <aside className="sl-activity-bar" aria-label="Navigation principale">
+      {/* Haut : Logotype Socialeg */}
+      <div className="sl-activity-bar__logo-container">
         <button
-          className="activity-icon-btn activity-toggle-btn"
-          onClick={toggleActivityBar}
-          title={isActivityBarExpanded ? "Réduire la barre latérale" : "Agrandir la barre latérale"}
+          type="button"
+          onClick={() => setActiveModule('dashboard')}
+          className="sl-activity-bar__logo-btn"
+          aria-label="Socialeg Accueil"
+          title="Socialeg Accueil"
         >
-          {isActivityBarExpanded ? <PanelLeftClose size={20} /> : <PanelLeftOpen size={20} />}
-          {isActivityBarExpanded && <span className="activity-label activity-toggle-label">Réduire</span>}
-          <span className="activity-tooltip">{isActivityBarExpanded ? "Réduire" : "Déployer la barre"}</span>
-        </button>
-
-        <div className="activity-divider" />
-
-        {/* Section 1: Onglets Principaux Mobile */}
-        {mainTabs.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeActivity === item.id;
-          return (
-            <button
-              key={item.id}
-              className={`activity-icon-btn ${isActive ? 'active' : ''}`}
-              onClick={() => handleNav(item.id)}
-              title={item.title}
-            >
-              <Icon size={20} className="activity-btn-icon" />
-              {isActivityBarExpanded && <span className="activity-label">{item.label}</span>}
-              <span className="activity-tooltip">{item.label}</span>
-            </button>
-          );
-        })}
-
-        <div className="activity-divider" style={{ margin: '6px 0' }} />
-
-        {/* Section 2: Outils & Assistant IA */}
-        {secondaryTabs.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeActivity === item.id;
-          return (
-            <button
-              key={item.id}
-              className={`activity-icon-btn ${isActive ? 'active' : ''}`}
-              onClick={() => handleNav(item.id)}
-              title={item.title}
-            >
-              <Icon size={20} className="activity-btn-icon" />
-              {isActivityBarExpanded && <span className="activity-label">{item.label}</span>}
-              <span className="activity-tooltip">{item.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="activity-bottom-group">
-        <button
-          className="activity-icon-btn"
-          onClick={() => setTheme(effectiveTheme === 'dark' ? 'light' : 'dark')}
-          title={effectiveTheme === 'dark' ? "Passer en Mode Clair" : "Passer en Mode Sombre"}
-        >
-          {effectiveTheme === 'dark' ? <Sun size={20} className="activity-btn-icon" color="#F59E0B" /> : <Moon size={20} className="activity-btn-icon" color="#2563EB" />}
-          {isActivityBarExpanded && <span className="activity-label">{effectiveTheme === 'dark' ? 'Mode Clair' : 'Mode Sombre'}</span>}
-          <span className="activity-tooltip">{effectiveTheme === 'dark' ? 'Mode Clair' : 'Mode Sombre'}</span>
-        </button>
-
-        <button
-          className="activity-icon-btn"
-          onClick={() => handleNav('settings')}
-          title="Paramètres & Abonnement"
-        >
-          <Settings size={20} className="activity-btn-icon" />
-          {isActivityBarExpanded && <span className="activity-label">Paramètres</span>}
-          <span className="activity-tooltip">Paramètres</span>
+          <div className="sl-activity-bar__logo-icon">
+            <Scale size={20} className="sl-logo-svg" />
+          </div>
         </button>
       </div>
-    </div>
+
+      <div className="sl-activity-bar__divider" />
+
+      {/* Centre : Modules Métier */}
+      <nav className="sl-activity-bar__nav">
+        {mainModules.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeModule === item.id;
+          return (
+            <Tooltip key={item.id} content={item.label} position="right">
+              <button
+                type="button"
+                className={`sl-activity-btn ${isActive ? 'sl-activity-btn--active' : ''}`}
+                onClick={() => setActiveModule(item.id)}
+                aria-label={item.label}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <Icon size={20} className="sl-activity-btn__icon" />
+                {isActive && <span className="sl-activity-btn__indicator" aria-hidden="true" />}
+              </button>
+            </Tooltip>
+          );
+        })}
+      </nav>
+
+      <div className="sl-activity-bar__spacer" />
+
+      {/* Bas : Raccourcis clavier & Profil */}
+      <div className="sl-activity-bar__footer">
+        <Tooltip content="Raccourcis clavier (?)" position="right">
+          <button
+            type="button"
+            className="sl-activity-btn sl-activity-btn--subtle"
+            onClick={toggleShortcutsModal}
+            aria-label="Aide raccourcis clavier (?)"
+          >
+            <Keyboard size={18} />
+          </button>
+        </Tooltip>
+
+        <Tooltip content="Paramètres" position="right">
+          <button
+            type="button"
+            className={`sl-activity-btn sl-activity-btn--subtle ${activeModule === 'settings' ? 'sl-activity-btn--active' : ''}`}
+            onClick={() => setActiveModule('settings')}
+            aria-label="Paramètres"
+          >
+            <Settings size={18} />
+          </button>
+        </Tooltip>
+
+        <div className="sl-activity-bar__avatar-wrapper">
+          <div className="sl-activity-bar__avatar" title="Utilisateur Démo (Avocat / Juriste)">
+            <User size={16} />
+          </div>
+        </div>
+      </div>
+    </aside>
   );
 }
+
+export default ActivityBar;

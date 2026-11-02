@@ -1,0 +1,569 @@
+/**
+ * SOCIALEG WEB DESIGN SYSTEM — DESIGN TOKENS & CORE UTILITIES
+ * Inspirations : Linear Web (Workspace Shell), Raycast (⌘K Spotlight), Mobbin (Palette & Densité)
+ */
+
+:root {
+  /* Surfaces & Fonds (Thème Sombre par Défaut - Workspace Professionnel) */
+  --sl-bg-app: #000000;
+  --sl-bg-surface: #0a0a0c;
+  --sl-bg-sidebar: #0a0a0c;
+  --sl-bg-card: #141417;
+  --sl-bg-card-hover: #1a1a20;
+  --sl-bg-elevated: #1a1a1f;
+  --sl-bg-overlay: rgba(0, 0, 0, 0.75);
+  --sl-bg-input: #121215;
+  --sl-bg-kbd: #1c1c22;
+
+  /* Typographie & Textes */
+  --sl-text-primary: #f8fafc;
+  --sl-text-secondary: #94a3b8;
+  --sl-text-muted: #64748b;
+  --sl-text-disabled: #475569;
+  --sl-text-inverse: #000000;
+
+  /* Bordures & Séparateurs */
+  --sl-border-subtle: #1c1c21;
+  --sl-border-default: #232328;
+  --sl-border-hover: #383842;
+  --sl-border-focus: #f8d448;
+  --sl-border-gold: rgba(248, 212, 72, 0.35);
+
+  /* Accents de Marque (Or Juridique & Ambre Institutionnel) */
+  --sl-gold-primary: #f8d448;
+  --sl-gold-hover: #e6c236;
+  --sl-gold-subtle: rgba(248, 212, 72, 0.12);
+  --sl-gold-glow: rgba(248, 212, 72, 0.25);
+  --sl-amber-primary: #ff8b00;
+
+  /* Statuts Fonctionnels */
+  --sl-status-green: #22c55e;
+  --sl-status-green-bg: rgba(34, 197, 94, 0.12);
+  --sl-status-red: #ef4444;
+  --sl-status-red-bg: rgba(239, 68, 68, 0.12);
+  --sl-status-blue: #3b82f6;
+  --sl-status-blue-bg: rgba(59, 130, 246, 0.12);
+
+  /* Dimensions Spécifiques au Shell */
+  --sl-activity-bar-width: 56px;
+  --sl-sidebar-width: 240px;
+  --sl-top-header-height: 52px;
+
+  /* Rayons de Courbure */
+  --sl-radius-xs: 4px;
+  --sl-radius-sm: 6px;
+  --sl-radius-md: 8px;
+  --sl-radius-lg: 12px;
+  --sl-radius-xl: 16px;
+  --sl-radius-pill: 9999px;
+
+  /* Ombres & Élévation */
+  --sl-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --sl-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --sl-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.7);
+  --sl-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.85);
+
+  /* Transitions */
+  --sl-transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --sl-transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Polices */
+  --sl-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ==========================================================================
+   Composant Button (.sl-btn)
+   ========================================================================== */
+.sl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sl-font-sans);
+  font-weight: 500;
+  border-radius: var(--sl-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  user-select: none;
+  transition: all var(--sl-transition-fast);
+}
+
+.sl-btn:focus-visible {
+  border-color: var(--sl-border-focus);
+  box-shadow: 0 0 0 2px var(--sl-gold-glow);
+}
+
+/* Tailles */
+.sl-btn--sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.sl-btn--md {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.sl-btn--lg {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+/* Variantes */
+.sl-btn--primary {
+  background: var(--sl-gold-primary);
+  color: #000000;
+  font-weight: 600;
+  border-color: var(--sl-gold-primary);
+}
+.sl-btn--primary:hover:not(:disabled) {
+  background: var(--sl-gold-hover);
+  border-color: var(--sl-gold-hover);
+}
+
+.sl-btn--secondary {
+  background: var(--sl-bg-card);
+  color: var(--sl-text-primary);
+  border-color: var(--sl-border-default);
+}
+.sl-btn--secondary:hover:not(:disabled) {
+  background: var(--sl-bg-card-hover);
+  border-color: var(--sl-border-hover);
+}
+
+.sl-btn--outline {
+  background: transparent;
+  color: var(--sl-text-primary);
+  border-color: var(--sl-border-default);
+}
+.sl-btn--outline:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--sl-border-hover);
+}
+
+.sl-btn--ghost {
+  background: transparent;
+  color: var(--sl-text-secondary);
+}
+.sl-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--sl-text-primary);
+}
+
+.sl-btn--gold {
+  background: var(--sl-gold-subtle);
+  color: var(--sl-gold-primary);
+  border-color: var(--sl-border-gold);
+}
+.sl-btn--gold:hover:not(:disabled) {
+  background: rgba(248, 212, 72, 0.2);
+}
+
+.sl-btn--danger {
+  background: var(--sl-status-red-bg);
+  color: var(--sl-status-red);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.sl-btn--danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.sl-btn--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Spinner */
+.sl-btn__spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sl-spinner-icon {
+  width: 16px;
+  height: 16px;
+  animation: sl-spin 1s linear infinite;
+}
+.sl-spinner-track {
+  opacity: 0.25;
+}
+@keyframes sl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Composant Badge (.sl-badge)
+   ========================================================================== */
+.sl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--sl-font-sans);
+  font-weight: 500;
+  border-radius: var(--sl-radius-sm);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.sl-badge--sm {
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+.sl-badge--md {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.sl-badge--neutral {
+  background: #1c1c22;
+  color: var(--sl-text-secondary);
+  border-color: var(--sl-border-subtle);
+}
+.sl-badge--gold {
+  background: var(--sl-gold-subtle);
+  color: var(--sl-gold-primary);
+  border-color: var(--sl-border-gold);
+}
+.sl-badge--green {
+  background: var(--sl-status-green-bg);
+  color: var(--sl-status-green);
+  border-color: rgba(34, 197, 94, 0.25);
+}
+.sl-badge--red {
+  background: var(--sl-status-red-bg);
+  color: var(--sl-status-red);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+.sl-badge--blue {
+  background: var(--sl-status-blue-bg);
+  color: var(--sl-status-blue);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+.sl-badge--pro {
+  background: linear-gradient(135deg, rgba(248, 212, 72, 0.2) 0%, rgba(255, 139, 0, 0.2) 100%);
+  color: var(--sl-gold-primary);
+  border-color: var(--sl-border-gold);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.sl-badge--demo {
+  background: rgba(148, 163, 184, 0.12);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.25);
+  font-family: var(--sl-font-mono);
+  font-size: 10px;
+}
+
+.sl-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--sl-radius-pill);
+  background: currentColor;
+}
+
+/* ==========================================================================
+   Composant Kbd (.sl-kbd)
+   ========================================================================== */
+.sl-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  font-family: var(--sl-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--sl-text-secondary);
+  background: var(--sl-bg-kbd);
+  border: 1px solid var(--sl-border-default);
+  border-bottom-width: 2px;
+  border-radius: var(--sl-radius-xs);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.sl-kbd-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sl-kbd-separator {
+  color: var(--sl-text-muted);
+  font-size: 10px;
+}
+
+/* ==========================================================================
+   Composant Input (.sl-input-wrapper)
+   ========================================================================== */
+.sl-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--sl-bg-input);
+  border: 1px solid var(--sl-border-default);
+  border-radius: var(--sl-radius-md);
+  transition: all var(--sl-transition-fast);
+}
+
+.sl-input-wrapper:focus-within {
+  border-color: var(--sl-border-focus);
+  box-shadow: 0 0 0 2px var(--sl-gold-glow);
+}
+
+.sl-input-wrapper--error {
+  border-color: var(--sl-status-red);
+}
+
+.sl-input-wrapper--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sl-input-wrapper--sm {
+  height: 30px;
+  padding: 0 8px;
+}
+.sl-input-wrapper--md {
+  height: 38px;
+  padding: 0 12px;
+}
+.sl-input-wrapper--lg {
+  height: 46px;
+  padding: 0 16px;
+}
+
+.sl-input__field {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--sl-text-primary);
+  font-family: var(--sl-font-sans);
+  font-size: 13px;
+}
+
+.sl-input__field::placeholder {
+  color: var(--sl-text-muted);
+}
+
+.sl-input__leading-icon {
+  margin-right: 8px;
+  color: var(--sl-text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.sl-input__trailing {
+  margin-left: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.sl-input__error-msg {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  font-size: 11px;
+  color: var(--sl-status-red);
+}
+
+/* ==========================================================================
+   Composant Card (.sl-card)
+   ========================================================================== */
+.sl-card {
+  background: var(--sl-bg-card);
+  border: 1px solid var(--sl-border-default);
+  border-radius: var(--sl-radius-lg);
+  padding: 20px;
+  transition: all var(--sl-transition-fast);
+}
+
+.sl-card--interactive {
+  cursor: pointer;
+}
+.sl-card--interactive:hover {
+  background: var(--sl-bg-card-hover);
+  border-color: var(--sl-border-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--sl-shadow-md);
+}
+
+.sl-card__title {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sl-text-primary);
+}
+
+.sl-card__description {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sl-text-secondary);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Composant Modal (.sl-modal-overlay)
+   ========================================================================== */
+.sl-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--sl-bg-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: sl-fade-in 150ms ease-out;
+}
+
+.sl-modal-container {
+  width: 100%;
+  background: var(--sl-bg-surface);
+  border: 1px solid var(--sl-border-default);
+  border-radius: var(--sl-radius-xl);
+  box-shadow: var(--sl-shadow-modal);
+  overflow: hidden;
+  outline: none;
+  animation: sl-scale-up 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sl-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--sl-border-subtle);
+}
+
+.sl-modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sl-text-primary);
+}
+
+.sl-modal-description {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: var(--sl-text-muted);
+}
+
+.sl-modal-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--sl-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--sl-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--sl-transition-fast);
+}
+
+.sl-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sl-text-primary);
+}
+
+.sl-modal-body {
+  padding: 24px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.sl-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--sl-border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+@keyframes sl-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sl-scale-up {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================================================================
+   Composant Skeleton (.sl-skeleton)
+   ========================================================================== */
+.sl-skeleton {
+  background: linear-gradient(
+    90deg,
+    #141417 0%,
+    #1c1c22 50%,
+    #141417 100%
+  );
+  background-size: 200% 100%;
+  animation: sl-shimmer 1.6s infinite ease-in-out;
+}
+
+@keyframes sl-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   Composant Tooltip (.sl-tooltip)
+   ========================================================================== */
+.sl-tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.sl-tooltip {
+  position: absolute;
+  z-index: 1100;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffffff;
+  background: #18181b;
+  border: 1px solid var(--sl-border-default);
+  border-radius: var(--sl-radius-xs);
+  box-shadow: var(--sl-shadow-md);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: sl-fade-in 100ms ease-out;
+}
+
+.sl-tooltip--top {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sl-tooltip--bottom {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sl-tooltip--right {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.sl-tooltip--left {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
