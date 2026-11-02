@@ -106,3 +106,4 @@ Pour chaque écran et composant majeur, Socialeg implémente ou doit implémente
 | **Calcul Préavis** | Ancienneté, Catégorie socio-professionnelle | Catégorie requise parmi : Ouvrier, Employé/Maîtrise, Cadre. | Sélection obligatoire via segmented-control ou combobox. |
 | **Paiement CinetPay** | Numéro de téléphone Mobile Money | Format ivoirien strict à 10 chiffres (préfixes Orange: 07, MTN: 05, Wave/Moov: 01). | Auto-formatage du numéro avec drapeau CI et vérification de la longueur. |
 | **Édition Actualité (Admin)** | Titre, Catégorie, Markdown | Titre >= 10 car., Markdown non vide, Image d'illustration valide. | Prévisualisation en direct double-panneau avec validation avant publication. |
+

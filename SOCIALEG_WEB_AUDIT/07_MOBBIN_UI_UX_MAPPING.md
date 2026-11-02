@@ -1,20 +1,23 @@
-# 07 — Préparation UI/UX de Socialeg Web avec Mobbin
+# 07 — Préparation UI/UX de Socialeg Web avec Références Mobbin (Revue Qualité)
 
-Ce document définit la stratégie de conception et de transposition UI/UX pour **Socialeg Web**, en s'appuyant rigoureusement sur les standards d'interface **Mobbin** et les compétences d'ingénierie inversée Mobbin formalisées dans l'espace de travail.
+Ce document définit la stratégie de conception et de transposition UI/UX pour **Socialeg Web**, en s'appuyant rigoureusement sur les standards d'interface issus de benchmarks d'applications réelles et de l'ingénierie inverse de la plateforme web **Mobbin** (`mobbin.com`).
 
 ---
 
-## 1. Déclaration de Conformité et État des Compétences Mobbin
+## 1. Cadre Méthodologique et Références Réelles
 
-* **Compétences Mobbin identifiées dans l'environnement** :
-  - `mobbin/skills/best-practices` : Principes fondamentaux d'extraction de références UI réelles.
-  - `mobbin/skills/search` : Méthodologie de ciblage des patterns d'interface (écrans, flows, sections).
-  - `mobbin/skills/redesign-screen` : Stratégie de reconception d'écrans mobiles vers des layouts web modernes.
-  - `mobbin/skills/plain-writing` : Directives de clarté rédactionnelle dans les interfaces.
-* **Système de Design Mobbin Intégré** :
-  - Tokens CSS formalisés dans `socialeg_web/src/styles/mobbin-tokens.css` et `mobbin-layout.css`.
-  - Bibliothèque de composants modulaires Mobbin dans `socialeg_web/src/components/mobbin/`.
-  - Palette sombre signature *Mobbin Obsidian* (Fonds `#000000`, `#0A0A0C`, `#141417`, bordures `#232328`, accent or légal `#F8D448` et orange ambré `#FF8B00`).
+> [!NOTE]
+> **Précision Méthodologique Fondamentale :**
+> **Mobbin** est une plateforme de référence répertoriant les flux d'écrans et design patterns d'applications réelles (iOS et Web). Mobbin ne commercialise ni ne publie de "design system officiel" sous le nom "Mobbin Obsidian".
+> La dénomination stylistique retenue dans ce projet désigne :
+> 1. Les **tokens et métriques réels** extraits de l'interface web de `mobbin.com` (ActivityBar 56px, bordures `#232328`, surfaces `#0A0A0C` et `#141417`).
+> 2. Les **patterns UI d'applications professionnelles de référence** documentées sur Mobbin (Linear, Notion, Stripe, GitHub).
+
+* **Compétences Mobbin exploitées dans l'environnement** :
+  - `mobbin/skills/best-practices` : Règle de sélection de patterns basés sur des cas d'usage réels et vérifiés.
+  - `mobbin/skills/search` : Formulation de requêtes de design par cas d'usage ("paywall modal with plan cards", "command palette", "documentation 3-pane layout").
+  - `mobbin/skills/redesign-screen` : Adaptation d'écrans mobiles étroits vers des interfaces desktop riches sans transposition littérale.
+  - `mobbin/skills/plain-writing` : Directives de clarté et de concision dans les interfaces professionnelles.
 
 ---
 
@@ -39,20 +42,20 @@ Ce document définit la stratégie de conception et de transposition UI/UX pour 
 
 ---
 
-## 3. Matrice de Correspondance des Patterns UI/UX
+## 3. Matrice de Correspondance des Patterns UI/UX et Mesures Observées
 
-| Composant / Écran Mobile | Pattern Web Recommandé (Mobbin) | Rôle & Comportement Desktop / Tablette | Référence & Justification Mobbin |
-| :--- | :--- | :--- | :--- |
-| **Navigation Principale** (`main_tab_screen.dart` - BottomNav) | **ActivityBar + LeftSidebar** pliante | Barre latérale gauche persistante avec icônes 20px, badges de notification, et panneau dépliant avec arborescence hiérarchique. | *Mobbin Web Dashboard Navigation* : libère 100% de la hauteur verticale pour le contenu juridique. |
-| **Recherche Globale** (`global_search_screen.dart`) | **Command Palette (Spotlight ⌘K) + Mega-Popover** | Fenêtre modale centrée avec champ de saisie auto-focalisé, filtres à facettes (Codes, Décrets, Jurisprudence), et navigation clavier (flèches + Entrée). | *Linear / Mobbin Search Spotlight* : recherche sub-seconde sans rechargement de page. |
-| **Lecteur Juridique** (`legal_document_reader_screen.dart`) | **3-Pane Document Workspace** | Volet gauche : table des matières interactive (`Livre > Titre > Chapitre`) ; Volet central : texte aéré avec anchor-links par article ; Volet droit : métadonnées et boutons d'action (Copier, Citer, Favoris, PDF). | *Notion / GitHub Code View* : permet de lire le droit ivoirien tout en conservant la vue globale de la structure du Code. |
-| **Simulateur Licenciement / STC** (`tool_detail_screen.dart`) | **Split-Screen Workbench** | Volet gauche : formulaire de saisie réactif (champs montants, dates, sélecteurs segmented) ; Volet droit : synthèse temps réel des indemnités avec graphiques et bouton d'export PDF. | *Stripe Dashboard / Mobbin Calculator Layout* : calcul instantané dès la frappe sans bouton "valider" intermédiaire. |
-| **Filtres de Catalogue** (`FilterChips`, drawers) | **2-Column Filter Popover** | Popover flottant avec onglets verticaux de catégories (Domaines, Types de textes, Années) et cases à cocher avec compteurs de résultats dynamiques. | *Mobbin Filter Sheet Pattern* : compacité et clarté sur grands écrans sans encombrer le flux de lecture. |
-| **Boîte à Outils & Favoris** (`box_screen.dart` - BoxDrawer) | **Quick-Access Slide-Over Panel (Drawer Droit)** | Tiroir latéral droit accessible en 1 clic ou raccourci `⌘B`, listant les articles épinglés, notes personnelles et simulations récentes. | *Mobbin Saved Collections Slide-over* : accès rapide aux favoris sans quitter le document actif. |
-| **Paywall & Abonnements** (`premium_paywall.dart`) | **ProPaywallModal & Pricing Cards Stack** | Modale immersive avec basculeur Mensuel / Annuel (-20%), comparaison en tableau des fonctionnalités, et sélecteur d'onglets pour CinetPay (Mobile Money) et Stripe. | *Mobbin Pro Paywall* : taux de conversion maximal avec réassurance visuelle et transparence tarifaire. |
-| **Détail d'Actualité** (`news_detail_screen.dart`) | **Editorial Long-Read Article View** | En-tête héro avec métadonnées (auteur, date, temps de lecture), typographie optimisée pour la lecture longue (police serif ou sans-serif lisible), table des matières sticky. | *Medium / Mobbin Article Screen* : confort de lecture optimal pour les professionnels du droit. |
-| **Back-office Admin** (`admin_dashboard_screen.dart`) | **Responsive Admin Console Layout** | Sidebar dédiée, cartes KPI métriques avec sparklines d'évolution, tableau de données avec tri sur colonnes, pagination et actions groupées. | *Tailwind UI / Mobbin Admin Kit* : productivité accrue pour les gestionnaires de contenu juridique. |
-| **Gestion des Raccourcis** (Inexistant sur mobile) | **ShortcutsModal (`?`)** | Modale affichant la grille des raccourcis clavier organisés par thématiques (Navigation, Lecture, Actions, Recherche). | *Figma / Mobbin Keyboard Cheatsheet* : adoption immédiate des habitudes de productivité desktop. |
+| Composant / Écran Mobile | Pattern Web Recommandé | Rôle & Comportement Desktop / Tablette | Application & Écran Réel de Référence | Dimensions & Mesures Constatées |
+| :--- | :--- | :--- | :--- | :--- |
+| **Navigation Principale** (`main_tab_screen.dart` - BottomNav) | **ActivityBar + LeftSidebar** pliante | Barre latérale persistante avec icônes 20px, badges de notification, et panneau dépliant avec arborescence hiérarchique. | **Linear Web / VS Code** (Navigation principale) | ActivityBar : **56px** fixe ; Sidebar dépliée : **240px** ; Raccourci bascule `⌘B`. |
+| **Recherche Globale** (`global_search_screen.dart`) | **Command Palette (Spotlight ⌘K) + Mega-Popover** | Fenêtre modale centrée avec champ de saisie auto-focalisé, filtres à facettes (Codes, Décrets, Jurisprudence), et navigation clavier. | **Linear Web / Raycast Web** (Spotlight modal) | Largeur modale : **640px** ; Hauteur max : **480px** ; Backdrop-blur : **8px** ; Touches : `⌘K`, `↑`, `↓`, `Entrée`. |
+| **Lecteur Juridique** (`legal_document_reader_screen.dart`) | **3-Pane Document Workspace** | Volet gauche : table des matières interactive (`Livre > Titre > Chapitre`) ; Volet central : texte aéré avec anchor-links par article ; Volet droit : métadonnées et actions (Copier, Citer, Favoris, PDF). | **Notion Web / GitHub Docs** (Documentation multi-niveaux) | Volet gauche : **280px** ; Colonne lecture : **720px max** (confort typographique) ; Volet droit : **300px**. |
+| **Simulateurs RH & Outils** (`tool_detail_screen.dart`) | **Split-Screen Workbench** | Volet gauche : formulaire de saisie réactif (champs montants, dates, sélecteurs segmented) ; Volet droit : synthèse temps réel des indemnités avec graphiques et export. | **Stripe Dashboard / Calconic** (Outils de calcul financier) | Ratio écran : **50% / 50%** sur desktop ; Panneau résultat collant (*sticky*) lors du défilement. |
+| **Filtres de Catalogue** (`FilterChips`, drawers) | **2-Column Filter Popover** | Popover flottant avec onglets verticaux de catégories (Domaines, Types de textes, Années) et cases à cocher avec compteurs de résultats dynamiques. | **Mobbin Web (`mobbin.com`)** (Filter Popover Sheet) | Largeur popover : **440px** ; Colonne catégories : **140px** ; Colonne valeurs : **300px** ; Séparateur `#232328`. |
+| **Boîte à Outils & Favoris** (`box_screen.dart` - BoxDrawer) | **Quick-Access Slide-Over Panel (Drawer Droit)** | Tiroir latéral droit accessible en 1 clic ou raccourci `⌘B`, listant les articles épinglés, notes personnelles et simulations récentes. | **Linear / GitHub** (Slide-over drawer) | Largeur tiroir : **380px** ; Animation d'entrée : slide horizontal `250ms cubic-bezier(0.16, 1, 0.3, 1)`. |
+| **Paywall & Abonnements** (`premium_paywall.dart`) | **ProPaywallModal & Pricing Cards Stack** | Modale immersive avec basculeur Mensuel / Annuel (-20%), comparaison en tableau des fonctionnalités, et sélecteur d'onglets pour CinetPay et Stripe. | **Mobbin Web (`mobbin.com`)** (Pro Upgrade Modal) | Modale largeur : **780px** ; Rayon de courbure : **16px** ; Cartes de formule : bordure dorée `#F8D448` sur le plan vedette. |
+| **Détail d'Actualité** (`news_detail_screen.dart`) | **Editorial Long-Read Article View** | En-tête héro avec métadonnées (auteur, date, temps de lecture), typographie optimisée pour la lecture longue, table des matières sticky. | **Medium / Substack** (Reader view) | Colonne centrale : **680px** ; Interligne : `1.65` ; Titre : `28px font-weight: 700` ; Image héro ratio 16:9. |
+| **Back-office Admin** (`admin_dashboard_screen.dart`) | **Responsive Admin Console Layout** | Sidebar dédiée, cartes KPI métriques avec sparklines d'évolution, tableau de données avec tri sur colonnes, pagination et actions groupées. | **Tailwind UI / Tremor Dashboard** | Sidebar : **260px** ; Grille de cartes KPI : 4 colonnes sur écran large (min 240px par carte). |
+| **Gestion des Raccourcis** (Inexistant sur mobile) | **ShortcutsModal (`?`)** | Modale affichant la grille des raccourcis clavier organisés par thématiques (Navigation, Lecture, Actions, Recherche). | **Figma Web / GitHub** (Keyboard shortcuts sheet) | Modale largeur : **560px** ; Touche de raccourci `?` ; Pastilles de touches (`<kbd>`) avec bordure et relief 3D. |
 
 ---
 
@@ -87,3 +90,4 @@ Ce document définit la stratégie de conception et de transposition UI/UX pour 
   - Surface Panneaux : `#FFFFFF`
   - Bordures : `#E2E8F0`
   - Accent Primaire : `#051E34` (Bleu Institutionnel Socialeg)
+

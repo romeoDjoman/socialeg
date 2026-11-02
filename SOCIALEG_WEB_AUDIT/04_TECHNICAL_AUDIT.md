@@ -99,32 +99,35 @@ L'application repose sur un modèle d'architecture réactive articulé autour du
 
 ---
 
-### 4. Cartographie Complète des Endpoints Backend (`ApiConstants`)
+### 4. Cartographie Complète des Endpoints Backend (`ApiConstants` vs `socialeg_laravel`)
 
-Le backend officiel est déployé sur :
+Le code Flutter cible :
 `https://socialeg-backend-laravel.onrender.com/api`
 
-| Endpoint | Méthode | Rôle & Usage Métier |
-| :--- | :--- | :--- |
-| `/auth/local` | `POST` | Authentification utilisateur (e-mail/pseudo + mot de passe) |
-| `/auth/local/register` | `POST` | Inscription avec profil professionnel et numéro CI |
-| `/domains` | `GET` | Liste des domaines du droit (Droit du travail, Prévoyance sociale) |
-| `/legal-documents` | `GET` | Liste des textes légaux avec filtres par domaine et pagination |
-| `/legal-documents/:id` | `GET` | Détail d'un texte avec arborescence complète (`populate=nodes.articles`) |
-| `/legal-articles` | `GET` | Recherche directe dans les articles unitaires |
-| `/news` | `GET`, `POST` | Fil d'actualités et publications administratives |
-| `/resources` | `GET` | Outils pratiques, calculateurs et modèles téléchargeables |
-| `/analyses` | `GET` | Articles de doctrine, décryptages d'experts et revues |
-| `/categories` | `GET` | Catégories transversales pour le classement des ressources |
-| `/experts` | `GET` | Profils des contributeurs juridiques certifiés |
-| `/notifications` | `GET` | Historique des alertes pour l'utilisateur connecté |
-| `/users/me?populate=*` | `GET`, `PUT` | Profil complet de l'utilisateur et statut d'abonnement |
-| `/user-profile/me` | `GET`, `PUT` | Données étendues du profil (barreau, université, SIRET) |
-| `/user-box-items` | `GET`, `POST`, `DELETE` | Synchronisation cloud des favoris et dossiers de "Ma Box" |
-| `/payments/initiate` | `POST` | Initialisation de paiement Mobile Money via CinetPay |
-| `/subscriptions/subscribe`| `POST` | Création de PaymentIntent Stripe pour paiement par carte |
-| `/subscriptions/verify-payment` | `POST` | Vérification de transaction et activation d'abonnement |
-| `/subscriptions` | `GET` | Historique des factures et abonnements de l'utilisateur |
+> [!WARNING]
+> **Divergence Critique constatée entre l'App Mobile et le Backend Laravel :**
+> L'analyse du fichier `socialeg_laravel/routes/api.php` montre que les endpoints `/payments/initiate`, `/subscriptions/subscribe` et `/subscriptions/verify-payment` déclarés dans `ApiConstants.dart` **ne sont pas définis dans le backend Laravel local**. Le backend Laravel actuel n'expose que `/subscription/checkout` (session Stripe Checkout hébergée) et `/stripe/webhook`.
+> De plus, les routes `/legal-articles` et `/legal-documents` sont entièrement publiques côté serveur sans aucun middleware d'authentification ni contrôle d'abonnement.
+
+| Endpoint (ApiConstants) | Méthode | Rôle & Usage Prévu | Statut dans `socialeg_laravel/routes/api.php` |
+| :--- | :--- | :--- | :--- |
+| `/auth/local` | `POST` | Authentification utilisateur (e-mail/pseudo + mot de passe) | ✅ Présent (`AuthController::login`) |
+| `/auth/local/register` | `POST` | Inscription avec profil professionnel et numéro CI | ✅ Présent (`AuthController::register`) |
+| `/domains` | `GET` | Liste des domaines du droit (Droit du travail, Prévoyance sociale) | ✅ Présent (`DomainController::index`) |
+| `/legal-documents` | `GET` | Liste des textes légaux avec filtres par domaine et pagination | ✅ Présent (Public, sans auth) |
+| `/legal-documents/:id` | `GET` | Détail d'un texte avec arborescence complète | ✅ Présent (Public, sans auth) |
+| `/legal-articles` | `GET` | Recherche directe dans les articles unitaires | ✅ Présent (Public, sans auth) |
+| `/legal-documents/:id/export/pdf` | `GET` | Export binaire PDF du document | ✅ Présent (`auth:sanctum`) |
+| `/news` | `GET` | Fil d'actualités et publications administratives | ✅ Présent (`NewsController::index`) |
+| `/resources` | `GET` | Outils pratiques, fiches et modèles téléchargeables | ✅ Présent (`ResourceController::index`) |
+| `/analyses` | `GET` | Articles de doctrine, décryptages d'experts et revues | ✅ Présent (`AnalysisController::index`) |
+| `/experts` | `GET` | Profils des contributeurs juridiques certifiés | ✅ Présent (`ExpertController::index`) |
+| `/users/me` | `GET`, `PUT` | Profil complet de l'utilisateur et statut d'abonnement | ✅ Présent (`auth:sanctum`) |
+| `/payments/initiate` | `POST` | Initialisation de paiement Mobile Money via CinetPay | ❌ **Non défini dans Laravel** |
+| `/subscriptions/subscribe`| `POST` | Création de PaymentIntent Stripe pour paiement par carte | ❌ **Non défini dans Laravel** |
+| `/subscriptions/verify-payment` | `POST` | Vérification de transaction et activation d'abonnement | ❌ **Non défini dans Laravel** |
+| `/subscription/checkout` | `POST` | Création de session Stripe Checkout hébergée | ✅ Présent (`SubscriptionController::createCheckoutSession`) |
+| `/stripe/webhook` | `POST` | Webhook de réception des paiements Stripe | ✅ Présent (Public) |
 
 ---
 
@@ -158,14 +161,16 @@ Le backend officiel est déployé sur :
 
 1. **Réellement Opérationnel :**
    - Moteur de lecture interactif arborescent avec sommaire synchronisé.
-   - Système complet d'authentification JWT avec stockage sécurisé.
-   - Sauvegarde et suppression dans "Ma Box" avec synchronisation REST.
+   - Système complet d'authentification JWT avec stockage sécurisé et rafraîchissement.
+   - Sauvegarde et suppression dans "Ma Box" avec synchronisation locale et REST.
    - Recherche globale avec debouncing et requêtes HTTP parallèles.
    - Moteur offline SQLite avec table FTS5 et mise en cache des structures JSON.
-   - Génération de documents PDF multipages avec table des matières.
-   - Initialisation des paiements CinetPay et Stripe.
+   - Génération de documents PDF multipages avec table des matières pour les textes de loi.
+   - Session démo locale certifiée (`demo.client@socialeg.ci`) fonctionnant sans connexion.
 
 2. **Simulé ou Dépendant de Conditions Particulières :**
-   - **Mode Test Abonnement :** Dans `AuthStateProvider`, le getter `isSubscribed` retourne actuellement `true` en dur (`bool get isSubscribed => true; // Bypass subscription check for development/testing`) afin de faciliter les tests de développement sans obliger chaque développeur à effectuer un vrai paiement Mobile Money.
-   - **Paiement Mock :** `MockPaymentService` existe en fallback pour simuler un paiement sans passerelle réseau active.
-   - **Notifications Push :** Nécessitent un appareil physique avec les services Google Play ou un compte Apple Developer avec certificat APNS valide.
+   - **Mode Test Abonnement :** Dans `AuthStateProvider`, le getter `isSubscribed` retourne actuellement `true` en dur (`bool get isSubscribed => true; // Bypass subscription check for development/testing`).
+   - **Paiement Mock :** `MockPaymentService` dans `payment_service.dart` simule un succès après 2 secondes.
+   - **Endpoints de paiement Mobile Money :** `/payments/initiate` et `/subscriptions/subscribe` ne sont pas encore reliés au backend Laravel local.
+   - **Notifications Push :** Nécessitent un appareil physique avec Google Play Services ou compte Apple Developer.
+

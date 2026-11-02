@@ -121,3 +121,4 @@ flowchart TD
 3. **Protection des Données & Quotas Mobbin PRO** :
    - Implémentation d'un composant de barrière `ProGate` côté React masquant les articles au-delà du quota d'essai pour les utilisateurs non abonnés.
    - Les requêtes d'export PDF requièrent la validation du token JWT pour délivrer le flux de documents.
+

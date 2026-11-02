@@ -223,3 +223,4 @@ flowchart TD
     UpdateUserStatus --> ShowSuccessDialog[PaymentSuccessDialog avec détails du reçu]
     ShowSuccessDialog --> UnlockResource[Déverrouillage immédiat de la ressource demandée]
 ```
+

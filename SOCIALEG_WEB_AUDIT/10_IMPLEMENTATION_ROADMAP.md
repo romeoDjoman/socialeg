@@ -121,3 +121,4 @@ flowchart LR
   - Tests de régression fonctionnelle comparatifs avec Socialeg Mobile.
 * **Livrables** : Manifest PWA, Service Worker, rapport de recette de conformité 100%.
 * **Critères d'acceptation** : L'application web démarre et permet la consultation des codes juridiques même sans connexion internet (après un premier chargement).
+
