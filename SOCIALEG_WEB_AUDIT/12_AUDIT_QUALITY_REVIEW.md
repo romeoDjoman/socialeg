@@ -118,3 +118,4 @@ $$\text{Couverture Réelle} = \frac{\sum (\text{Éléments Inspectés et Vérifi
 
 **Taux de Couverture Global Certifié de l'Audit : 92.5%**
 *(Les 7.5% d'inconnues correspondent aux interactions bancaires réelles de production et aux réglages du serveur distant Render).*
+
