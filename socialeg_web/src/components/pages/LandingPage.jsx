@@ -9,13 +9,15 @@ import {
   FileText,
   Calculator,
   ChevronRight,
-  CheckCircle2
+  CheckCircle2,
+  Bot
 } from 'lucide-react';
 import MobbinNavbar from '../mobbin/MobbinNavbar';
 import { MobbinHeroIndex, MobbinFilterBar, MobbinShowcaseGrid } from '../mobbin/MobbinExplore';
 import { MobbinSpotlight, MobbinProModal } from '../mobbin/MobbinOverlays';
 import { MobbinCustomerStories } from '../mobbin/MobbinCustomerStories';
 import ShortcutsModal from '../mobbin/ShortcutsModal';
+import FooterReveal from '../mobbin/FooterReveal';
 import { showcaseCards } from '../mobbin/mobbinData';
 import { useAuthStore } from '../../store/useAuthStore';
 
@@ -180,54 +182,45 @@ export default function LandingPage() {
           {/* 6. TÉMOIGNAGES & CAS D'USAGE TYPES EN CÔTE D'IVOIRE (SECTION 3) */}
           <MobbinCustomerStories
             onOpenStory={(story) => {
-              if (story.slug === 'mcp') {
-                setIsSearchOpen(true);
-              } else {
-                setIsProOpen(true);
-              }
+              setIsProOpen(true);
             }}
           />
         </div>
 
-        {/* 7. BANNIÈRE D'APPEL À L'ACTION FINALE */}
+        {/* 7. BANNIÈRE MCP AI (FIDÈLE À MOBBIN_APP) */}
+        <section className="mb-mcp-section">
+          <div className="mb-mcp-container">
+            <Bot size={44} className="mb-mcp-bot-icon" />
+            <h2 className="mb-mcp-title">
+              Donnez à vos agents IA accès au droit ivoirien avec Mobbin MCP.
+            </h2>
+            <p className="mb-mcp-desc">
+              Avec le serveur MCP Socialeg &amp; Mobbin, Cursor, Claude et vos agents de codage peuvent sourcer et vérifier les articles de lois en temps réel sans hallucination.
+            </p>
+            <div className="mb-mcp-actions">
+              <button
+                className="mb-mcp-btn"
+                onClick={() => setIsSearchOpen(true)}
+              >
+                Démarrer avec le serveur MCP
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. BANNIÈRE D'APPEL À L'ACTION FINALE (CTA BOX) */}
         <section className="mb-cta-section">
-          <div style={{ maxWidth: '640px', margin: '0 auto' }}>
-            <h2
-              style={{
-                fontSize: '32px',
-                fontWeight: 800,
-                letterSpacing: '-0.03em',
-                color: 'var(--mb-text-primary)',
-                margin: '0 0 12px 0'
-              }}
-            >
+          <div className="mb-cta-container">
+            <h2 className="mb-cta-title">
               Prenez une longueur d&rsquo;avance sur le droit social.
             </h2>
-            <p
-              style={{
-                fontSize: '16px',
-                color: 'var(--mb-text-secondary)',
-                lineHeight: 1.6,
-                margin: '0 0 32px 0'
-              }}
-            >
+            <p className="mb-cta-desc">
               Rejoignez des centaines de professionnels RH et juristes dès aujourd&rsquo;hui en Côte d&rsquo;Ivoire.
             </p>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
+            <div className="mb-cta-actions">
               <button
-                className="mb-detail-primary-btn"
+                className="mb-cta-btn"
                 onClick={() => setIsProOpen(true)}
-                style={{
-                  height: '48px',
-                  padding: '0 32px',
-                  borderRadius: '9999px',
-                  fontSize: '15px',
-                  fontWeight: 700,
-                  background: '#111111',
-                  color: '#ffffff',
-                  border: 'none',
-                  cursor: 'pointer'
-                }}
               >
                 Créer un compte gratuit
               </button>
@@ -235,54 +228,13 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 8. PIED DE PAGE MINIMALISTE */}
-        <footer className="mb-footer">
-          <div className="mb-footer-container">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <span style={{ fontWeight: 800, color: 'var(--mb-text-primary)' }}>Socialeg</span>
-              <span>&copy; 2026 Socialeg LegalTech Côte d&rsquo;Ivoire. Tous droits réservés.</span>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-              <button
-                onClick={() => setIsShortcutsOpen(true)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--mb-text-secondary)',
-                  cursor: 'pointer',
-                  fontSize: '13px'
-                }}
-              >
-                Raccourcis (?)
-              </button>
-              <button
-                onClick={() => setIsProOpen(true)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--mb-text-secondary)',
-                  cursor: 'pointer',
-                  fontSize: '13px'
-                }}
-              >
-                Tarifs PRO
-              </button>
-              <button
-                onClick={() => setIsSearchOpen(true)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--mb-text-secondary)',
-                  cursor: 'pointer',
-                  fontSize: '13px'
-                }}
-              >
-                Rechercher (⌘K)
-              </button>
-            </div>
-          </div>
-        </footer>
+        {/* 9. PIED DE PAGE EN 5 COLONNES (FOOTER REVEAL DE MOBBIN_APP) */}
+        <FooterReveal
+          onNavigate={handleNavigate}
+          onOpenShortcuts={() => setIsShortcutsOpen(true)}
+          onOpenPro={() => setIsProOpen(true)}
+          onOpenSearch={() => setIsSearchOpen(true)}
+        />
       </main>
 
       {/* OVERLAYS MOBBIN : SPOTLIGHT, MODALE PRO ET RACCOURCIS */}

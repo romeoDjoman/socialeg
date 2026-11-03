@@ -128,6 +128,17 @@ export function MobbinHeroIndex({ onNavigate }) {
 
   return (
     <section className="mb-hero-section" ref={containerRef} aria-label="Index Socialeg">
+      {/* Top Announcement Pill & Shortcut Hint (Fidèle à mobbin_app) */}
+      <div className="mb-hero-pill-row">
+        <div className="mb-hero-pill-badge">
+          <Sparkles size={14} className="mb-hero-sparkle-icon" />
+          <span>Index interactif Socialeg &bull; Survolez les rubriques pour prévisualiser les écrans</span>
+        </div>
+        <span className="mb-hero-pill-shortcut">
+          Appuyez sur <kbd>⌘K</kbd> pour chercher
+        </span>
+      </div>
+
       {/* Version Mobile : Sélecteur de catégorie en pills défilantes */}
       <div className="mb-hero-mobile-tabs" role="tablist" aria-label="Catégories de l'index">
         {heroColumns.map((col) => (
@@ -278,17 +289,20 @@ export function MobbinFilterBar({
         </button>
       </div>
 
-      {/* Bannière PRO pleine largeur (Identique à la capture Mobbin) */}
+      {/* Bannière FLASH INFO (Identique à mobbin_app) */}
       {showFlash && (
-        <aside className="mb-pro-banner" aria-label="Offre Pro Socialeg">
-          <span className="mb-pro-badge">PRO</span>
-          <span className="mb-pro-banner-text">
-            Accédez à l’intégralité du Code du Travail, des barèmes et des modèles RH &mdash;{' '}
+        <aside className="mb-pro-banner mb-flash-banner" aria-label="Flash info juridique">
+          <span className="mb-flash-badge-inline">
+            <Zap size={11} fill="currentColor" color="currentColor" />
+            <span>FLASH INFO</span>
+          </span>
+          <span className="mb-flash-banner-text">
+            {flashNews?.title || "Revalorisation du SMIG à 75 000 FCFA & révision de la grille conventionnelle"} &mdash;{' '}
             <button
               className="mb-pro-banner-link"
-              onClick={onOpenPro}
+              onClick={() => onTabChange && onTabChange(flashNews?.actionTab || 'news')}
             >
-              Passer à Pro
+              Consulter l&rsquo;information
             </button>
           </span>
         </aside>
@@ -328,6 +342,25 @@ function getCardIcon(type) {
 export function MobbinShowcaseGrid({ cards = showcaseCards, onOpenCard }) {
   return (
     <section className="mb-showcase-section" aria-label="Fonctionnalités et instruments métier">
+      {/* En-tête de section fidèle à mobbin_app */}
+      <div className="mb-showcase-header">
+        <div>
+          <h2 className="mb-section-title">
+            Vitrines interactives &amp; écrans modèles
+          </h2>
+          <p className="mb-section-subtitle">
+            Simulateurs, textes officiels consolidés et actualités avec rendu fidèle iOS.
+          </p>
+        </div>
+        <button
+          onClick={() => onOpenCard && onOpenCard({ tab: 'all' })}
+          className="mb-showcase-catalogue-link"
+        >
+          <span>Voir tout le catalogue</span>
+          <ArrowRight size={16} />
+        </button>
+      </div>
+
       {/* Grille des 6 cartes au standard Section 3 */}
       <div className="mb-showcase-grid">
         {cards.map((c) => {

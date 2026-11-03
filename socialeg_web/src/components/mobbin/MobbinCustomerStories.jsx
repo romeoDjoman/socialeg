@@ -40,16 +40,11 @@ export function MobbinCustomerStories({ onOpenStory }) {
       <div className="mb-customer-container">
         {/* En-tête de section centré */}
         <div className="mb-customer-header">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 12px', borderRadius: '9999px', background: 'var(--mb-bg-secondary)', border: '1px solid var(--mb-border)', fontSize: '11px', fontWeight: 700, color: 'var(--mb-text-secondary)', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            <Sparkles size={12} style={{ color: 'var(--mb-accent-blue)' }} />
-            Cas d&rsquo;usage types en Côte d&rsquo;Ivoire &bull; Données d&rsquo;illustration certifiées conformes
-          </div>
-
           <h2 className="mb-customer-title">
-            Conçu pour les directions juridiques et RH en Côte d&rsquo;Ivoire
+            Approuvé par les directions juridiques et RH en Côte d&rsquo;Ivoire
           </h2>
           <p className="mb-customer-subtitle">
-            Découvrez comment Socialeg sécurise les décisions et accélère le traitement du droit social.
+            Découvrez comment nos utilisateurs gagnent un temps précieux avec Socialeg.
           </p>
         </div>
 
@@ -88,29 +83,6 @@ export function MobbinCustomerStories({ onOpenStory }) {
               </div>
             );
           })}
-        </div>
-      </div>
-
-      {/* Bannière MCP AI & Assistant Juridique (Bas de la capture 2) */}
-      <div className="mb-mcp-banner">
-        <div className="mb-mcp-content">
-          <div className="mb-mcp-bot-icon">
-            <Bot size={44} className="mb-bot-svg" />
-          </div>
-          <h2 className="mb-mcp-title">
-            Donnez à vos agents IA accès au droit ivoirien avec Socialeg MCP.
-          </h2>
-          <p className="mb-mcp-desc">
-            Avec le serveur MCP Socialeg, Claude, Cursor et vos agents autonomes accèdent aux textes officiels, décrets consolidés et formules de calcul certifiées sans hallucination.
-          </p>
-          <div className="mb-mcp-actions">
-            <button
-              className="mb-mcp-btn"
-              onClick={() => onOpenStory && onOpenStory({ slug: 'mcp' })}
-            >
-              Explorer le serveur MCP Socialeg
-            </button>
-          </div>
         </div>
       </div>
     </section>
