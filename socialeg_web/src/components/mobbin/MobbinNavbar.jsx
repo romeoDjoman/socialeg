@@ -85,8 +85,9 @@ export default function MobbinNavbar({
 
       {/* 2. Barre de recherche centrale arrondie */}
       <div className="mb-navbar-center">
+        {/* Version étendue desktop */}
         <button
-          className="mb-search-trigger"
+          className="mb-search-trigger mb-search-trigger--desktop"
           onClick={onOpenSearch}
           aria-label="Recherche universelle dans Socialeg (⌘K)"
         >
@@ -96,12 +97,22 @@ export default function MobbinNavbar({
           </span>
           <kbd className="mb-search-kbd">⌘K</kbd>
         </button>
+
+        {/* Version icône loupe compacte mobile (< 640px) */}
+        <button
+          className="mb-icon-btn mb-search-trigger--mobile"
+          onClick={onOpenSearch}
+          aria-label="Rechercher dans Socialeg (⌘K)"
+          title="Rechercher (⌘K)"
+        >
+          <Search size={18} />
+        </button>
       </div>
 
       {/* 3. Actions droite : Favoris, Raccourcis, Notifications, Passer Pro, Avatar */}
       <div className="mb-navbar-right" ref={menuRef}>
         <button
-          className={`mb-icon-btn ${activeTab === 'saved' ? 'is-active' : ''}`}
+          className={`mb-icon-btn mb-action-desktop-only ${activeTab === 'saved' ? 'is-active' : ''}`}
           title="Enregistrés & Favoris"
           aria-label="Favoris"
           onClick={() => onNavigate({ tab: 'saved' })}
@@ -110,7 +121,7 @@ export default function MobbinNavbar({
         </button>
 
         <button
-          className="mb-icon-btn"
+          className="mb-icon-btn mb-action-desktop-only"
           title="Raccourcis clavier (?)"
           aria-label="Raccourcis clavier"
           onClick={onOpenShortcuts}

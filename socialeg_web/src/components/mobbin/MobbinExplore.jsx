@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Lock,
   Pause,
@@ -81,9 +81,55 @@ function HoverPreview({ type, label }) {
    ------------------------------------------------------------------------- */
 export function MobbinHeroIndex({ onNavigate }) {
   const [hovered, setHovered] = useState(null);
+  const containerRef = useRef(null);
+
+  // Fermeture au clic extérieur ou appui sur Escape
+  useEffect(() => {
+    if (!hovered) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setHovered(null);
+    };
+    const handleClickOutside = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setHovered(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handleClickOutside);
+    document.addEventListener('click', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [hovered]);
+
+  const handleItemClick = (e, item, key) => {
+    // Détection écran tactile, mobile/tablette (< 768px) ou pointer coarse
+    const isMobileOrTouch = typeof window !== 'undefined' && (
+      window.innerWidth <= 768 ||
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      ('ontouchstart' in window)
+    );
+
+    if (isMobileOrTouch) {
+      if (hovered === key) {
+        // Deuxième appui sur le même item : déclenche la navigation
+        onNavigate(item.action);
+      } else {
+        // Premier appui : ouvre la prévisualisation sans naviguer
+        e.preventDefault();
+        e.stopPropagation();
+        setHovered(key);
+      }
+    } else {
+      // Clic souris desktop : navigation directe
+      onNavigate(item.action);
+    }
+  };
 
   return (
-    <section className="mb-hero-section" aria-label="Index Socialeg">
+    <section className="mb-hero-section" ref={containerRef} aria-label="Index Socialeg">
       {/* 1. Top Pill Announcement (Capture 1) */}
       <div className="mb-hero-announcement-bar">
         <div className="mb-announcement-pill">
@@ -106,13 +152,27 @@ export function MobbinHeroIndex({ onNavigate }) {
                 return (
                   <div
                     key={key}
-                    className="mb-hero-item"
+                    className={`mb-hero-item ${hovered === key ? 'is-preview-active' : ''}`}
                     onMouseEnter={() => setHovered(key)}
-                    onMouseLeave={() => setHovered(null)}
-                    onClick={() => onNavigate(item.action)}
+                    onMouseLeave={() => {
+                      const isTouch = typeof window !== 'undefined' && (
+                        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+                        ('ontouchstart' in window)
+                      );
+                      if (!isTouch) setHovered(null);
+                    }}
+                    onClick={(e) => handleItemClick(e, item, key)}
                     role="link"
                     tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && onNavigate(item.action)}
+                    aria-haspopup="dialog"
+                    aria-expanded={hovered === key}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') onNavigate(item.action);
+                      if (e.key === ' ' || e.key === 'Spacebar') {
+                        e.preventDefault();
+                        setHovered((h) => (h === key ? null : key));
+                      }
+                    }}
                   >
                     {item.label}
                     {hovered === key && <HoverPreview type={col.preview} label={item.label} />}

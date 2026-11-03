@@ -111,6 +111,60 @@
   }
 }
 
+@media (max-width: 640px) {
+  .mb-navbar {
+    padding: 0 14px;
+    height: 62px;
+  }
+  .mb-navbar-left {
+    min-width: auto;
+    gap: 8px;
+  }
+  .mb-navbar-center {
+    flex: 0 0 auto;
+    max-width: none;
+    margin: 0 4px;
+  }
+  .mb-search-trigger--desktop {
+    display: none !important;
+  }
+  .mb-search-trigger--mobile {
+    display: inline-flex !important;
+    background-color: var(--mb-bg-secondary);
+    color: var(--mb-text-primary);
+  }
+  .mb-navbar-right {
+    min-width: auto;
+    gap: 8px;
+  }
+  .mb-action-desktop-only {
+    display: none !important;
+  }
+  .mb-get-pro-btn {
+    padding: 0 12px;
+    font-size: 13px;
+    height: 32px;
+  }
+  .mb-avatar-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mb-navbar {
+    padding: 0 10px;
+  }
+  .mb-logo-title {
+    font-size: 16px;
+  }
+  .mb-get-pro-btn {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+
 .mb-navbar-left {
   display: flex;
   align-items: center;
@@ -172,6 +226,14 @@
   margin: 0 24px;
 }
 
+.mb-search-trigger--desktop {
+  display: flex;
+}
+
+.mb-search-trigger--mobile {
+  display: none;
+}
+
 .mb-search-trigger {
   width: 100%;
   height: 44px;
@@ -205,6 +267,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: #404040; /* WCAG AAA contrast ratio > 8.5:1 on #f4f4f5 */
+}
+
+.mb-app-shell.mb-dark .mb-search-trigger-text {
+  color: #e4e4e7;
 }
 
 /* Right Action Icons & Avatar */
@@ -371,14 +438,21 @@
   top: calc(100% + 8px);
   left: 24px;
   width: 218px;
+  max-width: calc(100vw - 32px);
   background: #ffffff;
   color: #111111;
   border-radius: 18px;
   box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.08);
   z-index: 90;
   overflow: hidden;
-  pointer-events: none;
+  pointer-events: auto;
   animation: mbPreviewPop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-width: 600px) {
+  .mb-hover-preview-card {
+    left: 0;
+  }
 }
 
 @keyframes mbPreviewPop {
@@ -568,6 +642,13 @@
   display: flex;
   align-items: center;
   gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mb-tabs-list::-webkit-scrollbar {
+  display: none;
 }
 
 .mb-tab-btn {
@@ -581,6 +662,8 @@
   position: relative;
   transition: color 0.15s ease;
   font-family: inherit;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .mb-tab-btn:hover {
@@ -616,10 +699,51 @@
   cursor: pointer;
   transition: background-color 0.15s ease;
   font-family: inherit;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .mb-filter-action-btn:hover {
   background-color: var(--mb-bg-secondary);
+}
+
+@media (max-width: 640px) {
+  .mb-filterbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    flex-wrap: nowrap;
+  }
+  .mb-filterbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    min-width: 0;
+    flex: 1;
+  }
+  .mb-filterbar-left::-webkit-scrollbar {
+    display: none;
+  }
+  .mb-segmented-pill {
+    flex-shrink: 0;
+  }
+  .mb-filterbar-divider {
+    flex-shrink: 0;
+  }
+  .mb-tabs-list {
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .mb-filter-action-btn {
+    padding: 6px 10px;
+    font-size: 13.5px;
+  }
 }
 
 /* Flash Banner (Remplace la bannière Pro) */
@@ -2778,6 +2902,27 @@
   border: 1px solid var(--mb-border);
   font-size: 11px;
   font-family: monospace;
+}
+
+@media (max-width: 640px) {
+  .mb-hero-section {
+    padding: 16px 14px 12px 14px;
+  }
+  .mb-hero-announcement-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mb-announcement-pill {
+    font-size: 11.5px;
+    padding: 5px 12px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+  .mb-announcement-kbd-hint {
+    display: none;
+  }
 }
 
 /* 2. Filter Bar Container (Capture 1) */
