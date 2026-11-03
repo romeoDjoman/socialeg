@@ -4,16 +4,17 @@ import {
   Pause,
   Play,
   SlidersHorizontal,
-  Signal,
-  Wifi,
-  BatteryFull,
   ArrowRight,
   Scale,
   BookOpen,
   Newspaper,
   FileText,
   Zap,
-  Sparkles
+  Sparkles,
+  Calculator,
+  Layers,
+  Search,
+  CheckCircle2
 } from 'lucide-react';
 import { heroColumns, showcaseCards } from './mobbinData';
 
@@ -278,240 +279,199 @@ export function MobbinFilterBar({
 }
 
 /* -------------------------------------------------------------------------
-   Composants écrans smartphones iOS miniatures fidèles à la Capture 1
+   Composants de prévisualisation Web réels (Standard visuel Section 3)
    ------------------------------------------------------------------------- */
-function IosStatusBar() {
+function PreviewNews({ data }) {
   return (
-    <div className="mb-ios-statusbar">
-      <span>9:41</span>
-      <span className="mb-ios-icons">
-        <Signal size={11} />
-        <Wifi size={11} />
-        <BatteryFull size={13} />
-      </span>
+    <div className="mb-pv-container">
+      <div className="mb-pv-news-meta">
+        <span className="mb-pv-tag mb-pv-tag--legal">{data.tag}</span>
+        <span className="mb-pv-date">{data.date}</span>
+      </div>
+      <div className="mb-pv-news-title">{data.flashTitle}</div>
+      <div className="mb-pv-news-footer">
+        <span className="mb-pv-source">{data.source}</span>
+        <span>&bull;</span>
+        <span>{data.readTime}</span>
+      </div>
     </div>
   );
 }
 
-function ScreenSimulator({ total = 3850000, salary = 475000, years = 5 }) {
+function PreviewReader({ data }) {
   return (
-    <div style={{ padding: '6px 16px 16px', display: 'flex', flexDirection: 'column', flex: 1, color: '#fff' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 13 }}>
-        <span>Simulation STC</span>
-        <span style={{ opacity: 0.6 }}>✕</span>
+    <div className="mb-pv-container">
+      <div className="mb-pv-reader-header">
+        <span className="mb-pv-doc-title">{data.docTitle}</span>
+        <span className="mb-pv-status-pill">{data.statusBadge}</span>
       </div>
-      <div style={{ marginTop: 10, background: 'rgba(255,255,255,0.08)', borderRadius: 8, padding: '6px 10px', fontSize: 10, opacity: 0.85 }}>
-        Ancienneté : <strong>{years} ans</strong>
+      <div className="mb-pv-article-num">{data.articleNumber} &mdash; {data.articleTitle}</div>
+      <div className="mb-pv-article-snippet">{data.snippet}</div>
+      <div className="mb-pv-meta-note">{data.meta}</div>
+    </div>
+  );
+}
+
+function PreviewSimulator({ data }) {
+  return (
+    <div className="mb-pv-container">
+      <div className="mb-pv-sim-top">
+        <span className="mb-pv-sim-name">{data.calculatorName}</span>
       </div>
-      <div style={{ textAlign: 'center', margin: '22px 0 6px', fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em' }}>
-        {Math.round(total / 1000).toLocaleString('fr-FR')}
-        <span style={{ fontSize: 14 }}> k</span>
+      <div className="mb-pv-sim-rates">
+        {data.rates.map((r) => (
+          <div key={r.label} className="mb-pv-rate-item">
+            <span className="mb-pv-rate-lbl">{r.label}</span>
+            <span className="mb-pv-rate-val">{r.rate}</span>
+          </div>
+        ))}
       </div>
-      <div style={{ textAlign: 'center', fontSize: 10, opacity: 0.6 }}>FCFA bruts estimés</div>
-      <div style={{ marginTop: 14, background: 'rgba(255,255,255,0.08)', borderRadius: 10, padding: '8px 10px', display: 'flex', justifyContent: 'space-between', fontSize: 10 }}>
-        <span>
-          <strong>Salaire</strong>
-          <br />
-          <span style={{ opacity: 0.6 }}>{salary.toLocaleString('fr-FR')} FCFA</span>
-        </span>
-        <span style={{ alignSelf: 'center', background: 'rgba(255,255,255,0.15)', padding: '3px 8px', borderRadius: 99 }}>
-          Modifier
-        </span>
+      <div className="mb-pv-sim-result-box">
+        <div className="mb-pv-sim-inputs">
+          <span>{data.seniority}</span>
+          <span>&bull;</span>
+          <span>{data.avgSalary}</span>
+        </div>
+        <div className="mb-pv-sim-total">
+          <span className="mb-pv-sim-amount">{data.resultAmount}</span>
+        </div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 6, marginTop: 14, textAlign: 'center', fontSize: 13, fontWeight: 600 }}>
-        {['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '‹'].map((k) => (
-          <span key={k} style={{ padding: '3px 0', borderRadius: 4, background: 'rgba(255,255,255,0.06)' }}>
-            {k}
-          </span>
+    </div>
+  );
+}
+
+function PreviewTemplate({ data }) {
+  return (
+    <div className="mb-pv-container">
+      <div className="mb-pv-tpl-header">
+        <span className="mb-pv-format-badge">{data.format}</span>
+        <span className="mb-pv-compliance-badge">{data.complianceTag}</span>
+      </div>
+      <div className="mb-pv-tpl-name">{data.docName}</div>
+      <div className="mb-pv-tpl-checklist">
+        {data.checklist.map((item, idx) => (
+          <div key={idx} className="mb-pv-check-row">
+            <CheckCircle2 size={12} className="mb-pv-check-icon" />
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mb-pv-meta-note">{data.downloads}</div>
+    </div>
+  );
+}
+
+function PreviewExplorer({ data }) {
+  return (
+    <div className="mb-pv-container">
+      <div className="mb-pv-domain-grid">
+        {data.domains.map((d) => (
+          <div key={d.name} className="mb-pv-domain-chip">
+            <span className="mb-pv-domain-dot" />
+            <div className="mb-pv-domain-info">
+              <span className="mb-pv-domain-name">{d.name}</span>
+              <span className="mb-pv-domain-count">{d.count}</span>
+            </div>
+          </div>
         ))}
       </div>
     </div>
   );
 }
 
-function ScreenNews({ items }) {
-  const newsItems = items || [
-    { id: 1, category: 'LÉGISLATION', title: 'Revalorisation du SMIG à 75 000 FCFA', date: 'Oct 2026', tagClass: 'legal' },
-    { id: 2, category: 'ÉCONOMIE & SOCIAL', title: 'Modernisation des cotisations e-CNPS', date: 'Sept 2026', tagClass: 'social' }
-  ];
-
+function PreviewSearch({ data }) {
   return (
-    <div style={{ padding: '6px 14px 14px', display: 'flex', flexDirection: 'column', gap: 10, color: '#111' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, fontSize: 13 }}>
-        <span style={{ width: 20, height: 20, borderRadius: 99, background: '#111', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 9 }}>
-          S
-        </span>
-        socialeg
-        <span style={{ marginLeft: 'auto', fontSize: 11, opacity: 0.6 }}>🔔</span>
+    <div className="mb-pv-container">
+      <div className="mb-pv-search-input-mock">
+        <Search size={14} className="mb-pv-search-icon" />
+        <span className="mb-pv-search-placeholder">{data.placeholder}</span>
+        <kbd className="mb-pv-search-kbd">⌘K</kbd>
       </div>
-      <div style={{ fontSize: 11, fontWeight: 700 }}>Vos actualités ›</div>
-      {newsItems.map((n) => (
-        <div key={n.id} style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-          <div
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 8,
-              flexShrink: 0,
-              background: n.tagClass === 'social' ? '#d1fae5' : '#dbeafe',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-          >
-            <Newspaper size={15} color="#334155" />
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 8, color: '#64748b', fontWeight: 600 }}>{n.category}</div>
-            <div
-              style={{
-                fontSize: 9.5,
-                fontWeight: 700,
-                lineHeight: 1.25,
-                display: '-webkit-box',
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: 'vertical',
-                overflow: 'hidden'
-              }}
-            >
-              {n.title}
-            </div>
-            <div style={{ fontSize: 7.5, color: '#94a3b8', marginTop: 2 }}>{n.date}</div>
-          </div>
-        </div>
-      ))}
+      <div className="mb-pv-pills-row">
+        {data.popularPills.map((pill) => (
+          <span key={pill} className="mb-pv-pill-item">{pill}</span>
+        ))}
+      </div>
+      <div className="mb-pv-meta-note">{data.totalIndexed}</div>
     </div>
   );
 }
 
-function ScreenReader({ doc }) {
-  return (
-    <div style={{ padding: '6px 14px 14px', display: 'flex', flexDirection: 'column', flex: 1, color: '#1e293b' }}>
-      <div style={{ alignSelf: 'center', fontSize: 8.5, background: 'rgba(49,46,129,0.08)', padding: '2px 8px', borderRadius: 99, color: '#4338ca', fontWeight: 600 }}>
-        LOI N° 2015-532
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: 10, margin: '8px 0', opacity: 0.5 }}>
-        <BookOpen size={12} />
-        <Scale size={12} />
-        <FileText size={12} />
-      </div>
-      <div style={{ fontSize: 10, fontWeight: 700, marginTop: 8 }}>
-        Article 18.1 &mdash; Rupture du contrat de travail
-      </div>
-      <div
-        style={{
-          fontSize: 8.5,
-          lineHeight: 1.45,
-          marginTop: 6,
-          color: '#475569',
-          display: '-webkit-box',
-          WebkitLineClamp: 6,
-          WebkitBoxOrient: 'vertical',
-          overflow: 'hidden'
-        }}
-      >
-        Le contrat de travail à durée indéterminée peut toujours cesser par la volonté de l'une des parties. Cette résiliation est subordonnée à un préavis notifié par écrit avec indication du motif légitime...
-      </div>
-      <div style={{ marginTop: 'auto', textAlign: 'center', fontSize: 8, opacity: 0.5 }}>
-        428 articles &bull; Consolidé 2026
-      </div>
-    </div>
-  );
-}
-
-function ScreenTemplate({ tool }) {
-  return (
-    <div style={{ padding: '6px 14px 14px', display: 'flex', flexDirection: 'column', flex: 1, color: '#111' }}>
-      <div style={{ alignSelf: 'flex-end', opacity: 0.5, fontSize: 11 }}>✕</div>
-      <div
-        style={{
-          margin: '16px auto 12px',
-          width: 72,
-          height: 90,
-          borderRadius: 10,
-          background: 'linear-gradient(160deg,#fef3c7,#fde68a)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          boxShadow: '0 8px 16px rgba(0,0,0,0.15)'
-        }}
-      >
-        <FileText size={28} color="#92400e" />
-      </div>
-      <div style={{ textAlign: 'center', fontSize: 10.5, fontWeight: 700, lineHeight: 1.3 }}>
-        Lettre de notification de licenciement avec préavis
-      </div>
-      <div style={{ textAlign: 'center', fontSize: 8, opacity: 0.6, marginTop: 4 }}>
-        DOCX &bull; 1 450 téléchargements
-      </div>
-      <div style={{ marginTop: 'auto', background: '#111', color: '#fff', borderRadius: 99, textAlign: 'center', padding: '6px 10px', fontSize: 9.5, fontWeight: 700 }}>
-        Télécharger le modèle
-      </div>
-    </div>
-  );
+function getCardIcon(type) {
+  switch (type) {
+    case 'news': return Newspaper;
+    case 'reader': return BookOpen;
+    case 'simulator': return Calculator;
+    case 'template': return FileText;
+    case 'domains': return Layers;
+    case 'search': return Search;
+    default: return Sparkles;
+  }
 }
 
 /* -------------------------------------------------------------------------
-   Grille Vitrines Interactives & Écrans Modèles (Capture 1)
+   Grille Vitrines Interactives & Capacités Métier (Standard Section 3)
    ------------------------------------------------------------------------- */
 export function MobbinShowcaseGrid({ cards = showcaseCards, onOpenCard }) {
   return (
-    <section className="mb-showcase-section" aria-label="Vitrines interactives">
-      {/* En-tête de section (Capture 1) */}
+    <section className="mb-showcase-section" aria-label="Vitrines interactives des fonctionnalités">
+      {/* En-tête de section */}
       <div className="mb-section-header">
         <div>
           <h2 className="mb-section-title">
-            Vitrines interactives &amp; écrans modèles
+            Vitrines interactives de la plateforme
           </h2>
           <p className="mb-section-subtitle">
-            Simulateurs, textes officiels consolidés et actualités avec rendu fidèle iOS.
+            Explorez les fonctionnalités concrètes de Socialeg : veille, textes consolidés, simulateurs et modèles.
           </p>
         </div>
         <button
           className="mb-section-link"
           onClick={() => onOpenCard && onOpenCard({ tab: 'resources' })}
         >
-          <span>Voir tout le catalogue</span>
+          <span>Tout le catalogue</span>
           <ArrowRight size={14} />
         </button>
       </div>
 
-      {/* Grille de téléphones miniatures */}
+      {/* Grille des 6 cartes vitrines au standard Section 3 */}
       <div className="mb-showcase-grid">
-        {cards.map((c) => (
-          <div
-            key={c.id}
-            className="mb-phone-card"
-            onClick={() => onOpenCard && onOpenCard(c.action)}
-            role="button"
-            tabIndex={0}
-          >
-            {/* Barre d'outils supérieure de la carte Mobbin */}
-            <div className="mb-phone-card-topbar">
-              <span className="mb-phone-lock-btn">
-                <Lock size={12} />
-              </span>
-              <span className="mb-phone-rating">
-                {c.rating || '4.9'}
-              </span>
-            </div>
+        {cards.map((c) => {
+          const Icon = getCardIcon(c.iconType);
+          return (
+            <div
+              key={c.id}
+              className="mb-feature-card"
+              onClick={() => onOpenCard && onOpenCard(c.action)}
+              role="article"
+              tabIndex={0}
+            >
+              <div className="mb-feature-card-header">
+                <span className="mb-feature-card-badge">{c.badge}</span>
+                <span className="mb-feature-card-icon">
+                  <Icon size={16} />
+                </span>
+              </div>
 
-            {/* Écran smartphone miniature avec notch et bordures arrondies */}
-            <div className={`mb-screen-preview mb-screen-theme-${c.screen}`}>
-              <IosStatusBar />
-              {c.screen === 'simulator' && <ScreenSimulator {...c.data} />}
-              {c.screen === 'news' && <ScreenNews {...c.data} />}
-              {c.screen === 'reader' && <ScreenReader {...c.data} />}
-              {c.screen === 'template' && <ScreenTemplate {...c.data} />}
-            </div>
+              <h3 className="mb-feature-card-title">{c.title}</h3>
+              <p className="mb-feature-card-desc">{c.description}</p>
 
-            {/* Légende inférieure de la carte */}
-            <div className="mb-phone-card-info">
-              <h3 className="mb-phone-card-title">{c.title}</h3>
-              <span className="mb-phone-card-category">{c.category}</span>
+              <div className="mb-feature-preview-box">
+                {c.iconType === 'news' && <PreviewNews data={c.data} />}
+                {c.iconType === 'reader' && <PreviewReader data={c.data} />}
+                {c.iconType === 'simulator' && <PreviewSimulator data={c.data} />}
+                {c.iconType === 'template' && <PreviewTemplate data={c.data} />}
+                {c.iconType === 'domains' && <PreviewExplorer data={c.data} />}
+                {c.iconType === 'search' && <PreviewSearch data={c.data} />}
+              </div>
+
+              <div className="mb-feature-card-footer">
+                <span className="mb-feature-cta-text">{c.ctaText}</span>
+                <ArrowRight size={14} className="mb-feature-cta-arrow" />
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

@@ -243,10 +243,26 @@ export function MobbinSavedView({ dossiers, resources, news, onNavigate }) {
 export function MobbinProModal({ onClose }) {
   const [billing, setBilling] = useState('yearly');
   const pro = billing === 'yearly' ? '6 500' : '9 500';
-  const team = billing === 'yearly' ? '10 000' : '14 000';
+  const proTotal = billing === 'yearly' ? '78 000 FCFA / an (en 1 fois)' : '28 500 FCFA / trimestre';
 
-  const proFeatures = ['Tous les textes annotés', 'Simulateurs illimités', 'Exports PDF certifiés', 'Collections illimitées', 'Alertes de veille', 'Recherche avancée'];
-  const teamFeatures = ['Invitation de collaborateurs', 'Dossiers partagés & commentaires', 'Gestion d\'équipe', 'Facturation centralisée', 'Accès API'];
+  const team = billing === 'yearly' ? '10 000' : '14 000';
+  const teamTotal = billing === 'yearly' ? '120 000 FCFA / utilisateur / an' : '42 000 FCFA / utilisateur / trimestre';
+
+  const proFeatures = [
+    'Tous les 1 311 textes et articles consolidés',
+    'Simulateurs RH illimités (Décret 96-200 & CCIB)',
+    'Exports officiels PDF & Word certifiés',
+    'Veille juridique & alertes en temps réel',
+    'Bibliothèque de modèles de contrats RH',
+    'Recherche plein texte instantanée (⌘K)'
+  ];
+  const teamFeatures = [
+    'Comptes collaborateurs personnalisés',
+    'Dossiers partagés et annotations communes',
+    'Gestion centralisée des accès & factures',
+    'Support juridique prioritaire à Abidjan',
+    'Accès au protocole MCP pour IA d’entreprise'
+  ];
 
   return (
     <div className="mb-pro-modal-backdrop" onClick={onClose}>
@@ -254,51 +270,73 @@ export function MobbinProModal({ onClose }) {
         <button className="mb-pro-close-btn" onClick={onClose} aria-label="Fermer"><X size={18} /></button>
         <div style={{ textAlign: 'center' }}>
           <div className="mb-pro-3d-badge">PRO</div>
-          <h2 style={{ fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 8px' }}>
-            Débloquez tous les textes, outils et fonctionnalités.
+          <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 8px' }}>
+            Débloquez l’intégralité du droit social ivoirien.
           </h2>
-          <p style={{ color: 'var(--mb-text-secondary)', margin: '0 0 20px' }}>
-            À partir de {pro} FCFA par mois — sans engagement.
+          <p style={{ color: 'var(--mb-text-secondary)', margin: '0 0 20px', fontSize: '15px' }}>
+            À partir de {pro} FCFA par mois &bull; Accès immédiat et sans engagement long.
           </p>
           <div className="mb-segmented-pill">
-            <button className={`mb-segmented-btn ${billing === 'yearly' ? 'is-active' : ''}`} onClick={() => setBilling('yearly')}>Annuel</button>
-            <button className={`mb-segmented-btn ${billing === 'quarterly' ? 'is-active' : ''}`} onClick={() => setBilling('quarterly')}>Trimestriel</button>
+            <button className={`mb-segmented-btn ${billing === 'yearly' ? 'is-active' : ''}`} onClick={() => setBilling('yearly')}>
+              Annuel (-30%)
+            </button>
+            <button className={`mb-segmented-btn ${billing === 'quarterly' ? 'is-active' : ''}`} onClick={() => setBilling('quarterly')}>
+              Trimestriel
+            </button>
           </div>
           <p style={{ fontSize: 13, color: 'var(--mb-text-secondary)', marginTop: 12 }}>
-            <span style={{ color: 'var(--mb-accent-blue)', fontWeight: 600 }}>Économisez 30 %</span> avec l'abonnement annuel
+            <span style={{ color: 'var(--mb-accent-blue)', fontWeight: 600 }}>Économisez 30 %</span> avec l’engagement annuel
           </p>
         </div>
 
         <div className="mb-pro-pricing-grid">
           <div className="mb-pro-plan-card" style={{ background: 'var(--mb-bg-secondary)', borderColor: 'transparent' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <strong style={{ fontSize: 20 }}>Pro</strong>
-              <span style={{ fontSize: 11, fontWeight: 600, border: '1px solid var(--mb-text-primary)', borderRadius: 99, padding: '1px 8px' }}>Populaire</span>
+              <strong style={{ fontSize: 20 }}>Individuel Pro</strong>
+              <span style={{ fontSize: 11, fontWeight: 600, border: '1px solid var(--mb-text-primary)', borderRadius: 99, padding: '1px 8px' }}>Recommandé</span>
             </div>
-            <span style={{ fontSize: 13, color: 'var(--mb-text-secondary)', marginTop: 4 }}>Pour juristes, RH et indépendants</span>
+            <span style={{ fontSize: 13, color: 'var(--mb-text-secondary)', marginTop: 4 }}>Pour juristes, avocats, RH et consultants</span>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, margin: '18px 0' }}>
               <span style={{ fontSize: 34, fontWeight: 700, letterSpacing: '-0.03em' }}>{pro}</span>
-              <span style={{ fontSize: 11.5, color: 'var(--mb-text-secondary)', lineHeight: 1.3 }}>FCFA / mois<br />{billing === 'yearly' ? 'facturé annuellement' : 'facturé trimestriellement'}</span>
+              <span style={{ fontSize: 11.5, color: 'var(--mb-text-secondary)', lineHeight: 1.3 }}>
+                FCFA / mois<br />
+                <strong style={{ color: 'var(--mb-text-primary)' }}>{proTotal}</strong>
+              </span>
             </div>
-            <button className="mb-get-pro-btn" style={{ height: 44, width: '100%' }} onClick={onClose}>Passer Pro</button>
+            <button className="mb-get-pro-btn" style={{ height: 44, width: '100%' }} onClick={onClose}>
+              Choisir Individuel Pro
+            </button>
             <ul className="mb-pro-feature-list">
               {proFeatures.map((f) => <li key={f} className="mb-pro-feature-item"><Check size={15} /><span>{f}</span></li>)}
             </ul>
           </div>
 
           <div className="mb-pro-plan-card">
-            <strong style={{ fontSize: 20 }}>Équipe</strong>
-            <span style={{ fontSize: 13, color: 'var(--mb-text-secondary)', marginTop: 4 }}>Pour cabinets et directions RH</span>
+            <strong style={{ fontSize: 20 }}>Cabinet &amp; Équipe</strong>
+            <span style={{ fontSize: 13, color: 'var(--mb-text-secondary)', marginTop: 4 }}>Pour directions des ressources humaines et cabinets</span>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, margin: '18px 0' }}>
               <span style={{ fontSize: 34, fontWeight: 700, letterSpacing: '-0.03em' }}>{team}</span>
-              <span style={{ fontSize: 11.5, color: 'var(--mb-text-secondary)', lineHeight: 1.3 }}>FCFA / membre / mois<br />{billing === 'yearly' ? 'facturé annuellement' : 'facturé trimestriellement'}</span>
+              <span style={{ fontSize: 11.5, color: 'var(--mb-text-secondary)', lineHeight: 1.3 }}>
+                FCFA / utilisateur / mois<br />
+                <strong style={{ color: 'var(--mb-text-primary)' }}>{teamTotal}</strong>
+              </span>
             </div>
-            <button className="mb-create-collection-btn" style={{ height: 44, width: '100%' }} onClick={onClose}>Créer une équipe</button>
+            <button className="mb-create-collection-btn" style={{ height: 44, width: '100%' }} onClick={onClose}>
+              Créer une formule Équipe
+            </button>
             <ul className="mb-pro-feature-list">
               <li className="mb-pro-feature-item" style={{ color: 'var(--mb-text-secondary)' }}>Tout le plan Pro, plus :</li>
               {teamFeatures.map((f) => <li key={f} className="mb-pro-feature-item"><Check size={15} /><span>{f}</span></li>)}
             </ul>
           </div>
+        </div>
+
+        {/* Moyens de paiement acceptés en Côte d'Ivoire & International */}
+        <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--mb-border)', textAlign: 'center', fontSize: 12, color: 'var(--mb-text-tertiary)' }}>
+          <span>Règlements sécurisés en Côte d’Ivoire : </span>
+          <strong style={{ color: 'var(--mb-text-secondary)' }}>Wave &bull; Orange Money &bull; MTN Money &bull; Moov Money</strong> (via CinetPay)
+          <span style={{ margin: '0 8px' }}>&bull;</span>
+          <span>Cartes Visa &amp; Mastercard (via Stripe)</span>
         </div>
       </div>
     </div>

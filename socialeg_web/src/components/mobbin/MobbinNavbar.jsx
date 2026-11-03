@@ -63,8 +63,9 @@ export default function MobbinNavbar({
 
   return (
     <header className="mb-navbar">
-      {/* 1. Logo & Navigation horizontale gauche */}
-      <div className="mb-navbar-left">
+      <div className="mb-navbar-container">
+        {/* 1. Logo & Navigation horizontale gauche */}
+        <div className="mb-navbar-left">
         <button
           className="mb-logo-btn"
           onClick={() => onNavigate({ tab: 'hub' })}
@@ -248,6 +249,7 @@ export default function MobbinNavbar({
             )}
           </div>
         )}
+      </div>
       </div>
     </header>
   );

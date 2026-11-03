@@ -145,93 +145,113 @@ export const spotlightGroups = {
 
 export const showcaseCards = [
   {
-    id: 'card-sim',
-    title: 'Simulateur Solde de Tout Compte',
-    category: 'Outils',
-    screen: 'simulator',
-    domains: ['travail'],
-    kind: 'tool',
-    locked: false,
-    rating: '4.9',
-    popularity: 9999,
-    order: 2,
-    animated: true,
-    action: { sim: 1 },
-    data: {
-      total: 3850000,
-      salary: 650000,
-      years: 5
-    }
-  },
-  {
     id: 'card-news',
-    title: 'Veille juridique & Réformes 2026',
+    badge: 'ACTUALITÉS JURIDIQUES',
+    title: 'Veille & Réformes Sociales en Direct',
+    description: 'Suivi continu des décrets, arrêtés ministériels et accords de branches en Côte d’Ivoire.',
     category: 'Actualités',
-    screen: 'news',
-    domains: ['travail', 'prevoyance'],
-    kind: 'news',
-    locked: false,
-    rating: '4.8',
-    popularity: 5000,
-    order: 0,
+    iconType: 'news',
     action: { tab: 'news' },
+    ctaText: 'Consulter le fil d’actualités',
     data: {
-      items: [
-        { id: 1, category: 'LÉGISLATION', title: 'Revalorisation du SMIG à 75 000 FCFA', date: 'Oct 2026', tagClass: 'legislation' },
-        { id: 2, category: 'ÉCONOMIE & SOCIAL', title: 'Modernisation des cotisations e-CNPS', date: 'Sep 2026', tagClass: 'social' },
-        { id: 3, category: 'JURISPRUDENCE', title: 'Cour d’Appel : Qualification de faute lourde', date: 'Août 2026', tagClass: 'jurisprudence' }
-      ]
+      tag: 'LÉGISLATION',
+      flashTitle: 'Revalorisation du SMIG à 75 000 FCFA & révision de la grille conventionnelle',
+      source: 'Journal Officiel de la République de Côte d’Ivoire',
+      date: 'Octobre 2026',
+      readTime: '3 min de lecture'
     }
   },
   {
     id: 'card-reader',
-    title: 'Code du Travail Ivoirien — Art. 18',
+    badge: 'TEXTES OFFICIELS CONSOLIDÉS',
+    title: 'Lecteur Juridique & Articles Annotés',
+    description: 'Navigation rapide dans le Code du Travail, la CCIB et les décrets avec historique des réformes.',
     category: 'Textes officiels',
-    screen: 'reader',
-    domains: ['travail'],
-    kind: 'text',
-    locked: false,
-    rating: '5.0',
-    popularity: 4280,
-    order: 3,
+    iconType: 'reader',
     action: { reader: 0 },
+    ctaText: 'Ouvrir le lecteur de codes',
     data: {
-      doc: {
-        type: 'LOI N° 2015-532',
-        articlesCount: '428 articles',
-        status: 'En vigueur consolidé',
-        nodes: [
-          {
-            articles: [
-              {
-                number: 'Article 18.1',
-                title: 'Rupture du contrat de travail',
-                content: 'Le contrat de travail à durée indéterminée peut toujours cesser par la volonté de l\'une des parties. Cette résiliation est subordonnée à un préavis notifié par écrit avec indication du motif légitime...'
-              }
-            ]
-          }
-        ]
-      }
+      docTitle: 'Code du Travail Ivoirien (Loi N° 2015-532)',
+      statusBadge: 'Consolidé 2026',
+      articleNumber: 'Article 18.1',
+      articleTitle: 'Rupture du contrat de travail à durée indéterminée',
+      snippet: 'Le contrat de travail à durée indéterminée peut toujours cesser par la volonté de l’une des parties. Cette résiliation est subordonnée à un préavis notifié par écrit...',
+      meta: '428 articles consolidés • Décrets d’application liés'
+    }
+  },
+  {
+    id: 'card-sim',
+    badge: 'SIMULATEURS RH & PAIE',
+    title: 'Calculateurs Légaux & Solde de Tout Compte',
+    description: 'Barèmes officiels Décret 96-200 et CCIB avec application des tranches d’ancienneté 30%, 35%, 40%.',
+    category: 'Outils pratiques',
+    iconType: 'simulator',
+    action: { sim: 1 },
+    ctaText: 'Tester le simulateur',
+    data: {
+      calculatorName: 'Indemnité de licenciement (Décret 96-200 / CCIB)',
+      seniority: '5 ans d’ancienneté',
+      avgSalary: '650 000 FCFA / mois',
+      rates: [
+        { label: '1 à 5 ans', rate: '30%' },
+        { label: '6 à 10 ans', rate: '35%' },
+        { label: 'Au-delà de 10 ans', rate: '40%' }
+      ],
+      resultAmount: '3 850 000 FCFA'
     }
   },
   {
     id: 'card-template',
-    title: 'Modèle Certifié : Lettre de Licenciement',
-    category: 'Modèles',
-    screen: 'template',
-    domains: ['travail'],
-    kind: 'tool',
-    locked: false,
-    rating: '4.7',
-    popularity: 1240,
-    order: 1,
+    badge: 'RESSOURCES & MODÈLES RH',
+    title: 'Modèles de Contrats & Actes Conformes',
+    description: 'Bibliothèque de documents RH certifiés, lettres de notification, avenants et conventions types.',
+    category: 'Ressources',
+    iconType: 'template',
     action: { tab: 'guides' },
+    ctaText: 'Télécharger un modèle',
     data: {
-      tool: {
-        title: 'Lettre de notification de licenciement avec préavis',
-        format: 'DOCX & PDF',
-        downloads: '1 240'
-      }
+      docName: 'Lettre de notification de licenciement avec préavis',
+      format: 'DOCX & PDF',
+      complianceTag: 'Conforme Décret 96-200',
+      downloads: '1 450 téléchargements',
+      checklist: [
+        'Visa de l’Article 18.1 du Code du Travail',
+        'Notification des droits au préavis et congés payés',
+        'Engagement de délivrance du certificat de travail'
+      ]
+    }
+  },
+  {
+    id: 'card-explorer',
+    badge: 'NAVIGATION & ARBORESCENCE',
+    title: 'Explorateur Thématique des Domaines',
+    description: 'Organisation structurée couvrant le travail, la prévoyance sociale, la fiscalité et les conventions.',
+    category: 'Exploration',
+    iconType: 'domains',
+    action: { tab: 'resources' },
+    ctaText: 'Explorer les 5 domaines',
+    data: {
+      domains: [
+        { name: 'Droit du travail', count: '428 articles' },
+        { name: 'Prévoyance sociale & CNPS', count: '186 articles' },
+        { name: 'Convention Collective CCIB', count: '62 articles' },
+        { name: 'Fiscalité & Régime des salaires', count: '38 barèmes' }
+      ]
+    }
+  },
+  {
+    id: 'card-search',
+    badge: 'RECHERCHE INSTANTANÉE (⌘K)',
+    title: 'Spotlight Universel & Filtres Métier',
+    description: 'Indexation plein texte en temps réel sur l’ensemble des 1 311 articles de lois et outils.',
+    category: 'Recherche',
+    iconType: 'search',
+    action: { tab: 'hub' },
+    ctaText: 'Lancer la recherche (⌘K)',
+    data: {
+      placeholder: 'SMIG, préavis, faute lourde, heures sup...',
+      popularPills: ['SMIG 75 000', 'Préavis CCIB', 'Décret 96-200', 'Rupture conv.'],
+      totalIndexed: '1 311 articles indexés en temps réel'
     }
   }
 ];

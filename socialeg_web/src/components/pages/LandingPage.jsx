@@ -230,65 +230,51 @@ export default function LandingPage() {
         </section>
 
         {/* 8. PIED DE PAGE MINIMALISTE */}
-        <footer
-          style={{
-            padding: '32px 40px',
-            maxWidth: '1680px',
-            width: '100%',
-            margin: '0 auto',
-            boxSizing: 'border-box',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '16px',
-            fontSize: '13px',
-            color: 'var(--mb-text-secondary)',
-            borderTop: '1px solid var(--mb-border)'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontWeight: 800, color: 'var(--mb-text-primary)' }}>Socialeg</span>
-            <span>&copy; 2026 Socialeg LegalTech Côte d&rsquo;Ivoire. Tous droits réservés.</span>
-          </div>
+        <footer className="mb-footer">
+          <div className="mb-footer-container">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <span style={{ fontWeight: 800, color: 'var(--mb-text-primary)' }}>Socialeg</span>
+              <span>&copy; 2026 Socialeg LegalTech Côte d&rsquo;Ivoire. Tous droits réservés.</span>
+            </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <button
-              onClick={() => setIsShortcutsOpen(true)}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--mb-text-secondary)',
-                cursor: 'pointer',
-                fontSize: '13px'
-              }}
-            >
-              Raccourcis (?)
-            </button>
-            <button
-              onClick={() => setIsProOpen(true)}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--mb-text-secondary)',
-                cursor: 'pointer',
-                fontSize: '13px'
-              }}
-            >
-              Tarifs PRO
-            </button>
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--mb-text-secondary)',
-                cursor: 'pointer',
-                fontSize: '13px'
-              }}
-            >
-              Rechercher (⌘K)
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+              <button
+                onClick={() => setIsShortcutsOpen(true)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--mb-text-secondary)',
+                  cursor: 'pointer',
+                  fontSize: '13px'
+                }}
+              >
+                Raccourcis (?)
+              </button>
+              <button
+                onClick={() => setIsProOpen(true)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--mb-text-secondary)',
+                  cursor: 'pointer',
+                  fontSize: '13px'
+                }}
+              >
+                Tarifs PRO
+              </button>
+              <button
+                onClick={() => setIsSearchOpen(true)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--mb-text-secondary)',
+                  cursor: 'pointer',
+                  fontSize: '13px'
+                }}
+              >
+                Rechercher (⌘K)
+              </button>
+            </div>
           </div>
         </footer>
       </main>
