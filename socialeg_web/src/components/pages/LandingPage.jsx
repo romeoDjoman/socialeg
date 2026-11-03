@@ -122,43 +122,7 @@ export default function LandingPage() {
       />
 
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        {/* 2. ZONE HERO ÉDITORIALE D'INTRODUCTION (SECTION B) */}
-        <section className="mb-hero-editorial" aria-label="Introduction Socialeg">
-          <div className="mb-hero-editorial-badge">
-            <Sparkles size={13} style={{ color: 'var(--mb-accent-blue)' }} />
-            <span>Plateforme Juridique &amp; RH de Référence en Côte d&rsquo;Ivoire</span>
-          </div>
-
-          <h1 className="mb-hero-editorial-title">
-            Le droit social ivoirien, clarifié et accessible.
-          </h1>
-
-          <p className="mb-hero-editorial-subtitle">
-            Explorez les textes juridiques consolidés, sécurisez vos calculs d&rsquo;indemnités de licenciement et suivez les réformes sociales en temps réel.
-          </p>
-
-          {/* Chips d'indicateurs certifiés */}
-          <div className="mb-hero-editorial-chips">
-            <div className="mb-hero-chip">
-              <CheckCircle2 size={13} style={{ color: '#16a34a' }} />
-              <span>Code du Travail 2015 (Loi 2015-532)</span>
-            </div>
-            <div className="mb-hero-chip">
-              <CheckCircle2 size={13} style={{ color: '#16a34a' }} />
-              <span>Décrets 96-200 &amp; 96-201</span>
-            </div>
-            <div className="mb-hero-chip">
-              <CheckCircle2 size={13} style={{ color: '#16a34a' }} />
-              <span>Convention CCIB</span>
-            </div>
-            <div className="mb-hero-chip">
-              <CheckCircle2 size={13} style={{ color: '#16a34a' }} />
-              <span>SMIG officiel à 75 000 FCFA</span>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. MÉGA-INDEX INTERACTIF EN 4 COLONNES AVEC SURVOL FLOTTANT (SECTION C) */}
+        {/* MÉGA-INDEX INTERACTIF EN 4 COLONNES (DIRECTEMENT SOUS LA NAVBAR) */}
         <MobbinHeroIndex onNavigate={handleNavigate} />
 
         {/* 4. BARRE DE FILTRES HORIZONTALE (SECTION D) & BANNIÈRE FLASH (SECTION E) */}
