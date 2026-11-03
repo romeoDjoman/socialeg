@@ -47,6 +47,14 @@ class ExportController extends Controller
 
     public function exportPdf(Request $request, $id)
     {
+        $user = $request->user();
+        if (!$user || !$user->isPremium()) {
+            return response()->json([
+                'error' => 'Abonnement requis',
+                'message' => 'L\'export PDF officiel est réservé exclusivement aux abonnés Socialeg Pro.'
+            ], 403);
+        }
+
         $data = $this->getDocumentTree($id);
         
         $pdf = Pdf::loadView('exports.legal_document_pdf', $data);
@@ -56,6 +64,14 @@ class ExportController extends Controller
 
     public function exportDocx(Request $request, $id)
     {
+        $user = $request->user();
+        if (!$user || !$user->isPremium()) {
+            return response()->json([
+                'error' => 'Abonnement requis',
+                'message' => 'L\'export Word officiel est réservé exclusivement aux abonnés Socialeg Pro.'
+            ], 403);
+        }
+
         $data = $this->getDocumentTree($id);
         $document = $data['document'];
         $tree = $data['tree'];

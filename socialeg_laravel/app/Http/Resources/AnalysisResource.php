@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Str;
 
 class AnalysisResource extends JsonResource
 {
@@ -14,18 +15,26 @@ class AnalysisResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $user = $request->user('sanctum');
+        $isUserPremium = $user && $user->isPremium();
+        $isItemPremium = (bool) $this->is_premium;
+
+        $canAccessContent = !$isItemPremium || $isUserPremium;
+
         return [
             'id' => $this->id,
             'title' => $this->title,
             'slug' => $this->slug,
-            'excerpt' => $this->excerpt,
-            'content' => $this->content,
+            'excerpt' => $this->excerpt ?: Str::limit(strip_tags($this->content ?? ''), 240),
+            'content' => $canAccessContent ? $this->content : null,
             'status' => $this->status,
             'publishedAt' => $this->published_at ? $this->published_at->toISOString() : null,
             'viewCount' => $this->view_count ?? 0,
             'readingTimeMinutes' => $this->reading_time_minutes ?? 0,
             'imageUrl' => $this->image_path ? asset('storage/' . $this->image_path) : null,
-            'isPremium' => $this->is_premium,
+            'isPremium' => $isItemPremium,
+            'isLocked' => !$canAccessContent,
+            'lockReason' => !$canAccessContent ? 'PREMIUM_SUBSCRIPTION_REQUIRED' : null,
             'category' => $this->category ? [
                 'id' => $this->category->id,
                 'name' => $this->category->name,

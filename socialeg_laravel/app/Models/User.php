@@ -61,6 +61,26 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasRole('super_admin');
     }
 
+    public function isPremium(): bool
+    {
+        if ($this->hasRole('super_admin')) {
+            return true;
+        }
+
+        $status = strtolower($this->subscriptionStatus ?? 'free');
+        if (in_array($status, ['premium', 'active', 'enterprise'])) {
+            return true;
+        }
+
+        return $this->subscriptions()
+            ->where('status', 'active')
+            ->where(function ($q) {
+                $q->whereNull('end_date')
+                  ->orWhere('end_date', '>=', now());
+            })
+            ->exists();
+    }
+
     public function subscriptions()
     {
         return $this->hasMany(Subscription::class);
