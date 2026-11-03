@@ -146,113 +146,99 @@ export const spotlightGroups = {
 export const showcaseCards = [
   {
     id: 'card-news',
-    badge: 'ACTUALITÉS JURIDIQUES',
-    title: 'Veille & Réformes Sociales en Direct',
-    description: 'Suivi continu des décrets, arrêtés ministériels et accords de branches en Côte d’Ivoire.',
+    badge: 'VEILLE JURIDIQUE & SOCIALE',
+    title: 'Suivi en direct des réformes, décrets et arrêtés ministériels',
+    quote: 'Veille continue sur l’évolution du SMIG à 75 000 FCFA, la révision de la grille conventionnelle CCIB et les décrets d’application publiés au Journal Officiel.',
+    highlights: [
+      'Alertes immédiates sur les accords de branche et arrêtés de salaires',
+      'Textes sourcés et vérifiés auprès des institutions officielles ivoiriennes'
+    ],
+    author: 'Source Officielle & Veille CI',
+    role: 'Journal Officiel & Conseil des Ministres',
     category: 'Actualités',
     iconType: 'news',
     action: { tab: 'news' },
-    ctaText: 'Consulter le fil d’actualités',
-    data: {
-      tag: 'LÉGISLATION',
-      flashTitle: 'Revalorisation du SMIG à 75 000 FCFA & révision de la grille conventionnelle',
-      source: 'Journal Officiel de la République de Côte d’Ivoire',
-      date: 'Octobre 2026',
-      readTime: '3 min de lecture'
-    }
+    ctaText: 'Consulter le fil d’actualités'
   },
   {
     id: 'card-reader',
-    badge: 'TEXTES OFFICIELS CONSOLIDÉS',
-    title: 'Lecteur Juridique & Articles Annotés',
-    description: 'Navigation rapide dans le Code du Travail, la CCIB et les décrets avec historique des réformes.',
+    badge: 'CODES & LOIS CONSOLIDÉES',
+    title: 'Code du Travail ivoirien et conventions interprofessionnelles',
+    quote: 'Consultation intégrale du Code du Travail (Loi n° 2015-532) et de la Convention Collective Interprofessionnelle (CCIB) avec historique des réformes et décrets associés.',
+    highlights: [
+      'Articles 1 à 10 en accès libre • Verrouillage Premium au-delà',
+      'Navigation instantanée par Livre, Titre, Chapitre et Article annoté'
+    ],
+    author: 'Législation Ivoirienne Consolidée',
+    role: 'Loi n° 2015-532 & Décrets d’application',
     category: 'Textes officiels',
     iconType: 'reader',
     action: { reader: 0 },
-    ctaText: 'Ouvrir le lecteur de codes',
-    data: {
-      docTitle: 'Code du Travail Ivoirien (Loi N° 2015-532)',
-      statusBadge: 'Consolidé 2026',
-      articleNumber: 'Article 18.1',
-      articleTitle: 'Rupture du contrat de travail à durée indéterminée',
-      snippet: 'Le contrat de travail à durée indéterminée peut toujours cesser par la volonté de l’une des parties. Cette résiliation est subordonnée à un préavis notifié par écrit...',
-      meta: '428 articles consolidés • Décrets d’application liés'
-    }
+    ctaText: 'Ouvrir le lecteur de codes'
   },
   {
     id: 'card-sim',
-    badge: 'SIMULATEURS RH & PAIE',
-    title: 'Calculateurs Légaux & Solde de Tout Compte',
-    description: 'Barèmes officiels Décret 96-200 et CCIB avec application des tranches d’ancienneté 30%, 35%, 40%.',
+    badge: 'SIMULATEURS & CALCULS RH',
+    title: 'Calculateur certifié du Solde de Tout Compte et préavis',
+    quote: 'Application rigoureuse du Décret 96-200 et des tranches d’ancienneté (30%, 35%, 40%) : calcul automatique du préavis légal, de l’indemnité de licenciement et des congés payés.',
+    highlights: [
+      'Barèmes de calcul conformes à la doctrine de l’Inspection du Travail',
+      'Simulation instantanée avec export certifié opposable'
+    ],
+    author: 'Barème Décret 96-200 & CCIB',
+    role: 'Inspection Générale du Travail de Côte d’Ivoire',
     category: 'Outils pratiques',
     iconType: 'simulator',
     action: { sim: 1 },
-    ctaText: 'Tester le simulateur',
-    data: {
-      calculatorName: 'Indemnité de licenciement (Décret 96-200 / CCIB)',
-      seniority: '5 ans d’ancienneté',
-      avgSalary: '650 000 FCFA / mois',
-      rates: [
-        { label: '1 à 5 ans', rate: '30%' },
-        { label: '6 à 10 ans', rate: '35%' },
-        { label: 'Au-delà de 10 ans', rate: '40%' }
-      ],
-      resultAmount: '3 850 000 FCFA'
-    }
+    ctaText: 'Lancer une simulation STC'
   },
   {
     id: 'card-template',
-    badge: 'RESSOURCES & MODÈLES RH',
-    title: 'Modèles de Contrats & Actes Conformes',
-    description: 'Bibliothèque de documents RH certifiés, lettres de notification, avenants et conventions types.',
+    badge: 'BIBLIOTHÈQUE DE MODÈLES RH',
+    title: 'Modèles de contrats, lettres de notification et actes certifiés',
+    quote: 'Bibliothèque complète de documents juridiquement sécurisés rédigés par des juristes en droit ivoirien : CDI Cadre, CDD type, lettres d’avertissement et protocoles de rupture.',
+    highlights: [
+      'Téléchargement direct aux formats éditables Word (.docx) et PDF',
+      'Clauses pré-validées selon l’Article 18.1 du Code du Travail'
+    ],
+    author: 'Direction Juridique Socialeg',
+    role: 'Modèles opposables rédigés par des juristes ivoiriens',
     category: 'Ressources',
     iconType: 'template',
     action: { tab: 'guides' },
-    ctaText: 'Télécharger un modèle',
-    data: {
-      docName: 'Lettre de notification de licenciement avec préavis',
-      format: 'DOCX & PDF',
-      complianceTag: 'Conforme Décret 96-200',
-      downloads: '1 450 téléchargements',
-      checklist: [
-        'Visa de l’Article 18.1 du Code du Travail',
-        'Notification des droits au préavis et congés payés',
-        'Engagement de délivrance du certificat de travail'
-      ]
-    }
+    ctaText: 'Télécharger les modèles RH'
   },
   {
     id: 'card-explorer',
-    badge: 'NAVIGATION & ARBORESCENCE',
-    title: 'Explorateur Thématique des Domaines',
-    description: 'Organisation structurée couvrant le travail, la prévoyance sociale, la fiscalité et les conventions.',
+    badge: 'ANALYSES & JURISPRUDENCE',
+    title: 'Décryptages de jurisprudence et fiches pratiques d’experts',
+    quote: 'Analyses approfondies des arrêts de la Cour Suprême de Côte d’Ivoire et de la CCJA en matière de licenciement pour motif économique, harcèlement et cotisations CNPS.',
+    highlights: [
+      'Fiches de synthèse thématiques vulgarisées pour DRH et juristes',
+      'Mises en perspective avec la pratique judiciaire des tribunaux d’Abidjan'
+    ],
+    author: 'Comité de Rédaction Juridique',
+    role: 'Cour Suprême CI & Doctrine CCJA',
     category: 'Exploration',
     iconType: 'domains',
-    action: { tab: 'resources' },
-    ctaText: 'Explorer les 5 domaines',
-    data: {
-      domains: [
-        { name: 'Droit du travail', count: '428 articles' },
-        { name: 'Prévoyance sociale & CNPS', count: '186 articles' },
-        { name: 'Convention Collective CCIB', count: '62 articles' },
-        { name: 'Fiscalité & Régime des salaires', count: '38 barèmes' }
-      ]
-    }
+    action: { tab: 'analyses' },
+    ctaText: 'Consulter les analyses d’experts'
   },
   {
     id: 'card-search',
-    badge: 'RECHERCHE INSTANTANÉE (⌘K)',
-    title: 'Spotlight Universel & Filtres Métier',
-    description: 'Indexation plein texte en temps réel sur l’ensemble des 1 311 articles de lois et outils.',
+    badge: 'RECHERCHE UNIVERSELLE INSTANTANÉE',
+    title: 'Indexation plein texte de l’ensemble du corpus juridique (⌘K)',
+    quote: 'Retrouvez en quelques millisecondes n’importe quel texte officiel, barème de rupture, convention collective ou décision de justice grâce au moteur de recherche unifié.',
+    highlights: [
+      'Plus de 1 311 articles de lois et outils indexés en temps réel',
+      'Accès immédiat par le raccourci universel Cmd + K ou Ctrl + K'
+    ],
+    author: 'Indexeur Plein Texte Socialeg',
+    role: 'Corpus exhaustif droit social & prévoyance CI',
     category: 'Recherche',
     iconType: 'search',
     action: { tab: 'hub' },
-    ctaText: 'Lancer la recherche (⌘K)',
-    data: {
-      placeholder: 'SMIG, préavis, faute lourde, heures sup...',
-      popularPills: ['SMIG 75 000', 'Préavis CCIB', 'Décret 96-200', 'Rupture conv.'],
-      totalIndexed: '1 311 articles indexés en temps réel'
-    }
+    ctaText: 'Lancer la recherche (⌘K)'
   }
 ];
 

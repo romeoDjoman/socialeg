@@ -1,8 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  Lock,
-  Pause,
-  Play,
   SlidersHorizontal,
   ArrowRight,
   Scale,
@@ -14,7 +11,8 @@ import {
   Calculator,
   Layers,
   Search,
-  CheckCircle2
+  CheckCircle2,
+  ChevronRight
 } from 'lucide-react';
 import { heroColumns, showcaseCards } from './mobbinData';
 
@@ -78,13 +76,19 @@ function HoverPreview({ type, label }) {
 }
 
 /* -------------------------------------------------------------------------
-   Méga-index 4 colonnes avec barre d'annonce interactive (Capture 1)
+   Méga-index 4 colonnes (Inspiré de Mobbin DiscoverPageHero)
+   - Pas de cadre ni de fond de boîte
+   - Titres de colonnes discrets avec flèche au survol
+   - Liens en grande typographie grasse (22px bold)
+   - Dimming fluide des frères non-survolés
+   - Adaptation responsive : 4 cols desktop, 2x2 tablette, sélecteur d'onglets mobile
    ------------------------------------------------------------------------- */
 export function MobbinHeroIndex({ onNavigate }) {
   const [hovered, setHovered] = useState(null);
+  const [mobileTab, setMobileTab] = useState(heroColumns[0].id);
   const containerRef = useRef(null);
 
-  // Fermeture au clic extérieur ou appui sur Escape
+  // Fermeture de la prévisualisation au clic extérieur ou Échap
   useEffect(() => {
     if (!hovered) return;
     const handleKeyDown = (e) => {
@@ -97,99 +101,113 @@ export function MobbinHeroIndex({ onNavigate }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     document.addEventListener('pointerdown', handleClickOutside);
-    document.addEventListener('click', handleClickOutside);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('pointerdown', handleClickOutside);
-      document.removeEventListener('click', handleClickOutside);
     };
   }, [hovered]);
 
   const handleItemClick = (e, item, key) => {
-    // Détection écran tactile, mobile/tablette (< 768px) ou pointer coarse
-    const isMobileOrTouch = typeof window !== 'undefined' && (
+    const isTouch = typeof window !== 'undefined' && (
       window.innerWidth <= 768 ||
-      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-      ('ontouchstart' in window)
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
     );
 
-    if (isMobileOrTouch) {
+    if (isTouch) {
       if (hovered === key) {
-        // Deuxième appui sur le même item : déclenche la navigation
         onNavigate(item.action);
       } else {
-        // Premier appui : ouvre la prévisualisation sans naviguer
         e.preventDefault();
         e.stopPropagation();
         setHovered(key);
       }
     } else {
-      // Clic souris desktop : navigation directe
       onNavigate(item.action);
     }
   };
 
   return (
     <section className="mb-hero-section" ref={containerRef} aria-label="Index Socialeg">
-      {/* 1. Top Pill Announcement (Capture 1) */}
-      <div className="mb-hero-announcement-bar">
-        <div className="mb-announcement-pill">
-          <Sparkles size={13} className="text-blue-600" />
-          <span>Index interactif Socialeg &bull; Survolez les rubriques pour prévisualiser les écrans</span>
-        </div>
-        <span className="mb-announcement-kbd-hint">
-          Appuyez sur <kbd className="mb-kbd">⌘K</kbd> pour chercher
-        </span>
+      {/* Version Mobile : Sélecteur de catégorie en pills défilantes */}
+      <div className="mb-hero-mobile-tabs" role="tablist" aria-label="Catégories de l'index">
+        {heroColumns.map((col) => (
+          <button
+            key={col.id}
+            role="tab"
+            aria-selected={mobileTab === col.id}
+            className={`mb-hero-mobile-tab-btn ${mobileTab === col.id ? 'is-active' : ''}`}
+            onClick={() => setMobileTab(col.id)}
+          >
+            {col.label}
+          </button>
+        ))}
       </div>
 
-      {/* 2. 4 Columns (Domaines, Textes officiels, Outils pratiques, Parcours) */}
+      {/* Grille Desktop & Tablette (4 cols sur >=1024px, 2 cols sur 640-1023px) */}
       <div className="mb-hero-grid">
-        {heroColumns.map((col) => (
-          <div className="mb-hero-col" key={col.id}>
-            <span className="mb-hero-col-label">{col.label}</span>
-            <div className="mb-hero-col-list">
-              {col.items.map((item) => {
-                const key = `${col.id}-${item.label}`;
-                return (
-                  <div
-                    key={key}
-                    className={`mb-hero-item ${hovered === key ? 'is-preview-active' : ''}`}
-                    onMouseEnter={() => setHovered(key)}
-                    onMouseLeave={() => {
-                      const isTouch = typeof window !== 'undefined' && (
-                        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-                        ('ontouchstart' in window)
-                      );
-                      if (!isTouch) setHovered(null);
-                    }}
-                    onClick={(e) => handleItemClick(e, item, key)}
-                    role="link"
-                    tabIndex={0}
-                    aria-haspopup="dialog"
-                    aria-expanded={hovered === key}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') onNavigate(item.action);
-                      if (e.key === ' ' || e.key === 'Spacebar') {
-                        e.preventDefault();
-                        setHovered((h) => (h === key ? null : key));
-                      }
-                    }}
-                  >
-                    {item.label}
-                    {hovered === key && <HoverPreview type={col.preview} label={item.label} />}
-                  </div>
-                );
-              })}
+        {heroColumns.map((col) => {
+          const isMobileActive = mobileTab === col.id;
+          return (
+            <div
+              className={`mb-hero-col ${isMobileActive ? 'is-mobile-visible' : ''}`}
+              key={col.id}
+            >
+              {/* En-tête de colonne avec micro-flèche au survol */}
+              <button
+                className="mb-hero-col-btn group"
+                onClick={() => col.items[0] && onNavigate(col.items[0].action)}
+                aria-label={`Explorer la section ${col.label}`}
+              >
+                <span className="mb-hero-col-label">{col.label}</span>
+                <ArrowRight size={14} className="mb-hero-col-arrow" />
+              </button>
+
+              {/* Liste d'éléments en grande typographie Mobbin */}
+              <ul className="mb-hero-items-list">
+                {col.items.map((item) => {
+                  const key = `${col.id}-${item.label}`;
+                  const isHovered = hovered === key;
+                  return (
+                    <li key={key} className="mb-hero-item-wrapper">
+                      <a
+                        className={`mb-hero-item ${isHovered ? 'is-active' : ''}`}
+                        onMouseEnter={() => setHovered(key)}
+                        onMouseLeave={() => {
+                          const isTouch = typeof window !== 'undefined' && window.innerWidth <= 768;
+                          if (!isTouch) setHovered(null);
+                        }}
+                        onClick={(e) => handleItemClick(e, item, key)}
+                        role="link"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') onNavigate(item.action);
+                          if (e.key === ' ' || e.key === 'Spacebar') {
+                            e.preventDefault();
+                            setHovered((h) => (h === key ? null : key));
+                          }
+                        }}
+                      >
+                        {item.label}
+                      </a>
+                      {isHovered && <HoverPreview type={col.preview} label={item.label} />}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
 }
 
 /* -------------------------------------------------------------------------
-   Barre de filtres horizontale & Bannière Flash Info (Capture 1)
+   Barre de filtres horizontale & Bannière PRO (Capture 1 & 2)
+   - Segmenté gauche (Travail / Prévoyance)
+   - Onglets centraux avec soulignement actif (border-bottom 2px)
+   - Bouton Filtrer à droite
+   - Bannière PRO pleine largeur sous la barre de filtre
    ------------------------------------------------------------------------- */
 export function MobbinFilterBar({
   activeTab = 'all',
@@ -197,6 +215,7 @@ export function MobbinFilterBar({
   domain = 'travail',
   setDomain,
   onOpenFilter,
+  onOpenPro,
   flashNews,
   showFlash = true
 }) {
@@ -208,23 +227,20 @@ export function MobbinFilterBar({
     { id: 'guides', label: 'Modèles RH' }
   ];
 
-  const currentFlash = flashNews || {
-    title: 'Revalorisation du SMIG à 75 000 FCFA & révision de la grille conventionnelle',
-    actionTab: 'news'
-  };
-
   return (
     <div className="mb-filterbar-container">
       <div className="mb-filterbar">
         <div className="mb-filterbar-left">
-          {/* Segmented Pill: Travail / Prévoyance */}
-          <div className="mb-segmented-pill" role="tablist" aria-label="Domaine">
+          {/* Segmented Pill : Travail / Prévoyance */}
+          <div className="mb-segmented-pill" role="tablist" aria-label="Domaine juridique">
             {[
               { id: 'travail', label: 'Travail' },
               { id: 'prevoyance', label: 'Prévoyance' }
             ].map((d) => (
               <button
                 key={d.id}
+                role="tab"
+                aria-selected={domain === d.id}
                 className={`mb-segmented-btn ${domain === d.id ? 'is-active' : ''}`}
                 onClick={() => setDomain && setDomain(d.id)}
               >
@@ -235,239 +251,131 @@ export function MobbinFilterBar({
 
           <div className="mb-filterbar-divider" />
 
-          {/* Navigation par onglets (Tout explorer, Actualité, Textes...) */}
+          {/* Navigation par onglets avec soulignement noir actif */}
           <nav className="mb-tabs-list" role="tablist" aria-label="Catégories principales">
             {navTabs.map((t) => (
               <button
                 key={t.id}
+                role="tab"
+                aria-selected={activeTab === t.id}
                 className={`mb-tab-btn ${activeTab === t.id ? 'is-active' : ''}`}
                 onClick={() => onTabChange && onTabChange(t.id)}
               >
-                {t.label}
+                <span>{t.label}</span>
               </button>
             ))}
           </nav>
         </div>
 
         {/* Bouton Filtrer à droite */}
-        <button className="mb-filter-action-btn" onClick={onOpenFilter} aria-label="Ouvrir les filtres">
-          <SlidersHorizontal size={16} />
+        <button
+          className="mb-filter-action-btn"
+          onClick={onOpenFilter}
+          aria-label="Ouvrir les filtres avancés"
+        >
+          <SlidersHorizontal size={15} />
           <span>Filtrer</span>
         </button>
       </div>
 
-      {/* Barre Flash Info (Capture 1) */}
+      {/* Bannière PRO pleine largeur (Identique à la capture Mobbin) */}
       {showFlash && (
-        <div className="mb-pro-banner mb-flash-banner">
-          <span className="mb-flash-badge-inline">
-            <Zap size={11} fill="currentColor" color="currentColor" />
-            <span>FLASH INFO</span>
-          </span>
-          <span className="mb-flash-banner-text">
-            {currentFlash.title} &mdash;{' '}
+        <aside className="mb-pro-banner" aria-label="Offre Pro Socialeg">
+          <span className="mb-pro-badge">PRO</span>
+          <span className="mb-pro-banner-text">
+            Accédez à l’intégralité du Code du Travail, des barèmes et des modèles RH &mdash;{' '}
             <button
               className="mb-pro-banner-link"
-              onClick={() => onTabChange && onTabChange(currentFlash.actionTab || 'news')}
+              onClick={onOpenPro}
             >
-              Consulter l&rsquo;information
+              Passer à Pro
             </button>
           </span>
-        </div>
+        </aside>
       )}
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------
-   Composants de prévisualisation Web réels (Standard visuel Section 3)
+   Helper icône de carte
    ------------------------------------------------------------------------- */
-function PreviewNews({ data }) {
-  return (
-    <div className="mb-pv-container">
-      <div className="mb-pv-news-meta">
-        <span className="mb-pv-tag mb-pv-tag--legal">{data.tag}</span>
-        <span className="mb-pv-date">{data.date}</span>
-      </div>
-      <div className="mb-pv-news-title">{data.flashTitle}</div>
-      <div className="mb-pv-news-footer">
-        <span className="mb-pv-source">{data.source}</span>
-        <span>&bull;</span>
-        <span>{data.readTime}</span>
-      </div>
-    </div>
-  );
-}
-
-function PreviewReader({ data }) {
-  return (
-    <div className="mb-pv-container">
-      <div className="mb-pv-reader-header">
-        <span className="mb-pv-doc-title">{data.docTitle}</span>
-        <span className="mb-pv-status-pill">{data.statusBadge}</span>
-      </div>
-      <div className="mb-pv-article-num">{data.articleNumber} &mdash; {data.articleTitle}</div>
-      <div className="mb-pv-article-snippet">{data.snippet}</div>
-      <div className="mb-pv-meta-note">{data.meta}</div>
-    </div>
-  );
-}
-
-function PreviewSimulator({ data }) {
-  return (
-    <div className="mb-pv-container">
-      <div className="mb-pv-sim-top">
-        <span className="mb-pv-sim-name">{data.calculatorName}</span>
-      </div>
-      <div className="mb-pv-sim-rates">
-        {data.rates.map((r) => (
-          <div key={r.label} className="mb-pv-rate-item">
-            <span className="mb-pv-rate-lbl">{r.label}</span>
-            <span className="mb-pv-rate-val">{r.rate}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mb-pv-sim-result-box">
-        <div className="mb-pv-sim-inputs">
-          <span>{data.seniority}</span>
-          <span>&bull;</span>
-          <span>{data.avgSalary}</span>
-        </div>
-        <div className="mb-pv-sim-total">
-          <span className="mb-pv-sim-amount">{data.resultAmount}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function PreviewTemplate({ data }) {
-  return (
-    <div className="mb-pv-container">
-      <div className="mb-pv-tpl-header">
-        <span className="mb-pv-format-badge">{data.format}</span>
-        <span className="mb-pv-compliance-badge">{data.complianceTag}</span>
-      </div>
-      <div className="mb-pv-tpl-name">{data.docName}</div>
-      <div className="mb-pv-tpl-checklist">
-        {data.checklist.map((item, idx) => (
-          <div key={idx} className="mb-pv-check-row">
-            <CheckCircle2 size={12} className="mb-pv-check-icon" />
-            <span>{item}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mb-pv-meta-note">{data.downloads}</div>
-    </div>
-  );
-}
-
-function PreviewExplorer({ data }) {
-  return (
-    <div className="mb-pv-container">
-      <div className="mb-pv-domain-grid">
-        {data.domains.map((d) => (
-          <div key={d.name} className="mb-pv-domain-chip">
-            <span className="mb-pv-domain-dot" />
-            <div className="mb-pv-domain-info">
-              <span className="mb-pv-domain-name">{d.name}</span>
-              <span className="mb-pv-domain-count">{d.count}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function PreviewSearch({ data }) {
-  return (
-    <div className="mb-pv-container">
-      <div className="mb-pv-search-input-mock">
-        <Search size={14} className="mb-pv-search-icon" />
-        <span className="mb-pv-search-placeholder">{data.placeholder}</span>
-        <kbd className="mb-pv-search-kbd">⌘K</kbd>
-      </div>
-      <div className="mb-pv-pills-row">
-        {data.popularPills.map((pill) => (
-          <span key={pill} className="mb-pv-pill-item">{pill}</span>
-        ))}
-      </div>
-      <div className="mb-pv-meta-note">{data.totalIndexed}</div>
-    </div>
-  );
-}
-
 function getCardIcon(type) {
   switch (type) {
-    case 'news': return Newspaper;
-    case 'reader': return BookOpen;
-    case 'simulator': return Calculator;
-    case 'template': return FileText;
-    case 'domains': return Layers;
-    case 'search': return Search;
-    default: return Sparkles;
+    case 'news':
+      return Newspaper;
+    case 'reader':
+      return BookOpen;
+    case 'simulator':
+      return Calculator;
+    case 'template':
+      return FileText;
+    case 'domains':
+      return Scale;
+    case 'search':
+      return Sparkles;
+    default:
+      return Layers;
   }
 }
 
 /* -------------------------------------------------------------------------
-   Grille Vitrines Interactives & Capacités Métier (Standard Section 3)
+   Section 2 : Grille des Fonctionnalités (STANDARD SECTION 3)
+   - Aucune carte imbriquée à l'intérieur !
+   - Même structure et design que .mb-customer-card
+   - Badge de catégorie, titre fort, description, points clés et pied avec CTA
    ------------------------------------------------------------------------- */
 export function MobbinShowcaseGrid({ cards = showcaseCards, onOpenCard }) {
   return (
-    <section className="mb-showcase-section" aria-label="Vitrines interactives des fonctionnalités">
-      {/* En-tête de section */}
-      <div className="mb-section-header">
-        <div>
-          <h2 className="mb-section-title">
-            Vitrines interactives de la plateforme
-          </h2>
-          <p className="mb-section-subtitle">
-            Explorez les fonctionnalités concrètes de Socialeg : veille, textes consolidés, simulateurs et modèles.
-          </p>
-        </div>
-        <button
-          className="mb-section-link"
-          onClick={() => onOpenCard && onOpenCard({ tab: 'resources' })}
-        >
-          <span>Tout le catalogue</span>
-          <ArrowRight size={14} />
-        </button>
-      </div>
-
-      {/* Grille des 6 cartes vitrines au standard Section 3 */}
+    <section className="mb-showcase-section" aria-label="Fonctionnalités et instruments métier">
+      {/* Grille des 6 cartes au standard Section 3 */}
       <div className="mb-showcase-grid">
         {cards.map((c) => {
           const Icon = getCardIcon(c.iconType);
           return (
             <div
               key={c.id}
-              className="mb-feature-card"
+              className="mb-customer-card mb-showcase-card"
               onClick={() => onOpenCard && onOpenCard(c.action)}
               role="article"
               tabIndex={0}
             >
-              <div className="mb-feature-card-header">
-                <span className="mb-feature-card-badge">{c.badge}</span>
-                <span className="mb-feature-card-icon">
-                  <Icon size={16} />
-                </span>
+              <div className="mb-customer-card-body">
+                {/* Ligne d'en-tête : Badge à gauche, icône à droite */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                  <span className="mb-customer-badge">{c.badge}</span>
+                  <Icon size={18} style={{ color: 'var(--mb-text-tertiary)' }} />
+                </div>
+
+                {/* Titre principal */}
+                <h3 className="mb-customer-card-title">{c.title}</h3>
+
+                {/* Description éditoriale claire */}
+                <p className="mb-customer-card-quote">&ldquo;{c.quote}&rdquo;</p>
+
+                {/* Points forts certifiés (sans carte imbriquée) */}
+                {c.highlights && c.highlights.length > 0 && (
+                  <div className="mb-card-highlights">
+                    {c.highlights.map((h, idx) => (
+                      <div key={idx} className="mb-card-highlight-item">
+                        <CheckCircle2 size={13} className="text-blue-600 shrink-0" />
+                        <span>{h}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <h3 className="mb-feature-card-title">{c.title}</h3>
-              <p className="mb-feature-card-desc">{c.description}</p>
-
-              <div className="mb-feature-preview-box">
-                {c.iconType === 'news' && <PreviewNews data={c.data} />}
-                {c.iconType === 'reader' && <PreviewReader data={c.data} />}
-                {c.iconType === 'simulator' && <PreviewSimulator data={c.data} />}
-                {c.iconType === 'template' && <PreviewTemplate data={c.data} />}
-                {c.iconType === 'domains' && <PreviewExplorer data={c.data} />}
-                {c.iconType === 'search' && <PreviewSearch data={c.data} />}
-              </div>
-
-              <div className="mb-feature-card-footer">
-                <span className="mb-feature-cta-text">{c.ctaText}</span>
-                <ArrowRight size={14} className="mb-feature-cta-arrow" />
+              {/* Pied de carte avec référence et bouton d'action */}
+              <div className="mb-customer-card-footer">
+                <div>
+                  <div className="mb-customer-author">{c.author}</div>
+                  <div className="mb-customer-role">{c.role}</div>
+                </div>
+                <div className="mb-feature-cta-row">
+                  <span className="mb-feature-cta-text">{c.ctaText}</span>
+                  <ArrowRight size={13} className="mb-feature-cta-arrow" />
+                </div>
               </div>
             </div>
           );

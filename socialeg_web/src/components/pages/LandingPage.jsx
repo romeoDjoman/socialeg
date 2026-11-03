@@ -139,52 +139,58 @@ export default function LandingPage() {
         isAuthenticated={isAuthenticated}
       />
 
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        {/* MÉGA-INDEX INTERACTIF EN 4 COLONNES (DIRECTEMENT SOUS LA NAVBAR) */}
-        <MobbinHeroIndex onNavigate={handleNavigate} />
+      <main className="mb-main-content">
+        <div className="mb-content-container">
+          {/* MÉGA-INDEX INTERACTIF EN 4 COLONNES (DIRECTEMENT SOUS LA NAVBAR) */}
+          <MobbinHeroIndex onNavigate={handleNavigate} />
 
-        {/* 4. BARRE DE FILTRES HORIZONTALE (SECTION D) & BANNIÈRE FLASH (SECTION E) */}
-        <MobbinFilterBar
-          domain={exploreDomain}
-          setDomain={setExploreDomain}
-          activeTab={exploreCategory}
-          onTabChange={setExploreCategory}
-          onOpenFilter={() => setIsSearchOpen(true)}
-          flashNews={{
-            title: 'Revalorisation du SMIG à 75 000 FCFA & révision de la grille conventionnelle',
-            actionTab: 'news'
-          }}
-          showFlash={true}
-        />
+          {/* ZONE FILTRABLE : BARRE DE FILTRES + BANNIÈRE PRO + GRILLE DE CARTES SECTION 2 */}
+          <div id="filterable-content-area" className="mb-filterable-area">
+            <MobbinFilterBar
+              domain={exploreDomain}
+              setDomain={setExploreDomain}
+              activeTab={exploreCategory}
+              onTabChange={setExploreCategory}
+              onOpenFilter={() => setIsSearchOpen(true)}
+              onOpenPro={() => setIsProOpen(true)}
+              flashNews={{
+                title: 'Revalorisation du SMIG à 75 000 FCFA & révision de la grille conventionnelle',
+                actionTab: 'news'
+              }}
+              showFlash={true}
+            />
 
-        {/* 5. GRILLE DE CONTENUS : VITRINES INTERACTIVES & ÉCRANS MODÈLES (SECTION F) */}
-        <MobbinShowcaseGrid
-          cards={showcaseCards}
-          onOpenCard={(action) => {
-            setIsSearchOpen(true);
-          }}
-        />
+            {/* 5. GRILLE DE CONTENUS : VITRINES INTERACTIVES AU STANDARD SECTION 3 */}
+            <MobbinShowcaseGrid
+              cards={showcaseCards}
+              onOpenCard={(action) => {
+                if (action?.tab === 'news') {
+                  setExploreCategory('news');
+                } else if (action?.reader !== undefined) {
+                  navigate('/hub');
+                } else if (action?.sim !== undefined) {
+                  navigate('/hub');
+                } else {
+                  setIsSearchOpen(true);
+                }
+              }}
+            />
+          </div>
 
-        {/* 6. TÉMOIGNAGES & CAS D'USAGE TYPES EN CÔTE D'IVOIRE (SECTION G) */}
-        <MobbinCustomerStories
-          onOpenStory={(story) => {
-            if (story.slug === 'mcp') {
-              setIsSearchOpen(true);
-            } else {
-              setIsProOpen(true);
-            }
-          }}
-        />
+          {/* 6. TÉMOIGNAGES & CAS D'USAGE TYPES EN CÔTE D'IVOIRE (SECTION 3) */}
+          <MobbinCustomerStories
+            onOpenStory={(story) => {
+              if (story.slug === 'mcp') {
+                setIsSearchOpen(true);
+              } else {
+                setIsProOpen(true);
+              }
+            }}
+          />
+        </div>
 
         {/* 7. BANNIÈRE D'APPEL À L'ACTION FINALE */}
-        <section
-          style={{
-            background: 'var(--mb-bg-primary)',
-            borderTop: '1px solid var(--mb-border)',
-            padding: '80px 24px',
-            textAlign: 'center'
-          }}
-        >
+        <section className="mb-cta-section">
           <div style={{ maxWidth: '640px', margin: '0 auto' }}>
             <h2
               style={{
