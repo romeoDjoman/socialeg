@@ -4,17 +4,16 @@ import {
   Bookmark,
   Bell,
   Command,
-  Keyboard,
-  PlusCircle,
+  HelpCircle,
   Settings,
   Sun,
   Moon,
   Laptop,
-  ArrowUpRight,
+  Check,
   X
 } from 'lucide-react';
 
-// Logo Socialeg (monogramme géométrique dans l'esprit du logo Mobbin)
+// Logo Socialeg (monogramme géométrique fidèle à la typographie Mobbin)
 export function SocialegMark({ size = 22 }) {
   return (
     <svg width={size * 1.6} height={size} viewBox="0 0 56 35" fill="currentColor" aria-hidden="true">
@@ -24,18 +23,18 @@ export function SocialegMark({ size = 22 }) {
 }
 
 export default function MobbinNavbar({
-  activeTab,
+  activeTab = 'explore',
   onNavigate,
   onOpenSearch,
   onOpenPro,
   onOpenShortcuts,
   isMenuOpen,
   setIsMenuOpen,
-  themeMode,
+  themeMode = 'light',
   setThemeMode,
-  userName,
-  userEmail,
-  isAuthenticated
+  userName = 'Invité',
+  userEmail = 'demo@socialeg.com',
+  isAuthenticated = false
 }) {
   const menuRef = useRef(null);
 
@@ -51,113 +50,160 @@ export default function MobbinNavbar({
 
   const initial = (userName || 'S').trim().charAt(0).toUpperCase();
 
+  const navLinks = [
+    { id: 'explore', label: 'Explorer' },
+    { id: 'mcp', label: 'MCP Server' },
+    { id: 'testimonials', label: 'Témoignages' },
+    { id: 'pricing', label: 'Tarifs' }
+  ];
+
   return (
     <header className="mb-navbar">
+      {/* 1. Logo & Navigation horizontale gauche */}
       <div className="mb-navbar-left">
-        <button className="mb-logo-btn" onClick={() => onNavigate({ tab: 'hub' })} aria-label="Accueil Socialeg">
-          <SocialegMark />
+        <button
+          className="mb-logo-btn"
+          onClick={() => onNavigate({ tab: 'hub' })}
+          aria-label="Accueil Socialeg"
+        >
+          <SocialegMark size={22} />
           <span className="mb-logo-title">Socialeg</span>
         </button>
+
+        <nav className="mb-nav-links hidden md:flex" aria-label="Liens principaux">
+          {navLinks.map((link) => (
+            <button
+              key={link.id}
+              className={`mb-nav-link ${activeTab === link.id ? 'is-active' : ''}`}
+              onClick={() => onNavigate({ tab: link.id })}
+            >
+              {link.label}
+            </button>
+          ))}
+        </nav>
       </div>
 
+      {/* 2. Barre de recherche centrale arrondie */}
       <div className="mb-navbar-center">
-        <button className="mb-search-trigger" onClick={onOpenSearch}>
-          <Search size={18} />
-          <span className="mb-search-trigger-text">Rechercher dans Socialeg…</span>
+        <button
+          className="mb-search-trigger"
+          onClick={onOpenSearch}
+          aria-label="Recherche universelle dans Socialeg (⌘K)"
+        >
+          <Search size={16} />
+          <span className="mb-search-trigger-text">
+            Rechercher dans Socialeg... (textes, simulateurs, f...
+          </span>
+          <kbd className="mb-search-kbd">⌘K</kbd>
         </button>
       </div>
 
+      {/* 3. Actions droite : Favoris, Raccourcis, Notifications, Passer Pro, Avatar */}
       <div className="mb-navbar-right" ref={menuRef}>
         <button
           className={`mb-icon-btn ${activeTab === 'saved' ? 'is-active' : ''}`}
-          title="Enregistrés"
+          title="Enregistrés & Favoris"
+          aria-label="Favoris"
           onClick={() => onNavigate({ tab: 'saved' })}
         >
-          <Bookmark size={19} />
+          <Bookmark size={18} />
         </button>
-        <button className="mb-icon-btn" title="Raccourcis clavier (?)" onClick={onOpenShortcuts}>
+
+        <button
+          className="mb-icon-btn"
+          title="Raccourcis clavier (?)"
+          aria-label="Raccourcis clavier"
+          onClick={onOpenShortcuts}
+        >
           <Command size={18} />
         </button>
+
         <button
           className={`mb-icon-btn ${activeTab === 'news' ? 'is-active' : ''}`}
-          title="Actualités & alertes"
+          title="Notifications & alertes"
+          aria-label="Notifications"
           onClick={() => onNavigate({ tab: 'news' })}
         >
-          <Bell size={19} />
+          <Bell size={18} />
           <span className="mb-icon-dot" />
         </button>
-        <button className="mb-get-pro-btn" onClick={onOpenPro}>Passer Pro</button>
+
+        <button
+          className="mb-get-pro-btn"
+          onClick={onOpenPro}
+          aria-label="Passer à l'abonnement Pro"
+        >
+          Passer Pro
+        </button>
+
         <button
           className="mb-avatar-btn"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-haspopup="menu"
           aria-expanded={isMenuOpen}
+          aria-label="Menu profil utilisateur"
+          title="Compte Socialeg"
         >
           {initial}
         </button>
 
+        {/* Dropdown utilisateur Mobbin */}
         {isMenuOpen && (
           <div className="mb-user-dropdown" role="menu">
             <div className="mb-user-dropdown-header">
               <div className="mb-user-dropdown-name">{userName}</div>
               <div className="mb-user-dropdown-email">{userEmail}</div>
-              <button
-                className="mb-view-profile-btn"
-                onClick={() => { setIsMenuOpen(false); onNavigate({ tab: 'dossiers' }); }}
-              >
-                {isAuthenticated ? 'Voir le profil' : 'Se connecter'}
-              </button>
             </div>
 
-            <button className="mb-dropdown-item" onClick={() => { setIsMenuOpen(false); onOpenShortcuts(); }}>
-              <span className="mb-dropdown-item-left"><Keyboard size={16} /> Raccourcis clavier</span>
-            </button>
-            <button className="mb-dropdown-item" onClick={() => { setIsMenuOpen(false); onNavigate({ tab: 'guides' }); }}>
-              <span className="mb-dropdown-item-left"><PlusCircle size={16} /> Demander un contenu</span>
-            </button>
-            <button className="mb-dropdown-item" onClick={() => { setIsMenuOpen(false); onNavigate({ tab: 'dossiers' }); }}>
-              <span className="mb-dropdown-item-left"><Settings size={16} /> Paramètres</span>
-            </button>
+            <div className="mb-user-dropdown-divider" />
 
-            <div className="mb-dropdown-divider" />
-
-            <div className="mb-dropdown-item" style={{ cursor: 'default' }}>
-              <span className="mb-dropdown-item-left">Thème</span>
-              <div className="mb-theme-switcher-pill">
+            <div className="mb-user-dropdown-section">
+              <span className="mb-user-dropdown-section-title">Thème d'affichage</span>
+              <div className="mb-theme-segmented">
                 {[
-                  { id: 'light', icon: Sun, title: 'Clair' },
-                  { id: 'dark', icon: Moon, title: 'Sombre' },
-                  { id: 'system', icon: Laptop, title: 'Système' }
-                ].map(({ id, icon: Icon, title }) => (
-                  <button
-                    key={id}
-                    className={`mb-theme-icon-btn ${themeMode === id ? 'is-active' : ''}`}
-                    title={title}
-                    onClick={() => setThemeMode(id)}
-                  >
-                    <Icon size={13} />
-                  </button>
-                ))}
+                  { id: 'light', label: 'Clair', icon: Sun },
+                  { id: 'dark', label: 'Sombre', icon: Moon },
+                  { id: 'system', label: 'Système', icon: Laptop }
+                ].map((t) => {
+                  const Icon = t.icon;
+                  return (
+                    <button
+                      key={t.id}
+                      className={`mb-theme-btn ${themeMode === t.id ? 'is-active' : ''}`}
+                      onClick={() => setThemeMode && setThemeMode(t.id)}
+                    >
+                      <Icon size={13} />
+                      <span>{t.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="mb-dropdown-divider" />
+            <div className="mb-user-dropdown-divider" />
 
-            <button className="mb-dropdown-item" onClick={() => { setIsMenuOpen(false); onOpenPro(); }}>Tarifs</button>
-            <button className="mb-dropdown-item" onClick={() => { setIsMenuOpen(false); onNavigate({ tab: 'news' }); }}>Nouveautés</button>
-            <button className="mb-dropdown-item" onClick={() => { setIsMenuOpen(false); onNavigate({ tab: 'analyses' }); }}>Blog juridique</button>
-            <a className="mb-dropdown-item" href="https://travail.gouv.ci" target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
-              Support <ArrowUpRight size={15} />
-            </a>
-            <button className="mb-dropdown-item" onClick={() => setIsMenuOpen(false)}>
-              {isAuthenticated ? 'Déconnexion' : 'Fermer'}
+            <button
+              className="mb-user-dropdown-item"
+              onClick={() => {
+                setIsMenuOpen(false);
+                onOpenShortcuts();
+              }}
+            >
+              <HelpCircle size={15} />
+              <span>Raccourcis clavier</span>
+              <kbd className="mb-dropdown-kbd">?</kbd>
             </button>
 
-            <div className="mb-dropdown-divider" />
-            <div className="mb-dropdown-footer">
-              <span>Confidentialité · Conditions · Mentions</span>
-              <X size={13} />
-            </div>
+            <button
+              className="mb-user-dropdown-item"
+              onClick={() => {
+                setIsMenuOpen(false);
+                onOpenPro();
+              }}
+            >
+              <Settings size={15} />
+              <span>Gérer l'abonnement</span>
+            </button>
           </div>
         )}
       </div>
