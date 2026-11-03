@@ -20,6 +20,7 @@ class AuthController extends Controller
             'id' => $user->id,
             'username' => $user->email,
             'email' => $user->email,
+            'phone' => $user->phone,
             'firstName' => $user->first_name,
             'lastName' => $user->last_name,
             'profileType' => $user->profile_type,
@@ -85,6 +86,22 @@ class AuthController extends Controller
         ]);
     }
 
+    public function logout(Request $request)
+    {
+        $user = $request->user();
+        if ($user) {
+            $token = $user->currentAccessToken();
+            if ($token) {
+                $token->delete();
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Déconnexion réussie'
+        ]);
+    }
+
     public function me(Request $request)
     {
         $user = $request->user();
@@ -96,6 +113,7 @@ class AuthController extends Controller
             if (isset($data['firstName'])) $user->first_name = $data['firstName'];
             if (isset($data['lastName'])) $user->last_name = $data['lastName'];
             if (isset($data['profileType'])) $user->profile_type = $data['profileType'];
+            if (isset($data['phone'])) $user->phone = $data['phone'];
             if (isset($data['email'])) {
                 // Check uniqueness if email changed
                 if ($data['email'] !== $user->email) {

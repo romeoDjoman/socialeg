@@ -17,9 +17,15 @@ import { MobbinSpotlight, MobbinProModal } from '../mobbin/MobbinOverlays';
 import { MobbinCustomerStories } from '../mobbin/MobbinCustomerStories';
 import ShortcutsModal from '../mobbin/ShortcutsModal';
 import { showcaseCards } from '../mobbin/mobbinData';
+import { useAuthStore } from '../../store/useAuthStore';
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const { user, isAuthenticated, logout, initializeAuth } = useAuthStore();
+
+  useEffect(() => {
+    initializeAuth();
+  }, [initializeAuth]);
 
   // Thème clair par défaut (style Mobbin épuré)
   const [themeMode, setThemeMode] = useState(() => {
@@ -82,6 +88,11 @@ export default function LandingPage() {
   }, []);
 
   const handleNavigate = (action) => {
+    if (action.tab === 'login') {
+      navigate('/login');
+      return;
+    }
+
     if (action.tab === 'news') {
       setExploreCategory('news');
       const el = document.querySelector('.mb-showcase-section');
@@ -112,13 +123,20 @@ export default function LandingPage() {
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenPro={() => setIsProOpen(true)}
         onOpenShortcuts={() => setIsShortcutsOpen(true)}
+        onLogout={logout}
         isMenuOpen={isMenuOpen}
         setIsMenuOpen={setIsMenuOpen}
         themeMode={themeMode}
         setThemeMode={setThemeMode}
-        userName="Invité"
-        userEmail="contact@socialeg.ci"
-        isAuthenticated={false}
+        userName={
+          isAuthenticated && user
+            ? user.firstName
+              ? `${user.firstName} ${user.lastName || ''}`.trim()
+              : user.name || user.email
+            : 'Invité'
+        }
+        userEmail={isAuthenticated && user ? user.email : 'contact@socialeg.ci'}
+        isAuthenticated={isAuthenticated}
       />
 
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>

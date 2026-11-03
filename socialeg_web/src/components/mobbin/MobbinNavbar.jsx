@@ -10,7 +10,10 @@ import {
   Moon,
   Laptop,
   Check,
-  X
+  X,
+  LogOut,
+  LogIn,
+  User as UserIcon
 } from 'lucide-react';
 
 // Logo Socialeg (monogramme géométrique fidèle à la typographie Mobbin)
@@ -28,12 +31,13 @@ export default function MobbinNavbar({
   onOpenSearch,
   onOpenPro,
   onOpenShortcuts,
+  onLogout,
   isMenuOpen,
   setIsMenuOpen,
   themeMode = 'light',
   setThemeMode,
   userName = 'Invité',
-  userEmail = 'demo@socialeg.com',
+  userEmail = 'contact@socialeg.ci',
   isAuthenticated = false
 }) {
   const menuRef = useRef(null);
@@ -215,6 +219,33 @@ export default function MobbinNavbar({
               <Settings size={15} />
               <span>Gérer l'abonnement</span>
             </button>
+
+            <div className="mb-user-dropdown-divider" />
+
+            {isAuthenticated ? (
+              <button
+                className="mb-user-dropdown-item"
+                style={{ color: '#ef4444' }}
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  onLogout && onLogout();
+                }}
+              >
+                <LogOut size={15} />
+                <span>Se déconnecter</span>
+              </button>
+            ) : (
+              <button
+                className="mb-user-dropdown-item"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  onNavigate && onNavigate({ tab: 'login' });
+                }}
+              >
+                <LogIn size={15} />
+                <span>Se connecter</span>
+              </button>
+            )}
           </div>
         )}
       </div>

@@ -2841,6 +2841,98 @@
   margin-top: 24px;
 }
 
+/* Grille 2 colonnes pour Prénom / Nom */
+.mb-auth-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .mb-auth-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Groupe téléphone avec sélecteur d'indicatif international */
+.mb-phone-input-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mb-phone-dial-select {
+  width: 104px;
+  height: 44px;
+  border-radius: var(--mb-radius-md);
+  border: 1px solid var(--mb-border);
+  background: var(--mb-bg-secondary);
+  color: var(--mb-text-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 0 8px;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.mb-phone-dial-select:focus {
+  outline: none;
+  background: var(--mb-bg-elevated);
+  border-color: var(--mb-accent-blue);
+  box-shadow: 0 0 0 3px var(--mb-accent-subtle);
+}
+
+.mb-phone-number-input {
+  flex: 1;
+}
+
+/* Sélecteur de profil */
+.mb-auth-select {
+  width: 100%;
+  height: 44px;
+  border-radius: var(--mb-radius-md);
+  border: 1px solid var(--mb-border);
+  background: var(--mb-bg-secondary);
+  color: var(--mb-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.mb-auth-select:focus {
+  outline: none;
+  background: var(--mb-bg-elevated);
+  border-color: var(--mb-accent-blue);
+  box-shadow: 0 0 0 3px var(--mb-accent-subtle);
+}
+
+/* Messages d'erreur par champ */
+.mb-field-error {
+  font-size: 11.5px;
+  color: var(--mb-badge-red);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Alertes succès */
+.mb-auth-success {
+  padding: 10px 14px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: var(--mb-radius-md);
+  color: #16a34a;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 
 /* ==========================================================================
    MOBBIN RECONSTRUCTION ENHANCEMENTS (PIXEL-PERFECT ALIGNMENT WITH CAPTURES)
