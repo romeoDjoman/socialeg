@@ -1,15 +1,18 @@
 .footer {
   background: #141414;
   color: #a0a0a0;
-  padding: 5rem 2rem 3rem;
+  padding: 5rem 0 3rem;
   margin-top: 6rem;
   border-top: 1px solid #262626;
   font-family: "saans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  width: 100%;
 }
 
 .container {
   max-width: 1440px;
   margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 3.5rem;
@@ -67,7 +70,8 @@
 .bottomBar {
   max-width: 1440px;
   margin: 4rem auto 0;
-  padding-top: 2rem;
+  padding: 2rem 20px 0;
+  box-sizing: border-box;
   border-top: 1px solid #262626;
   display: flex;
   justify-content: space-between;

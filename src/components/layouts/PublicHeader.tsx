@@ -240,10 +240,10 @@ export function PublicHeader() {
         aria-label="Navigation principale"
         className="Header-module__KHjLKa__primaryNav relative z-10 hidden flex-col justify-center min-768:flex"
       >
-        <div className="mx-auto grid w-full max-w-(--breakpoint-min-1728) self-stretch px-20 grid-rows-[repeat(1,fit-content(100%))] gap-x-20 gap-y-[var(--grid-row-gap,200px)] grid-cols-[repeat(6,minmax(0,1fr))] min-768:grid-cols-[repeat(8,minmax(0,1fr))] min-1440:grid-cols-[repeat(16,minmax(0,1fr))] min-1200:grid-cols-[repeat(16,minmax(0,1fr))] relative z-10">
-          <div className="col-span-5 col-start-1 flex items-center gap-x-32 min-1200:col-span-6 min-1200:col-start-2 min-1440:col-start-3">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-20 relative z-10 h-full">
+          <div className="flex items-center gap-x-32">
             <Link
-              className="w-fit transition-opacity ease-out hover:opacity-80 focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)] -mx-12 flex h-44 items-center px-12"
+              className="flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)]"
               data-socialeg-nav-logo
               href="/"
               aria-label="Accueil Socialeg"
@@ -280,7 +280,7 @@ export function PublicHeader() {
           )}
 
           <div
-            className="relative col-span-3 col-start-6 flex items-center justify-end min-1200:col-span-8 min-1200:col-start-8 min-1440:col-span-6 min-1440:col-start-9"
+            className="relative flex items-center justify-end"
             data-socialeg-nav-account
           >
             <div className="flex items-center gap-x-24">
@@ -310,7 +310,7 @@ export function PublicHeader() {
                 </>
               ) : (
                 <Link
-                  className="w-fit transition-opacity ease-out hover:opacity-80 focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)] text-body-bold text-text-primary transition-colors! duration-150 ease-out hover:text-text-secondary -mx-16 flex h-44 items-center px-16"
+                  className="text-body-bold text-text-primary transition-colors! duration-150 ease-out hover:text-text-secondary flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)]"
                   href="/connexion"
                 >
                   Connexion
@@ -322,9 +322,9 @@ export function PublicHeader() {
       </nav>
 
       <nav aria-label="Navigation mobile" className="Header-module__KHjLKa__mobileNav relative z-10 min-768:hidden">
-        <div className="Header-module__KHjLKa__mobileBar relative z-10 flex items-center justify-between px-20">
+        <div className="Header-module__KHjLKa__mobileBar mx-auto flex w-full max-w-[1440px] items-center justify-between px-20 relative z-10">
           <Link
-            className="w-fit transition-opacity ease-out hover:opacity-80 focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)] -mx-12 flex h-44 items-center px-12"
+            className="flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)]"
             href="/"
             aria-label="Accueil Socialeg"
           >

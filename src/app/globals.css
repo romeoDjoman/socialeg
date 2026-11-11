@@ -18,17 +18,19 @@ body {
   color: var(--text-primary, #141414);
   font-family: "saans", sans-serif;
   font-feature-settings: "dlig" on, "ss07" on, "calt" off;
-  /* The existing primary header is overlayed, unlike the captured reference header. */
-  padding-block: 120px 80px;
+  padding-top: 108px;
+  padding-bottom: 16px;
+  width: 100%;
 }
 
 .socialeg-explorer__grid {
   display: grid;
-  column-gap: 56px;
+  column-gap: 40px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-inline: var(--socialeg-explorer-left, auto) var(--socialeg-explorer-right, auto);
-  max-width: 100%;
-  width: var(--socialeg-explorer-width, min(1040px, calc(100% - 64px)));
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 .socialeg-explorer__column {
@@ -801,19 +803,22 @@ button.socialeg-header__search:focus-visible {
 }
 
 .socialeg-showcase {
-  background: var(--background-primary, #fff);
+  background: transparent;
   color: var(--text-primary, #141414);
   font-family: "saans", sans-serif;
   font-feature-settings: "dlig" on, "ss07" on, "calt" off;
-  padding: 96px 20px 128px;
+  padding: 24px 0 48px;
+  width: 100%;
 }
 
 .socialeg-showcase__grid {
   display: grid;
-  gap: 64px 20px;
+  gap: 48px 32px;
   grid-template-columns: minmax(0, 1fr);
-  margin: 0 auto;
-  max-width: 1728px;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .socialeg-showcase__sidebar,
@@ -1368,21 +1373,22 @@ button.socialeg-header__search:focus-visible {
 
 @media (max-width: 1100px) {
   .socialeg-explorer__grid {
-    gap: 56px 40px;
+    gap: 40px 32px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
   .socialeg-explorer {
-    padding-block: 104px 64px;
+    padding-top: 88px;
+    padding-bottom: 16px;
   }
 
   .socialeg-explorer__grid {
-    gap: 38px;
+    gap: 32px;
     grid-template-columns: 1fr;
-    margin-inline: 24px;
-    width: auto;
+    margin: 0;
+    width: 100%;
   }
 
   .socialeg-explorer__column h2 {
@@ -1390,9 +1396,8 @@ button.socialeg-header__search:focus-visible {
   }
 
   .socialeg-explorer__item-title {
-    font-size: 22px;
+    font-size: 20px;
   }
-
 }
 
 :root {

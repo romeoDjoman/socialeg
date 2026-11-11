@@ -7,11 +7,11 @@
 
 /* SECTION LATEST & FLASH INSPIRÉE DE MOBBIN DISCOVER SITES */
 .latestContainer {
-  max-width: 1728px;
   width: 100%;
-  margin: 0 auto;
-  padding: 0 20px;
+  margin: 0;
+  padding: 0;
   margin-bottom: 64px;
+  box-sizing: border-box;
 }
 
 /* BANDEAU FLASH INFO */
@@ -24,8 +24,10 @@
   padding: 12px 16px;
   background-color: hsl(var(--background-tertiary));
   border: 1px solid hsl(var(--border-secondary));
-  margin-top: 36px;
+  margin-top: 24px;
   margin-bottom: 24px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .flashContent {
