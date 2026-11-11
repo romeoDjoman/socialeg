@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PublicHeader } from "@/components/layouts/PublicHeader";
+import { PublicFooter } from "@/components/layouts/PublicFooter";
 import styles from "@/components/catalog/KnowledgePage.module.css";
 import { isLaravelApiConfigured, laravelApi } from "@/server/laravel/client";
 
@@ -39,9 +41,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         })),
         ...legalDocuments.map((item) => ({
           id: item.id,
-          category: "Texte / document",
+          category: "Texte / Document",
           title: item.title,
-          description: item.description,
+          description: item.description || item.officialSource,
           href: `/textes/${item.id}`,
         })),
         ...analyses.map((item) => ({
@@ -67,52 +69,67 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   }
 
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/">Socialeg</Link>
-        <Link className={styles.backLink} href="/actualites">Explorer les contenus →</Link>
-      </header>
+    <div className={styles.pageWrapper}>
+      <PublicHeader />
+
       <main className={styles.main}>
         <div className={styles.intro}>
-          <p className={styles.eyebrow}>RECHERCHE</p>
+          <p className={styles.eyebrow}>RECHERCHE GLOBALE</p>
           <h1>Rechercher dans Socialeg</h1>
-          <p>La recherche interroge les contenus publiés du backend partagé avec l’application mobile.</p>
+          <p>
+            Parcourez simultanément les 47 textes légaux, l’actualité sociale, la doctrine
+            et les ressources méthodologiques de référence.
+          </p>
         </div>
+
         <form className={styles.searchForm} action="/recherche">
-          <input defaultValue={query} name="query" placeholder="Mot-clé ou expression" type="search" />
+          <input
+            defaultValue={query}
+            name="query"
+            placeholder="Ex : préavis, accident du travail, décompte, CDD..."
+            type="search"
+          />
           <button type="submit">Rechercher</button>
         </form>
-        {state === "idle" ? (
+
+        {state === "idle" && (
           <div className={styles.emptyState}>
             <h2>Commencez une recherche</h2>
-            <p>Saisissez un mot-clé pour parcourir les actualités, textes, analyses et ressources publiés.</p>
+            <p>Saisissez un mot-clé pour interroger l’ensemble des sources du droit social ivoirien.</p>
           </div>
-        ) : null}
-        {state === "unavailable" ? (
+        )}
+
+        {state === "unavailable" && (
           <div className={styles.notice} role="status">
-            La recherche est momentanément indisponible. Vérifiez la connexion au backend Laravel puis réessayez.
+            La recherche est momentanément indisponible. Réessayez ultérieurement.
           </div>
-        ) : null}
-        {state === "ready" && results.length === 0 ? (
+        )}
+
+        {state === "ready" && results.length === 0 && (
           <div className={styles.emptyState}>
-            <h2>Aucun résultat</h2>
-            <p>Aucun contenu publié ne correspond à « {query} ».</p>
+            <h2>Aucun résultat trouvé</h2>
+            <p>Aucun document ou article publié ne correspond à « {query} ».</p>
           </div>
-        ) : null}
-        {state === "ready" && results.length > 0 ? (
+        )}
+
+        {state === "ready" && results.length > 0 && (
           <section className={styles.resultGroups} aria-label="Résultats de recherche">
-            <p className={styles.sectionLabel}>{results.length} RÉSULTAT{results.length > 1 ? "S" : ""}</p>
+            <p className={styles.sectionLabel}>
+              {results.length} RÉSULTAT{results.length > 1 ? "S" : ""}
+            </p>
             {results.map((result) => (
               <article className={styles.result} key={`${result.category}:${result.id}`}>
-                <p className={styles.resultLabel}>{result.category}</p>
+                <span className={styles.resultLabel}>{result.category}</span>
                 <h2>{result.title}</h2>
-                {result.description ? <p>{result.description}</p> : null}
-                <Link href={result.href}>Ouvrir le contenu →</Link>
+                {result.description && <p>{result.description}</p>}
+                <Link href={result.href}>Consulter le contenu →</Link>
               </article>
             ))}
           </section>
-        ) : null}
+        )}
       </main>
+
+      <PublicFooter />
     </div>
   );
 }

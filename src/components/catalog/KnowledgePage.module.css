@@ -1,160 +1,202 @@
-.page {
-  width: min(100%, var(--slg-layout-max));
-  margin: 0 auto;
-  padding: var(--slg-space-6) clamp(var(--slg-space-4), 5vw, var(--slg-space-12)) var(--slg-space-12);
-}
-
-.header {
+.pageWrapper {
   display: flex;
-  min-height: 3.5rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--slg-space-6);
-}
-
-.brand {
-  color: var(--slg-color-brand-800);
-  font-size: var(--slg-text-xl);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.backLink {
-  color: var(--slg-color-brand-700);
-  font-size: var(--slg-text-sm);
-  font-weight: 700;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #fafafa;
 }
 
 .main {
-  display: grid;
-  max-width: 68rem;
-  gap: var(--slg-space-8);
-  padding-top: clamp(var(--slg-space-10), 8vw, 6rem);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 5rem;
+  flex: 1;
 }
 
 .intro {
-  display: grid;
-  max-width: 46rem;
-  gap: var(--slg-space-3);
+  margin-bottom: 2.5rem;
+  max-width: 52rem;
 }
 
-.eyebrow,
-.sectionLabel {
-  color: var(--slg-color-brand-600);
-  font-size: var(--slg-text-xs);
+.eyebrow {
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-}
-
-.intro h1,
-.entry h2,
-.result h2,
-.emptyState h2 {
-  color: var(--slg-color-brand-800);
-  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: #16a34a;
+  margin-bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .intro h1 {
-  font-size: clamp(var(--slg-text-3xl), 5vw, 4rem);
-  line-height: 1.05;
+  font-family: var(--font-saans, sans-serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
 }
 
-.intro > p:last-child,
-.entry p,
-.result p,
-.notice,
-.emptyState {
-  color: var(--slg-color-text-secondary);
+.intro p {
+  color: #64748b;
+  font-size: 1.05rem;
   line-height: 1.6;
+  margin: 0;
 }
 
 .searchForm {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  max-width: 46rem;
-  gap: var(--slg-space-3);
+  display: flex;
+  gap: 0.75rem;
+  max-width: 42rem;
+  margin-bottom: 3rem;
 }
 
 .searchForm input {
-  min-width: 0;
-  border: 1px solid var(--slg-color-border-default);
-  border-radius: var(--slg-radius-sm);
-  padding: var(--slg-space-3);
-  color: var(--slg-color-text-primary);
-  background: var(--slg-color-surface-default);
-  font: inherit;
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.95rem;
+  background: #ffffff;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.searchForm input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
 }
 
 .searchForm button {
-  border: 0;
-  border-radius: var(--slg-radius-sm);
-  padding: var(--slg-space-3) var(--slg-space-4);
-  color: var(--slg-color-text-inverse);
-  background: var(--slg-color-brand-700);
-  font: inherit;
-  font-weight: 700;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.85rem 1.75rem;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
   cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.searchForm input:focus-visible,
-.searchForm button:focus-visible,
-.brand:focus-visible,
-.backLink:focus-visible,
-.result a:focus-visible {
-  outline: 3px solid var(--slg-color-focus);
-  outline-offset: 3px;
-}
-
-.notice,
-.emptyState,
-.entry,
-.result {
-  border: 1px solid var(--slg-color-border-default);
-  border-radius: var(--slg-radius-md);
-  padding: var(--slg-space-5);
-  background: var(--slg-color-surface-default);
+.searchForm button:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
 }
 
 .entries,
-.resultGroups,
-.group {
+.resultGroups {
   display: grid;
-  gap: var(--slg-space-4);
+  gap: 1.25rem;
+}
+
+.sectionLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 0.5rem;
 }
 
 .entry,
 .result {
-  display: grid;
-  gap: var(--slg-space-3);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.entry:hover,
+.result:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.06);
 }
 
 .entry h2,
-.result h2,
-.emptyState h2 {
-  font-size: var(--slg-text-xl);
+.result h2 {
+  font-family: var(--font-saans, sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.entry p,
+.result p {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
 }
 
 .resultLabel {
-  color: var(--slg-color-brand-700);
-  font-size: var(--slg-text-xs);
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #334155;
+  align-self: flex-start;
 }
 
 .result a {
-  width: fit-content;
-  color: var(--slg-color-brand-700);
-  font-size: var(--slg-text-sm);
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #16a34a;
+  text-decoration: none;
+  margin-top: 0.5rem;
+  transition: color 0.15s ease;
 }
 
-@media (max-width: 600px) {
-  .header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+.result a:hover {
+  color: #15803d;
+  text-decoration: underline;
+}
 
+.notice,
+.emptyState {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.emptyState h2 {
+  font-family: var(--font-saans, sans-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.5rem;
+}
+
+.emptyState p {
+  color: #64748b;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
   .searchForm {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 }
