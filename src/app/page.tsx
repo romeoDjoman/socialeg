@@ -60,19 +60,23 @@ export default async function Home() {
       <PublicHeader />
 
       <main className={styles.mainContainer}>
-        {/* HERO COMPACT SÉMANTIQUE H1 & PROPOSITION DE VALEUR */}
-        <section className={styles.heroCompact} aria-labelledby="hero-title">
+        {/* GRAND HERO SÉMANTIQUE H1 & PROPOSITION DE VALEUR */}
+        <section className={styles.grandHero} aria-labelledby="hero-title">
           <span className={styles.heroEyebrow}>
+            <span className={styles.heroEyebrowDot} aria-hidden="true" />
             DROIT DU TRAVAIL &amp; PRÉVOYANCE SOCIALE • CÔTE D&apos;IVOIRE
           </span>
+
           <h1 id="hero-title" className={styles.heroTitle}>
             La plateforme de référence du droit social ivoirien.
           </h1>
+
           <p className={styles.heroSubtitle}>
             Accédez à 47 textes officiels codifiés, estimez vos indemnités légales
             et sécurisez vos relations professionnelles grâce à nos simulateurs et
             analyses certifiés.
           </p>
+
           <div className={styles.heroActions}>
             <Link href="/outils#simulateur" className={styles.heroPrimaryBtn}>
               Estimer mes indemnités →
@@ -80,6 +84,21 @@ export default async function Home() {
             <Link href="/textes" className={styles.heroSecondaryBtn}>
               Consulter les textes officiels
             </Link>
+          </div>
+
+          <div className={styles.heroTrust} aria-label="Garanties officielles">
+            <span className={styles.heroTrustItem}>
+              <span className={styles.heroTrustCheck}>✓</span>
+              <span>47 textes &amp; décrets codifiés</span>
+            </span>
+            <span className={styles.heroTrustItem}>
+              <span className={styles.heroTrustCheck}>✓</span>
+              <span>Simulateurs certifiés Loi 2015-532</span>
+            </span>
+            <span className={styles.heroTrustItem}>
+              <span className={styles.heroTrustCheck}>✓</span>
+              <span>Confidentialité totale des données salariales</span>
+            </span>
           </div>
         </section>
 
