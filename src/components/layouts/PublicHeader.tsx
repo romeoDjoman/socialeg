@@ -240,7 +240,7 @@ export function PublicHeader() {
         aria-label="Navigation principale"
         className="Header-module__KHjLKa__primaryNav relative z-10 hidden flex-col justify-center min-768:flex"
       >
-        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-20 relative z-10 h-full">
+        <div className="socialeg-container flex items-center justify-between relative z-10 h-full">
           <div className="flex items-center gap-x-32">
             <Link
               className="flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)]"
@@ -322,7 +322,7 @@ export function PublicHeader() {
       </nav>
 
       <nav aria-label="Navigation mobile" className="Header-module__KHjLKa__mobileNav relative z-10 min-768:hidden">
-        <div className="Header-module__KHjLKa__mobileBar mx-auto flex w-full max-w-[1440px] items-center justify-between px-20 relative z-10">
+        <div className="Header-module__KHjLKa__mobileBar socialeg-container flex items-center justify-between relative z-10">
           <Link
             className="flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)]"
             href="/"

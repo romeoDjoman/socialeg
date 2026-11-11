@@ -180,6 +180,61 @@
   border-color: hsl(var(--background-inverse));
 }
 
+/* EN-TÊTE D'ONGLET (TITRE, DESCRIPTION ET COMPTEUR) */
+.tabIntro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.tabIntroContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 820px;
+}
+
+.tabIntroTitle {
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: hsl(var(--text-primary));
+  margin: 0;
+}
+
+.tabIntroDescription {
+  font-family: inherit;
+  font-size: 14px;
+  color: hsl(var(--text-secondary));
+  line-height: 1.55;
+  margin: 0;
+}
+
+.tabCountPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(var(--text-secondary));
+  background-color: hsl(var(--background-secondary));
+  border: 1px solid hsl(var(--border-secondary));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 680px) {
+  .tabIntro {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
 /* GRILLE DES CARTES LATEST */
 .cardsGrid {
   display: grid;

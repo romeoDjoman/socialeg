@@ -3,6 +3,19 @@
 @import "../design-system/tokens.css";
 
 /* Next.js & App enhancements */
+:root {
+  --socialeg-container-max: 1440px;
+  --socialeg-container-padding: clamp(24px, 4vw, 48px);
+}
+
+.socialeg-container {
+  max-width: var(--socialeg-container-max);
+  margin-inline: auto;
+  padding-inline: var(--socialeg-container-padding);
+  width: 100%;
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
 }

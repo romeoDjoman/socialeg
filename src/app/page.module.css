@@ -8,9 +8,9 @@
 
 .mainContainer {
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 20px;
+  max-width: var(--socialeg-container-max, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--socialeg-container-padding, clamp(24px, 4vw, 48px));
   box-sizing: border-box;
   flex: 1;
 }

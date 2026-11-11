@@ -12,42 +12,39 @@ import type {
 import { formatContentDate } from "@/lib/content-formatters";
 import styles from "./SocialegHomeExperience.module.css";
 
-type ShowcaseTopicId = "actualites" | "textes" | "outils" | "analyses";
+type MenuTabType = "actualites" | "textes" | "analyses" | "fiches" | "outils";
 
-interface ShowcaseTopic {
-  id: ShowcaseTopicId;
+interface TabMetaData {
   title: string;
   description: string;
 }
 
-const showcaseTopics: ShowcaseTopic[] = [
-  {
-    id: "actualites",
-    title: "Actualités sociales",
-    description: "Suivez les évolutions législatives, la jurisprudence et les publications officielles en continu.",
+const tabsMetadata: Record<MenuTabType, TabMetaData> = {
+  actualites: {
+    title: "Actualités & Veille juridique",
+    description: "Suivez en continu l'actualité sociale en Côte d'Ivoire : réformes législatives, arrêts de jurisprudence et publications officielles.",
   },
-  {
-    id: "textes",
-    title: "Textes & Codes officiels",
-    description: "Accédez aux 47 textes légaux ivoiriens : Code du travail 2015, Prévoyance sociale, Décrets et Conventions collectives.",
+  textes: {
+    title: "Textes officiels & Réglementations",
+    description: "Consultez les codes, décrets d'application, ordonnances et conventions collectives nationales régissant le droit du travail ivoirien.",
   },
-  {
-    id: "outils",
-    title: "Simulateurs & Outils",
-    description: "Estimez vos indemnités de licenciement (Loi 2015-532) et vos cotisations sociales obligatoires CNPS & CMU.",
+  analyses: {
+    title: "Analyses & Décryptages d'experts",
+    description: "Notes de synthèse, éclairages doctrinaux et commentaires de jurisprudence rédigés par des juristes pour sécuriser vos décisions RH.",
   },
-  {
-    id: "analyses",
-    title: "Analyses & Décryptages",
-    description: "Lisez les notes de synthèse rédigées par des juristes et experts du droit social ivoirien.",
+  fiches: {
+    title: "Fiches pratiques & Procédures RH",
+    description: "Guides opérationnels, démarches administratives, barèmes et checklists pour gérer efficacement les relations professionnelles.",
   },
-];
-
-type MenuTabType = "explorer" | "textes" | "analyses" | "fiches" | "outils";
+  outils: {
+    title: "Simulateurs de calcul & Outils métier",
+    description: "Estimez rapidement vos indemnités légales de licenciement, congés payés, durées de préavis et cotisations sociales CNPS/CMU.",
+  },
+};
 
 interface GridCardItem {
   id: string;
-  category: "textes" | "analyses" | "fiches" | "outils";
+  category: "actualites" | "textes" | "analyses" | "fiches" | "outils";
   badge: string;
   tag: string;
   title: string;
@@ -85,8 +82,7 @@ export function SocialegHomeExperience({
   analyses = [],
   resources = [],
 }: SocialegHomeExperienceProps) {
-  const [activeTopic, setActiveTopic] = useState<ShowcaseTopicId>("actualites");
-  const [activeTab, setActiveTab] = useState<MenuTabType>("explorer");
+  const [activeTab, setActiveTab] = useState<MenuTabType>("actualites");
   const [showFilterPills, setShowFilterPills] = useState(false);
   const [selectedDomain, setSelectedDomain] = useState<string>("all");
 
@@ -108,36 +104,154 @@ export function SocialegHomeExperience({
     );
   }, [news]);
 
-  // Documents fondamentaux pour le Showcase
-  const primaryTexts = [
-    legalDocuments.find((doc) => doc.id === 5) || {
-      id: 5,
-      title: "Code du Travail Ivoirien (2015)",
-      officialSource: "Loi n° 2015-532 du 20 juillet 2015",
-      description: "Code régissant les relations individuelles et collectives de travail en République de Côte d’Ivoire.",
-    },
-    legalDocuments.find((doc) => doc.id === 45) || {
-      id: 45,
-      title: "Code de Prévoyance Sociale",
-      officialSource: "Loi n° 99-477 du 2 août 1999",
-      description: "Règles relatives au régime général de sécurité sociale, pensions de retraite, prestations familiales et AT/MP.",
-    },
-    legalDocuments.find((doc) => doc.id === 6) || {
-      id: 6,
-      title: "Convention Collective Interprofessionnelle",
-      officialSource: "Convention du 19 juillet 1977",
-      description: "Barèmes des préavis conventionnels, classifications professionnelles et indemnités de licenciement.",
-    },
-    legalDocuments.find((doc) => doc.id === 42 || doc.id === 39) || {
-      id: 39,
-      title: "Décret n° 2017-210 (Indemnité de Licenciement)",
-      officialSource: "Décret n° 2017-210 du 30 mars 2017",
-      description: "Modalités de calcul par tranches d'ancienneté (30%, 35%, 40%) et de départ à la retraite.",
-    },
-  ];
+  // Cartes d'Actualités Juridiques & Sociales
+  const actualitesCards = useMemo<GridCardItem[]>(() => {
+    if (news.length > 0) {
+      return news.map((item) => {
+        const catLower = item.category?.toLowerCase() || "";
+        const domain =
+          catLower.includes("prevoyance") || catLower.includes("cnps")
+            ? "prevoyance"
+            : catLower.includes("rupture") || catLower.includes("licenciement")
+            ? "procedure"
+            : "travail";
+
+        return {
+          id: `news-${item.id}`,
+          category: "actualites",
+          domain,
+          badge: item.category?.toUpperCase() || "ACTUALITÉ",
+          tag: formatContentDate(item.publishDate) || "Droit Social ivoirien",
+          title: item.title,
+          subtitle: item.excerpt || "Point d'actualité juridique et réglementaire",
+          summary:
+            item.excerpt ||
+            "Retrouvez les détails et implications de cette publication officielle pour les entreprises et salariés.",
+          ref: formatContentDate(item.publishDate) || "Journal Officiel",
+          href: `/actualites/${item.id}`,
+          actionLabel: "Lire l'actualité",
+        };
+      });
+    }
+
+    return [
+      {
+        id: "news-flash-pme",
+        category: "actualites",
+        domain: "procedure",
+        badge: "FLASH INFO",
+        tag: "10 nov. 2025",
+        title: "Code du Travail et PME : Éviter les lourdes sanctions",
+        subtitle: "Rappels sur le formalisme strict de la rupture contractuelle",
+        summary:
+          "Un non-respect des règles de licenciement ou du SMIG peut coûter jusqu'à 36 mois de salaire devant le tribunal.",
+        ref: "Alerte Juridique",
+        href: "/actualites/5",
+        actionLabel: "Lire l'actualité",
+      },
+      {
+        id: "news-reforme-smig",
+        category: "actualites",
+        domain: "travail",
+        badge: "RÉFORME 2024",
+        tag: "15 oct. 2025",
+        title: "Revalorisation du SMIG à 75 000 FCFA : Contrôles renforcés",
+        subtitle: "Obligations d'application immédiate dans toutes les branches",
+        summary:
+          "L'Inspection du Travail intensifie les vérifications sur les bulletins de paie et les grilles salariales minimales.",
+        ref: "Décret Ministériel",
+        href: "/actualites",
+        actionLabel: "Lire l'actualité",
+      },
+      {
+        id: "news-cnps-rsti",
+        category: "actualites",
+        domain: "prevoyance",
+        badge: "CNPS & SÉCURITÉ SOCIALE",
+        tag: "02 oct. 2025",
+        title: "Régime des Travailleurs Indépendants : Campagne d'affiliation",
+        subtitle: "Nouvelles facilités déclaratives en ligne pour dirigeants et consultants",
+        summary:
+          "La CNPS ouvre le portail RSTI simplifié pour la couverture maladie et la retraite complémentaire des non-salariés.",
+        ref: "Circulaire CNPS",
+        href: "/actualites",
+        actionLabel: "Lire l'actualité",
+      },
+      {
+        id: "news-jurisprudence-cdd",
+        category: "actualites",
+        domain: "travail",
+        badge: "JURISPRUDENCE",
+        tag: "20 sept. 2025",
+        title: "Cour d'Appel d'Abidjan : Requalification de CDD successifs",
+        subtitle: "Rappel strict de la durée maximale de 2 ans pour les emplois permanents",
+        summary:
+          "Tout contrat à durée déterminée poursuivi au-delà du terme légal sans écrit se transforme automatiquement en CDI.",
+        ref: "Arrêt n° 241/2025",
+        href: "/actualites",
+        actionLabel: "Lire l'actualité",
+      },
+      {
+        id: "news-cmu-obligatoire",
+        category: "actualites",
+        domain: "prevoyance",
+        badge: "COUVERTURE MALADIE",
+        tag: "05 sept. 2025",
+        title: "CMU Obligatoire en Entreprise : Attestation exigée aux contrôles",
+        subtitle: "Prélèvement de 1 000 FCFA/mois par salarié et preuve d'enrôlement",
+        summary:
+          "Les employeurs doivent vérifier le numéro d'immatriculation CNAM de chaque collaborateur pour être en conformité.",
+        ref: "Décret n° 2023-741",
+        href: "/actualites",
+        actionLabel: "Lire l'actualité",
+      },
+      {
+        id: "news-teletravail",
+        category: "actualites",
+        domain: "travail",
+        badge: "ORGANISATION DU TRAVAIL",
+        tag: "18 août 2025",
+        title: "Télétravail et Droit à la Déconnexion en Côte d'Ivoire",
+        subtitle: "Cadre légal et clauses indispensables à insérer dans le contrat",
+        summary:
+          "Guide sur la prise en charge des frais professionnels, la sécurité des données et le temps de repos légal.",
+        ref: "Recommandation Patronale",
+        href: "/actualites",
+        actionLabel: "Lire l'actualité",
+      },
+    ];
+  }, [news]);
 
   // Cartes de Textes Officiels
   const textesCards = useMemo<GridCardItem[]>(() => {
+    if (legalDocuments.length > 0) {
+      return legalDocuments.slice(0, 6).map((doc) => {
+        const titleLower = doc.title.toLowerCase();
+        const domain =
+          titleLower.includes("prevoyance") || titleLower.includes("cnps") || titleLower.includes("securite")
+            ? "prevoyance"
+            : titleLower.includes("licenciement") || titleLower.includes("rupture") || titleLower.includes("decret")
+            ? "procedure"
+            : "travail";
+
+        return {
+          id: `text-${doc.id}`,
+          category: "textes",
+          domain,
+          badge: doc.type?.toUpperCase() || (doc.id === 5 ? "LOI 2015-532" : "TEXTE OFFICIEL"),
+          tag: doc.officialSource || "Droit positif",
+          title: doc.title,
+          subtitle: doc.officialSource || "Texte en vigueur en République de Côte d'Ivoire",
+          summary:
+            doc.description ||
+            "Texte réglementaire fixant les droits et devoirs des employeurs et salariés ivoiriens.",
+          ref: doc.officialSource || "Journal Officiel",
+          href: `/textes/${doc.id}`,
+          actionLabel: "Consulter le texte",
+        };
+      });
+    }
+
     return [
       {
         id: "doc-code-travail",
@@ -218,10 +332,31 @@ export function SocialegHomeExperience({
         actionLabel: "Consulter le texte",
       },
     ];
-  }, []);
+  }, [legalDocuments]);
 
   // Cartes d'Analyses Juridiques
   const analysesCards = useMemo<GridCardItem[]>(() => {
+    if (analyses.length > 0) {
+      return analyses.slice(0, 6).map((item) => ({
+        id: `analysis-${item.id}`,
+        category: "analyses",
+        domain:
+          item.category?.name?.toLowerCase().includes("rupture") || item.category?.name?.toLowerCase().includes("licenciement")
+            ? "procedure"
+            : item.category?.name?.toLowerCase().includes("prevoyance") || item.category?.name?.toLowerCase().includes("cnps")
+            ? "prevoyance"
+            : "travail",
+        badge: item.category?.name?.toUpperCase() || "DOCTRINE",
+        tag: item.category?.name || "Analyse juridique",
+        title: item.title,
+        subtitle: item.excerpt || "Étude approfondie et recommandations pratiques pour RH et juristes",
+        summary: item.excerpt || "Consultez la synthèse des points clés rédigée par nos experts en droit social.",
+        ref: "Socialeg Doctrine",
+        href: `/analyses/${item.id}`,
+        actionLabel: "Lire l'analyse",
+      }));
+    }
+
     return [
       {
         id: "analysis-cdd",
@@ -289,7 +424,7 @@ export function SocialegHomeExperience({
         actionLabel: "Lire l'analyse",
       },
     ];
-  }, []);
+  }, [analyses]);
 
   // Cartes de Fiches Pratiques RH
   const fichesCards = useMemo<GridCardItem[]>(() => {
@@ -430,7 +565,8 @@ export function SocialegHomeExperience({
   // Sélection de la liste active de cartes selon l'onglet
   const currentTabCards = useMemo(() => {
     let list: GridCardItem[] = [];
-    if (activeTab === "textes") list = textesCards;
+    if (activeTab === "actualites") list = actualitesCards;
+    else if (activeTab === "textes") list = textesCards;
     else if (activeTab === "analyses") list = analysesCards;
     else if (activeTab === "fiches") list = fichesCards;
     else if (activeTab === "outils") list = outilsCards;
@@ -439,7 +575,7 @@ export function SocialegHomeExperience({
       list = list.filter((item) => item.domain === selectedDomain);
     }
     return list;
-  }, [activeTab, textesCards, analysesCards, fichesCards, outilsCards, selectedDomain]);
+  }, [activeTab, actualitesCards, textesCards, analysesCards, fichesCards, outilsCards, selectedDomain]);
 
   return (
     <div className={styles.wrapper}>
@@ -615,15 +751,15 @@ export function SocialegHomeExperience({
           </Link>
         </div>
 
-        {/* BARRE D'ONGLETS : EXPLORER, TEXTES OFFICIELS, ANALYSES, FICHES PRATIQUES, OUTILS & SIMULATEURS */}
+        {/* BARRE D'ONGLETS : ACTUALITÉ, TEXTES OFFICIELS, ANALYSES, FICHES PRATIQUES, OUTILS & SIMULATEURS */}
         <div className={styles.filterBar}>
           <nav aria-label="Catégories des publications" className={styles.tabs}>
             <button
               type="button"
-              onClick={() => setActiveTab("explorer")}
-              className={`${styles.tabButton} ${activeTab === "explorer" ? styles.tabButtonActive : ""}`}
+              onClick={() => setActiveTab("actualites")}
+              className={`${styles.tabButton} ${activeTab === "actualites" ? styles.tabButtonActive : ""}`}
             >
-              Explorer
+              Actualité
             </button>
             <button
               type="button"
@@ -655,21 +791,19 @@ export function SocialegHomeExperience({
             </button>
           </nav>
 
-          {activeTab !== "explorer" && (
-            <button
-              type="button"
-              onClick={() => setShowFilterPills((prev) => !prev)}
-              className={styles.filterTrigger}
-              aria-expanded={showFilterPills}
-            >
-              <FilterIcon />
-              <span>Filtrer</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setShowFilterPills((prev) => !prev)}
+            className={styles.filterTrigger}
+            aria-expanded={showFilterPills}
+          >
+            <FilterIcon />
+            <span>Filtrer</span>
+          </button>
         </div>
 
         {/* TIROIR DE FILTRES THÉMATIQUES OPTIONNEL (POUR LES GRILLES DE CONTENU) */}
-        {activeTab !== "explorer" && showFilterPills && (
+        {showFilterPills && (
           <div className={styles.filterPills} role="group" aria-label="Filtrer par grand domaine">
             <button
               type="button"
@@ -702,210 +836,19 @@ export function SocialegHomeExperience({
           </div>
         )}
 
-        {/* 1. QUAND L'ONGLET "EXPLORER" EST ACTIF : AFFICHAGE DE LA SECTION 3 (SHOWCASE INTERACTIF) */}
-        {activeTab === "explorer" && (
-          <div className="socialeg-showcase" aria-labelledby="socialeg-showcase-title">
-            <div className="socialeg-showcase__grid">
-              {/* SIDEBAR AVEC SÉLECTION DES THÈMES DU SHOWCASE */}
-              <div className="socialeg-showcase__sidebar">
-                <div className="socialeg-showcase__intro">
-                  <h2 id="socialeg-showcase-title">Le droit social, organisé pour passer à l’action.</h2>
-                  <p className="socialeg-showcase__intro-mobile">
-                    Actualités, textes officiels, simulateurs interactifs et prestations expertes au même endroit.
-                  </p>
-                </div>
-
-                <ul className="socialeg-showcase__topics">
-                  {showcaseTopics.map((topic) => (
-                    <li
-                      key={topic.id}
-                      data-socialeg-showcase-topic-item={topic.id}
-                      data-active={activeTopic === topic.id}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setActiveTopic(topic.id)}
-                        aria-expanded={activeTopic === topic.id}
-                        data-socialeg-showcase-topic-button={topic.id}
-                      >
-                        {topic.title}
-                      </button>
-                      <div
-                        className="socialeg-showcase__topic-description"
-                        aria-hidden={activeTopic !== topic.id}
-                      >
-                        <p>{topic.description}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-
-                <p className="socialeg-showcase__intro-desktop">
-                  Actualités, textes officiels, simulateurs interactifs et prestations expertes au même endroit.
-                </p>
-              </div>
-
-              {/* PANNEAUX DE CONTENUS INTERACTIFS DU SHOWCASE */}
-              <div className="socialeg-showcase__panels">
-                {/* VOLET ACTUALITÉS EN CONTINU */}
-                {activeTopic === "actualites" && (
-                  <article className="socialeg-showcase__panel-wrap">
-                    <div className="socialeg-showcase__panel socialeg-showcase__panel--news">
-                      <div className="socialeg-showcase__panel-heading">
-                        <div>
-                          <span>Veille réglementaire ivoirienne</span>
-                          <h3>Les dernières actualités du droit social</h3>
-                        </div>
-                        <span className="socialeg-showcase__live-dot">En direct</span>
-                      </div>
-
-                      <div className="socialeg-showcase__news-feed" role="feed">
-                        {news.length > 0 ? (
-                          news.slice(0, 3).map((item) => (
-                            <Link
-                              key={item.id}
-                              className="socialeg-showcase__news-card"
-                              href={`/actualites/${item.id}`}
-                            >
-                              <div className="socialeg-showcase__news-meta">
-                                <span>{item.category || "Actualité"}</span>
-                                <time>{formatContentDate(item.publishDate) || "Récemment"}</time>
-                              </div>
-                              <h4>{item.title}</h4>
-                              <p>{item.excerpt || "Consultez les détails et implications pratiques de cette publication officielle."}</p>
-                            </Link>
-                          ))
-                        ) : (
-                          <p className="socialeg-showcase__empty">Aucune actualité disponible pour le moment.</p>
-                        )}
-                      </div>
-
-                      <div className="socialeg-showcase__panel-footer">
-                        <Link href="/actualites">Consulter le fil complet des actualités →</Link>
-                      </div>
-                    </div>
-                  </article>
-                )}
-
-                {/* VOLET TEXTES OFFICIELS */}
-                {activeTopic === "textes" && (
-                  <article className="socialeg-showcase__panel-wrap">
-                    <div className="socialeg-showcase__panel socialeg-showcase__panel--texts">
-                      <div className="socialeg-showcase__panel-heading">
-                        <div>
-                          <span>Corpus juridique ivoirien</span>
-                          <h3>Les textes fondamentaux du droit social</h3>
-                        </div>
-                        <Link href="/textes" className="socialeg-showcase__view-all">
-                          Voir les {legalDocuments.length || 47} textes
-                        </Link>
-                      </div>
-
-                      <div className="socialeg-showcase__texts-grid">
-                        {primaryTexts.map((doc) => (
-                          <Link key={doc.id} className="socialeg-showcase__text-card" href={`/textes/${doc.id}`}>
-                            <span className="socialeg-showcase__doc-badge">{doc.officialSource || "République de Côte d'Ivoire"}</span>
-                            <h4>{doc.title}</h4>
-                            <p>{doc.description}</p>
-                            <span className="socialeg-showcase__card-action">Lire le texte intégral →</span>
-                          </Link>
-                        ))}
-                      </div>
-
-                      <div className="socialeg-showcase__panel-footer">
-                        <Link href="/textes">Explorer l’ensemble des codes, lois et conventions →</Link>
-                      </div>
-                    </div>
-                  </article>
-                )}
-
-                {/* VOLET OUTILS & SIMULATEURS */}
-                {activeTopic === "outils" && (
-                  <article className="socialeg-showcase__panel-wrap">
-                    <div className="socialeg-showcase__panel socialeg-showcase__panel--tools">
-                      <div className="socialeg-showcase__panel-heading">
-                        <div>
-                          <span>Outils de décision &amp; simulation</span>
-                          <h3>Simulateurs et Repères de Calcul RH</h3>
-                        </div>
-                      </div>
-
-                      <div className="socialeg-showcase__tools-list">
-                        <Link href="/outils#simulateur" className={styles.toolCard}>
-                          <span>Loi n° 2015-532 • Décret 2017-210</span>
-                          <h4>Simulateur d&apos;Indemnités de Licenciement</h4>
-                          <p>
-                            Calculez vos indemnités légales par tranche (30%, 35%, 40%), vos indemnités compensatrices de préavis et de congés payés.
-                          </p>
-                          <i>→</i>
-                        </Link>
-
-                        <Link href="/outils#simulateur-cnps" className={styles.toolCard}>
-                          <span>Régime Général &amp; CMU</span>
-                          <h4>Simulateur des Cotisations Sociales CNPS</h4>
-                          <p>
-                            Estimez les charges patronales et retenues salariales pour les pensions de retraite et prestations familiales selon les plafonds légaux.
-                          </p>
-                          <i>→</i>
-                        </Link>
-
-                        <Link href="/outils" className={styles.toolCard}>
-                          <span>Code du Travail — Art. 25.1</span>
-                          <h4>Calculateur des Droits aux Congés Payés</h4>
-                          <p>
-                            Base de 2,2 jours ouvrables par mois effectif, avec majoration d&apos;ancienneté pour les salariés et mères de famille.
-                          </p>
-                          <i>→</i>
-                        </Link>
-                      </div>
-
-                      <div className="socialeg-showcase__panel-footer">
-                        <Link href="/outils">Accéder à tous les simulateurs et barèmes →</Link>
-                      </div>
-                    </div>
-                  </article>
-                )}
-
-                {/* VOLET ANALYSES JURIDIQUES */}
-                {activeTopic === "analyses" && (
-                  <article className="socialeg-showcase__panel-wrap">
-                    <div className="socialeg-showcase__panel socialeg-showcase__panel--analyses">
-                      <div className="socialeg-showcase__panel-heading">
-                        <div>
-                          <span>Doctrine &amp; Pratique professionnelle</span>
-                          <h3>Dernières analyses des juristes</h3>
-                        </div>
-                      </div>
-
-                      <div className="socialeg-showcase__analyses-grid">
-                        {analyses.length > 0 ? (
-                          analyses.slice(0, 4).map((item) => (
-                            <Link key={item.id} className="socialeg-showcase__analysis-card" href={`/analyses/${item.id}`}>
-                              <span className="socialeg-showcase__analysis-tag">{item.category?.name || "Droit du travail"}</span>
-                              <h4>{item.title}</h4>
-                              <p>{item.excerpt || "Synthèse des points clés et des recommandations pratiques rédigée par nos experts."}</p>
-                              <span className="socialeg-showcase__card-action">Lire l’analyse complète →</span>
-                            </Link>
-                          ))
-                        ) : (
-                          <p className="socialeg-showcase__empty">Aucune analyse disponible pour le moment.</p>
-                        )}
-                      </div>
-
-                      <div className="socialeg-showcase__panel-footer">
-                        <Link href="/analyses">Consulter toutes les publications de doctrine →</Link>
-                      </div>
-                    </div>
-                  </article>
-                )}
-              </div>
-            </div>
+        {/* EN-TÊTE D'ONGLET UNIFIÉ AVEC TITRE ET DESCRIPTION UX/UI */}
+        <div className={styles.tabIntro}>
+          <div className={styles.tabIntroContent}>
+            <h3 className={styles.tabIntroTitle}>{tabsMetadata[activeTab].title}</h3>
+            <p className={styles.tabIntroDescription}>{tabsMetadata[activeTab].description}</p>
           </div>
-        )}
+          <span className={styles.tabCountPill}>
+            {currentTabCards.length} {currentTabCards.length > 1 ? "publications" : "publication"}
+          </span>
+        </div>
 
-        {/* 2. QUAND UN ONGLET SPÉCIFIQUE EST SÉLECTIONNÉ : AFFICHAGE DE LA GRILLE MOBBIN-STYLE */}
-        {activeTab !== "explorer" && (
-          <div className={styles.cardsGrid}>
+        {/* GRILLE UNIFIÉE DE CARTES DU STYLE MOBBIN */}
+        <div className={styles.cardsGrid}>
             {currentTabCards.map((item) => (
               <article key={item.id} className={styles.card}>
                 <Link href={item.href} className="absolute inset-0 z-10" aria-label={item.title}>
@@ -955,7 +898,6 @@ export function SocialegHomeExperience({
               </article>
             ))}
           </div>
-        )}
       </section>
     </div>
   );
