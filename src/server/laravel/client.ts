@@ -2,6 +2,7 @@ import type {
   LaravelAnalysis,
   LaravelCollection,
   LaravelDocumentNode,
+  LaravelDomain,
   LaravelExpert,
   LaravelLegalArticle,
   LaravelLegalDocument,
@@ -206,6 +207,7 @@ async function getCollection<T>(
 }
 
 export const laravelApi = {
+  listDomains: () => getCollection<LaravelDomain>("domains"),
   listNews: (search?: string) =>
     getCollection<LaravelNews>("news", { search: { query: search } }),
   getNews: (newsId: number) => getItem<LaravelNews>(`news/${newsId}`),

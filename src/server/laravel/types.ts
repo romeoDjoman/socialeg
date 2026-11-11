@@ -2,6 +2,15 @@ export type LaravelCollection<T> = {
   data: T[];
 };
 
+export type LaravelDomain = {
+  id: number;
+  name: string;
+  slugId: string;
+  description: string | null;
+  icon: string | null;
+  color: string | null;
+};
+
 export type LaravelUser = {
   id: number;
   username: string;

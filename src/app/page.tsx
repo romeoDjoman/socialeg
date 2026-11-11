@@ -2,16 +2,39 @@ import Link from "next/link";
 import { PublicHeader } from "@/components/layouts/PublicHeader";
 import { PublicFooter } from "@/components/layouts/PublicFooter";
 import { SocialegHomeExperience } from "@/components/home/SocialegHomeExperience";
+import { laravelApi } from "@/server/laravel/client";
 import styles from "./page.module.css";
 
-export default function Home() {
+export const instant = false;
+
+export default async function Home() {
+  const [domainsRes, newsRes, textsRes, analysesRes, resourcesRes] = await Promise.allSettled([
+    laravelApi.listDomains(),
+    laravelApi.listNews(),
+    laravelApi.listLegalDocuments(),
+    laravelApi.listAnalyses(),
+    laravelApi.listResources(),
+  ]);
+
+  const domains = domainsRes.status === "fulfilled" ? domainsRes.value : [];
+  const news = newsRes.status === "fulfilled" ? newsRes.value : [];
+  const legalDocuments = textsRes.status === "fulfilled" ? textsRes.value : [];
+  const analyses = analysesRes.status === "fulfilled" ? analysesRes.value : [];
+  const resources = resourcesRes.status === "fulfilled" ? resourcesRes.value : [];
+
   return (
     <div className={styles.page}>
       <PublicHeader />
 
       <main className={styles.mainContainer}>
-        {/* COMPOSANT MAÎTRE EXPLORER & SHOWCASE REPRODUISANT SOCIALEG_WEB */}
-        <SocialegHomeExperience />
+        {/* COMPOSANT MAÎTRE EXPLORER & SHOWCASE ALIMENTÉ PAR LES VRAIES DONNÉES DE LA BDD */}
+        <SocialegHomeExperience
+          domains={domains}
+          news={news}
+          legalDocuments={legalDocuments}
+          analyses={analyses}
+          resources={resources}
+        />
 
         {/* REPERES REGLEMENTAIRES */}
         <section className={styles.statsSection} aria-label="Repères réglementaires">
@@ -20,8 +43,8 @@ export default function Home() {
             <span className={styles.statLabel}>Droit social ivoirien exclusif</span>
           </div>
           <div className={styles.statCard}>
-            <span className={styles.statNumber}>47+</span>
-            <span className={styles.statLabel}>Textes, décrets et conventions</span>
+            <span className={styles.statNumber}>{legalDocuments.length || 47}</span>
+            <span className={styles.statLabel}>Textes, décrets et conventions vérifiés</span>
           </div>
           <div className={styles.statCard}>
             <span className={styles.statNumber}>2</span>
@@ -74,7 +97,7 @@ export default function Home() {
                 <ul className={styles.featureList}>
                   <li>Information claire sur les droits du travail et congés</li>
                   <li>Démarches de prévoyance sociale et prestations CNPS</li>
-                  <li>Dossiers personnels strictly confidentiels (invisibles à l’employeur)</li>
+                  <li>Dossiers personnels strictement confidentiels (invisibles à l’employeur)</li>
                   <li>Modèles de réclamations et assistance aux différends</li>
                 </ul>
               </div>
@@ -100,77 +123,67 @@ export default function Home() {
             <Link
               href="/outils#simulateur"
               style={{
-                background: "#0f172a",
-                color: "#ffffff",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
                 padding: "0.85rem 1.5rem",
-                borderRadius: "8px",
+                borderRadius: "9999px",
+                background: "#16a34a",
+                color: "#ffffff",
                 fontWeight: 600,
                 fontSize: "0.95rem",
                 textDecoration: "none",
-                whiteSpace: "nowrap",
+                boxShadow: "0 4px 12px rgba(22, 163, 74, 0.2)",
               }}
             >
-              Lancer la simulation →
+              Lancer le simulateur →
             </Link>
           </div>
         </section>
 
-        {/* LES 3 PILIERS SOCIALEG */}
+        {/* LES 3 PILIERS SOCIAUX */}
         <section className={styles.section} aria-labelledby="pillars-title">
           <div className={styles.sectionHeading}>
-            <p className={styles.eyebrow}>L’OFFRE SOCIALEG</p>
-            <h2 id="pillars-title">Trois piliers pour maîtriser vos obligations</h2>
+            <p className={styles.eyebrow}>ARCHITECTURE MÉTIER</p>
+            <h2 id="pillars-title">Les trois piliers du droit social ivoirien réunis</h2>
+            <p>
+              Socialeg rassemble l’information de référence, les outils opérationnels
+              et l’expertise terrain pour sécuriser vos pratiques sociales.
+            </p>
           </div>
 
-          <div className={styles.pillarsGrid}>
+          <div className={styles.pillarGrid}>
             <div className={styles.pillarCard}>
-              <h3>📖 Documentation &amp; Veille</h3>
-              <p>
-                Accédez au Code du travail, au Code de prévoyance sociale, aux
-                analyses d’experts et aux revues spécialisées continuellement tenues
-                à jour.
+              <div className={styles.pillarIcon}>⚖️</div>
+              <h3 className={styles.pillarTitle}>Droit du Travail</h3>
+              <p className={styles.pillarDescription}>
+                Code du travail (Loi 2015-532), Convention Collective Interprofessionnelle
+                de 1977, décrets d’application : contrats, durées, rupture et congés.
               </p>
-              <Link href="/textes" style={{ fontWeight: 700, fontSize: "0.875rem", marginTop: "auto" }}>
-                Explorer les textes →
-              </Link>
+              <Link className={styles.pillarLink} href="/textes">Consulter les textes →</Link>
             </div>
 
             <div className={styles.pillarCard}>
-              <h3>🛠️ Outils &amp; Indicateurs</h3>
-              <p>
-                Découvrez nos simulateurs et guides explicatifs (congés payés,
-                indemnités de rupture, cotisations sociales) reposant sur les textes
-                en vigueur.
+              <div className={styles.pillarIcon}>🛡️</div>
+              <h3 className={styles.pillarTitle}>Prévoyance Sociale (CNPS)</h3>
+              <p className={styles.pillarDescription}>
+                Régime général des salariés du secteur privé, RSTI pour les indépendants,
+                cotisations, déclarations et démarches de retraite et prestations familiales.
               </p>
-              <Link href="/outils" style={{ fontWeight: 700, fontSize: "0.875rem", marginTop: "auto" }}>
-                Voir les outils →
-              </Link>
+              <Link className={styles.pillarLink} href="/textes">Découvrir la prévoyance →</Link>
             </div>
 
             <div className={styles.pillarCard}>
-              <h3>🤝 Prestations &amp; Experts</h3>
-              <p>
-                Bénéficiez de prestations sur mesure et de l’assistance d’experts et
-                juristes qualifiés en droit social ivoirien.
+              <div className={styles.pillarIcon}>🤝</div>
+              <h3 className={styles.pillarTitle}>Accompagnement &amp; Prestations</h3>
+              <p className={styles.pillarDescription}>
+                14 prestations juridiques spécialisées, du diagnostic de conformité à
+                la rédaction de contrats et à l’audit social de vos équipes.
               </p>
-              <Link href="/services" style={{ fontWeight: 700, fontSize: "0.875rem", marginTop: "auto" }}>
-                Consulter les prestations →
-              </Link>
+              <Link className={styles.pillarLink} href="/services">Voir les prestations →</Link>
             </div>
           </div>
         </section>
-
-        {/* AVERTISSEMENT / GARANTIE DE CONFIDENTIALITE */}
-        <aside className={styles.noticeBanner} aria-label="Garantie de conformité">
-          <span className={styles.noticeDot} aria-hidden="true" />
-          <p>
-            <strong>Garantie Socialeg :</strong> Les données professionnelles et
-            personnelles sont rigoureusement cloisonnées. L’appartenance d’un salarié
-            et d’une entreprise à la plateforme ne donne aucun droit d’accès réciproque.
-            Les informations réglementaires sont issues des publications officielles
-            ivoiriennes.
-          </p>
-        </aside>
       </main>
 
       <PublicFooter />
