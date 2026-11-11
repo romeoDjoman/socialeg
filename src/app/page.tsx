@@ -7,6 +7,39 @@ import styles from "./page.module.css";
 
 export const instant = false;
 
+function ScalesIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+      <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+      <path d="M7 21h10" />
+      <path d="M12 3v18" />
+      <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+    </svg>
+  );
+}
+
+function ShieldCheckIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+
+function HandshakeIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m11 17 2 2a1 1 0 0 0 1.42 0l4.58-4.58a1 1 0 0 0 0-1.42L16 10" />
+      <path d="m18 13 3-3a2 2 0 0 0 0-2.83l-1.17-1.17a2 2 0 0 0-2.83 0L14 9" />
+      <path d="m6 14 1.5 1.5" />
+      <path d="M3 11a2 2 0 0 1 0-2.83l1.17-1.17a2 2 0 0 1 2.83 0L10 10" />
+      <path d="m14 14-4 4a2 2 0 0 1-2.83 0l-3.5-3.5a2 2 0 0 1 0-2.83L7 8" />
+    </svg>
+  );
+}
+
 export default async function Home() {
   const [domainsRes, newsRes, textsRes, analysesRes, resourcesRes] = await Promise.allSettled([
     laravelApi.listDomains(),
@@ -27,6 +60,29 @@ export default async function Home() {
       <PublicHeader />
 
       <main className={styles.mainContainer}>
+        {/* HERO COMPACT SÉMANTIQUE H1 & PROPOSITION DE VALEUR */}
+        <section className={styles.heroCompact} aria-labelledby="hero-title">
+          <span className={styles.heroEyebrow}>
+            DROIT DU TRAVAIL &amp; PRÉVOYANCE SOCIALE • CÔTE D&apos;IVOIRE
+          </span>
+          <h1 id="hero-title" className={styles.heroTitle}>
+            La plateforme de référence du droit social ivoirien.
+          </h1>
+          <p className={styles.heroSubtitle}>
+            Accédez à 47 textes officiels codifiés, estimez vos indemnités légales
+            et sécurisez vos relations professionnelles grâce à nos simulateurs et
+            analyses certifiés.
+          </p>
+          <div className={styles.heroActions}>
+            <Link href="/outils#simulateur" className={styles.heroPrimaryBtn}>
+              Estimer mes indemnités →
+            </Link>
+            <Link href="/textes" className={styles.heroSecondaryBtn}>
+              Consulter les textes officiels
+            </Link>
+          </div>
+        </section>
+
         {/* COMPOSANT MAÎTRE EXPLORER & SHOWCASE ALIMENTÉ PAR LES VRAIES DONNÉES DE LA BDD */}
         <SocialegHomeExperience
           domains={domains}
@@ -35,6 +91,34 @@ export default async function Home() {
           analyses={analyses}
           resources={resources}
         />
+
+        {/* ACCÈS DIRECT AU SIMULATEUR DE LICENCIEMENT (OUTIL PHARE) */}
+        <section className={styles.simulatorBanner} aria-labelledby="simulator-title">
+          <div className={styles.simulatorHeader}>
+            <div>
+              <span className={styles.simulatorTag}>
+                Outil Phare • Loi n° 2015-532
+              </span>
+              <h2 id="simulator-title" className={styles.simulatorTitle}>
+                Simulateur Officiel des Droits de Licenciement &amp; Rupture
+              </h2>
+              <p className={styles.simulatorDesc}>
+                Calculez vos indemnités légales par tranche (30%, 35%, 40%), votre
+                préavis conventionnel et vos congés payés selon les règles du Code du
+                travail ivoirien.
+              </p>
+            </div>
+            <Link href="/outils#simulateur" className={styles.simulatorBtn}>
+              Lancer le simulateur →
+            </Link>
+          </div>
+          <div className={styles.simulatorReassurance}>
+            <ShieldCheckIcon />
+            <span>
+              Calculs certifiés conformes au Code du Travail ivoirien • Traitement confidentiel sans conservation de vos données salariales
+            </span>
+          </div>
+        </section>
 
         {/* REPERES REGLEMENTAIRES */}
         <section className={styles.statsSection} aria-label="Repères réglementaires">
@@ -59,7 +143,7 @@ export default async function Home() {
         {/* DEUX PARCOURS CIBLES : EMPLOYEURS & SALARIÉS */}
         <section className={styles.section} aria-labelledby="paths-title">
           <div className={styles.sectionHeading}>
-            <p className={styles.eyebrow}>ORIENTATIONS MÉTIER</p>
+            <p className={styles.heroEyebrow}>ORIENTATIONS MÉTIER</p>
             <h2 id="paths-title">Choisissez le parcours adapté à vos besoins</h2>
             <p>
               Chaque espace dispose d’outils et de garanties de confidentialité
@@ -106,45 +190,10 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ACCÈS DIRECT AU SIMULATEUR DE LICENCIEMENT */}
-        <section className={styles.section} style={{ background: "#f8fafc", borderRadius: "16px", padding: "2.5rem 2rem", border: "1px solid #e2e8f0" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1.5rem" }}>
-            <div>
-              <span style={{ fontSize: "11px", fontWeight: 700, color: "#16a34a", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                Outil Phare • Loi n° 2015-532
-              </span>
-              <h2 style={{ fontSize: "1.75rem", fontWeight: 700, color: "#0f172a", margin: "0.25rem 0 0.5rem" }}>
-                Simulateur Officiel des Droits de Licenciement &amp; Rupture
-              </h2>
-              <p style={{ color: "#475569", margin: 0, fontSize: "0.95rem", maxWidth: "600px" }}>
-                Calculez vos indemnités légales par tranche (30%, 35%, 40%), votre préavis conventionnel et vos congés payés selon les règles du Code du travail ivoirien.
-              </p>
-            </div>
-            <Link
-              href="/outils#simulateur"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "0.85rem 1.5rem",
-                borderRadius: "9999px",
-                background: "#16a34a",
-                color: "#ffffff",
-                fontWeight: 600,
-                fontSize: "0.95rem",
-                textDecoration: "none",
-                boxShadow: "0 4px 12px rgba(22, 163, 74, 0.2)",
-              }}
-            >
-              Lancer le simulateur →
-            </Link>
-          </div>
-        </section>
-
         {/* LES 3 PILIERS SOCIAUX */}
         <section className={styles.section} aria-labelledby="pillars-title">
           <div className={styles.sectionHeading}>
-            <p className={styles.eyebrow}>ARCHITECTURE MÉTIER</p>
+            <p className={styles.heroEyebrow}>ARCHITECTURE MÉTIER</p>
             <h2 id="pillars-title">Les trois piliers du droit social ivoirien réunis</h2>
             <p>
               Socialeg rassemble l’information de référence, les outils opérationnels
@@ -154,7 +203,9 @@ export default async function Home() {
 
           <div className={styles.pillarGrid}>
             <div className={styles.pillarCard}>
-              <div className={styles.pillarIcon}>⚖️</div>
+              <div className={styles.pillarIcon}>
+                <ScalesIcon />
+              </div>
               <h3 className={styles.pillarTitle}>Droit du Travail</h3>
               <p className={styles.pillarDescription}>
                 Code du travail (Loi 2015-532), Convention Collective Interprofessionnelle
@@ -164,7 +215,9 @@ export default async function Home() {
             </div>
 
             <div className={styles.pillarCard}>
-              <div className={styles.pillarIcon}>🛡️</div>
+              <div className={styles.pillarIcon}>
+                <ShieldCheckIcon />
+              </div>
               <h3 className={styles.pillarTitle}>Prévoyance Sociale (CNPS)</h3>
               <p className={styles.pillarDescription}>
                 Régime général des salariés du secteur privé, RSTI pour les indépendants,
@@ -174,7 +227,9 @@ export default async function Home() {
             </div>
 
             <div className={styles.pillarCard}>
-              <div className={styles.pillarIcon}>🤝</div>
+              <div className={styles.pillarIcon}>
+                <HandshakeIcon />
+              </div>
               <h3 className={styles.pillarTitle}>Accompagnement &amp; Prestations</h3>
               <p className={styles.pillarDescription}>
                 14 prestations juridiques spécialisées, du diagnostic de conformité à

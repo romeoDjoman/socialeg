@@ -87,7 +87,7 @@ export function PublicFooter() {
           © 2026 Socialeg. Droit social ivoirien. Tous droits réservés.
         </div>
         <div className={styles.legalNotice}>
-          Plateforme conforme aux réglementations de la République de Côte d’Ivoire.
+          Plateforme d&apos;information et d&apos;outils d&apos;aide à la décision conforme au droit social ivoirien en vigueur (Loi n° 2015-532, CCN 1977). Ne remplace pas une consultation individualisée auprès d&apos;un professionnel du droit habilité.
         </div>
       </div>
     </footer>
