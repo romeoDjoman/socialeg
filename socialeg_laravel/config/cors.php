@@ -28,12 +28,16 @@ return [
         'http://127.0.0.1:3000',
         'http://localhost:8000',
         'http://127.0.0.1:8000',
+        'http://localhost:8082',
+        'http://127.0.0.1:8082',
         'https://socialeg.ci',
         'https://www.socialeg.ci',
         'https://socialeg-a5e0d.web.app',
     ], explode(',', env('CORS_ALLOWED_ORIGINS', '')))),
 
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => [
+        '#^http://(localhost|127\.0\.0\.1)(:\d+)?$#',
+    ],
 
     'allowed_headers' => [
         'Authorization',
