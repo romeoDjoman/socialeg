@@ -1,0 +1,87 @@
+diff --git a/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php
+--- a/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php
++++ b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php
+@@ -9,5 +9,6 @@ use App\Models\WorkspaceDocument;
+ use App\Models\User;
+ use Illuminate\Http\Request;
++use Illuminate\Support\Facades\Storage;
+ use Illuminate\Validation\Rule;
+@@ -45,17 +46,22 @@ class WorkspaceDocumentController extends Controller
+         ]);
+ 
++        $user = $request->user();
++        $storagePrefix = 'workspace-documents/'.$user->id.'/';
++        abort_unless(str_starts_with($data['storagePath'], $storagePrefix), 403, 'Document storage access denied.');
++        abort_unless(Storage::disk('local')->exists($data['storagePath']), 422, 'Document file not found.');
++
+         if (!empty($data['workspaceCaseId'])) {
+             $workspaceCase = WorkspaceCase::findOrFail($data['workspaceCaseId']);
+-            $this->requireCaseAttachmentAccess($request->user(), $workspaceCase);
++            $this->requireCaseAttachmentAccess($user, $workspaceCase);
+         }
+ 
+         $document = WorkspaceDocument::create([
+             'workspace_case_id' => $data['workspaceCaseId'] ?? null,
+-            'owner_user_id' => $request->user()->id,
++            'owner_user_id' => $user->id,
+             'storage_path' => $data['storagePath'],
+             'original_name' => $data['originalName'],
+             'mime_type' => $data['mimeType'],
+@@ -62,4 +68,44 @@ class WorkspaceDocumentController extends Controller
+         return response()->json($document, 201);
+     }
+ 
++    public function upload(Request $request)
++    {
++        $data = $request->validate([
++            'workspaceCaseId' => ['nullable', 'integer', Rule::exists('workspace_cases', 'id')],
++            'file' => ['required', 'file', 'max:10240'],
++            'classification' => ['required', Rule::in(['restricted', 'confidential'])],
++        ]);
++
++        $user = $request->user();
++        if (!empty($data['workspaceCaseId'])) {
++            $workspaceCase = WorkspaceCase::findOrFail($data['workspaceCaseId']);
++            $this->requireCaseAttachmentAccess($user, $workspaceCase);
++        }
++
++        $uploadedFile = $request->file('file');
++        $storagePath = $uploadedFile->store('workspace-documents/'.$user->id, 'local');
++
++        $document = WorkspaceDocument::create([
++            'workspace_case_id' => $data['workspaceCaseId'] ?? null,
++            'owner_user_id' => $user->id,
++            'storage_path' => $storagePath,
++            'original_name' => $uploadedFile->getClientOriginalName(),
++            'mime_type' => $uploadedFile->getMimeType() ?? 'application/octet-stream',
++            'byte_size' => $uploadedFile->getSize(),
++            'classification' => $data['classification'],
++        ]);
++
++        return response()->json($document, 201);
++    }
++
++    public function download(Request $request, WorkspaceDocument $workspaceDocument)
++    {
++        $this->requireView($request->user(), $workspaceDocument);
++
++        $disk = Storage::disk('local');
++        abort_unless($disk->exists($workspaceDocument->storage_path), 404, 'Document file not found.');
++
++        return $disk->download($workspaceDocument->storage_path, $workspaceDocument->original_name, [
++            'Content-Type' => $workspaceDocument->mime_type,
++        ]);
++    }
++
+     public function show(Request $request, WorkspaceDocument $workspaceDocument)
+diff --git a/socialeg_laravel/routes/api.php b/socialeg_laravel/routes/api.php
+--- a/socialeg_laravel/routes/api.php
++++ b/socialeg_laravel/routes/api.php
+@@ -38,5 +38,7 @@ Route::middleware('auth:sanctum')->group(function () {
+     Route::get('/workspace-documents', [WorkspaceDocumentController::class, 'index']);
+     Route::post('/workspace-documents', [WorkspaceDocumentController::class, 'store']);
++    Route::post('/workspace-documents/upload', [WorkspaceDocumentController::class, 'upload']);
+     Route::get('/workspace-documents/{workspaceDocument}', [WorkspaceDocumentController::class, 'show']);
++    Route::get('/workspace-documents/{workspaceDocument}/download', [WorkspaceDocumentController::class, 'download']);
+     Route::post('/workspace-documents/{workspaceDocument}/grants', [WorkspaceDocumentController::class, 'storeGrant']);
+     Route::patch('/workspace-documents/{workspaceDocument}/grants/{workspaceAccessGrant}', [WorkspaceDocumentController::class, 'revokeGrant']);

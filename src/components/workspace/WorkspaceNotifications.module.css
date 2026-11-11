@@ -1,0 +1,139 @@
+.page {
+  display: grid;
+  max-width: 68rem;
+  gap: var(--slg-space-8);
+}
+
+.header {
+  display: grid;
+  max-width: 48rem;
+  gap: var(--slg-space-3);
+}
+
+.eyebrow {
+  color: var(--slg-color-brand-600);
+  font-size: var(--slg-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.header h1,
+.item h2,
+.emptyState h2 {
+  color: var(--slg-color-brand-800);
+  letter-spacing: -0.035em;
+}
+
+.header h1 {
+  font-size: clamp(var(--slg-text-2xl), 4vw, 2.75rem);
+  line-height: 1.12;
+}
+
+.header > p:last-child,
+.notice,
+.emptyState,
+.item p,
+.item time,
+.message {
+  color: var(--slg-color-text-secondary);
+  line-height: 1.6;
+}
+
+.notice,
+.emptyState,
+.item {
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: var(--slg-radius-md);
+  background: var(--slg-color-surface-default);
+}
+
+.notice,
+.emptyState {
+  max-width: 48rem;
+  padding: var(--slg-space-5);
+}
+
+.emptyState {
+  display: grid;
+  gap: var(--slg-space-2);
+}
+
+.list {
+  display: grid;
+  gap: var(--slg-space-3);
+}
+
+.item {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--slg-space-5);
+  padding: var(--slg-space-5);
+}
+
+.item[data-read="false"] {
+  border-color: var(--slg-color-brand-600);
+}
+
+.itemContent {
+  display: grid;
+  gap: var(--slg-space-2);
+}
+
+.item h2 {
+  font-size: var(--slg-text-lg);
+}
+
+.itemMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--slg-space-2);
+}
+
+.itemMeta span {
+  border-radius: 999px;
+  padding: var(--slg-space-1) var(--slg-space-2);
+  color: var(--slg-color-brand-700);
+  background: var(--slg-color-brand-100);
+  font-size: var(--slg-text-xs);
+  font-weight: 700;
+}
+
+.itemMeta .unread {
+  color: var(--slg-color-info-600);
+  background: var(--slg-color-surface-subtle);
+}
+
+.item time {
+  font-size: var(--slg-text-xs);
+}
+
+.item button {
+  flex: 0 0 auto;
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: var(--slg-radius-sm);
+  padding: var(--slg-space-2) var(--slg-space-3);
+  color: var(--slg-color-brand-700);
+  background: var(--slg-color-surface-default);
+  font: inherit;
+  font-size: var(--slg-text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.item button:disabled {
+  cursor: wait;
+  color: var(--slg-color-text-secondary);
+}
+
+.item button:focus-visible {
+  outline: 3px solid var(--slg-color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

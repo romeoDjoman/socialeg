@@ -1,0 +1,12 @@
+.indicator {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: 999px;
+  padding: 0 var(--slg-space-3);
+  color: var(--slg-color-text-secondary);
+  background: var(--slg-color-surface-subtle);
+  font-size: var(--slg-text-sm);
+  white-space: nowrap;
+}

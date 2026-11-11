@@ -1,0 +1,165 @@
+diff --git a/phpunit.xml b/phpunit.xml
+index 4ae0b82..c778406 100644
+--- a/phpunit.xml
++++ b/phpunit.xml
+@@ -18,7 +18,7 @@
+         <env name="BCRYPT_ROUNDS" value="4"/>
+         <env name="CACHE_STORE" value="array"/>
+-        <!-- <env name="DB_CONNECTION" value="sqlite"/> -->
+-        <!-- <env name="DB_DATABASE" value=":memory:"/> -->
++        <env name="DB_CONNECTION" value="sqlite"/>
++        <env name="DB_DATABASE" value=":memory:"/>
+         <env name="MAIL_MAILER" value="array"/>
+         <env name="PULSE_ENABLED" value="false"/>
+         <env name="QUEUE_CONNECTION" value="sync"/>
+diff --git a/tests/Feature/WorkspaceAuthorizationTest.php b/tests/Feature/WorkspaceAuthorizationTest.php
+new file mode 100644
+index 0000000..8ccad94
+--- /dev/null
++++ b/tests/Feature/WorkspaceAuthorizationTest.php
+@@ -0,0 +1,145 @@
++<?php
++namespace Tests\Feature;
++use App\Models\Organization;
++use App\Models\OrganizationMembership;
++use App\Models\User;
++use App\Models\WorkspaceAccessGrant;
++use App\Models\WorkspaceCase;
++use App\Models\WorkspaceDocument;
++use Illuminate\Foundation\Testing\RefreshDatabase;
++use Illuminate\Support\Facades\Storage;
++use Laravel\Sanctum\Sanctum;
++use Tests\TestCase;
++class WorkspaceAuthorizationTest extends TestCase
++{
++    use RefreshDatabase;
++    protected function setUp(): void
++    {
++        parent::setUp();
++        Storage::fake('local');
++    }
++    public function test_an_unrelated_user_cannot_read_or_manage_an_organization_case(): void
++    {
++        $owner = User::factory()->create();
++        $unrelatedUser = User::factory()->create();
++        $organization = $this->createOrganization($owner);
++        $workspaceCase = WorkspaceCase::create([
++            'scope' => 'organization',
++            'organization_id' => $organization->id,
++            'created_by_user_id' => $owner->id,
++            'title' => 'Dossier RH interne',
++        ]);
++        Sanctum::actingAs($unrelatedUser);
++        $this->getJson("/api/workspace-cases/{$workspaceCase->id}")->assertForbidden();
++        $this->patchJson("/api/workspace-cases/{$workspaceCase->id}", [
++            'status' => 'closed',
++        ])->assertForbidden();
++    }
++    public function test_an_active_rh_manager_can_manage_an_organization_case(): void
++    {
++        $owner = User::factory()->create();
++        $rhManager = User::factory()->create();
++        $organization = $this->createOrganization($owner);
++        OrganizationMembership::create([
++            'organization_id' => $organization->id,
++            'user_id' => $rhManager->id,
++            'role' => 'rh_manager',
++        ]);
++        $workspaceCase = WorkspaceCase::create([
++            'scope' => 'organization',
++            'organization_id' => $organization->id,
++            'created_by_user_id' => $owner->id,
++            'title' => 'Dossier à suivre',
++        ]);
++        Sanctum::actingAs($rhManager);
++        $this->patchJson("/api/workspace-cases/{$workspaceCase->id}", [
++            'status' => 'in_review',
++        ])->assertOk()->assertJsonPath('status', 'in_review');
++    }
++    public function test_a_private_document_is_not_visible_without_an_explicit_grant(): void
++    {
++        $owner = User::factory()->create();
++        $recipient = User::factory()->create();
++        $document = $this->createDocument($owner);
++        Sanctum::actingAs($recipient);
++        $this->getJson("/api/workspace-documents/{$document->id}")->assertForbidden();
++        $this->getJson('/api/workspace-documents')->assertOk()->assertJsonMissing(['id' => $document->id]);
++    }
++    public function test_only_the_document_owner_can_grant_access_and_the_grant_unlocks_the_document(): void
++    {
++        $owner = User::factory()->create();
++        $recipient = User::factory()->create();
++        $unrelatedUser = User::factory()->create();
++        $document = $this->createDocument($owner);
++        Sanctum::actingAs($unrelatedUser);
++        $this->postJson("/api/workspace-documents/{$document->id}/grants", [
++            'recipientUserId' => $recipient->id,
++            'permission' => 'read',
++        ])->assertForbidden();
++        Sanctum::actingAs($owner);
++        $this->postJson("/api/workspace-documents/{$document->id}/grants", [
++            'recipientUserId' => $recipient->id,
++            'permission' => 'read',
++        ])->assertCreated();
++        Sanctum::actingAs($recipient);
++        $this->getJson("/api/workspace-documents/{$document->id}")->assertOk()->assertJsonPath('id', $document->id);
++        $this->get("/api/workspace-documents/{$document->id}/download")->assertOk();
++    }
++    public function test_a_revoked_document_grant_no_longer_allows_access(): void
++    {
++        $owner = User::factory()->create();
++        $recipient = User::factory()->create();
++        $document = $this->createDocument($owner);
++        $grant = WorkspaceAccessGrant::create([
++            'granted_by_user_id' => $owner->id,
++            'recipient_user_id' => $recipient->id,
++            'resource_type' => 'document',
++            'resource_id' => $document->id,
++            'permission' => 'read',
++        ]);
++        Sanctum::actingAs($owner);
++        $this->patchJson("/api/workspace-documents/{$document->id}/grants/{$grant->id}")->assertOk()->assertJsonPath('status', 'revoked');
++        Sanctum::actingAs($recipient);
++        $this->getJson("/api/workspace-documents/{$document->id}")->assertForbidden();
++    }
++    public function test_a_document_cannot_be_registered_from_another_users_storage_prefix(): void
++    {
++        $owner = User::factory()->create();
++        $otherUser = User::factory()->create();
++        $otherPath = "workspace-documents/{$otherUser->id}/private.txt";
++        Storage::disk('local')->put($otherPath, 'contenu privé');
++        Sanctum::actingAs($owner);
++        $this->postJson('/api/workspace-documents', [
++            'storagePath' => $otherPath,
++            'originalName' => 'private.txt',
++            'mimeType' => 'text/plain',
++            'classification' => 'restricted',
++        ])->assertForbidden();
++    }
++    private function createOrganization(User $owner): Organization
++    {
++        $organization = Organization::create([
++            'legal_name' => 'Organisation de test',
++            'created_by_user_id' => $owner->id,
++        ]);
++        OrganizationMembership::create([
++            'organization_id' => $organization->id,
++            'user_id' => $owner->id,
++            'role' => 'owner',
++        ]);
++        return $organization;
++    }
++    private function createDocument(User $owner): WorkspaceDocument
++    {
++        $path = "workspace-documents/{$owner->id}/private.txt";
++        Storage::disk('local')->put($path, 'contenu privé');
++        return WorkspaceDocument::create([
++            'owner_user_id' => $owner->id,
++            'storage_path' => $path,
++            'original_name' => 'private.txt',
++            'mime_type' => 'text/plain',
++            'byte_size' => 15,
++            'classification' => 'restricted',
++        ]);
++    }
++}

@@ -1,0 +1,106 @@
+.page {
+  display: grid;
+  gap: var(--slg-space-8);
+  max-width: 52rem;
+}
+
+.header {
+  display: grid;
+  gap: var(--slg-space-3);
+}
+
+.eyebrow {
+  color: var(--slg-color-brand-600);
+  font-size: var(--slg-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.header h1 {
+  color: var(--slg-color-brand-800);
+  font-size: clamp(var(--slg-text-2xl), 4vw, 2.75rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.description {
+  color: var(--slg-color-text-secondary);
+  font-size: var(--slg-text-lg);
+  line-height: 1.65;
+}
+
+.emptyCard {
+  display: flex;
+  min-height: 13rem;
+  align-items: center;
+  gap: var(--slg-space-5);
+  border: 1px dashed var(--slg-color-border-default);
+  border-radius: var(--slg-radius-lg);
+  padding: var(--slg-space-6);
+  color: var(--slg-color-text-secondary);
+  background: var(--slg-color-surface-default);
+}
+
+.icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3.5rem;
+  border: 2px solid var(--slg-color-brand-600);
+  border-radius: var(--slg-radius-sm);
+  background: linear-gradient(var(--slg-color-brand-100) 0 0) 0.75rem 0.75rem / 1.5rem 0.25rem no-repeat,
+    linear-gradient(var(--slg-color-brand-100) 0 0) 0.75rem 1.45rem / 1.5rem 0.25rem no-repeat,
+    linear-gradient(var(--slg-color-brand-100) 0 0) 0.75rem 2.15rem / 1rem 0.25rem no-repeat;
+}
+
+.emptyCard h2 {
+  color: var(--slg-color-brand-800);
+  font-size: var(--slg-text-xl);
+  letter-spacing: -0.03em;
+}
+
+.emptyCard p {
+  max-width: 34rem;
+  margin-top: var(--slg-space-2);
+  line-height: 1.6;
+}
+
+.privacyNote {
+  display: flex;
+  gap: var(--slg-space-3);
+  border-left: 3px solid var(--slg-color-info-600);
+  padding: var(--slg-space-3) var(--slg-space-4);
+  color: var(--slg-color-text-secondary);
+  background: var(--slg-color-surface-subtle);
+  font-size: var(--slg-text-sm);
+  line-height: 1.6;
+}
+
+.noteDot {
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: var(--slg-color-info-600);
+}
+
+.backLink {
+  width: fit-content;
+  color: var(--slg-color-brand-700);
+  font-size: var(--slg-text-sm);
+  font-weight: 700;
+}
+
+.backLink:focus-visible {
+  outline: 3px solid var(--slg-color-focus);
+  outline-offset: 3px;
+  border-radius: var(--slg-radius-sm);
+}
+
+@media (max-width: 560px) {
+  .emptyCard {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

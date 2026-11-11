@@ -1,0 +1,112 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--slg-space-6);
+}
+
+.header {
+  display: flex;
+  width: 100%;
+  max-width: var(--slg-layout-max);
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.brand {
+  color: var(--slg-color-brand-800);
+  font-size: var(--slg-text-xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.brand:focus-visible {
+  outline: 3px solid var(--slg-color-focus);
+  outline-offset: 4px;
+  border-radius: var(--slg-radius-sm);
+}
+
+.scope {
+  color: var(--slg-color-text-secondary);
+  font-size: var(--slg-text-sm);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--slg-space-12) 0;
+}
+
+.card {
+  width: min(100%, 31rem);
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: var(--slg-radius-lg);
+  box-shadow: var(--slg-shadow-sm);
+  background: var(--slg-color-surface-default);
+  padding: clamp(var(--slg-space-6), 6vw, var(--slg-space-10));
+}
+
+.eyebrow {
+  color: var(--slg-color-brand-600);
+  font-size: var(--slg-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.card h1 {
+  margin-top: var(--slg-space-3);
+  color: var(--slg-color-brand-800);
+  font-size: var(--slg-text-2xl);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.description {
+  margin-top: var(--slg-space-3);
+  color: var(--slg-color-text-secondary);
+  line-height: 1.6;
+}
+
+.content {
+  margin-top: var(--slg-space-8);
+}
+
+.footer {
+  margin-top: var(--slg-space-6);
+  padding-top: var(--slg-space-5);
+  border-top: 1px solid var(--slg-color-border-default);
+  color: var(--slg-color-text-secondary);
+  font-size: var(--slg-text-sm);
+  line-height: 1.5;
+}
+
+.footer a {
+  color: var(--slg-color-brand-700);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.footer a:focus-visible {
+  outline: 3px solid var(--slg-color-focus);
+  outline-offset: 3px;
+  border-radius: var(--slg-radius-sm);
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: var(--slg-space-4);
+  }
+
+  .scope {
+    display: none;
+  }
+
+  .main {
+    align-items: flex-start;
+    padding: var(--slg-space-8) 0;
+  }
+}

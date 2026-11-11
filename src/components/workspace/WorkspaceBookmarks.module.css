@@ -1,0 +1,122 @@
+.page {
+  display: grid;
+  max-width: 68rem;
+  gap: var(--slg-space-8);
+}
+
+.header {
+  display: grid;
+  max-width: 48rem;
+  gap: var(--slg-space-3);
+}
+
+.eyebrow {
+  color: var(--slg-color-brand-600);
+  font-size: var(--slg-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.header h1,
+.card h2,
+.emptyState h2 {
+  color: var(--slg-color-brand-800);
+  letter-spacing: -0.035em;
+}
+
+.header h1 {
+  font-size: clamp(var(--slg-text-2xl), 4vw, 2.75rem);
+  line-height: 1.12;
+}
+
+.header > p:last-child,
+.notice,
+.emptyState,
+.message {
+  color: var(--slg-color-text-secondary);
+  line-height: 1.6;
+}
+
+.notice,
+.emptyState,
+.card {
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: var(--slg-radius-md);
+  background: var(--slg-color-surface-default);
+}
+
+.notice,
+.emptyState {
+  max-width: 48rem;
+  padding: var(--slg-space-5);
+}
+
+.emptyState {
+  display: grid;
+  gap: var(--slg-space-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--slg-space-4);
+}
+
+.card {
+  display: grid;
+  min-height: 10rem;
+  align-content: start;
+  gap: var(--slg-space-3);
+  padding: var(--slg-space-5);
+}
+
+.card h2 {
+  font-size: var(--slg-text-lg);
+}
+
+.type {
+  width: fit-content;
+  border-radius: 999px;
+  padding: var(--slg-space-1) var(--slg-space-2);
+  color: var(--slg-color-brand-700);
+  background: var(--slg-color-brand-100);
+  font-size: var(--slg-text-xs);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: var(--slg-space-3);
+  margin-top: auto;
+}
+
+.actions a,
+.actions button {
+  color: var(--slg-color-brand-700);
+  background: transparent;
+  font: inherit;
+  font-size: var(--slg-text-sm);
+  font-weight: 700;
+}
+
+.actions button {
+  border: 0;
+  cursor: pointer;
+}
+
+.actions button:disabled {
+  cursor: wait;
+  color: var(--slg-color-text-secondary);
+}
+
+.actions a:focus-visible,
+.actions button:focus-visible {
+  outline: 3px solid var(--slg-color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

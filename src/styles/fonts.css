@@ -1,0 +1,105 @@
+@font-face {
+  font-family: "saans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/saans_100_900_normal_67.woff2") format("woff2");
+}
+@font-face {
+  font-family: "M Saans Regular";
+  font-style: normal;
+  font-weight: 380;
+  font-display: swap;
+  src: url("/assets/fonts/M_Saans_Regular_380_normal_00.woff2") format("woff2");
+}
+@font-face {
+  font-family: "M Saans Regular Italic";
+  font-style: italic;
+  font-weight: 380;
+  font-display: swap;
+  src: url("/assets/fonts/M_Saans_Regular_Italic_380_italic_12.woff2") format("woff2");
+}
+@font-face {
+  font-family: "M Saans 456";
+  font-style: normal;
+  font-weight: 456;
+  font-display: swap;
+  src: url("/assets/fonts/M_Saans_456_456_normal_03.woff2") format("woff2");
+}
+@font-face {
+  font-family: "M Saans 600";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/M_Saans_600_600_normal_01.woff2") format("woff2");
+}
+@font-face {
+  font-family: "M Saans 652";
+  font-style: normal;
+  font-weight: 652;
+  font-display: swap;
+  src: url("/assets/fonts/M_Saans_652_652_normal_04.woff2") format("woff2");
+}
+@font-face {
+  font-family: "M Saans Medium Italic";
+  font-style: italic;
+  font-weight: 570;
+  font-display: swap;
+  src: url("/assets/fonts/M_Saans_Medium_Italic_570_italic_05.woff2") format("woff2");
+}
+@font-face {
+  font-family: "M Saans Heavy";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/assets/fonts/M_Saans_Heavy_900_normal_06.woff2") format("woff2");
+}
+@font-face {
+  font-family: "M Saans Heavy Italic";
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/assets/fonts/M_Saans_Heavy_Italic_900_italic_07.woff2") format("woff2");
+}
+@font-face {
+  font-family: "M Saans Variable Light";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/fonts/M_Saans_Variable_Light_300_normal_02.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Recital Regular";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/Recital_Regular_400_normal_08.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Recital Book";
+  font-style: normal;
+  font-weight: 450;
+  font-display: swap;
+  src: url("/assets/fonts/Recital_Book_450_normal_09.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Recital Italic";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/Recital_Italic_400_italic_11.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Recital Book Italic";
+  font-style: italic;
+  font-weight: 450;
+  font-display: swap;
+  src: url("/assets/fonts/Recital_Book_Italic_450_italic_10.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Saans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/saans_100_900_normal_67.woff2") format("woff2");
+}

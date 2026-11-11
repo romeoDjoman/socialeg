@@ -1,0 +1,42 @@
+diff --git a/socialeg_laravel/app/Http/Controllers/Api/UserExperienceController.php b/socialeg_laravel/app/Http/Controllers/Api/UserExperienceController.php
+--- a/socialeg_laravel/app/Http/Controllers/Api/UserExperienceController.php
++++ b/socialeg_laravel/app/Http/Controllers/Api/UserExperienceController.php
+@@ -5,6 +5,10 @@ namespace App\Http\Controllers\Api;
+ use App\Http\Controllers\Controller;
++use App\Models\Analysis;
+ use App\Models\LexiconEntry;
++use App\Models\LegalDocument;
++use App\Models\News;
+ use App\Models\Notification;
++use App\Models\Resource;
+ use App\Models\UserBookmark;
+ use Illuminate\Http\Request;
+@@ -39,6 +43,12 @@ class UserExperienceController extends Controller
+             'resourceId' => ['required', 'integer', 'min:1'],
+         ]);
+ 
++        abort_unless(
++            $this->resourceExists($data['resourceType'], $data['resourceId']),
++            422,
++            'Bookmark resource not found.',
++        );
++
+         $bookmark = UserBookmark::firstOrCreate([
+             'user_id' => $request->user()->id,
+             'resource_type' => $data['resourceType'],
+@@ -68,4 +78,14 @@ class UserExperienceController extends Controller
+         }
+         return $query->get();
+     }
++
++    private function resourceExists(string $resourceType, int $resourceId): bool
++    {
++        return match ($resourceType) {
++            'analysis' => Analysis::query()->whereKey($resourceId)->exists(),
++            'legal_document' => LegalDocument::query()->whereKey($resourceId)->exists(),
++            'resource' => Resource::query()->whereKey($resourceId)->exists(),
++            'news' => News::query()->whereKey($resourceId)->exists(),
++            default => false,
++        };
++    }
+ }

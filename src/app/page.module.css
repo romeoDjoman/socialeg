@@ -1,0 +1,278 @@
+.page {
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mainContainer {
+  width: min(100%, var(--slg-layout-max));
+  margin: 0 auto;
+  padding: 0 clamp(var(--slg-space-4), 5vw, var(--slg-space-12));
+  flex: 1;
+}
+
+.hero {
+  padding: clamp(3rem, 7vw, 6rem) 0 clamp(2rem, 5vw, 4rem);
+  display: grid;
+  gap: 1.5rem;
+  max-width: 54rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--slg-color-brand-600);
+  font-size: var(--slg-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  color: var(--slg-color-brand-800);
+  font-size: clamp(2.4rem, 5.5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.lead {
+  color: var(--slg-color-text-secondary);
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 44rem;
+}
+
+.heroActions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.ctaPrimary {
+  background: var(--slg-color-brand-800);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--slg-radius-md);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: opacity 0.15s ease;
+}
+
+.ctaPrimary:hover {
+  opacity: 0.92;
+}
+
+.ctaSecondary {
+  background: var(--slg-color-surface-default);
+  color: var(--slg-color-brand-800);
+  font-weight: 700;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--slg-radius-md);
+  text-decoration: none;
+  border: 1px solid var(--slg-color-border-default);
+  font-size: 1rem;
+  transition: all 0.15s ease;
+}
+
+.ctaSecondary:hover {
+  background: var(--slg-color-brand-100);
+  border-color: var(--slg-color-brand-600);
+}
+
+.statsSection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--slg-color-border-default);
+  border-bottom: 1px solid var(--slg-color-border-default);
+  margin-bottom: 4rem;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.statNumber {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--slg-color-brand-800);
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  color: var(--slg-color-text-secondary);
+  font-weight: 500;
+}
+
+.section {
+  padding: 3rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sectionHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sectionHeading h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: var(--slg-color-brand-800);
+  letter-spacing: -0.03em;
+}
+
+.sectionHeading p {
+  color: var(--slg-color-text-secondary);
+  font-size: 1.05rem;
+  max-width: 40rem;
+}
+
+.pathGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.pathCard {
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: var(--slg-radius-lg);
+  padding: 2.5rem;
+  background: var(--slg-color-surface-default);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: var(--slg-shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+
+.pathCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--slg-color-brand-600);
+  box-shadow: var(--slg-shadow-md);
+}
+
+.pathBadge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--slg-color-brand-600);
+  letter-spacing: 0.08em;
+}
+
+.pathTitle {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--slg-color-brand-800);
+  margin: 0.5rem 0 0.75rem;
+}
+
+.pathDescription {
+  color: var(--slg-color-text-secondary);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.featureList {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.featureList li {
+  font-size: 0.875rem;
+  color: var(--slg-color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.featureList li::before {
+  content: "✓";
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.pathAction {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--slg-color-brand-700);
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.pillarCard {
+  padding: 2rem;
+  border-radius: var(--slg-radius-md);
+  border: 1px solid var(--slg-color-border-default);
+  background: var(--slg-color-surface-default);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pillarCard h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--slg-color-brand-800);
+}
+
+.pillarCard p {
+  font-size: 0.9rem;
+  color: var(--slg-color-text-secondary);
+  line-height: 1.55;
+}
+
+.noticeBanner {
+  background: #f8fafc;
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: var(--slg-radius-md);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--slg-color-text-secondary);
+  margin-top: 2rem;
+}
+
+.noticeDot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: #16a34a;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .statsSection {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .pathGrid {
+    grid-template-columns: 1fr;
+  }
+  .pillarsGrid {
+    grid-template-columns: 1fr;
+  }
+}

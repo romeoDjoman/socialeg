@@ -1,0 +1,95 @@
+diff --git a/socialeg_laravel/app/Http/Controllers/Api/WorkspaceCaseController.php b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceCaseController.php
+--- a/socialeg_laravel/app/Http/Controllers/Api/WorkspaceCaseController.php
++++ b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceCaseController.php
+@@ -8,5 +8,4 @@ use App\Models\WorkspaceCase;
+ use App\Models\WorkspaceCaseParticipant;
+ use App\Models\User;
+ use Illuminate\Http\Request;
+-use Illuminate\Support\Facades\DB;
+ use Illuminate\Validation\Rule;
+@@ -16,14 +15,14 @@ class WorkspaceCaseController extends Controller
+     public function index(Request $request)
+     {
+         $user = $request->user();
+-        $organizationIds = $this->activeOrganizationIds($user);
++        $manageableOrganizationIds = $this->manageableOrganizationIds($user);
+         $participantCaseIds = WorkspaceCaseParticipant::query()
+             ->where('user_id', $user->id)
+             ->pluck('workspace_case_id');
+ 
+         return WorkspaceCase::query()
+-            ->where(function ($query) use ($user, $organizationIds, $participantCaseIds) {
++            ->where(function ($query) use ($user, $manageableOrganizationIds, $participantCaseIds) {
+                 $query->where('owner_user_id', $user->id)
+-                    ->orWhereIn('organization_id', $organizationIds)
++                    ->orWhereIn('organization_id', $manageableOrganizationIds)
+                     ->orWhereIn('id', $participantCaseIds);
+             })
+@@ -109,11 +108,11 @@ class WorkspaceCaseController extends Controller
+     private function requireView(User $user, WorkspaceCase $workspaceCase): void
+     {
+         $isOwner = $workspaceCase->owner_user_id === $user->id;
+-        $isOrganizationMember = $workspaceCase->organization_id && in_array($workspaceCase->organization_id, $this->activeOrganizationIds($user), true);
++        $isOrganizationManager = $workspaceCase->organization_id && in_array($workspaceCase->organization_id, $this->manageableOrganizationIds($user), true);
+         $isParticipant = WorkspaceCaseParticipant::query()
+             ->where('workspace_case_id', $workspaceCase->id)
+             ->where('user_id', $user->id)
+             ->exists();
+ 
+-        abort_unless($isOwner || $isOrganizationMember || $isParticipant, 403, 'Case access denied.');
++        abort_unless($isOwner || $isOrganizationManager || $isParticipant, 403, 'Case access denied.');
+     }
+@@ -128,8 +127,13 @@ class WorkspaceCaseController extends Controller
+             ->where('organization_id', $workspaceCase->organization_id)
+             ->where('user_id', $user->id)
+             ->where('status', 'active')
+-            ->whereIn('role', ['owner', 'rh_manager', 'authorized_representative'])
++            ->whereIn('role', ['owner', 'rh_manager'])
++            ->exists();
++        $isCaseOwner = WorkspaceCaseParticipant::query()
++            ->where('workspace_case_id', $workspaceCase->id)
++            ->where('user_id', $user->id)
++            ->where('access_level', 'owner')
+             ->exists();
+ 
+-        abort_unless($manager, 403, 'Case management access denied.');
++        abort_unless($manager || $isCaseOwner, 403, 'Case management access denied.');
+     }
+@@ -143,4 +147,14 @@ class WorkspaceCaseController extends Controller
+             ->pluck('organization_id')
+             ->all();
+     }
++
++    private function manageableOrganizationIds(User $user): array
++    {
++        return OrganizationMembership::query()
++            ->where('user_id', $user->id)
++            ->where('status', 'active')
++            ->whereIn('role', ['owner', 'rh_manager'])
++            ->pluck('organization_id')
++            ->all();
++    }
+ }
+diff --git a/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php
+--- a/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php
++++ b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php
+@@ -125,16 +125,17 @@ class WorkspaceDocumentController extends Controller
+     private function requireCaseAttachmentAccess(User $user, WorkspaceCase $workspaceCase): void
+     {
+         $isPersonalOwner = $workspaceCase->owner_user_id === $user->id;
+-        $isOrganizationMember = $workspaceCase->organization_id && OrganizationMembership::query()
++        $isOrganizationManager = $workspaceCase->organization_id && OrganizationMembership::query()
+             ->where('organization_id', $workspaceCase->organization_id)
+             ->where('user_id', $user->id)
+             ->where('status', 'active')
++            ->whereIn('role', ['owner', 'rh_manager'])
+             ->exists();
+         $isParticipant = WorkspaceCaseParticipant::query()
+             ->where('workspace_case_id', $workspaceCase->id)
+             ->where('user_id', $user->id)
+             ->exists();
+ 
+-        abort_unless($isPersonalOwner || $isOrganizationMember || $isParticipant, 403, 'Case access denied.');
++        abort_unless($isPersonalOwner || $isOrganizationManager || $isParticipant, 403, 'Case access denied.');
+     }
+ }

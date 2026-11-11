@@ -1,0 +1,587 @@
+diff --git a/socialeg_laravel/app/Http/Controllers/Api/WorkspaceContextController.php b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceContextController.php
+new file mode 100644
+--- /dev/null
++++ b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceContextController.php
+@@ -0,0 +1,113 @@
++<?php
++
++namespace App\Http\Controllers\Api;
++
++use App\Http\Controllers\Controller;
++use App\Models\Organization;
++use App\Models\OrganizationMembership;
++use App\Models\User;
++use Illuminate\Http\Request;
++use Illuminate\Validation\Rule;
++
++class WorkspaceContextController extends Controller
++{
++    public function index(Request $request)
++    {
++        $memberships = OrganizationMembership::query()
++            ->with('organization')
++            ->where('user_id', $request->user()->id)
++            ->where('status', 'active')
++            ->get();
++
++        $contexts = [[
++            'type' => 'personal',
++            'id' => 'personal:'.$request->user()->id,
++            'label' => trim($request->user()->first_name.' '.$request->user()->last_name) ?: $request->user()->email,
++        ]];
++
++        foreach ($memberships as $membership) {
++            $contexts[] = [
++                'type' => 'organization',
++                'id' => 'organization:'.$membership->organization_id,
++                'label' => $membership->organization->legal_name,
++                'role' => $membership->role,
++            ];
++        }
++
++        return response()->json(['data' => $contexts]);
++    }
++
++    public function organizations(Request $request)
++    {
++        return OrganizationMembership::query()
++            ->with('organization')
++            ->where('user_id', $request->user()->id)
++            ->where('status', 'active')
++            ->get();
++    }
++
++    public function storeOrganization(Request $request)
++    {
++        $data = $request->validate([
++            'legalName' => ['required', 'string', 'max:255'],
++            'identifier' => ['nullable', 'string', 'max:255'],
++        ]);
++
++        $organization = Organization::create([
++            'legal_name' => $data['legalName'],
++            'identifier' => $data['identifier'] ?? null,
++            'created_by_user_id' => $request->user()->id,
++        ]);
++
++        OrganizationMembership::create([
++            'organization_id' => $organization->id,
++            'user_id' => $request->user()->id,
++            'role' => 'owner',
++        ]);
++
++        return response()->json($organization, 201);
++    }
++
++    public function members(Request $request, Organization $organization)
++    {
++        $this->requireManager($request->user(), $organization);
++
++        return OrganizationMembership::query()
++            ->where('organization_id', $organization->id)
++            ->where('status', 'active')
++            ->get();
++    }
++
++    public function storeMember(Request $request, Organization $organization)
++    {
++        $this->requireManager($request->user(), $organization);
++
++        $data = $request->validate([
++            'userId' => ['required', 'integer', Rule::exists('users', 'id')],
++            'role' => ['required', Rule::in(['owner', 'rh_manager', 'authorized_representative'])],
++        ]);
++
++        $membership = OrganizationMembership::updateOrCreate(
++            [
++                'organization_id' => $organization->id,
++                'user_id' => $data['userId'],
++                'role' => $data['role'],
++            ],
++            ['status' => 'active', 'revoked_at' => null],
++        );
++
++        return response()->json($membership, 201);
++    }
++
++    private function requireManager(User $user, Organization $organization): void
++    {
++        $membership = OrganizationMembership::query()
++            ->where('organization_id', $organization->id)
++            ->where('user_id', $user->id)
++            ->where('status', 'active')
++            ->whereIn('role', ['owner', 'rh_manager'])
++            ->exists();
++
++        abort_unless($membership, 403, 'Organization access denied.');
++    }
++}
+diff --git a/socialeg_laravel/app/Http/Controllers/Api/WorkspaceCaseController.php b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceCaseController.php
+new file mode 100644
+--- /dev/null
++++ b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceCaseController.php
+@@ -0,0 +1,151 @@
++<?php
++
++namespace App\Http\Controllers\Api;
++
++use App\Http\Controllers\Controller;
++use App\Models\OrganizationMembership;
++use App\Models\WorkspaceCase;
++use App\Models\WorkspaceCaseParticipant;
++use App\Models\User;
++use Illuminate\Http\Request;
++use Illuminate\Validation\Rule;
++
++class WorkspaceCaseController extends Controller
++{
++    public function index(Request $request)
++    {
++        $user = $request->user();
++        $manageableOrganizationIds = $this->manageableOrganizationIds($user);
++        $participantCaseIds = WorkspaceCaseParticipant::query()
++            ->where('user_id', $user->id)
++            ->pluck('workspace_case_id');
++
++        return WorkspaceCase::query()
++            ->where(function ($query) use ($user, $manageableOrganizationIds, $participantCaseIds) {
++                $query->where('owner_user_id', $user->id)
++                    ->orWhereIn('organization_id', $manageableOrganizationIds)
++                    ->orWhereIn('id', $participantCaseIds);
++            })
++            ->latest()
++            ->get();
++    }
++
++    public function store(Request $request)
++    {
++        $data = $request->validate([
++            'scope' => ['required', Rule::in(['personal', 'organization'])],
++            'organizationId' => ['nullable', 'integer', Rule::exists('organizations', 'id')],
++            'title' => ['required', 'string', 'max:255'],
++            'description' => ['nullable', 'string', 'max:10000'],
++        ]);
++
++        if ($data['scope'] === 'organization') {
++            abort_if(empty($data['organizationId']), 422, 'An organization is required for this case.');
++            $this->requireOrganizationMember($request->user(), $data['organizationId']);
++        }
++
++        $case = WorkspaceCase::create([
++            'scope' => $data['scope'],
++            'owner_user_id' => $data['scope'] === 'personal' ? $request->user()->id : null,
++            'organization_id' => $data['scope'] === 'organization' ? $data['organizationId'] : null,
++            'created_by_user_id' => $request->user()->id,
++            'title' => $data['title'],
++            'description' => $data['description'] ?? null,
++        ]);
++
++        WorkspaceCaseParticipant::create([
++            'workspace_case_id' => $case->id,
++            'user_id' => $request->user()->id,
++            'access_level' => 'owner',
++        ]);
++
++        return response()->json($case, 201);
++    }
++
++    public function show(Request $request, WorkspaceCase $workspaceCase)
++    {
++        $this->requireView($request->user(), $workspaceCase);
++
++        return $workspaceCase->load('participants');
++    }
++
++    public function update(Request $request, WorkspaceCase $workspaceCase)
++    {
++        $this->requireManage($request->user(), $workspaceCase);
++
++        $data = $request->validate([
++            'title' => ['sometimes', 'string', 'max:255'],
++            'description' => ['nullable', 'string', 'max:10000'],
++            'status' => ['sometimes', Rule::in(['draft', 'submitted', 'in_review', 'closed'])],
++        ]);
++
++        $workspaceCase->fill($data);
++        if (($data['status'] ?? null) === 'submitted' && !$workspaceCase->submitted_at) {
++            $workspaceCase->submitted_at = now();
++        }
++        $workspaceCase->save();
++
++        return $workspaceCase;
++    }
++
++    public function storeParticipant(Request $request, WorkspaceCase $workspaceCase)
++    {
++        $this->requireManage($request->user(), $workspaceCase);
++
++        $data = $request->validate([
++            'userId' => ['required', 'integer', Rule::exists('users', 'id')],
++            'accessLevel' => ['required', Rule::in(['contributor', 'viewer'])],
++        ]);
++
++        $participant = WorkspaceCaseParticipant::updateOrCreate(
++            ['workspace_case_id' => $workspaceCase->id, 'user_id' => $data['userId']],
++            ['access_level' => $data['accessLevel']],
++        );
++
++        return response()->json($participant, 201);
++    }
++
++    private function requireView(User $user, WorkspaceCase $workspaceCase): void
++    {
++        $isOwner = $workspaceCase->owner_user_id === $user->id;
++        $isOrganizationManager = $workspaceCase->organization_id && in_array($workspaceCase->organization_id, $this->manageableOrganizationIds($user), true);
++        $isParticipant = WorkspaceCaseParticipant::query()
++            ->where('workspace_case_id', $workspaceCase->id)
++            ->where('user_id', $user->id)
++            ->exists();
++
++        abort_unless($isOwner || $isOrganizationManager || $isParticipant, 403, 'Case access denied.');
++    }
++
++    private function requireManage(User $user, WorkspaceCase $workspaceCase): void
++    {
++        if ($workspaceCase->scope === 'personal') {
++            abort_unless($workspaceCase->owner_user_id === $user->id, 403, 'Case access denied.');
++            return;
++        }
++
++        $manager = OrganizationMembership::query()
++            ->where('organization_id', $workspaceCase->organization_id)
++            ->where('user_id', $user->id)
++            ->where('status', 'active')
++            ->whereIn('role', ['owner', 'rh_manager'])
++            ->exists();
++        $isCaseOwner = WorkspaceCaseParticipant::query()
++            ->where('workspace_case_id', $workspaceCase->id)
++            ->where('user_id', $user->id)
++            ->where('access_level', 'owner')
++            ->exists();
++
++        abort_unless($manager || $isCaseOwner, 403, 'Case management access denied.');
++    }
++
++    private function requireOrganizationMember(User $user, int $organizationId): void
++    {
++        abort_unless(in_array($organizationId, $this->activeOrganizationIds($user), true), 403, 'Organization access denied.');
++    }
++
++    private function activeOrganizationIds(User $user): array
++    {
++        return OrganizationMembership::query()
++            ->where('user_id', $user->id)
++            ->where('status', 'active')
++            ->pluck('organization_id')
++            ->all();
++    }
++
++    private function manageableOrganizationIds(User $user): array
++    {
++        return OrganizationMembership::query()
++            ->where('user_id', $user->id)
++            ->where('status', 'active')
++            ->whereIn('role', ['owner', 'rh_manager'])
++            ->pluck('organization_id')
++            ->all();
++    }
++}
+diff --git a/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php
+new file mode 100644
+--- /dev/null
++++ b/socialeg_laravel/app/Http/Controllers/Api/WorkspaceDocumentController.php
+@@ -0,0 +1,140 @@
++<?php
++
++namespace App\Http\Controllers\Api;
++
++use App\Http\Controllers\Controller;
++use App\Models\OrganizationMembership;
++use App\Models\WorkspaceAccessGrant;
++use App\Models\WorkspaceCase;
++use App\Models\WorkspaceCaseParticipant;
++use App\Models\WorkspaceDocument;
++use App\Models\User;
++use Illuminate\Http\Request;
++use Illuminate\Validation\Rule;
++
++class WorkspaceDocumentController extends Controller
++{
++    public function index(Request $request)
++    {
++        $user = $request->user();
++        $sharedIds = WorkspaceAccessGrant::query()
++            ->where('resource_type', 'document')
++            ->where('recipient_user_id', $user->id)
++            ->where('status', 'active')
++            ->where(function ($query) {
++                $query->whereNull('expires_at')->orWhere('expires_at', '>', now());
++            })
++            ->pluck('resource_id');
++
++        return WorkspaceDocument::query()
++            ->where('owner_user_id', $user->id)
++            ->orWhereIn('id', $sharedIds)
++            ->latest()
++            ->get();
++    }
++
++    public function store(Request $request)
++    {
++        $data = $request->validate([
++            'workspaceCaseId' => ['nullable', 'integer', Rule::exists('workspace_cases', 'id')],
++            'storagePath' => ['required', 'string', 'max:2048'],
++            'originalName' => ['required', 'string', 'max:255'],
++            'mimeType' => ['required', 'string', 'max:255'],
++            'byteSize' => ['nullable', 'integer', 'min:0'],
++            'classification' => ['required', Rule::in(['restricted', 'confidential'])],
++        ]);
++
++        if (!empty($data['workspaceCaseId'])) {
++            $workspaceCase = WorkspaceCase::findOrFail($data['workspaceCaseId']);
++            $this->requireCaseAttachmentAccess($request->user(), $workspaceCase);
++        }
++
++        $document = WorkspaceDocument::create([
++            'workspace_case_id' => $data['workspaceCaseId'] ?? null,
++            'owner_user_id' => $request->user()->id,
++            'storage_path' => $data['storagePath'],
++            'original_name' => $data['originalName'],
++            'mime_type' => $data['mimeType'],
++            'byte_size' => $data['byteSize'] ?? null,
++            'classification' => $data['classification'],
++        ]);
++
++        return response()->json($document, 201);
++    }
++
++    public function show(Request $request, WorkspaceDocument $workspaceDocument)
++    {
++        $this->requireView($request->user(), $workspaceDocument);
++        return $workspaceDocument;
++    }
++
++    public function storeGrant(Request $request, WorkspaceDocument $workspaceDocument)
++    {
++        abort_unless($workspaceDocument->owner_user_id === $request->user()->id, 403, 'Document access denied.');
++
++        $data = $request->validate([
++            'recipientUserId' => ['required', 'integer', Rule::exists('users', 'id')],
++            'permission' => ['required', Rule::in(['read', 'contribute'])],
++            'expiresAt' => ['nullable', 'date'],
++        ]);
++
++        $grant = WorkspaceAccessGrant::create([
++            'granted_by_user_id' => $request->user()->id,
++            'recipient_user_id' => $data['recipientUserId'],
++            'resource_type' => 'document',
++            'resource_id' => $workspaceDocument->id,
++            'permission' => $data['permission'],
++            'expires_at' => $data['expiresAt'] ?? null,
++        ]);
++
++        return response()->json($grant, 201);
++    }
++
++    public function revokeGrant(Request $request, WorkspaceDocument $workspaceDocument, WorkspaceAccessGrant $workspaceAccessGrant)
++    {
++        abort_unless($workspaceDocument->owner_user_id === $request->user()->id, 403, 'Document access denied.');
++        abort_unless(
++            $workspaceAccessGrant->resource_type === 'document' &&
++            $workspaceAccessGrant->resource_id === $workspaceDocument->id,
++            404,
++        );
++
++        $workspaceAccessGrant->update(['status' => 'revoked', 'revoked_at' => now()]);
++        return response()->json($workspaceAccessGrant);
++    }
++
++    private function requireView(User $user, WorkspaceDocument $document): void
++    {
++        if ($document->owner_user_id === $user->id) {
++            return;
++        }
++
++        $grant = WorkspaceAccessGrant::query()
++            ->where('resource_type', 'document')
++            ->where('resource_id', $document->id)
++            ->where('recipient_user_id', $user->id)
++            ->where('status', 'active')
++            ->where(function ($query) {
++                $query->whereNull('expires_at')->orWhere('expires_at', '>', now());
++            })
++            ->exists();
++
++        abort_unless($grant, 403, 'Document access denied.');
++    }
++
++    private function requireCaseAttachmentAccess(User $user, WorkspaceCase $workspaceCase): void
++    {
++        $isPersonalOwner = $workspaceCase->owner_user_id === $user->id;
++        $isOrganizationManager = $workspaceCase->organization_id && OrganizationMembership::query()
++            ->where('organization_id', $workspaceCase->organization_id)
++            ->where('user_id', $user->id)
++            ->where('status', 'active')
++            ->whereIn('role', ['owner', 'rh_manager'])
++            ->exists();
++        $isParticipant = WorkspaceCaseParticipant::query()
++            ->where('workspace_case_id', $workspaceCase->id)
++            ->where('user_id', $user->id)
++            ->exists();
++
++        abort_unless($isPersonalOwner || $isOrganizationManager || $isParticipant, 403, 'Case access denied.');
++    }
++}
+diff --git a/socialeg_laravel/app/Http/Controllers/Api/UserExperienceController.php b/socialeg_laravel/app/Http/Controllers/Api/UserExperienceController.php
+new file mode 100644
+--- /dev/null
++++ b/socialeg_laravel/app/Http/Controllers/Api/UserExperienceController.php
+@@ -0,0 +1,72 @@
++<?php
++
++namespace App\Http\Controllers\Api;
++
++use App\Http\Controllers\Controller;
++use App\Models\Analysis;
++use App\Models\LexiconEntry;
++use App\Models\LegalDocument;
++use App\Models\News;
++use App\Models\Notification;
++use App\Models\Resource;
++use App\Models\UserBookmark;
++use Illuminate\Http\Request;
++use Illuminate\Validation\Rule;
++
++class UserExperienceController extends Controller
++{
++    public function notifications(Request $request)
++    {
++        return Notification::query()
++            ->where('user_id', $request->user()->id)
++            ->latest()
++            ->get();
++    }
++
++    public function markNotificationRead(Request $request, Notification $notification)
++    {
++        abort_unless($notification->user_id === $request->user()->id, 403, 'Notification access denied.');
++        $notification->update(['is_read' => true]);
++        return $notification;
++    }
++
++    public function bookmarks(Request $request)
++    {
++        return UserBookmark::query()
++            ->where('user_id', $request->user()->id)
++            ->latest()
++            ->get();
++    }
++
++    public function storeBookmark(Request $request)
++    {
++        $data = $request->validate([
++            'resourceType' => ['required', Rule::in(['analysis', 'legal_document', 'resource', 'news'])],
++            'resourceId' => ['required', 'integer', 'min:1'],
++        ]);
++
++        abort_unless(
++            $this->resourceExists($data['resourceType'], $data['resourceId']),
++            422,
++            'Bookmark resource not found.',
++        );
++
++        $bookmark = UserBookmark::firstOrCreate([
++            'user_id' => $request->user()->id,
++            'resource_type' => $data['resourceType'],
++            'resource_id' => $data['resourceId'],
++        ]);
++
++        return response()->json($bookmark, 201);
++    }
++
++    public function deleteBookmark(Request $request, UserBookmark $userBookmark)
++    {
++        abort_unless($userBookmark->user_id === $request->user()->id, 403, 'Bookmark access denied.');
++        $userBookmark->delete();
++        return response()->noContent();
++    }
++
++    public function lexicon(Request $request)
++    {
++        $query = LexiconEntry::query()->where('status', 'published')->orderBy('term');
++        if ($request->filled('query')) {
++            $query->where(function ($builder) use ($request) {
++                $term = $request->input('query');
++                $builder->where('term', 'ilike', '%'.$term.'%')
++                    ->orWhere('definition', 'ilike', '%'.$term.'%');
++            });
++        }
++        return $query->get();
++    }
++
++    private function resourceExists(string $resourceType, int $resourceId): bool
++    {
++        return match ($resourceType) {
++            'analysis' => Analysis::query()->whereKey($resourceId)->exists(),
++            'legal_document' => LegalDocument::query()->whereKey($resourceId)->exists(),
++            'resource' => Resource::query()->whereKey($resourceId)->exists(),
++            'news' => News::query()->whereKey($resourceId)->exists(),
++            default => false,
++        };
++    }
++}
+diff --git a/socialeg_laravel/routes/api.php b/socialeg_laravel/routes/api.php
+--- a/socialeg_laravel/routes/api.php
++++ b/socialeg_laravel/routes/api.php
+@@ -9,6 +9,10 @@ use App\Http\Controllers\Api\LegalDocumentController;
+ use App\Http\Controllers\Api\DocumentNodeController;
+ use App\Http\Controllers\Api\LegalArticleController;
+ use App\Http\Controllers\Api\AuthController;
++use App\Http\Controllers\Api\WorkspaceCaseController;
++use App\Http\Controllers\Api\WorkspaceContextController;
++use App\Http\Controllers\Api\WorkspaceDocumentController;
++use App\Http\Controllers\Api\UserExperienceController;
+ 
+ // Routes Publiques Auth
+ Route::post('/auth/local', [AuthController::class, 'login']);
+@@ -18,9 +22,33 @@ Route::post('/auth/reset-password', [AuthController::class, 'resetPassword']);
+ 
+ // Routes Protégées
+ Route::middleware('auth:sanctum')->group(function () {
++    Route::get('/contexts', [WorkspaceContextController::class, 'index']);
++    Route::get('/organizations', [WorkspaceContextController::class, 'organizations']);
++    Route::post('/organizations', [WorkspaceContextController::class, 'storeOrganization']);
++    Route::get('/organizations/{organization}/members', [WorkspaceContextController::class, 'members']);
++    Route::post('/organizations/{organization}/members', [WorkspaceContextController::class, 'storeMember']);
++
++    Route::get('/workspace-cases', [WorkspaceCaseController::class, 'index']);
++    Route::post('/workspace-cases', [WorkspaceCaseController::class, 'store']);
++    Route::get('/workspace-cases/{workspaceCase}', [WorkspaceCaseController::class, 'show']);
++    Route::patch('/workspace-cases/{workspaceCase}', [WorkspaceCaseController::class, 'update']);
++    Route::post('/workspace-cases/{workspaceCase}/participants', [WorkspaceCaseController::class, 'storeParticipant']);
++
++    Route::get('/workspace-documents', [WorkspaceDocumentController::class, 'index']);
++    Route::post('/workspace-documents', [WorkspaceDocumentController::class, 'store']);
++    Route::get('/workspace-documents/{workspaceDocument}', [WorkspaceDocumentController::class, 'show']);
++    Route::post('/workspace-documents/{workspaceDocument}/grants', [WorkspaceDocumentController::class, 'storeGrant']);
++    Route::patch('/workspace-documents/{workspaceDocument}/grants/{workspaceAccessGrant}', [WorkspaceDocumentController::class, 'revokeGrant']);
++
++    Route::get('/notifications', [UserExperienceController::class, 'notifications']);
++    Route::patch('/notifications/{notification}/read', [UserExperienceController::class, 'markNotificationRead']);
++    Route::get('/bookmarks', [UserExperienceController::class, 'bookmarks']);
++    Route::post('/bookmarks', [UserExperienceController::class, 'storeBookmark']);
++    Route::delete('/bookmarks/{userBookmark}', [UserExperienceController::class, 'deleteBookmark']);
++
+     Route::get('/user', function (Request $request) {
+         return clone $request->user();
+     });
+ 
+     Route::post('/fcm-token', [\App\Http\Controllers\Api\UserController::class, 'updateFcmToken']);
+@@ -40,5 +64,7 @@ Route::middleware('auth:sanctum')->group(function () {
+     Route::post('/subscription/checkout', [\App\Http\Controllers\Api\SubscriptionController::class, 'createCheckoutSession']);
+ });
+ 
++Route::get('/lexicon', [UserExperienceController::class, 'lexicon']);
++
+ // Stripe Webhook (Public)
+ Route::post('/stripe/webhook', [\App\Http\Controllers\Api\SubscriptionController::class, 'webhook']);

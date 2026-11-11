@@ -1,0 +1,222 @@
+.page {
+  display: grid;
+  max-width: 68rem;
+  gap: var(--slg-space-8);
+}
+
+.header,
+.listHeading,
+.formHeading {
+  display: grid;
+  gap: var(--slg-space-3);
+}
+
+.eyebrow,
+.sectionLabel {
+  color: var(--slg-color-brand-600);
+  font-size: var(--slg-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.header h1,
+.listHeading h2,
+.formHeading h2,
+.documentCard h3,
+.emptyState h3 {
+  color: var(--slg-color-brand-800);
+  letter-spacing: -0.035em;
+}
+
+.header h1 {
+  font-size: clamp(var(--slg-text-2xl), 4vw, 2.75rem);
+  line-height: 1.12;
+}
+
+.header > p:last-child {
+  max-width: 48rem;
+  color: var(--slg-color-text-secondary);
+  font-size: var(--slg-text-lg);
+  line-height: 1.6;
+}
+
+.notice,
+.form,
+.emptyState,
+.documentCard {
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: var(--slg-radius-md);
+  background: var(--slg-color-surface-default);
+}
+
+.notice,
+.emptyState {
+  max-width: 48rem;
+  padding: var(--slg-space-5);
+  color: var(--slg-color-text-secondary);
+  line-height: 1.6;
+}
+
+.form {
+  display: grid;
+  gap: var(--slg-space-5);
+  padding: var(--slg-space-6);
+}
+
+.formHeading {
+  grid-template-columns: 1fr auto;
+  align-items: start;
+}
+
+.formHeading h2,
+.listHeading h2 {
+  font-size: var(--slg-text-xl);
+}
+
+.neutralBadge,
+.documentMeta span {
+  width: fit-content;
+  border-radius: 999px;
+  padding: var(--slg-space-1) var(--slg-space-2);
+  color: var(--slg-color-brand-700);
+  background: var(--slg-color-brand-100);
+  font-size: var(--slg-text-xs);
+  font-weight: 700;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--slg-space-4);
+}
+
+.field > span {
+  display: block;
+  margin-bottom: var(--slg-space-2);
+  color: var(--slg-color-text-primary);
+  font-size: var(--slg-text-sm);
+  font-weight: 700;
+}
+
+.field em,
+.formFooter p,
+.documentCard p,
+.documentCard time,
+.message,
+.emptyState p {
+  color: var(--slg-color-text-secondary);
+  line-height: 1.5;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: var(--slg-radius-sm);
+  padding: var(--slg-space-3);
+  color: var(--slg-color-text-primary);
+  background: var(--slg-color-surface-default);
+  font: inherit;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.documentFooter a:focus-visible {
+  outline: 3px solid var(--slg-color-focus);
+  outline-offset: 2px;
+}
+
+.formFooter,
+.documentFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--slg-space-4);
+}
+
+.formFooter p {
+  max-width: 37rem;
+  font-size: var(--slg-text-sm);
+}
+
+.formFooter button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: var(--slg-radius-sm);
+  padding: var(--slg-space-3) var(--slg-space-4);
+  color: var(--slg-color-text-inverse);
+  background: var(--slg-color-brand-700);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.formFooter button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.message {
+  font-size: var(--slg-text-sm);
+}
+
+.listSection {
+  display: grid;
+  gap: var(--slg-space-5);
+}
+
+.documentGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--slg-space-4);
+}
+
+.documentCard {
+  display: grid;
+  min-height: 12.5rem;
+  align-content: start;
+  gap: var(--slg-space-3);
+  padding: var(--slg-space-5);
+}
+
+.documentMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--slg-space-2);
+}
+
+.documentCard h3 {
+  overflow-wrap: anywhere;
+  font-size: var(--slg-text-lg);
+}
+
+.documentCard p {
+  font-size: var(--slg-text-sm);
+}
+
+.documentFooter {
+  margin-top: auto;
+}
+
+.documentFooter time,
+.documentFooter a {
+  font-size: var(--slg-text-xs);
+}
+
+.documentFooter a {
+  color: var(--slg-color-brand-700);
+  font-weight: 700;
+}
+
+@media (max-width: 680px) {
+  .twoColumns,
+  .documentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formFooter,
+  .documentFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

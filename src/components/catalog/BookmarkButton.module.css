@@ -1,0 +1,33 @@
+.wrapper {
+  display: grid;
+  gap: var(--slg-space-2);
+  margin-top: auto;
+}
+
+.wrapper button {
+  width: fit-content;
+  border: 1px solid var(--slg-color-border-default);
+  border-radius: var(--slg-radius-sm);
+  padding: var(--slg-space-2) var(--slg-space-3);
+  color: var(--slg-color-brand-700);
+  background: var(--slg-color-surface-default);
+  font: inherit;
+  font-size: var(--slg-text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wrapper button:disabled {
+  cursor: default;
+  color: var(--slg-color-text-secondary);
+}
+
+.wrapper button:focus-visible {
+  outline: 3px solid var(--slg-color-focus);
+  outline-offset: 2px;
+}
+
+.wrapper span {
+  color: var(--slg-color-text-secondary);
+  font-size: var(--slg-text-xs);
+}
