@@ -26,6 +26,7 @@ class AuthStateProvider extends ChangeNotifier {
   Map<String, dynamic>? get currentUser => _currentUser;
   String? get token => _token;
   bool get isSubscribed => true; // Bypass subscription check for development/testing
+  bool get isAuthenticated => _token != null;
 
   AuthStateProvider() {
     checkAuth();

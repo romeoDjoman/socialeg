@@ -173,7 +173,7 @@ class _LegalReaderScreenState extends State<LegalReaderScreen> {
             Icon(LucideIcons.fileX,
                 size: 48, color: Colors.grey.withValues(alpha: 0.5)),
             const SizedBox(height: 16),
-            const Text('Aucun article trouvé pour ce document.',
+            Text('Aucun article trouvé pour ce document.',
                 style: TextStyle(color: Colors.grey[800])),
           ],
         ),

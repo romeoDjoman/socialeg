@@ -348,12 +348,16 @@ class _RegisterViewState extends State<_RegisterView> {
 
     final auth = context.read<AuthStateProvider>();
     try {
+      final names = _usernameController.text.trim().split(' ');
+      final firstName = names.isNotEmpty ? names.first : '';
+      final lastName = names.length > 1 ? names.sublist(1).join(' ') : ' ';
       final success = await auth.register(
-        _usernameController.text,
-        _emailController.text,
+        firstName,
+        lastName,
+        _emailController.text.trim(),
         _passwordController.text,
-        phoneNumber: _phoneNumber,
-        profileType: _selectedProfileType,
+        _selectedProfileType,
+        _phoneNumber.isNotEmpty ? {'phoneNumber': _phoneNumber} : null,
       );
 
       if (!mounted) return;
@@ -677,9 +681,9 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
     final auth = context.read<AuthStateProvider>();
     try {
       final success = await auth.resetPassword(
-        _codeController.text,
-        _passwordController.text,
-        _confirmPasswordController.text,
+        code: _codeController.text,
+        password: _passwordController.text,
+        passwordConfirmation: _confirmPasswordController.text,
       );
 
       if (!mounted) return;

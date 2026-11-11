@@ -10,6 +10,7 @@ class NewsProvider extends ChangeNotifier {
   String? _error;
 
   List<Map<String, dynamic>> get newsList => _newsList;
+  List<Map<String, dynamic>> get articles => _newsList;
   bool get isLoading => _isLoading;
   String? get error => _error;
 

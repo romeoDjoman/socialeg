@@ -245,7 +245,7 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
                                           size: 14, color: Colors.grey),
                                       const SizedBox(width: 4),
                                       Text(article['date'],
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               fontSize: 12,
                                               color: Colors.grey[800])),
                                     ],

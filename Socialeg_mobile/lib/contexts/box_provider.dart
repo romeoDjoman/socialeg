@@ -90,4 +90,46 @@ class BoxStateProvider extends ChangeNotifier {
     _saveToLocal();
     notifyListeners();
   }
+
+  // Backward-compatibility accessors for drawer/legacy components
+  int get totalItems => _bookmarks.length;
+
+  Map<String, List<Map<String, dynamic>>> get categories {
+    final Map<String, List<Map<String, dynamic>>> map = {
+      'news': [],
+      'resources': [],
+      'analyses': [],
+      'tools': [],
+      'articles': [],
+    };
+    for (var b in _bookmarks) {
+      final key = b.type == BookmarkType.news
+          ? 'news'
+          : b.type == BookmarkType.document
+              ? 'resources'
+              : b.type == BookmarkType.analysis
+                  ? 'analyses'
+                  : b.type == BookmarkType.tool
+                      ? 'tools'
+                      : 'articles';
+      map.putIfAbsent(key, () => []).add({
+        'id': b.itemId,
+        'title': b.title,
+        'description': b.subtitle,
+        'date': b.dateAdded.toIso8601String(),
+      });
+    }
+    return map;
+  }
+
+  void removeItem(dynamic id, String category) {
+    _bookmarks.removeWhere((b) => b.itemId.toString() == id.toString());
+    _saveToLocal();
+    notifyListeners();
+  }
+
+  List<Map<String, dynamic>> get folders => [];
+  void deleteFolder(dynamic folderId) {}
+  void removeItemFromFolder(dynamic folderId, dynamic itemId) {}
+  void createFolder(String name) {}
 }

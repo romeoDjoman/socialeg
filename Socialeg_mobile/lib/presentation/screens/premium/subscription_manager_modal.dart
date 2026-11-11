@@ -172,7 +172,7 @@ class _SubscriptionManagerModalState extends State<SubscriptionManagerModal> {
                     const SizedBox(height: 8),
                     Text(planNames[_subscription!['plan']] ?? '',
                         style: TextStyle(
-                            color: Colors.grey[800],
+                            color: const Color(0xFF424242),
                             fontSize: 16)),
                   ],
                 ),
@@ -210,7 +210,7 @@ class _SubscriptionManagerModalState extends State<SubscriptionManagerModal> {
                                   fontWeight: FontWeight.bold, fontSize: 16)),
                           Text(
                               '${planNames[_subscription!['plan']]} - ${planPrices[_subscription!['plan']]}',
-                              style: const TextStyle(color: Colors.grey[800])),
+                              style: const TextStyle(color: const Color(0xFF424242))),
                         ],
                       ),
                     ),
@@ -247,7 +247,7 @@ class _SubscriptionManagerModalState extends State<SubscriptionManagerModal> {
                               style: const TextStyle(
                                   fontWeight: FontWeight.bold, fontSize: 16)),
                           Text(formattedEndDate,
-                              style: const TextStyle(color: Colors.grey[800])),
+                              style: const TextStyle(color: const Color(0xFF424242))),
                           if (!isCancelled)
                             Text(
                                 'Dans $daysRemaining jour${daysRemaining > 1 ? 's' : ''}',
@@ -294,7 +294,7 @@ class _SubscriptionManagerModalState extends State<SubscriptionManagerModal> {
                             Text(
                                 'Vous gardez l\'accès Premium jusqu\'au $formattedEndDate',
                                 style: TextStyle(
-                                    color: Colors.grey[800],
+                                    color: const Color(0xFF424242),
                                     fontSize: 14)),
                           ],
                         ),
@@ -332,7 +332,7 @@ class _SubscriptionManagerModalState extends State<SubscriptionManagerModal> {
                               Expanded(
                                   child: Text(benefit,
                                       style: const TextStyle(
-                                          color: Colors.grey[800], fontSize: 14))),
+                                          color: const Color(0xFF424242), fontSize: 14))),
                             ],
                           ),
                         )),
@@ -368,7 +368,7 @@ class _SubscriptionManagerModalState extends State<SubscriptionManagerModal> {
               TextButton(
                 onPressed: () => Navigator.pop(context),
                 child:
-                    const Text('Fermer', style: TextStyle(color: Colors.grey[800])),
+                    const Text('Fermer', style: TextStyle(color: const Color(0xFF424242))),
               ),
             ],
           ),
@@ -403,7 +403,7 @@ class _SubscriptionManagerModalState extends State<SubscriptionManagerModal> {
             const Text(
               'Vous perdrez l\'accès aux documents Premium après la fin de votre période d\'abonnement actuelle.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey[800]),
+              style: TextStyle(color: const Color(0xFF424242)),
             ),
             const SizedBox(height: 24),
             SizedBox(

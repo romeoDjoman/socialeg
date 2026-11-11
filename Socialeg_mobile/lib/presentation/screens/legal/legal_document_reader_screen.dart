@@ -195,7 +195,7 @@ class _LegalDocumentReaderScreenState extends State<LegalDocumentReaderScreen> {
                );
                return IconButton(
                  icon: Icon(
-                   isBookmarked ? LucideIcons.bookmarkCheck : LucideIcons.bookmark,
+                   isBookmarked ? Icons.bookmark : LucideIcons.bookmark,
                    color: isBookmarked ? Theme.of(context).primaryColor : textColor,
                  ),
                  onPressed: () {

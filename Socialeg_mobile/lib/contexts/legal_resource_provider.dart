@@ -21,6 +21,49 @@ class LegalResourceProvider extends ChangeNotifier {
   List<LegalArticle> _unattachedArticles = [];
   int? _selectedNodeId;
 
+  Set<int> _cachedDocIds = {};
+  Set<int> get cachedDocIds => _cachedDocIds;
+
+  bool isDocumentCached(int id) => _cachedDocIds.contains(id);
+
+  LegalResourceProvider() {
+    checkCachedDocuments();
+  }
+
+  Future<void> checkCachedDocuments() async {
+    try {
+      final cached = await OfflineService.getAllCachedDocuments();
+      _cachedDocIds = cached.map((e) => e['id'] as int).toSet();
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<void> cacheDocumentOffline(LegalDocument document) async {
+    try {
+      final nodes = await _service.getInteractiveDocumentTree(document.id);
+      final allArticles =
+          await _service.getArticlesForDocument(document.id, size: 5000);
+      await OfflineService.cacheDocument(document, {
+        'nodes': nodes.map((n) => n.toJson()).toList(),
+        'articles': allArticles.map((a) => a.toJson()).toList(),
+      });
+      _cachedDocIds.add(document.id);
+      notifyListeners();
+    } catch (e) {
+      debugPrint("Error caching document: $e");
+    }
+  }
+
+  Future<void> removeDocumentFromCache(int id) async {
+    try {
+      await OfflineService.removeCachedDocument(id);
+      _cachedDocIds.remove(id);
+      notifyListeners();
+    } catch (e) {
+      debugPrint("Error removing cached document: $e");
+    }
+  }
+
   List<LegalDocument> get documents => _documents;
   List<ResourceModel> get resources => _resources;
 

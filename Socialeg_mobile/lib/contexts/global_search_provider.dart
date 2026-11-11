@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../core/api_constants.dart';
 import '../core/services/api_client.dart';
 import '../core/models/legal_models.dart';
+import '../core/services/offline_service.dart';
 import 'news_provider.dart';
 import 'tools_provider.dart';
 import 'legal_resource_provider.dart';

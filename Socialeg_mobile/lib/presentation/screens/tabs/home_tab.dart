@@ -475,7 +475,7 @@ class _HomeTabState extends State<HomeTab> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => NewsDetailScreen(article: article),
+                          builder: (_) => NewsDetailScreen(news: article),
                         ),
                       );
                     },
