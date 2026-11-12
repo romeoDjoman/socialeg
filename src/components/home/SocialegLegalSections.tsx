@@ -16,17 +16,6 @@ function SearchIcon() {
   );
 }
 
-function CalendarIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-      <line x1="16" y1="2" x2="16" y2="6" />
-      <line x1="8" y1="2" x2="8" y2="6" />
-      <line x1="3" y1="10" x2="21" y2="10" />
-    </svg>
-  );
-}
-
 function LegalCodexIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -636,68 +625,107 @@ export interface SocialegCorpusSectionProps {
 }
 
 export function SocialegCorpusSection({ legalDocuments = [] }: SocialegCorpusSectionProps) {
-  const router = useRouter();
-  const [chronoQuery, setChronoQuery] = useState("");
-
-  const handleChronoSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (chronoQuery.trim()) {
-      router.push(`/textes?q=${encodeURIComponent(chronoQuery.trim())}`);
-    } else {
-      router.push("/textes");
-    }
-  };
-
   const defaultKeyTexts = [
     {
       badge: "CODE OFFICIEL",
       ref: "Loi n° 2015-532",
       title: "Code du Travail Ivoirien",
-      desc: "Cadre légal des relations individuelles et collectives de travail en République de Côte d'Ivoire.",
+      desc: "Cadre légal des relations individuelles et collectives de travail, contrats, durée du travail et représentation du personnel.",
       date: "Promulguée le 20 juillet 2015",
       status: "En vigueur",
       href: "/textes/1",
     },
     {
-      badge: "DÉCRET D'APPLICATION",
-      ref: "Décret n° 2017-210",
-      title: "Barème des Indemnités de Licenciement",
-      desc: "Fixation des pourcentages légaux de rupture (30%, 35%, 40%) et assiette salariale de calcul.",
-      date: "Promulgué le 30 mars 2017",
-      status: "En vigueur",
-      href: "/textes/2",
-    },
-    {
       badge: "ACCORD PARITAIRE",
-      ref: "CCN de 1977",
+      ref: "CCN de 1977 & avenants",
       title: "Convention Collective Interprofessionnelle",
-      desc: "Accords nationaux applicables à l'ensemble des entreprises et salariés du secteur privé.",
+      desc: "Normes conventionnelles nationales applicables à l'ensemble des branches d'activités et entreprises privées.",
       date: "En vigueur depuis le 20 juillet 1977",
       status: "En vigueur",
       href: "/textes/3",
     },
     {
-      badge: "DÉCRET SALARIAL",
-      ref: "Décret n° 2023-125",
+      badge: "DÉCRET DU SMIG",
+      ref: "Décret n° 2023-954",
       title: "Revalorisation du SMIG à 75 000 FCFA",
-      desc: "Minimum légal garanti obligatoire et contrôle strict de conformité sur les bulletins de paie.",
+      desc: "Fixation du salaire minimum interprofessionnel garanti et contrôle strict de conformité sur la paie.",
       date: "Promulgué le 22 février 2023",
+      status: "En vigueur",
+      href: "/textes",
+    },
+    {
+      badge: "DÉCRET D'APPLICATION",
+      ref: "Décret n° 2017-007",
+      title: "Barème des Indemnités de Licenciement",
+      desc: "Fixation des pourcentages légaux de rupture (30%, 35%, 40%) et assiette salariale de calcul de fin de contrat.",
+      date: "Promulgué le 11 janvier 2017",
+      status: "En vigueur",
+      href: "/textes/2",
+    },
+    {
+      badge: "PRÉVOYANCE SOCIALE",
+      ref: "Loi n° 99-477",
+      title: "Code de Prévoyance Sociale (CNPS)",
+      desc: "Régime général de prévoyance sociale : prestations familiales, accidents du travail et pensions de retraite.",
+      date: "Promulguée le 2 août 1999",
+      status: "En vigueur",
+      href: "/textes",
+    },
+    {
+      badge: "COUVERTURE SOCIALE",
+      ref: "Décret n° 2019-980",
+      title: "Régime Social des Indépendants (RSTI)",
+      desc: "Obligations et modalités de couverture sociale obligatoire des travailleurs indépendants et professions libérales.",
+      date: "Promulgué le 20 novembre 2019",
       status: "En vigueur",
       href: "/textes",
     },
   ];
 
+  const getSmartFallbackDesc = (title: string) => {
+    const t = title.toLowerCase();
+    if (t.includes("code du travail")) {
+      return "Cadre légal fondamental des relations individuelles et collectives de travail en Côte d'Ivoire.";
+    }
+    if (t.includes("convention collective")) {
+      return "Accords paritaires et normes conventionnelles applicables aux entreprises et salariés du secteur privé.";
+    }
+    if (t.includes("salaires minima") || t.includes("smig") || t.includes("barème")) {
+      return "Grille officielle des salaires minima conventionnels et barème d'indemnités de fin de contrat.";
+    }
+    if (t.includes("travaux dangereux") || t.includes("enfants")) {
+      return "Réglementation relative à la protection, santé et interdiction de travaux dangereux pour les mineurs.";
+    }
+    if (t.includes("prévoyance") || t.includes("cnps")) {
+      return "Régime général de prévoyance sociale, pensions, accidents du travail et prestations familiales.";
+    }
+    return "Publication officielle homologuée et réglementation en vigueur en République de Côte d'Ivoire.";
+  };
+
   const textsToShow =
     legalDocuments.length > 0
-      ? legalDocuments.slice(0, 4).map((doc, idx) => ({
-          badge: doc.type?.toUpperCase() || defaultKeyTexts[idx]?.badge || "TEXTE OFFICIEL",
-          ref: doc.type || defaultKeyTexts[idx]?.ref || "Texte légal",
-          title: doc.title,
-          desc: doc.description || defaultKeyTexts[idx]?.desc || "Publication officielle codifiée de référence.",
-          date: doc.officialSource || defaultKeyTexts[idx]?.date || "Journal Officiel de Côte d'Ivoire",
-          status: "En vigueur",
-          href: `/textes/${doc.id}`,
-        }))
+      ? legalDocuments.slice(0, 6).map((doc, idx) => {
+          const typeBadge = doc.type ? doc.type.toUpperCase() : (defaultKeyTexts[idx]?.badge || "TEXTE OFFICIEL");
+          const statusText = doc.status
+            ? (doc.status === "in_force" || doc.status.toLowerCase().includes("vigueur") ? "En vigueur" : doc.status)
+            : "En vigueur";
+          const formattedDate = formatContentDate(doc.promulgationDate);
+          const dateText = formattedDate
+            ? `Promulgué le ${formattedDate}`
+            : (doc.officialSource || defaultKeyTexts[idx]?.date || "Journal Officiel de Côte d'Ivoire");
+          const descText = doc.description && doc.description.trim().length > 0
+            ? doc.description
+            : getSmartFallbackDesc(doc.title);
+
+          return {
+            badge: typeBadge,
+            title: doc.title,
+            desc: descText,
+            date: dateText,
+            status: statusText,
+            href: `/textes/${doc.id}`,
+          };
+        })
       : defaultKeyTexts;
 
   return (
@@ -715,100 +743,35 @@ export function SocialegCorpusSection({ legalDocuments = [] }: SocialegCorpusSec
         </Link>
       </div>
 
-      <div className={styles.corpusLayout}>
-        {/* GRILLE 2X2 DES TEXTES MAJEURS */}
-        <div className={styles.corpusGrid}>
-          {textsToShow.map((item, idx) => (
-            <Link key={idx} href={item.href} className={styles.corpusCard}>
-              <div className={styles.corpusCardTop}>
-                <span className={styles.corpusCardBadge}>{item.badge}</span>
-                <span className={styles.corpusCardStatus}>
-                  <span className={styles.statusDot} />
-                  {item.status}
-                </span>
+      <div className={styles.corpusGrid}>
+        {textsToShow.map((item, idx) => (
+          <Link key={idx} href={item.href} className={styles.corpusCard}>
+            <div className={styles.corpusCardTop}>
+              <span className={styles.corpusCardBadge}>{item.badge}</span>
+              <span className={styles.corpusCardStatus}>
+                <span className={styles.statusDot} />
+                {item.status}
+              </span>
+            </div>
+
+            <div className={styles.corpusCardBody}>
+              <div className={styles.corpusCardIcon}>
+                <LegalCodexIcon />
               </div>
-
-              <div className={styles.corpusCardBody}>
-                <div className={styles.corpusCardIcon}>
-                  <LegalCodexIcon />
-                </div>
-                <div>
-                  <h3 className={styles.corpusCardRef}>{item.ref}</h3>
-                  <h4 className={styles.corpusCardDocTitle}>{item.title}</h4>
-                  <p className={styles.corpusCardDesc}>{item.desc}</p>
-                </div>
+              <div className={styles.corpusCardContent}>
+                <h3 className={styles.corpusCardDocTitle}>{item.title}</h3>
+                <p className={styles.corpusCardDesc}>{item.desc}</p>
               </div>
-
-              <div className={styles.corpusCardFooter}>
-                <span className={styles.corpusCardDate}>{item.date}</span>
-                <span className={styles.corpusCardAction}>
-                  Accéder au texte →
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        {/* PANNEAU VEILLE PAR MILLÉSIME & DATE */}
-        <div className={styles.chronoPanel}>
-          <div className={styles.chronoPanelHeader}>
-            <div className={styles.chronoIcon}>
-              <ScaleEmblemIcon />
             </div>
-            <div>
-              <h3 className={styles.chronoTitle}>Recherche par millésime &amp; parution</h3>
-              <p className={styles.chronoDesc}>
-                Retrouvez un texte officiel par son année ou référence de Journal Officiel.
-              </p>
-            </div>
-          </div>
 
-          <form onSubmit={handleChronoSubmit} className={styles.chronoForm}>
-            <label htmlFor="chrono-search-input" className={styles.chronoLabel}>
-              Année ou date de parution :
-            </label>
-            <div className={styles.chronoInputRow}>
-              <input
-                id="chrono-search-input"
-                type="text"
-                value={chronoQuery}
-                onChange={(e) => setChronoQuery(e.target.value)}
-                placeholder="Ex. : 2023, 2017 ou 20/07/2015"
-                className={styles.chronoInput}
-              />
-              <button
-                type="button"
-                className={styles.chronoQuickBtn}
-                title="Date du jour"
-                aria-label="Insérer la date du jour"
-                onClick={() => setChronoQuery("2025")}
-              >
-                <CalendarIcon />
-              </button>
-              <button type="submit" className={styles.chronoSubmitBtn} aria-label="Filtrer par millésime">
-                <SearchIcon />
-              </button>
+            <div className={styles.corpusCardFooter}>
+              <span className={styles.corpusCardDate}>{item.date}</span>
+              <span className={styles.corpusCardAction}>
+                Accéder au texte →
+              </span>
             </div>
-          </form>
-
-          <div className={styles.chronoShortcuts}>
-            <span className={styles.chronoShortcutsTitle}>Grands jalons législatifs :</span>
-            <div className={styles.chronoButtons}>
-              <button type="button" onClick={() => setChronoQuery("2023")} className={styles.chronoBtn}>
-                2023 (SMIG)
-              </button>
-              <button type="button" onClick={() => setChronoQuery("2017")} className={styles.chronoBtn}>
-                2017 (Licenciement)
-              </button>
-              <button type="button" onClick={() => setChronoQuery("2015")} className={styles.chronoBtn}>
-                2015 (Code Travail)
-              </button>
-              <button type="button" onClick={() => setChronoQuery("1977")} className={styles.chronoBtn}>
-                1977 (Convention)
-              </button>
-            </div>
-          </div>
-        </div>
+          </Link>
+        ))}
       </div>
     </section>
   );
