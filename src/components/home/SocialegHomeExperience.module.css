@@ -5,6 +5,15 @@
   width: 100%;
 }
 
+.sectionHeadingLegifrance {
+  font-family: var(--font-saans, "saans", -apple-system, sans-serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.02em;
+}
+
 /* SECTION LATEST & FLASH INSPIRÉE DE MOBBIN DISCOVER SITES */
 .latestContainer {
   width: 100%;

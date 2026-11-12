@@ -2,6 +2,12 @@ import Link from "next/link";
 import { PublicHeader } from "@/components/layouts/PublicHeader";
 import { PublicFooter } from "@/components/layouts/PublicFooter";
 import { SocialegHomeExperience } from "@/components/home/SocialegHomeExperience";
+import {
+  LegifranceSearchHero,
+  LegifranceJorfSection,
+  LegifranceHelpSection,
+  LegifranceSubscribeBanner,
+} from "@/components/home/LegifranceHomeSections";
 import { laravelApi } from "@/server/laravel/client";
 import styles from "./page.module.css";
 
@@ -60,47 +66,11 @@ export default async function Home() {
       <PublicHeader />
 
       <main className={styles.mainContainer}>
-        {/* GRAND HERO SÉMANTIQUE H1 & PROPOSITION DE VALEUR */}
-        <section className={styles.grandHero} aria-labelledby="hero-title">
-          <span className={styles.heroEyebrow}>
-            <span className={styles.heroEyebrowDot} aria-hidden="true" />
-            DROIT DU TRAVAIL &amp; PRÉVOYANCE SOCIALE • CÔTE D&apos;IVOIRE
-          </span>
+        {/* 1. BLOC RECHERCHER SUR SOCIALEG (LÉGIFRANCE IMAGE 1) */}
+        <LegifranceSearchHero />
 
-          <h1 id="hero-title" className={styles.heroTitle}>
-            La plateforme de référence du droit social ivoirien.
-          </h1>
-
-          <p className={styles.heroSubtitle}>
-            Accédez à 47 textes officiels codifiés, estimez vos indemnités légales
-            et sécurisez vos relations professionnelles grâce à nos simulateurs et
-            analyses certifiés.
-          </p>
-
-          <div className={styles.heroActions}>
-            <Link href="/outils#simulateur" className={styles.heroPrimaryBtn}>
-              Estimer mes indemnités →
-            </Link>
-            <Link href="/textes" className={styles.heroSecondaryBtn}>
-              Consulter les textes officiels
-            </Link>
-          </div>
-
-          <div className={styles.heroTrust} aria-label="Garanties officielles">
-            <span className={styles.heroTrustItem}>
-              <span className={styles.heroTrustCheck}>✓</span>
-              <span>47 textes &amp; décrets codifiés</span>
-            </span>
-            <span className={styles.heroTrustItem}>
-              <span className={styles.heroTrustCheck}>✓</span>
-              <span>Simulateurs certifiés Loi 2015-532</span>
-            </span>
-            <span className={styles.heroTrustItem}>
-              <span className={styles.heroTrustCheck}>✓</span>
-              <span>Confidentialité totale des données salariales</span>
-            </span>
-          </div>
-        </section>
+        {/* 2. LE JOURNAL OFFICIEL & TEXTES DE RÉFÉRENCE (LÉGIFRANCE IMAGE 1) */}
+        <LegifranceJorfSection legalDocuments={legalDocuments} />
 
         {/* COMPOSANT MAÎTRE EXPLORER & SHOWCASE ALIMENTÉ PAR LES VRAIES DONNÉES DE LA BDD */}
         <SocialegHomeExperience
@@ -258,6 +228,12 @@ export default async function Home() {
             </div>
           </div>
         </section>
+
+        {/* 6. L'AIDE SOCIALEG (LÉGIFRANCE IMAGE 2) */}
+        <LegifranceHelpSection />
+
+        {/* 7. ABONNEZ-VOUS AU JOURNAL OFFICIEL & ALERTES (LÉGIFRANCE IMAGE 2) */}
+        <LegifranceSubscribeBanner />
       </main>
 
       <PublicFooter />

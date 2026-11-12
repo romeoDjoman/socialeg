@@ -579,10 +579,191 @@ export function SocialegHomeExperience({
 
   return (
     <div className={styles.wrapper}>
-      {/* 1. SOCIALEG EXPLORER (4 COLONNES AVEC EFFET DIMMING SUR HOVER) */}
+      {/* 1. SECTION LES ACTUALITÉS SOCIALEG (STYLE LÉGIFRANCE IMAGE 1 + CARDS SOCIALEG) */}
+      <section className={styles.latestContainer} aria-labelledby="actualites-heading">
+        <h2 id="actualites-heading" className={styles.sectionHeadingLegifrance}>
+          Les actualités Socialeg
+        </h2>
+
+        {/* BANDEAU FLASH INFO */}
+        <div className={styles.flashBanner}>
+          <div className={styles.flashContent}>
+            <span className={styles.flashBadge}>FLASH</span>
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {flashNews.title} —{" "}
+              <Link href={`/actualites/${flashNews.id}`} className={styles.flashLink}>
+                Consulter la note officielle
+              </Link>
+            </span>
+          </div>
+
+          <Link href="/actualites" className={styles.flashAllLink}>
+            <span>Toutes les actualités</span>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+              <path
+                d="M4 10h12M11 5l5 5-5 5"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
+        </div>
+
+        {/* BARRE D'ONGLETS : ACTUALITÉ, TEXTES OFFICIELS, ANALYSES, FICHES PRATIQUES, OUTILS & SIMULATEURS */}
+        <div className={styles.filterBar}>
+          <nav aria-label="Catégories des publications" className={styles.tabs}>
+            <button
+              type="button"
+              onClick={() => setActiveTab("actualites")}
+              className={`${styles.tabButton} ${activeTab === "actualites" ? styles.tabButtonActive : ""}`}
+            >
+              Actualité
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("textes")}
+              className={`${styles.tabButton} ${activeTab === "textes" ? styles.tabButtonActive : ""}`}
+            >
+              Textes officiels
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("analyses")}
+              className={`${styles.tabButton} ${activeTab === "analyses" ? styles.tabButtonActive : ""}`}
+            >
+              Analyses
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("fiches")}
+              className={`${styles.tabButton} ${activeTab === "fiches" ? styles.tabButtonActive : ""}`}
+            >
+              Fiches Pratiques
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("outils")}
+              className={`${styles.tabButton} ${activeTab === "outils" ? styles.tabButtonActive : ""}`}
+            >
+              Outils &amp; Simulateurs
+            </button>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setShowFilterPills((prev) => !prev)}
+            className={styles.filterTrigger}
+            aria-expanded={showFilterPills}
+          >
+            <FilterIcon />
+            <span>Filtrer</span>
+          </button>
+        </div>
+
+        {/* TIROIR DE FILTRES THÉMATIQUES OPTIONNEL (POUR LES GRILLES DE CONTENU) */}
+        {showFilterPills && (
+          <div className={styles.filterPills} role="group" aria-label="Filtrer par grand domaine">
+            <button
+              type="button"
+              className={`${styles.filterPill} ${selectedDomain === "all" ? styles.filterPillActive : ""}`}
+              onClick={() => setSelectedDomain("all")}
+            >
+              Tous les domaines
+            </button>
+            <button
+              type="button"
+              className={`${styles.filterPill} ${selectedDomain === "travail" ? styles.filterPillActive : ""}`}
+              onClick={() => setSelectedDomain("travail")}
+            >
+              Droit du Travail
+            </button>
+            <button
+              type="button"
+              className={`${styles.filterPill} ${selectedDomain === "prevoyance" ? styles.filterPillActive : ""}`}
+              onClick={() => setSelectedDomain("prevoyance")}
+            >
+              Prévoyance &amp; CNPS
+            </button>
+            <button
+              type="button"
+              className={`${styles.filterPill} ${selectedDomain === "procedure" ? styles.filterPillActive : ""}`}
+              onClick={() => setSelectedDomain("procedure")}
+            >
+              Procédures &amp; Rupture
+            </button>
+          </div>
+        )}
+
+        {/* EN-TÊTE D'ONGLET UNIFIÉ AVEC TITRE ET DESCRIPTION UX/UI */}
+        <div className={styles.tabIntro}>
+          <div className={styles.tabIntroContent}>
+            <h3 className={styles.tabIntroTitle}>{tabsMetadata[activeTab].title}</h3>
+            <p className={styles.tabIntroDescription}>{tabsMetadata[activeTab].description}</p>
+          </div>
+          <span className={styles.tabCountPill}>
+            {currentTabCards.length} {currentTabCards.length > 1 ? "publications" : "publication"}
+          </span>
+        </div>
+
+        {/* GRILLE UNIFIÉE DE CARTES DU STYLE MOBBIN */}
+        <div className={styles.cardsGrid}>
+          {currentTabCards.map((item) => (
+            <article key={item.id} className={styles.card}>
+              <Link href={item.href} className="absolute inset-0 z-10" aria-label={item.title}>
+                <span className="sr-only">{item.title}</span>
+              </Link>
+
+              {/* Cadre de prévisualisation visuelle type Mobbin */}
+              <div className={styles.previewFrame}>
+                <div className={styles.previewTop}>
+                  <span className={styles.previewBadge}>{item.badge}</span>
+                  <span className={styles.previewTag}>{item.tag}</span>
+                </div>
+
+                <div className={styles.previewContent}>
+                  <h3 className={styles.previewTitle}>{item.title}</h3>
+                  <p className={styles.previewSummary}>{item.summary}</p>
+                </div>
+
+                <div className={styles.previewBottom}>
+                  <span className={styles.actionLink}>
+                    <span>{item.actionLabel}</span>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      className={styles.actionArrow}
+                    >
+                      <path
+                        d="M3 10h13M10.5 4.5 16 10l-5.5 5.5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span className={styles.previewRef}>{item.ref}</span>
+                </div>
+              </div>
+
+              {/* Titre et sous-titre sous la carte */}
+              <div className={styles.cardMeta}>
+                <h4 className={styles.metaTitle}>{item.title}</h4>
+                <p className={styles.metaSubtitle}>{item.subtitle}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. SOCIALEG EXPLORER (4 COLONNES AVEC EFFET DIMMING SUR HOVER) */}
       <section className="socialeg-explorer" aria-labelledby="socialeg-explorer-title">
-        <h2 id="socialeg-explorer-title" className="sr-only">
-          Explorer Socialeg
+        <h2 id="socialeg-explorer-title" className={styles.sectionHeadingLegifrance}>
+          Explorer par thématique
         </h2>
         <div className="socialeg-explorer__grid">
           {/* COLONNE 1 : DOMAINES JURIDIQUES ISSUS DE LA BDD */}
@@ -721,183 +902,6 @@ export function SocialegHomeExperience({
             </div>
           </section>
         </div>
-      </section>
-
-      {/* SECTION BANDEAU FLASH INFO & MENU DES PARUTIONS */}
-      <section className={styles.latestContainer} aria-label="Explorer le droit social">
-        {/* BANDEAU FLASH INFO */}
-        <div className={styles.flashBanner}>
-          <div className={styles.flashContent}>
-            <span className={styles.flashBadge}>FLASH</span>
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {flashNews.title} —{" "}
-              <Link href={`/actualites/${flashNews.id}`} className={styles.flashLink}>
-                Consulter la note officielle
-              </Link>
-            </span>
-          </div>
-
-          <Link href="/actualites" className={styles.flashAllLink}>
-            <span>Toutes les actualités</span>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M4 10h12M11 5l5 5-5 5"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
-        </div>
-
-        {/* BARRE D'ONGLETS : ACTUALITÉ, TEXTES OFFICIELS, ANALYSES, FICHES PRATIQUES, OUTILS & SIMULATEURS */}
-        <div className={styles.filterBar}>
-          <nav aria-label="Catégories des publications" className={styles.tabs}>
-            <button
-              type="button"
-              onClick={() => setActiveTab("actualites")}
-              className={`${styles.tabButton} ${activeTab === "actualites" ? styles.tabButtonActive : ""}`}
-            >
-              Actualité
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("textes")}
-              className={`${styles.tabButton} ${activeTab === "textes" ? styles.tabButtonActive : ""}`}
-            >
-              Textes officiels
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("analyses")}
-              className={`${styles.tabButton} ${activeTab === "analyses" ? styles.tabButtonActive : ""}`}
-            >
-              Analyses
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("fiches")}
-              className={`${styles.tabButton} ${activeTab === "fiches" ? styles.tabButtonActive : ""}`}
-            >
-              Fiches Pratiques
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("outils")}
-              className={`${styles.tabButton} ${activeTab === "outils" ? styles.tabButtonActive : ""}`}
-            >
-              Outils &amp; Simulateurs
-            </button>
-          </nav>
-
-          <button
-            type="button"
-            onClick={() => setShowFilterPills((prev) => !prev)}
-            className={styles.filterTrigger}
-            aria-expanded={showFilterPills}
-          >
-            <FilterIcon />
-            <span>Filtrer</span>
-          </button>
-        </div>
-
-        {/* TIROIR DE FILTRES THÉMATIQUES OPTIONNEL (POUR LES GRILLES DE CONTENU) */}
-        {showFilterPills && (
-          <div className={styles.filterPills} role="group" aria-label="Filtrer par grand domaine">
-            <button
-              type="button"
-              className={`${styles.filterPill} ${selectedDomain === "all" ? styles.filterPillActive : ""}`}
-              onClick={() => setSelectedDomain("all")}
-            >
-              Tous les domaines
-            </button>
-            <button
-              type="button"
-              className={`${styles.filterPill} ${selectedDomain === "travail" ? styles.filterPillActive : ""}`}
-              onClick={() => setSelectedDomain("travail")}
-            >
-              Droit du Travail
-            </button>
-            <button
-              type="button"
-              className={`${styles.filterPill} ${selectedDomain === "prevoyance" ? styles.filterPillActive : ""}`}
-              onClick={() => setSelectedDomain("prevoyance")}
-            >
-              Prévoyance &amp; CNPS
-            </button>
-            <button
-              type="button"
-              className={`${styles.filterPill} ${selectedDomain === "procedure" ? styles.filterPillActive : ""}`}
-              onClick={() => setSelectedDomain("procedure")}
-            >
-              Procédures &amp; Rupture
-            </button>
-          </div>
-        )}
-
-        {/* EN-TÊTE D'ONGLET UNIFIÉ AVEC TITRE ET DESCRIPTION UX/UI */}
-        <div className={styles.tabIntro}>
-          <div className={styles.tabIntroContent}>
-            <h3 className={styles.tabIntroTitle}>{tabsMetadata[activeTab].title}</h3>
-            <p className={styles.tabIntroDescription}>{tabsMetadata[activeTab].description}</p>
-          </div>
-          <span className={styles.tabCountPill}>
-            {currentTabCards.length} {currentTabCards.length > 1 ? "publications" : "publication"}
-          </span>
-        </div>
-
-        {/* GRILLE UNIFIÉE DE CARTES DU STYLE MOBBIN */}
-        <div className={styles.cardsGrid}>
-            {currentTabCards.map((item) => (
-              <article key={item.id} className={styles.card}>
-                <Link href={item.href} className="absolute inset-0 z-10" aria-label={item.title}>
-                  <span className="sr-only">{item.title}</span>
-                </Link>
-
-                {/* Cadre de prévisualisation visuelle type Mobbin */}
-                <div className={styles.previewFrame}>
-                  <div className={styles.previewTop}>
-                    <span className={styles.previewBadge}>{item.badge}</span>
-                    <span className={styles.previewTag}>{item.tag}</span>
-                  </div>
-
-                  <div className={styles.previewContent}>
-                    <h3 className={styles.previewTitle}>{item.title}</h3>
-                    <p className={styles.previewSummary}>{item.summary}</p>
-                  </div>
-
-                  <div className={styles.previewBottom}>
-                    <span className={styles.actionLink}>
-                      <span>{item.actionLabel}</span>
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        className={styles.actionArrow}
-                      >
-                        <path
-                          d="M3 10h13M10.5 4.5 16 10l-5.5 5.5"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span className={styles.previewRef}>{item.ref}</span>
-                  </div>
-                </div>
-
-                {/* Titre et sous-titre sous la carte */}
-                <div className={styles.cardMeta}>
-                  <h4 className={styles.metaTitle}>{item.title}</h4>
-                  <p className={styles.metaSubtitle}>{item.subtitle}</p>
-                </div>
-              </article>
-            ))}
-          </div>
       </section>
     </div>
   );
