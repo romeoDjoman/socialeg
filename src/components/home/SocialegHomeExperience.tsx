@@ -579,10 +579,10 @@ export function SocialegHomeExperience({
 
   return (
     <div className={styles.wrapper}>
-      {/* 1. SECTION LES ACTUALITÉS SOCIALEG (STYLE LÉGIFRANCE IMAGE 1 + CARDS SOCIALEG) */}
+      {/* 1. SECTION LES ACTUALITÉS SOCIALEG & VEILLE */}
       <section className={styles.latestContainer} aria-labelledby="actualites-heading">
-        <h2 id="actualites-heading" className={styles.sectionHeadingLegifrance}>
-          Les actualités Socialeg
+        <h2 id="actualites-heading" className={styles.sectionHeadingTitle}>
+          Actualités Sociales &amp; Veille Juridique
         </h2>
 
         {/* BANDEAU FLASH INFO */}
@@ -762,7 +762,7 @@ export function SocialegHomeExperience({
 
       {/* 2. SOCIALEG EXPLORER (4 COLONNES AVEC EFFET DIMMING SUR HOVER) */}
       <section className="socialeg-explorer" aria-labelledby="socialeg-explorer-title">
-        <h2 id="socialeg-explorer-title" className={styles.sectionHeadingLegifrance}>
+        <h2 id="socialeg-explorer-title" className={styles.sectionHeadingTitle}>
           Explorer par thématique
         </h2>
         <div className="socialeg-explorer__grid">

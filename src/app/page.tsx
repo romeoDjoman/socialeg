@@ -3,11 +3,11 @@ import { PublicHeader } from "@/components/layouts/PublicHeader";
 import { PublicFooter } from "@/components/layouts/PublicFooter";
 import { SocialegHomeExperience } from "@/components/home/SocialegHomeExperience";
 import {
-  LegifranceSearchHero,
-  LegifranceJorfSection,
-  LegifranceHelpSection,
-  LegifranceSubscribeBanner,
-} from "@/components/home/LegifranceHomeSections";
+  SocialegSmartSearchHero,
+  SocialegCorpusSection,
+  SocialegHelpSection,
+  SocialegWatchBanner,
+} from "@/components/home/SocialegLegalSections";
 import { laravelApi } from "@/server/laravel/client";
 import styles from "./page.module.css";
 
@@ -66,11 +66,11 @@ export default async function Home() {
       <PublicHeader />
 
       <main className={styles.mainContainer}>
-        {/* 1. BLOC RECHERCHER SUR SOCIALEG (LÉGIFRANCE IMAGE 1) */}
-        <LegifranceSearchHero />
+        {/* 1. MOTEUR DE RECHERCHE JURIDIQUE UNIFIÉ (DESIGN EXCLUSIF SOCIALEG) */}
+        <SocialegSmartSearchHero />
 
-        {/* 2. LE JOURNAL OFFICIEL & TEXTES DE RÉFÉRENCE (LÉGIFRANCE IMAGE 1) */}
-        <LegifranceJorfSection legalDocuments={legalDocuments} />
+        {/* 2. CORPUS OFFICIEL & TEXTES DE RÉFÉRENCE (CÔTE D'IVOIRE) */}
+        <SocialegCorpusSection legalDocuments={legalDocuments} />
 
         {/* COMPOSANT MAÎTRE EXPLORER & SHOWCASE ALIMENTÉ PAR LES VRAIES DONNÉES DE LA BDD */}
         <SocialegHomeExperience
@@ -229,11 +229,11 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 6. L'AIDE SOCIALEG (LÉGIFRANCE IMAGE 2) */}
-        <LegifranceHelpSection />
+        {/* 6. ESPACE ASSISTANCE, ORIENTATION & RESSOURCES */}
+        <SocialegHelpSection />
 
-        {/* 7. ABONNEZ-VOUS AU JOURNAL OFFICIEL & ALERTES (LÉGIFRANCE IMAGE 2) */}
-        <LegifranceSubscribeBanner />
+        {/* 7. BANDEAU DE VEILLE JURIDIQUE & ALERTES RÉGLEMENTAIRES */}
+        <SocialegWatchBanner />
       </main>
 
       <PublicFooter />
