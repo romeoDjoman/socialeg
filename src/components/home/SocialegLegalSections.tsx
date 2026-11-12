@@ -93,6 +93,16 @@ export interface SocialegSmartSearchHeroProps {
   news?: LaravelNews[];
 }
 
+const defaultHeroImages = [
+  "/assets/images/a0413.webp",
+  "/assets/images/a0415.webp",
+  "/assets/images/a0417.webp",
+  "/assets/images/a0419.webp",
+  "/assets/images/a0422.webp",
+  "/assets/images/a0424.webp",
+  "/assets/images/a0430.webp",
+];
+
 export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -112,10 +122,10 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
     handleSearch(tag);
   };
 
-  // Cartes d'actualités avec reprise exacte des données et du style d'Actualités
+  // Cartes d'actualités avec images et reprise fidèle du style UI/UX
   const cards = useMemo(() => {
     if (news && news.length > 0) {
-      return news.map((item) => ({
+      return news.map((item, idx) => ({
         id: `hero-news-${item.id}`,
         badge: item.category?.toUpperCase() || "ACTUALITÉ",
         tag: formatContentDate(item.publishDate) || "Droit Social ivoirien",
@@ -127,6 +137,7 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
         ref: formatContentDate(item.publishDate) || "Journal Officiel",
         href: `/actualites/${item.id}`,
         actionLabel: "Lire l'actualité",
+        imageUrl: item.imageUrl || defaultHeroImages[idx % defaultHeroImages.length],
       }));
     }
 
@@ -142,6 +153,7 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
         ref: "Alerte Juridique",
         href: "/actualites/5",
         actionLabel: "Lire l'actualité",
+        imageUrl: "/assets/images/a0413.webp",
       },
       {
         id: "hero-reforme-smig",
@@ -154,6 +166,7 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
         ref: "Décret Ministériel",
         href: "/actualites",
         actionLabel: "Lire l'actualité",
+        imageUrl: "/assets/images/a0415.webp",
       },
       {
         id: "hero-cnps-rsti",
@@ -166,6 +179,7 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
         ref: "Circulaire CNPS",
         href: "/actualites",
         actionLabel: "Lire l'actualité",
+        imageUrl: "/assets/images/a0417.webp",
       },
       {
         id: "hero-stage-cdd",
@@ -178,6 +192,7 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
         ref: "Cour d'Appel Abidjan",
         href: "/actualites",
         actionLabel: "Lire l'actualité",
+        imageUrl: "/assets/images/a0419.webp",
       },
       {
         id: "hero-conges-maternite",
@@ -190,6 +205,7 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
         ref: "Code du Travail Art. 23.4",
         href: "/actualites",
         actionLabel: "Lire l'actualité",
+        imageUrl: "/assets/images/a0422.webp",
       },
     ];
   }, [news]);
@@ -236,77 +252,88 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
 
   return (
     <section className={styles.heroSplitSection} aria-label="Recherche et veille juridique">
-      {/* ZONE DE GAUCHE — CONTENU ET RECHERCHE */}
-      <div className={styles.searchConsoleColumn}>
-        <div className={styles.searchConsoleHeader}>
-          <div className={styles.searchEyebrow}>
-            <span className={styles.searchEyebrowDot} />
-            MOTEUR DE RECHERCHE &amp; JURISPRUDENCE
+      {/* ZONE DE GAUCHE — MOTEUR DE RECHERCHE EXACTEMENT DU MÊME STYLE ET DIMENSIONS */}
+      <div className={styles.heroColumn}>
+        <div className={styles.columnHeader}>
+          <div className={styles.headerEyebrow}>
+            <span className={styles.headerEyebrowDot} />
+            <span>MOTEUR DE RECHERCHE &amp; JURISPRUDENCE</span>
           </div>
-          <h2 className={styles.searchConsoleTitle}>
-            Explorez le corpus officiel du droit social ivoirien
-          </h2>
-          <p className={styles.searchConsoleSubtitle}>
-            Accédez instantanément aux 47 textes codifiés, aux décrets d&apos;application, aux barèmes CNPS et aux modèles RH.
-          </p>
         </div>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleSearch();
-          }}
-          className={styles.searchBarWrapper}
-        >
-          <div className={styles.searchInputPrefix}>
-            <SearchIcon />
+        {/* CADRE RECHERCHE AVEC LE MÊME STYLE QUE .previewFrame */}
+        <div className={styles.searchCardFrame}>
+          <div className={styles.searchCardTop}>
+            <h2 className={styles.searchCardTitle}>
+              Explorez le corpus officiel du droit social ivoirien
+            </h2>
+            <p className={styles.searchCardSubtitle}>
+              Accédez instantanément aux 47 textes codifiés, aux décrets d&apos;application, aux barèmes CNPS et aux modèles RH.
+            </p>
           </div>
-          <label htmlFor="socialeg-main-search" className="sr-only">
-            Rechercher un texte ou un article
-          </label>
-          <input
-            id="socialeg-main-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Rechercher une loi, un décret, un article ou un mot-clé (ex. : licenciement, SMIG, CNPS, maternité...)"
-            className={styles.searchBarInput}
-          />
-          <button type="submit" className={styles.searchBarBtn} aria-label="Lancer la recherche">
-            <span>Rechercher</span>
-            <ArrowRightIcon />
-          </button>
-        </form>
 
-        {/* SUGGESTIONS DE REQUÊTES POPULAIRES CLICABLES */}
-        <div className={styles.searchSuggestions}>
-          <span className={styles.searchSuggestionsLabel}>Recherches fréquentes :</span>
-          <div className={styles.suggestionChips}>
-            <button type="button" onClick={() => handleTagClick("Loi 2015-532")} className={styles.suggestionChip}>
-              Loi 2015-532 (Code du Travail)
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSearch();
+            }}
+            className={styles.searchBarWrapper}
+          >
+            <div className={styles.searchInputPrefix}>
+              <SearchIcon />
+            </div>
+            <label htmlFor="socialeg-main-search" className="sr-only">
+              Rechercher un texte ou un article
+            </label>
+            <input
+              id="socialeg-main-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Rechercher une loi, un décret, un article ou un mot-clé (ex. : licenciement, SMIG, CNPS...)"
+              className={styles.searchBarInput}
+            />
+            <button type="submit" className={styles.searchBarBtn} aria-label="Lancer la recherche">
+              <span>Rechercher</span>
+              <ArrowRightIcon />
             </button>
-            <button type="button" onClick={() => handleTagClick("Indemnité de licenciement")} className={styles.suggestionChip}>
-              Indemnités de rupture
-            </button>
-            <button type="button" onClick={() => handleTagClick("SMIG 75 000")} className={styles.suggestionChip}>
-              SMIG à 75 000 FCFA
-            </button>
-            <button type="button" onClick={() => handleTagClick("Cotisations CNPS")} className={styles.suggestionChip}>
-              Plafonds CNPS &amp; CMU
-            </button>
-            <button type="button" onClick={() => handleTagClick("Période d'essai")} className={styles.suggestionChip}>
-              Durée de période d&apos;essai
-            </button>
+          </form>
+
+          {/* SUGGESTIONS DE REQUÊTES POPULAIRES */}
+          <div className={styles.searchSuggestionsWrapper}>
+            <span className={styles.searchSuggestionsLabel}>Recherches fréquentes :</span>
+            <div className={styles.suggestionChips}>
+              <button type="button" onClick={() => handleTagClick("Loi 2015-532")} className={styles.suggestionChip}>
+                Loi 2015-532 (Code du Travail)
+              </button>
+              <button type="button" onClick={() => handleTagClick("Indemnité de licenciement")} className={styles.suggestionChip}>
+                Indemnités de rupture
+              </button>
+              <button type="button" onClick={() => handleTagClick("SMIG 75 000")} className={styles.suggestionChip}>
+                SMIG à 75 000 FCFA
+              </button>
+              <button type="button" onClick={() => handleTagClick("Cotisations CNPS")} className={styles.suggestionChip}>
+                Plafonds CNPS &amp; CMU
+              </button>
+              <button type="button" onClick={() => handleTagClick("Période d'essai")} className={styles.suggestionChip}>
+                Durée d&apos;essai
+              </button>
+            </div>
           </div>
+        </div>
+
+        {/* PIED DE COLONNE DE GAUCHE : ALIGNÉ AVEC LE PIED DU CARROUSEL */}
+        <div className={styles.columnFooter}>
           <Link href="/recherche" className={styles.advancedSearchLink}>
-            Recherche avancée multicritères →
+            <span>Recherche avancée multicritères</span>
+            <ArrowRightIcon />
           </Link>
         </div>
       </div>
 
-      {/* ZONE DE DROITE — CARROUSEL AUTOMATIQUE D'ACTUALITÉS */}
+      {/* ZONE DE DROITE — CARROUSEL AVEC IMAGE ET SANS TITRE/DESCRIPTION SOUS LA CARTE */}
       <div
-        className={styles.carouselColumn}
+        className={styles.heroColumn}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onFocus={() => setIsPaused(true)}
@@ -318,8 +345,8 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
         aria-label="Actualités juridiques et sociales récentes"
       >
         {/* EN-TÊTE DU CARROUSEL AVEC BADGE ET CONTRÔLES */}
-        <div className={styles.carouselHeader}>
-          <div className={styles.carouselEyebrow}>
+        <div className={styles.columnHeader}>
+          <div className={styles.headerEyebrow}>
             <span className={styles.carouselLivePulse} />
             <span>À LA UNE • VEILLE EN DIRECT</span>
           </div>
@@ -364,12 +391,24 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
                     <span className="sr-only">{item.title}</span>
                   </Link>
 
-                  {/* Cadre de prévisualisation visuelle type Mobbin / Socialeg Actualités */}
+                  {/* Cadre de prévisualisation visuelle type Mobbin / Socialeg Actualités avec image */}
                   <div className={styles.previewFrame}>
                     <div className={styles.previewTop}>
                       <span className={styles.previewBadge}>{item.badge}</span>
                       <span className={styles.previewTag}>{item.tag}</span>
                     </div>
+
+                    {item.imageUrl && (
+                      <div className={styles.previewImageWrapper}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.imageUrl}
+                          alt={item.title}
+                          className={styles.previewImage}
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
 
                     <div className={styles.previewContent}>
                       <h3 className={styles.previewTitle}>{item.title}</h3>
@@ -398,12 +437,6 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
                       <span className={styles.previewRef}>{item.ref}</span>
                     </div>
                   </div>
-
-                  {/* Titre et sous-titre sous la carte */}
-                  <div className={styles.cardMeta}>
-                    <h4 className={styles.metaTitle}>{item.title}</h4>
-                    <p className={styles.metaSubtitle}>{item.subtitle}</p>
-                  </div>
                 </article>
               </div>
             ))}
@@ -411,7 +444,7 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
         </div>
 
         {/* PIED DU CARROUSEL AVEC INDICATEURS DE POSITION (DOTS) ET LIEN GLOBAL */}
-        <div className={styles.carouselFooter}>
+        <div className={styles.columnFooter}>
           <div className={styles.carouselDots} role="tablist" aria-label="Indicateurs de position">
             {cards.map((_, idx) => (
               <button
@@ -426,7 +459,7 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
             ))}
           </div>
 
-          <div className={styles.carouselFooterRight}>
+          <div className={styles.columnFooterRight}>
             {isPaused && (
               <span className={styles.carouselPausedNotice}>
                 Pause
