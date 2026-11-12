@@ -2474,7 +2474,7 @@ button.socialeg-header__search:focus-visible {
 }
 
 .socialeg-header__source-search:focus-visible {
-  box-shadow: 0 0 0 4px hsl(var(--blue-60) / 50%);
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.12);
   outline: 0;
 }
 

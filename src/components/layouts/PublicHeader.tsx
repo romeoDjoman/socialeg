@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import type { SearchResult } from "@/app/api/search/route";
 
 const desktopLinkClass =
-  "w-fit transition-opacity ease-out hover:opacity-80 focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)] -mx-12 flex h-44 items-center px-12 text-body-bold transition-colors! duration-150 ease-out hover:text-text-secondary text-text-primary";
+  "w-fit transition-opacity ease-out hover:opacity-80 focus-visible:ring-4 focus-visible:ring-[hsl(var(--border-secondary)/80%)] -mx-12 flex h-44 items-center px-12 text-body-bold transition-colors! duration-150 ease-out hover:text-text-secondary text-text-primary";
 const desktopIconClass =
-  "socialeg-header__source-social-icon w-fit transition-opacity ease-out hover:opacity-80 focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)] -mx-12 flex h-44 items-center justify-center px-12 text-text-primary transition-colors hover:text-text-secondary";
+  "socialeg-header__source-social-icon w-fit transition-opacity ease-out hover:opacity-80 focus-visible:ring-4 focus-visible:ring-[hsl(var(--border-secondary)/80%)] -mx-12 flex h-44 items-center justify-center px-12 text-text-primary transition-colors hover:text-text-secondary";
 
 function SearchIcon() {
   return (
@@ -243,7 +243,7 @@ export function PublicHeader() {
         <div className="socialeg-container flex items-center justify-between relative z-10 h-full">
           <div className="flex items-center gap-x-32">
             <Link
-              className="flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)]"
+              className="flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--border-secondary)/80%)]"
               data-socialeg-nav-logo
               href="/"
               aria-label="Accueil Socialeg"
@@ -310,7 +310,7 @@ export function PublicHeader() {
                 </>
               ) : (
                 <Link
-                  className="text-body-bold text-text-primary transition-colors! duration-150 ease-out hover:text-text-secondary flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)]"
+                  className="text-body-bold text-text-primary transition-colors! duration-150 ease-out hover:text-text-secondary flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--border-secondary)/80%)]"
                   href="/connexion"
                 >
                   Connexion
@@ -324,7 +324,7 @@ export function PublicHeader() {
       <nav aria-label="Navigation mobile" className="Header-module__KHjLKa__mobileNav relative z-10 min-768:hidden">
         <div className="Header-module__KHjLKa__mobileBar socialeg-container flex items-center justify-between relative z-10">
           <Link
-            className="flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)]"
+            className="flex h-44 items-center focus-visible:ring-4 focus-visible:ring-[hsl(var(--border-secondary)/80%)]"
             href="/"
             aria-label="Accueil Socialeg"
           >
@@ -335,7 +335,7 @@ export function PublicHeader() {
               aria-controls="socialeg-mobile-nav-menu"
               aria-expanded={isMobileOpen}
               aria-label={isMobileOpen ? "Fermer la navigation" : "Ouvrir la navigation"}
-              className="ml-8 flex size-36 items-center justify-center rounded-12 text-text-primary focus-visible:ring-4 focus-visible:ring-[hsl(var(--blue-60)/50%)]"
+              className="ml-8 flex size-36 items-center justify-center rounded-12 text-text-primary focus-visible:ring-4 focus-visible:ring-[hsl(var(--border-secondary)/80%)]"
               onClick={() => setIsMobileOpen((isOpen) => !isOpen)}
               type="button"
             >

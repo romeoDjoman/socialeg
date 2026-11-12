@@ -58,7 +58,7 @@
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: #059669;
+  background: #64748b;
   display: inline-block;
 }
 
@@ -372,21 +372,21 @@
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: #0284c7;
+  background: #64748b;
   display: inline-block;
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.25);
   animation: pulseDot 2s infinite;
 }
 
 @keyframes pulseDot {
   0% {
-    box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.4);
+    box-shadow: 0 0 0 0 rgba(100, 116, 139, 0.4);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(2, 132, 199, 0);
+    box-shadow: 0 0 0 6px rgba(100, 116, 139, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(2, 132, 199, 0);
+    box-shadow: 0 0 0 0 rgba(100, 116, 139, 0);
   }
 }
 
@@ -555,7 +555,7 @@
 }
 
 .corpusViewAllLink:hover {
-  color: #2563eb;
+  color: #0f172a;
 }
 
 .corpusLayout {
@@ -856,7 +856,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #059669;
+  color: #64748b;
   text-transform: uppercase;
 }
 
@@ -946,7 +946,7 @@
 }
 
 .assistanceCard:hover .assistanceCardLink {
-  color: #2563eb;
+  color: #0f172a;
 }
 
 /* 4. BANDEAU DE VEILLE JURIDIQUE & ALERTES */
@@ -978,9 +978,9 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #34d399;
-  background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.25);
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
   width: fit-content;
@@ -1007,18 +1007,17 @@
 }
 
 .watchPrivacyLink {
-  color: #38bdf8;
+  color: #cbd5e1;
   font-size: 0.85rem;
   font-weight: 500;
-  text-decoration: none;
+  text-decoration: underline;
   display: inline-block;
   margin-top: 0.25rem;
   transition: color 0.15s ease;
 }
 
 .watchPrivacyLink:hover {
-  color: #7dd3fc;
-  text-decoration: underline;
+  color: #ffffff;
 }
 
 .watchFormContainer {

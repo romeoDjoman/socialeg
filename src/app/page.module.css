@@ -50,7 +50,7 @@
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: #16a34a;
+  background: #64748b;
   display: inline-block;
   flex-shrink: 0;
 }
@@ -428,7 +428,7 @@
 }
 
 .pillarLink:hover {
-  color: #2563eb;
+  color: #0f172a;
 }
 
 .noticeBanner {
