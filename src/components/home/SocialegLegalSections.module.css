@@ -3,6 +3,164 @@
    Modern, authoritative, and exclusively tailored to Ivorian Social Law
    ========================================================================== */
 
+/* ==========================================================================
+   MENU DE NAVIGATION PRINCIPALE THÉMATIQUE (AU-DESSUS DU HERO)
+   ========================================================================== */
+.primaryNavContainer {
+  width: 100%;
+  border-bottom: 1px solid hsl(var(--border-secondary) / 0.85);
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 40;
+}
+
+.primaryNavWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.primaryNavList {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.primaryNavList::-webkit-scrollbar {
+  display: none;
+}
+
+.primaryNavItem {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.primaryNavLinkWrapper {
+  display: flex;
+  align-items: center;
+}
+
+.primaryNavLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  border-radius: 6px 6px 0 0;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.primaryNavLink:hover {
+  color: #0f172a;
+  background-color: hsl(var(--background-secondary));
+}
+
+.primaryNavLinkActive {
+  color: #0f172a;
+  font-weight: 600;
+  border-bottom-color: #0f172a;
+}
+
+.primaryNavDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 270px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12), 0 8px 12px -6px rgba(15, 23, 42, 0.04);
+  padding: 6px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 50;
+  animation: fadeInNav 0.15s ease-out;
+}
+
+@keyframes fadeInNav {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.primaryNavSubLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: #334155;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.primaryNavSubLink:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.primaryNavSubBullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.primaryNavBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  padding: 4px 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .primaryNavBadge {
+    display: none;
+  }
+}
+
+.primaryNavBadgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #0f172a;
+}
+
 /* 1. SECTION COMPOSÉE DE DEUX ZONES CÔTE À CÔTE : RECHERCHE & CARROUSEL ACTUALITÉS */
 .heroSplitSection {
   display: grid;
@@ -105,16 +263,19 @@
   display: flex;
   align-items: center;
   background: #ffffff;
-  border: 1px solid hsl(var(--border-secondary));
-  border-radius: 12px;
-  padding: 0.3rem 0.35rem 0.3rem 0.85rem;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 9999px;
+  height: 56px;
+  padding: 4px 6px 4px 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .searchBarWrapper:focus-within {
   border-color: #0f172a;
-  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.08);
 }
 
 .searchInputPrefix {
@@ -122,45 +283,78 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 0.65rem;
+  margin-right: 12px;
   flex-shrink: 0;
+}
+
+.searchInputPrefix svg {
+  width: 20px;
+  height: 20px;
 }
 
 .searchBarInput {
   flex: 1;
+  min-width: 0;
   border: none;
   background: transparent;
-  font-size: 0.925rem;
+  font-size: 0.95rem;
+  font-weight: 450;
+  letter-spacing: 0.15px;
   color: #0f172a;
   outline: none;
   font-family: inherit;
-  padding: 0.45rem 0;
+  padding: 0;
+  height: 100%;
 }
 
 .searchBarInput::placeholder {
   color: #94a3b8;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
 }
 
 .searchBarBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 8px;
   background: #0f172a;
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  padding: 0.65rem 1.1rem;
+  border-radius: 9999px;
+  height: 46px;
+  padding: 0 22px;
   font-weight: 600;
   font-size: 0.875rem;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .searchBarBtn:hover {
   background: #1e293b;
   transform: translateY(-1px);
+}
+
+.searchBarBtn:active {
+  transform: translateY(0);
+}
+
+.searchBarBtnText {
+  display: inline;
+}
+
+@media (max-width: 480px) {
+  .searchBarWrapper {
+    height: 50px;
+    padding: 3px 4px 3px 14px;
+  }
+  .searchBarBtn {
+    height: 40px;
+    padding: 0 14px;
+  }
+  .searchBarBtnText {
+    display: none;
+  }
 }
 
 .searchSuggestionsWrapper {

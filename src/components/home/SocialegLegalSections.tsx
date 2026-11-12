@@ -84,6 +84,194 @@ function ArrowLeftIcon() {
   );
 }
 
+function ChevronDownIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 7.5L10 12.5L15 7.5" />
+    </svg>
+  );
+}
+
+/**
+ * MENU DE NAVIGATION PRINCIPALE THÉMATIQUE (AU-DESSUS DU CORPUS ET DU CARROUSEL)
+ */
+export interface PrimaryNavItem {
+  id: string;
+  label: string;
+  href: string;
+  isActive?: boolean;
+  subItems?: { label: string; href: string }[];
+}
+
+const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
+  {
+    id: "accueil",
+    label: "Accueil",
+    href: "/",
+    isActive: true,
+  },
+  {
+    id: "travail",
+    label: "Droit du Travail",
+    href: "/textes?domain=travail",
+    subItems: [
+      { label: "Code du Travail ivoirien (Loi n° 2015-532)", href: "/textes?domain=travail" },
+      { label: "Rupture de contrat & Licenciement", href: "/textes?q=licenciement" },
+      { label: "Durée du travail, Heures supplémentaires & Congés", href: "/textes?q=conges" },
+      { label: "Contrats CDI, CDD & Période d'essai", href: "/textes?q=cdd" },
+      { label: "Obligations de l'employeur & Droits du salarié", href: "/textes?domain=travail" },
+    ],
+  },
+  {
+    id: "textes",
+    label: "Textes & Décrets",
+    href: "/textes",
+    subItems: [
+      { label: "Lois et Ordonnances codifiées", href: "/textes?type=loi" },
+      { label: "Décrets ministériels d'application", href: "/textes?type=decret" },
+      { label: "Arrêtés et Circulaires administratives", href: "/textes?type=arrete" },
+      { label: "Tous les textes officiels ivoiriens", href: "/textes" },
+    ],
+  },
+  {
+    id: "conventions",
+    label: "Conventions Collectives",
+    href: "/textes?type=convention",
+    subItems: [
+      { label: "Convention Collective Interprofessionnelle (CCII)", href: "/textes?q=interprofessionnelle" },
+      { label: "Accords et Conventions sectorielles", href: "/textes?type=convention" },
+      { label: "Grilles des salaires minima catégoriels", href: "/textes?q=grille" },
+    ],
+  },
+  {
+    id: "prevoyance",
+    label: "Prévoyance & CNPS",
+    href: "/textes?domain=prevoyance",
+    subItems: [
+      { label: "Régime général de prévoyance sociale (CNPS)", href: "/textes?domain=prevoyance" },
+      { label: "Régime des Travailleurs Indépendants (RSTI)", href: "/textes?q=rsti" },
+      { label: "Couverture Maladie Universelle (CMU)", href: "/textes?q=cmu" },
+      { label: "Accidents du travail & Maladies professionnelles", href: "/textes?q=accident" },
+    ],
+  },
+  {
+    id: "jurisprudence",
+    label: "Jurisprudence Sociale",
+    href: "/analyses",
+    subItems: [
+      { label: "Arrêts de la Cour Suprême (Chambre Sociale)", href: "/analyses?q=cour+supreme" },
+      { label: "Décisions des Cours d'Appel (Abidjan)", href: "/analyses?q=cour+appel" },
+      { label: "Jugements des Tribunaux du Travail", href: "/analyses" },
+      { label: "Décryptages doctrinaux et fiches d'arrêts", href: "/analyses" },
+    ],
+  },
+  {
+    id: "outils",
+    label: "Outils & Simulateurs",
+    href: "/outils",
+    subItems: [
+      { label: "Simulateur d'indemnités de licenciement", href: "/outils#simulateur" },
+      { label: "Calculateur de préavis & ancienneté", href: "/outils" },
+      { label: "Barème des cotisations CNPS & charges", href: "/outils" },
+    ],
+  },
+  {
+    id: "modeles",
+    label: "Modèles RH",
+    href: "/modeles",
+    subItems: [
+      { label: "Contrats de travail types (CDI, CDD, Stage)", href: "/modeles?category=contrat" },
+      { label: "Lettres de convocation, avertissement & licenciement", href: "/modeles?category=rupture" },
+      { label: "Protocoles d'accord transactionnels", href: "/modeles" },
+    ],
+  },
+  {
+    id: "actualites",
+    label: "Veille & Actualités",
+    href: "/actualites",
+  },
+];
+
+export function SocialegPrimaryNav() {
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <nav
+      ref={navRef}
+      className={styles.primaryNavContainer}
+      aria-label="Navigation principale thématique"
+    >
+      <div className={styles.primaryNavWrapper}>
+        <ul className={styles.primaryNavList} role="menubar">
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const hasSub = item.subItems && item.subItems.length > 0;
+            const isOpen = openDropdown === item.id;
+
+            return (
+              <li
+                key={item.id}
+                className={styles.primaryNavItem}
+                onMouseEnter={() => hasSub && setOpenDropdown(item.id)}
+                onMouseLeave={() => hasSub && setOpenDropdown(null)}
+                role="none"
+              >
+                <div className={styles.primaryNavLinkWrapper}>
+                  <Link
+                    href={item.href}
+                    role="menuitem"
+                    aria-haspopup={hasSub ? "true" : undefined}
+                    aria-expanded={hasSub ? isOpen : undefined}
+                    className={`${styles.primaryNavLink} ${
+                      item.isActive ? styles.primaryNavLinkActive : ""
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {hasSub && <ChevronDownIcon />}
+                  </Link>
+                </div>
+
+                {hasSub && isOpen && (
+                  <div className={styles.primaryNavDropdown} role="menu">
+                    {item.subItems!.map((sub, sIdx) => (
+                      <Link
+                        key={sIdx}
+                        href={sub.href}
+                        role="menuitem"
+                        className={styles.primaryNavSubLink}
+                        onClick={() => setOpenDropdown(null)}
+                      >
+                        <span className={styles.primaryNavSubBullet} />
+                        <span>{sub.label}</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Repère juridique discret et neutre à droite */}
+        <div className={styles.primaryNavBadge}>
+          <span className={styles.primaryNavBadgeDot} />
+          <span>Corpus Côte d&apos;Ivoire</span>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
 /**
  * 1. SECTION COMPOSÉE DE DEUX ZONES CÔTE À CÔTE :
  * - Zone gauche : Moteur de recherche juridique unifié & suggestions
@@ -294,7 +482,7 @@ export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroPr
               className={styles.searchBarInput}
             />
             <button type="submit" className={styles.searchBarBtn} aria-label="Lancer la recherche">
-              <span>Rechercher</span>
+              <span className={styles.searchBarBtnText}>Rechercher</span>
               <ArrowRightIcon />
             </button>
           </form>

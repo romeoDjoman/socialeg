@@ -3,6 +3,7 @@ import { PublicHeader } from "@/components/layouts/PublicHeader";
 import { PublicFooter } from "@/components/layouts/PublicFooter";
 import { SocialegHomeExperience } from "@/components/home/SocialegHomeExperience";
 import {
+  SocialegPrimaryNav,
   SocialegSmartSearchHero,
   SocialegCorpusSection,
   SocialegHelpSection,
@@ -66,6 +67,9 @@ export default async function Home() {
       <PublicHeader />
 
       <main className={styles.mainContainer}>
+        {/* MENU DE NAVIGATION PRINCIPALE THÉMATIQUE (AU-DESSUS DU CORPUS ET DU CARROUSEL) */}
+        <SocialegPrimaryNav />
+
         {/* 1. MOTEUR DE RECHERCHE JURIDIQUE & CARROUSEL ACTUALITÉS CÔTE À CÔTE */}
         <SocialegSmartSearchHero news={news} />
 
