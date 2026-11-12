@@ -9,8 +9,9 @@
 .primaryNavContainer {
   width: 100%;
   border-bottom: 1px solid hsl(var(--border-secondary) / 0.85);
-  margin-top: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin-top: 1.75rem;
+  margin-bottom: 3.25rem;
+  padding-bottom: 0.25rem;
   position: relative;
   z-index: 40;
 }
@@ -19,13 +20,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .primaryNavList {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -53,14 +54,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0.75rem 0.95rem;
-  font-size: 0.875rem;
+  padding: 0.85rem 1.15rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: #475569;
   text-decoration: none;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
-  border-radius: 6px 6px 0 0;
+  border-radius: 8px 8px 0 0;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   white-space: nowrap;
 }
@@ -165,17 +166,17 @@
 .heroSplitSection {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.5vw, 2rem);
+  gap: clamp(2rem, 3.5vw, 3rem);
   align-items: stretch;
-  margin-top: 1.5rem;
-  margin-bottom: 3.5rem;
+  margin-top: 0;
+  margin-bottom: 6.5rem;
   font-family: var(--font-saans, "saans", -apple-system, sans-serif);
 }
 
 @media (max-width: 1024px) {
   .heroSplitSection {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 3.5rem;
   }
 }
 
@@ -183,7 +184,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 1.25rem;
   position: relative;
   min-width: 0;
   height: 100%;
@@ -194,7 +195,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 32px;
+  min-height: 38px;
+  margin-bottom: 0.25rem;
 }
 
 .headerEyebrow {
@@ -207,7 +209,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   background: #f1f5f9;
-  padding: 0.25rem 0.65rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 9999px;
   width: fit-content;
 }
@@ -222,13 +224,13 @@
 
 /* CARTE MOTEUR DE RECHERCHE : EXACTEMENT LE MÊME STYLE QUE .previewFrame */
 .searchCardFrame {
-  border-radius: 24px;
+  border-radius: 28px;
   background-color: hsl(var(--background-secondary));
-  padding: 22px;
+  padding: clamp(2rem, 3.2vw, 2.75rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 2rem;
   border: 1px solid hsl(var(--border-secondary) / 0.5);
   box-sizing: border-box;
   flex: 1;
@@ -239,24 +241,24 @@
 .searchCardTop {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.75rem;
 }
 
 .searchCardTitle {
   font-family: var(--font-saans, "saans", -apple-system, sans-serif);
-  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
   font-weight: 700;
   color: hsl(var(--text-primary));
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.25;
   margin: 0;
 }
 
 .searchCardSubtitle {
-  font-size: 0.875rem;
+  font-size: 0.925rem;
   color: hsl(var(--text-secondary));
   margin: 0;
-  line-height: 1.45;
+  line-height: 1.6;
 }
 
 .searchBarWrapper {
@@ -265,12 +267,13 @@
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
   border-radius: 9999px;
-  height: 56px;
-  padding: 4px 6px 4px 20px;
+  height: 60px;
+  padding: 6px 8px 6px 22px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   width: 100%;
   box-sizing: border-box;
+  margin: 0.25rem 0;
 }
 
 .searchBarWrapper:focus-within {
@@ -283,13 +286,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
+  margin-right: 14px;
   flex-shrink: 0;
 }
 
 .searchInputPrefix svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 .searchBarInput {
@@ -320,10 +323,10 @@
   color: #ffffff;
   border: none;
   border-radius: 9999px;
-  height: 46px;
-  padding: 0 22px;
+  height: 48px;
+  padding: 0 24px;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -345,12 +348,12 @@
 
 @media (max-width: 480px) {
   .searchBarWrapper {
-    height: 50px;
-    padding: 3px 4px 3px 14px;
+    height: 52px;
+    padding: 4px 6px 4px 16px;
   }
   .searchBarBtn {
-    height: 40px;
-    padding: 0 14px;
+    height: 42px;
+    padding: 0 16px;
   }
   .searchBarBtnText {
     display: none;
@@ -360,7 +363,8 @@
 .searchSuggestionsWrapper {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
 }
 
 .searchSuggestionsLabel {
@@ -374,7 +378,7 @@
 .suggestionChips {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
 
@@ -382,8 +386,8 @@
   background: #ffffff;
   border: 1px solid hsl(var(--border-secondary));
   border-radius: 9999px;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.775rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.825rem;
   font-weight: 500;
   color: #334155;
   cursor: pointer;
@@ -433,13 +437,13 @@
 }
 
 .previewFrame {
-  border-radius: 24px;
+  border-radius: 28px;
   background-color: hsl(var(--background-secondary));
-  padding: 22px;
+  padding: clamp(2rem, 3.2vw, 2.75rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 1.75rem;
   border: 1px solid hsl(var(--border-secondary) / 0.5);
   transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
   overflow: hidden;
@@ -458,6 +462,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 0.25rem;
 }
 
 .previewBadge {
@@ -465,7 +470,7 @@
   align-items: center;
   border-radius: 9999px;
   background: hsl(var(--background-primary));
-  padding: 3px 10px;
+  padding: 4px 12px;
   font-size: 11px;
   font-weight: 700;
   color: hsl(var(--text-primary));
@@ -482,11 +487,12 @@
 /* IMAGE DANS LE CADRE DU CARROUSEL */
 .previewImageWrapper {
   width: 100%;
-  height: 135px;
-  border-radius: 14px;
+  height: 155px;
+  border-radius: 16px;
   overflow: hidden;
   position: relative;
   background: #e2e8f0;
+  margin: 0.25rem 0;
 }
 
 .previewImage {
@@ -502,15 +508,15 @@
 }
 
 .previewContent {
-  padding: 2px 0;
+  padding: 0.25rem 0;
 }
 
 .previewTitle {
-  font-size: 15.5px;
+  font-size: 1.1rem;
   font-weight: 652;
   color: hsl(var(--text-primary));
-  line-height: 1.25;
-  margin: 0 0 4px;
+  line-height: 1.35;
+  margin: 0 0 6px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -518,9 +524,9 @@
 }
 
 .previewSummary {
-  font-size: 12.5px;
+  font-size: 0.875rem;
   color: hsl(var(--text-secondary));
-  line-height: 1.45;
+  line-height: 1.55;
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -533,7 +539,8 @@
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid hsl(var(--border-secondary) / 0.6);
-  padding-top: 10px;
+  padding-top: 1.25rem;
+  margin-top: auto;
 }
 
 .actionLink {
@@ -631,8 +638,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0 4px;
-  min-height: 28px;
+  padding: 0.5rem 6px 0;
+  min-height: 32px;
 }
 
 .columnFooterRight {
@@ -705,7 +712,8 @@
 
 /* 2. SECTION CORPUS OFFICIEL & TEXTES DE RÉFÉRENCE */
 .corpusSection {
-  margin-bottom: 4rem;
+  margin-top: 1rem;
+  margin-bottom: 7rem;
   font-family: var(--font-saans, "saans", -apple-system, sans-serif);
 }
 
@@ -713,24 +721,24 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2.75rem;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .corpusBadge {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #059669;
+  color: #64748b;
   text-transform: uppercase;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
   display: block;
 }
 
 .corpusTitle {
   font-family: var(--font-saans, "saans", -apple-system, sans-serif);
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.5rem, 2.75vw, 2.1rem);
   font-weight: 800;
   color: #0f172a;
   margin: 0;
@@ -755,24 +763,24 @@
 .corpusLayout {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 1.5rem;
+  gap: 2.5rem;
 }
 
 .corpusGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+  gap: 2rem;
 }
 
 .corpusCard {
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1.35rem;
+  border-radius: 16px;
+  padding: 1.75rem 1.85rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
   text-decoration: none;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   transition: all 0.2s ease;
@@ -799,8 +807,8 @@
   letter-spacing: 0.06em;
   color: #0f172a;
   background: #f1f5f9;
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
 }
 
 .corpusCardStatus {
@@ -809,14 +817,14 @@
   gap: 0.35rem;
   font-size: 0.725rem;
   font-weight: 600;
-  color: #059669;
+  color: #475569;
 }
 
 .statusDot {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: #059669;
+  background: #475569;
   display: inline-block;
 }
 
@@ -884,12 +892,12 @@
 .chronoPanel {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1.75rem;
+  border-radius: 16px;
+  padding: 2.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .chronoPanelHeader {
@@ -1033,17 +1041,18 @@
 .assistanceSection {
   background: #ffffff;
   border-top: 1px solid #e2e8f0;
-  padding: 4rem 0 2rem;
+  padding: 6.5rem 0 4rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 3.5rem;
   font-family: var(--font-saans, "saans", -apple-system, sans-serif);
 }
 
 .assistanceHeader {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .assistanceBadge {
@@ -1056,7 +1065,7 @@
 
 .assistanceTitle {
   font-family: var(--font-saans, "saans", -apple-system, sans-serif);
-  font-size: clamp(1.4rem, 2.75vw, 1.95rem);
+  font-size: clamp(1.5rem, 2.75vw, 2.1rem);
   font-weight: 800;
   color: #0f172a;
   margin: 0;
@@ -1074,16 +1083,16 @@
 .assistanceGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  gap: 2.25rem;
 }
 
 .assistanceCard {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1.75rem;
+  border-radius: 16px;
+  padding: 2.25rem;
   display: flex;
-  gap: 1.25rem;
+  gap: 1.5rem;
   text-decoration: none;
   transition: all 0.2s ease;
 }
@@ -1146,9 +1155,9 @@
 /* 4. BANDEAU DE VEILLE JURIDIQUE & ALERTES */
 .watchBanner {
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  border-radius: 16px;
-  padding: clamp(2.5rem, 4vw, 3.5rem);
-  margin: 3rem 0 4rem;
+  border-radius: 24px;
+  padding: clamp(3rem, 5vw, 4.25rem);
+  margin: 5rem 0 6.5rem;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 3rem;
