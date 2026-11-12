@@ -232,7 +232,7 @@ export function PublicHeader() {
 
   return (
     <header
-      className="Header-module__KHjLKa__header socialeg-header socialeg-header--source sticky top-0 z-[9999] h-0"
+      className="Header-module__KHjLKa__header socialeg-header socialeg-header--source sticky top-0 z-[9999]"
       data-mobile-open={isMobileOpen}
       data-scrolled={isScrolled}
     >
