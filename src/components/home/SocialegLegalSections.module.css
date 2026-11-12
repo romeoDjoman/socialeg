@@ -26,7 +26,7 @@
 .primaryNavList {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 2rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -54,40 +54,41 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0.85rem 1.15rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #475569;
+  padding: 0.65rem 0.25rem;
+  font-family: var(--font-saans, "saans", -apple-system, sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 0.2px;
+  color: hsl(var(--text-primary));
   text-decoration: none;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
-  border-radius: 8px 8px 0 0;
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: color 150ms ease-out, border-color 150ms ease-out, opacity 150ms ease-out;
   white-space: nowrap;
 }
 
 .primaryNavLink:hover {
-  color: #0f172a;
-  background-color: hsl(var(--background-secondary));
+  color: hsl(var(--text-secondary));
 }
 
 .primaryNavLinkActive {
-  color: #0f172a;
+  color: hsl(var(--text-primary));
   font-weight: 600;
-  border-bottom-color: #0f172a;
+  border-bottom-color: hsl(var(--text-primary));
 }
 
 .primaryNavDropdown {
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 270px;
+  min-width: 260px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid hsl(var(--border-secondary));
   border-radius: 12px;
   box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12), 0 8px 12px -6px rgba(15, 23, 42, 0.04);
   padding: 6px;
-  margin-top: 4px;
+  margin-top: 6px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -109,21 +110,23 @@
 .primaryNavSubLink {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  font-size: 0.825rem;
+  gap: 10px;
+  padding: 9px 14px;
+  font-family: var(--font-saans, "saans", -apple-system, sans-serif);
+  font-size: 14.5px;
   font-weight: 500;
-  color: #334155;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: hsl(var(--text-primary));
   border-radius: 8px;
   text-decoration: none;
   transition: background-color 0.12s ease, color 0.12s ease;
   white-space: normal;
-  line-height: 1.35;
 }
 
 .primaryNavSubLink:hover {
-  background-color: #f1f5f9;
-  color: #0f172a;
+  background-color: hsl(var(--background-secondary));
+  color: hsl(var(--text-primary));
 }
 
 .primaryNavSubBullet {

@@ -346,15 +346,65 @@ export function PublicHeader() {
 
         {isMobileOpen && (
           <div className="socialeg-header__mobile-menu" id="socialeg-mobile-nav-menu">
-            <Link href="/" onClick={closeMobileMenu}>
-              Socialeg
+            <Link href="/actualites" onClick={closeMobileMenu}>
+              Actualité sociale
             </Link>
-            <Link href="/outils" onClick={closeMobileMenu}>
-              Outils
+
+            <div className="flex flex-col gap-1 py-1">
+              <Link href="/textes" onClick={closeMobileMenu} className="font-semibold text-text-primary">
+                Documentation
+              </Link>
+              <div className="flex flex-col pl-3 border-l border-border-secondary text-sm gap-2 mt-1">
+                <Link href="/textes" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Code &amp; textes officiels
+                </Link>
+                <Link href="/magazines" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Revues
+                </Link>
+                <Link href="/analyses" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Analyses d&apos;experts
+                </Link>
+                <Link href="/lexique" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Lexique du droit social
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1 py-1">
+              <Link href="/modeles" onClick={closeMobileMenu} className="font-semibold text-text-primary">
+                Modèles &amp; guides
+              </Link>
+              <div className="flex flex-col pl-3 border-l border-border-secondary text-sm gap-2 mt-1">
+                <Link href="/modeles" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Modèles
+                </Link>
+                <Link href="/ressources" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Ressources pratiques
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1 py-1">
+              <Link href="/espace" onClick={closeMobileMenu} className="font-semibold text-text-primary">
+                Espace métier
+              </Link>
+              <div className="flex flex-col pl-3 border-l border-border-secondary text-sm gap-2 mt-1">
+                <Link href="/employeurs" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Employeurs &amp; RH
+                </Link>
+                <Link href="/salaries" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Salariés &amp; Assurés
+                </Link>
+                <Link href="/outils" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Simulateur &amp; Repères de calculs
+                </Link>
+              </div>
+            </div>
+
+            <Link href="/tarifs" onClick={closeMobileMenu}>
+              Tarif
             </Link>
-            <Link href="/modeles" onClick={closeMobileMenu}>
-              Modèles
-            </Link>
+
             {!session && (
               <button type="button" onClick={openSearch}>
                 Rechercher dans Socialeg

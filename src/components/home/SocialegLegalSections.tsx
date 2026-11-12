@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import styles from "./SocialegLegalSections.module.css";
 import type { LaravelLegalDocument, LaravelNews } from "@/server/laravel/types";
 import { formatContentDate } from "@/lib/content-formatters";
@@ -105,94 +105,49 @@ export interface PrimaryNavItem {
 
 const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   {
-    id: "accueil",
-    label: "Accueil",
-    href: "/",
-    isActive: true,
+    id: "actualites",
+    label: "Actualité sociale",
+    href: "/actualites",
   },
   {
-    id: "travail",
-    label: "Droit du Travail",
-    href: "/textes?domain=travail",
-    subItems: [
-      { label: "Code du Travail ivoirien (Loi n° 2015-532)", href: "/textes?domain=travail" },
-      { label: "Rupture de contrat & Licenciement", href: "/textes?q=licenciement" },
-      { label: "Durée du travail, Heures supplémentaires & Congés", href: "/textes?q=conges" },
-      { label: "Contrats CDI, CDD & Période d'essai", href: "/textes?q=cdd" },
-      { label: "Obligations de l'employeur & Droits du salarié", href: "/textes?domain=travail" },
-    ],
-  },
-  {
-    id: "textes",
-    label: "Textes & Décrets",
+    id: "documentation",
+    label: "Documentation",
     href: "/textes",
     subItems: [
-      { label: "Lois et Ordonnances codifiées", href: "/textes?type=loi" },
-      { label: "Décrets ministériels d'application", href: "/textes?type=decret" },
-      { label: "Arrêtés et Circulaires administratives", href: "/textes?type=arrete" },
-      { label: "Tous les textes officiels ivoiriens", href: "/textes" },
+      { label: "Code & textes officiels", href: "/textes" },
+      { label: "Revues", href: "/magazines" },
+      { label: "Analyses d'experts", href: "/analyses" },
+      { label: "Lexique du droit social", href: "/lexique" },
     ],
   },
   {
-    id: "conventions",
-    label: "Conventions Collectives",
-    href: "/textes?type=convention",
-    subItems: [
-      { label: "Convention Collective Interprofessionnelle (CCII)", href: "/textes?q=interprofessionnelle" },
-      { label: "Accords et Conventions sectorielles", href: "/textes?type=convention" },
-      { label: "Grilles des salaires minima catégoriels", href: "/textes?q=grille" },
-    ],
-  },
-  {
-    id: "prevoyance",
-    label: "Prévoyance & CNPS",
-    href: "/textes?domain=prevoyance",
-    subItems: [
-      { label: "Régime général de prévoyance sociale (CNPS)", href: "/textes?domain=prevoyance" },
-      { label: "Régime des Travailleurs Indépendants (RSTI)", href: "/textes?q=rsti" },
-      { label: "Couverture Maladie Universelle (CMU)", href: "/textes?q=cmu" },
-      { label: "Accidents du travail & Maladies professionnelles", href: "/textes?q=accident" },
-    ],
-  },
-  {
-    id: "jurisprudence",
-    label: "Jurisprudence Sociale",
-    href: "/analyses",
-    subItems: [
-      { label: "Arrêts de la Cour Suprême (Chambre Sociale)", href: "/analyses?q=cour+supreme" },
-      { label: "Décisions des Cours d'Appel (Abidjan)", href: "/analyses?q=cour+appel" },
-      { label: "Jugements des Tribunaux du Travail", href: "/analyses" },
-      { label: "Décryptages doctrinaux et fiches d'arrêts", href: "/analyses" },
-    ],
-  },
-  {
-    id: "outils",
-    label: "Outils & Simulateurs",
-    href: "/outils",
-    subItems: [
-      { label: "Simulateur d'indemnités de licenciement", href: "/outils#simulateur" },
-      { label: "Calculateur de préavis & ancienneté", href: "/outils" },
-      { label: "Barème des cotisations CNPS & charges", href: "/outils" },
-    ],
-  },
-  {
-    id: "modeles",
-    label: "Modèles RH",
+    id: "modeles-guides",
+    label: "Modèles & guides",
     href: "/modeles",
     subItems: [
-      { label: "Contrats de travail types (CDI, CDD, Stage)", href: "/modeles?category=contrat" },
-      { label: "Lettres de convocation, avertissement & licenciement", href: "/modeles?category=rupture" },
-      { label: "Protocoles d'accord transactionnels", href: "/modeles" },
+      { label: "Modèles", href: "/modeles" },
+      { label: "Ressources pratiques", href: "/ressources" },
     ],
   },
   {
-    id: "actualites",
-    label: "Veille & Actualités",
-    href: "/actualites",
+    id: "espace-metier",
+    label: "Espace métier",
+    href: "/espace",
+    subItems: [
+      { label: "Employeurs & RH", href: "/employeurs" },
+      { label: "Salariés & Assurés", href: "/salaries" },
+      { label: "Simulateur & Repères de calculs", href: "/outils" },
+    ],
+  },
+  {
+    id: "tarifs",
+    label: "Tarif",
+    href: "/tarifs",
   },
 ];
 
 export function SocialegPrimaryNav() {
+  const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
@@ -206,6 +161,14 @@ export function SocialegPrimaryNav() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const isItemActive = (item: PrimaryNavItem) => {
+    if (pathname === item.href) return true;
+    if (item.subItems?.some((sub) => pathname === sub.href || (sub.href !== "/" && pathname.startsWith(sub.href)))) {
+      return true;
+    }
+    return false;
+  };
+
   return (
     <nav
       ref={navRef}
@@ -217,6 +180,7 @@ export function SocialegPrimaryNav() {
           {PRIMARY_NAV_ITEMS.map((item) => {
             const hasSub = item.subItems && item.subItems.length > 0;
             const isOpen = openDropdown === item.id;
+            const active = isItemActive(item);
 
             return (
               <li
@@ -233,7 +197,7 @@ export function SocialegPrimaryNav() {
                     aria-haspopup={hasSub ? "true" : undefined}
                     aria-expanded={hasSub ? isOpen : undefined}
                     className={`${styles.primaryNavLink} ${
-                      item.isActive ? styles.primaryNavLinkActive : ""
+                      active ? styles.primaryNavLinkActive : ""
                     }`}
                   >
                     <span>{item.label}</span>
