@@ -66,8 +66,8 @@ export default async function Home() {
       <PublicHeader />
 
       <main className={styles.mainContainer}>
-        {/* 1. MOTEUR DE RECHERCHE JURIDIQUE UNIFIÉ (DESIGN EXCLUSIF SOCIALEG) */}
-        <SocialegSmartSearchHero />
+        {/* 1. MOTEUR DE RECHERCHE JURIDIQUE & CARROUSEL ACTUALITÉS CÔTE À CÔTE */}
+        <SocialegSmartSearchHero news={news} />
 
         {/* 2. CORPUS OFFICIEL & TEXTES DE RÉFÉRENCE (CÔTE D'IVOIRE) */}
         <SocialegCorpusSection legalDocuments={legalDocuments} />

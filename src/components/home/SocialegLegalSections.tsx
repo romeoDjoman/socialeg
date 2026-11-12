@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import styles from "./SocialegLegalSections.module.css";
-import type { LaravelLegalDocument } from "@/server/laravel/types";
+import type { LaravelLegalDocument, LaravelNews } from "@/server/laravel/types";
+import { formatContentDate } from "@/lib/content-formatters";
 
 function SearchIcon() {
   return (
@@ -75,12 +76,29 @@ function ArrowRightIcon() {
   );
 }
 
+function ArrowLeftIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 10H4M9 15l-5-5 5-5" />
+    </svg>
+  );
+}
+
 /**
- * 1. MOTEUR DE RECHERCHE JURIDIQUE UNIFIÉ (Design exclusif Socialeg)
+ * 1. SECTION COMPOSÉE DE DEUX ZONES CÔTE À CÔTE :
+ * - Zone gauche : Moteur de recherche juridique unifié & suggestions
+ * - Zone droite : Carrousel automatique reprenant le style exact des cartes Actualités
  */
-export function SocialegSmartSearchHero() {
+export interface SocialegSmartSearchHeroProps {
+  news?: LaravelNews[];
+}
+
+export function SocialegSmartSearchHero({ news = [] }: SocialegSmartSearchHeroProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const handleSearch = (searchTerm?: string) => {
     const q = (searchTerm ?? query).trim();
@@ -94,71 +112,332 @@ export function SocialegSmartSearchHero() {
     handleSearch(tag);
   };
 
+  // Cartes d'actualités avec reprise exacte des données et du style d'Actualités
+  const cards = useMemo(() => {
+    if (news && news.length > 0) {
+      return news.map((item) => ({
+        id: `hero-news-${item.id}`,
+        badge: item.category?.toUpperCase() || "ACTUALITÉ",
+        tag: formatContentDate(item.publishDate) || "Droit Social ivoirien",
+        title: item.title,
+        subtitle: item.excerpt || "Point d'actualité juridique et réglementaire",
+        summary:
+          item.excerpt ||
+          "Retrouvez les détails et implications de cette publication officielle pour les entreprises et salariés.",
+        ref: formatContentDate(item.publishDate) || "Journal Officiel",
+        href: `/actualites/${item.id}`,
+        actionLabel: "Lire l'actualité",
+      }));
+    }
+
+    return [
+      {
+        id: "hero-flash-pme",
+        badge: "FLASH INFO",
+        tag: "10 nov. 2025",
+        title: "Code du Travail et PME : Éviter les lourdes sanctions",
+        subtitle: "Rappels sur le formalisme strict de la rupture contractuelle",
+        summary:
+          "Un non-respect des règles de licenciement ou du SMIG peut coûter jusqu'à 36 mois de salaire devant le tribunal.",
+        ref: "Alerte Juridique",
+        href: "/actualites/5",
+        actionLabel: "Lire l'actualité",
+      },
+      {
+        id: "hero-reforme-smig",
+        badge: "RÉFORME 2024",
+        tag: "15 oct. 2025",
+        title: "Revalorisation du SMIG à 75 000 FCFA : Contrôles renforcés",
+        subtitle: "Obligations d'application immédiate dans toutes les branches",
+        summary:
+          "L'Inspection du Travail intensifie les vérifications sur les bulletins de paie et les grilles salariales minimales.",
+        ref: "Décret Ministériel",
+        href: "/actualites",
+        actionLabel: "Lire l'actualité",
+      },
+      {
+        id: "hero-cnps-rsti",
+        badge: "CNPS & SÉCURITÉ SOCIALE",
+        tag: "02 oct. 2025",
+        title: "Régime des Travailleurs Indépendants : Campagne d'affiliation",
+        subtitle: "Nouvelles facilités déclaratives en ligne pour dirigeants et consultants",
+        summary:
+          "La CNPS ouvre le portail RSTI simplifié pour la couverture maladie et la retraite complémentaire des non-salariés.",
+        ref: "Circulaire CNPS",
+        href: "/actualites",
+        actionLabel: "Lire l'actualité",
+      },
+      {
+        id: "hero-stage-cdd",
+        badge: "JURISPRUDENCE SOCIALE",
+        tag: "22 sept. 2025",
+        title: "Encadrement des stages et requalification CDD : Les nouveaux repères",
+        subtitle: "La Cour d'Appel requalifie un stage prolongé en contrat à durée indéterminée",
+        summary:
+          "Précisions majeures sur la limitation des stages à 6 mois et les indemnités dues en cas d'abus caractérisé.",
+        ref: "Cour d'Appel Abidjan",
+        href: "/actualites",
+        actionLabel: "Lire l'actualité",
+      },
+      {
+        id: "hero-conges-maternite",
+        badge: "GUIDE PRATIQUE RH",
+        tag: "14 sept. 2025",
+        title: "Congés de maternité & Allaitement : Droits des salariées en entreprise",
+        subtitle: "Modalités de suspension et maintien de rémunération avec la CNPS",
+        summary:
+          "Synthèse des 14 semaines légales de congé de maternité, des heures d'allaitement et des obligations de l'employeur.",
+        ref: "Code du Travail Art. 23.4",
+        href: "/actualites",
+        actionLabel: "Lire l'actualité",
+      },
+    ];
+  }, [news]);
+
+  const handlePrev = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + cards.length) % cards.length);
+  }, [cards.length]);
+
+  const handleNext = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % cards.length);
+  }, [cards.length]);
+
+  // Défilement automatique fluide toutes les 4,5 secondes
+  useEffect(() => {
+    if (isPaused || cards.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % cards.length);
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [isPaused, cards.length]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const delta = touchStartX.current - e.changedTouches[0].clientX;
+    if (delta > 45) {
+      handleNext();
+    } else if (delta < -45) {
+      handlePrev();
+    }
+    touchStartX.current = null;
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") {
+      handlePrev();
+    } else if (e.key === "ArrowRight") {
+      handleNext();
+    }
+  };
+
   return (
-    <section className={styles.searchConsole} aria-label="Recherche juridique intelligente">
-      <div className={styles.searchConsoleHeader}>
-        <div className={styles.searchEyebrow}>
-          <span className={styles.searchEyebrowDot} />
-          MOTEUR DE RECHERCHE &amp; JURISPRUDENCE
+    <section className={styles.heroSplitSection} aria-label="Recherche et veille juridique">
+      {/* ZONE DE GAUCHE — CONTENU ET RECHERCHE */}
+      <div className={styles.searchConsoleColumn}>
+        <div className={styles.searchConsoleHeader}>
+          <div className={styles.searchEyebrow}>
+            <span className={styles.searchEyebrowDot} />
+            MOTEUR DE RECHERCHE &amp; JURISPRUDENCE
+          </div>
+          <h2 className={styles.searchConsoleTitle}>
+            Explorez le corpus officiel du droit social ivoirien
+          </h2>
+          <p className={styles.searchConsoleSubtitle}>
+            Accédez instantanément aux 47 textes codifiés, aux décrets d&apos;application, aux barèmes CNPS et aux modèles RH.
+          </p>
         </div>
-        <h2 className={styles.searchConsoleTitle}>
-          Explorez le corpus officiel du droit social ivoirien
-        </h2>
-        <p className={styles.searchConsoleSubtitle}>
-          Accédez instantanément aux 47 textes codifiés, aux décrets d&apos;application, aux barèmes CNPS et aux modèles RH.
-        </p>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSearch();
+          }}
+          className={styles.searchBarWrapper}
+        >
+          <div className={styles.searchInputPrefix}>
+            <SearchIcon />
+          </div>
+          <label htmlFor="socialeg-main-search" className="sr-only">
+            Rechercher un texte ou un article
+          </label>
+          <input
+            id="socialeg-main-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Rechercher une loi, un décret, un article ou un mot-clé (ex. : licenciement, SMIG, CNPS, maternité...)"
+            className={styles.searchBarInput}
+          />
+          <button type="submit" className={styles.searchBarBtn} aria-label="Lancer la recherche">
+            <span>Rechercher</span>
+            <ArrowRightIcon />
+          </button>
+        </form>
+
+        {/* SUGGESTIONS DE REQUÊTES POPULAIRES CLICABLES */}
+        <div className={styles.searchSuggestions}>
+          <span className={styles.searchSuggestionsLabel}>Recherches fréquentes :</span>
+          <div className={styles.suggestionChips}>
+            <button type="button" onClick={() => handleTagClick("Loi 2015-532")} className={styles.suggestionChip}>
+              Loi 2015-532 (Code du Travail)
+            </button>
+            <button type="button" onClick={() => handleTagClick("Indemnité de licenciement")} className={styles.suggestionChip}>
+              Indemnités de rupture
+            </button>
+            <button type="button" onClick={() => handleTagClick("SMIG 75 000")} className={styles.suggestionChip}>
+              SMIG à 75 000 FCFA
+            </button>
+            <button type="button" onClick={() => handleTagClick("Cotisations CNPS")} className={styles.suggestionChip}>
+              Plafonds CNPS &amp; CMU
+            </button>
+            <button type="button" onClick={() => handleTagClick("Période d'essai")} className={styles.suggestionChip}>
+              Durée de période d&apos;essai
+            </button>
+          </div>
+          <Link href="/recherche" className={styles.advancedSearchLink}>
+            Recherche avancée multicritères →
+          </Link>
+        </div>
       </div>
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleSearch();
-        }}
-        className={styles.searchBarWrapper}
+      {/* ZONE DE DROITE — CARROUSEL AUTOMATIQUE D'ACTUALITÉS */}
+      <div
+        className={styles.carouselColumn}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocus={() => setIsPaused(true)}
+        onBlur={() => setIsPaused(false)}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onKeyDown={handleKeyDown}
+        aria-roledescription="carrousel"
+        aria-label="Actualités juridiques et sociales récentes"
       >
-        <div className={styles.searchInputPrefix}>
-          <SearchIcon />
-        </div>
-        <label htmlFor="socialeg-main-search" className="sr-only">
-          Rechercher un texte ou un article
-        </label>
-        <input
-          id="socialeg-main-search"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Rechercher une loi, un décret, un article ou un mot-clé (ex. : licenciement, SMIG, CNPS, maternité...)"
-          className={styles.searchBarInput}
-        />
-        <button type="submit" className={styles.searchBarBtn} aria-label="Lancer la recherche">
-          <span>Rechercher</span>
-          <ArrowRightIcon />
-        </button>
-      </form>
+        {/* EN-TÊTE DU CARROUSEL AVEC BADGE ET CONTRÔLES */}
+        <div className={styles.carouselHeader}>
+          <div className={styles.carouselEyebrow}>
+            <span className={styles.carouselLivePulse} />
+            <span>À LA UNE • VEILLE EN DIRECT</span>
+          </div>
 
-      {/* SUGGESTIONS DE REQUÊTES POPULAIRES CLICABLES */}
-      <div className={styles.searchSuggestions}>
-        <span className={styles.searchSuggestionsLabel}>Recherches fréquentes :</span>
-        <div className={styles.suggestionChips}>
-          <button type="button" onClick={() => handleTagClick("Loi 2015-532")} className={styles.suggestionChip}>
-            Loi 2015-532 (Code du Travail)
-          </button>
-          <button type="button" onClick={() => handleTagClick("Indemnité de licenciement")} className={styles.suggestionChip}>
-            Indemnités de rupture
-          </button>
-          <button type="button" onClick={() => handleTagClick("SMIG 75 000")} className={styles.suggestionChip}>
-            SMIG à 75 000 FCFA
-          </button>
-          <button type="button" onClick={() => handleTagClick("Cotisations CNPS")} className={styles.suggestionChip}>
-            Plafonds CNPS &amp; CMU
-          </button>
-          <button type="button" onClick={() => handleTagClick("Période d'essai")} className={styles.suggestionChip}>
-            Durée de période d&apos;essai
-          </button>
+          <div className={styles.carouselControls}>
+            <button
+              type="button"
+              onClick={handlePrev}
+              className={styles.carouselNavBtn}
+              aria-label="Actualité précédente"
+            >
+              <ArrowLeftIcon />
+            </button>
+            <span className={styles.carouselCounter}>
+              {currentIndex + 1} / {cards.length}
+            </span>
+            <button
+              type="button"
+              onClick={handleNext}
+              className={styles.carouselNavBtn}
+              aria-label="Actualité suivante"
+            >
+              <ArrowRightIcon />
+            </button>
+          </div>
         </div>
-        <Link href="/recherche" className={styles.advancedSearchLink}>
-          Recherche avancée multicritères →
-        </Link>
+
+        {/* CONTENEUR DU CARROUSEL AVEC TRANSITIONS FLUIDES */}
+        <div className={styles.carouselViewport}>
+          <div
+            className={styles.carouselTrack}
+            style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+          >
+            {cards.map((item, index) => (
+              <div
+                key={item.id}
+                className={styles.carouselSlide}
+                aria-hidden={index !== currentIndex}
+              >
+                <article className={styles.carouselCard}>
+                  <Link href={item.href} className="absolute inset-0 z-10" aria-label={item.title}>
+                    <span className="sr-only">{item.title}</span>
+                  </Link>
+
+                  {/* Cadre de prévisualisation visuelle type Mobbin / Socialeg Actualités */}
+                  <div className={styles.previewFrame}>
+                    <div className={styles.previewTop}>
+                      <span className={styles.previewBadge}>{item.badge}</span>
+                      <span className={styles.previewTag}>{item.tag}</span>
+                    </div>
+
+                    <div className={styles.previewContent}>
+                      <h3 className={styles.previewTitle}>{item.title}</h3>
+                      <p className={styles.previewSummary}>{item.summary}</p>
+                    </div>
+
+                    <div className={styles.previewBottom}>
+                      <span className={styles.actionLink}>
+                        <span>{item.actionLabel}</span>
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          className={styles.actionArrow}
+                        >
+                          <path
+                            d="M3 10h13M10.5 4.5 16 10l-5.5 5.5"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span className={styles.previewRef}>{item.ref}</span>
+                    </div>
+                  </div>
+
+                  {/* Titre et sous-titre sous la carte */}
+                  <div className={styles.cardMeta}>
+                    <h4 className={styles.metaTitle}>{item.title}</h4>
+                    <p className={styles.metaSubtitle}>{item.subtitle}</p>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* PIED DU CARROUSEL AVEC INDICATEURS DE POSITION (DOTS) ET LIEN GLOBAL */}
+        <div className={styles.carouselFooter}>
+          <div className={styles.carouselDots} role="tablist" aria-label="Indicateurs de position">
+            {cards.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                role="tab"
+                aria-selected={idx === currentIndex}
+                aria-label={`Aller à la diapositive ${idx + 1}`}
+                className={`${styles.carouselDot} ${idx === currentIndex ? styles.carouselDotActive : ""}`}
+                onClick={() => setCurrentIndex(idx)}
+              />
+            ))}
+          </div>
+
+          <div className={styles.carouselFooterRight}>
+            {isPaused && (
+              <span className={styles.carouselPausedNotice}>
+                Pause
+              </span>
+            )}
+            <Link href="/actualites" className={styles.carouselAllLink}>
+              <span>Toutes les actualités</span>
+              <ArrowRightIcon />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
