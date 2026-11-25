@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@source "../";
+@import "./design-tokens.css";
+
+@theme {
+  --color-institutional: #173F35;
+  --color-institutional-hover: #12322a;
+  --color-secondary: #315B4C;
+  --color-secondary-light: #467866;
+  --color-ivory: #F8F7F2;
+  --color-ivory-dark: #EDEBE0;
+  --color-ink: #202522;
+  --color-muted: #66706A;
+  --color-border: #DDE1DC;
+  --color-ochre: #B67D42;
+
+  --font-serif: var(--font-serif), 'Source Serif 4', Georgia, serif;
+  --font-sans: var(--font-sans), 'Source Sans 3', system-ui, -apple-system, sans-serif;
+}
+
+/* Reset & Base Rules */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  color: var(--color-ink);
+  background-color: var(--color-ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Accessibility Focus States */
+:focus-visible {
+  outline: 2px solid var(--color-ochre);
+  outline-offset: 2px;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--color-institutional);
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-institutional);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+/* Institutional Layout Utilities */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+/* Institutional Badge / Status Pill */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  line-height: 1.3;
+}
+
+.status-badge.in-force {
+  background-color: var(--status-in-force-bg);
+  color: var(--status-in-force-text);
+  border-color: var(--status-in-force-border);
+}
+
+.status-badge.amended {
+  background-color: var(--status-amended-bg);
+  color: var(--status-amended-text);
+  border-color: var(--status-amended-border);
+}
+
+.status-badge.repealed {
+  background-color: var(--status-repealed-bg);
+  color: var(--status-repealed-text);
+  border-color: var(--status-repealed-border);
+}
+
+.status-badge.deferred {
+  background-color: var(--status-deferred-bg);
+  color: var(--status-deferred-text);
+  border-color: var(--status-deferred-border);
+}
+
+.status-badge.to-verify {
+  background-color: var(--status-to-verify-bg);
+  color: var(--status-to-verify-text);
+  border-color: var(--status-to-verify-border);
+}
+
+/* Institutional Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  text-decoration: none !important;
+}
+
+.btn-primary {
+  background-color: var(--color-institutional);
+  color: var(--color-white);
+  border-color: var(--color-institutional);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-institutional-hover);
+  border-color: var(--color-institutional-hover);
+  color: var(--color-white);
+}
+
+.btn-secondary {
+  background-color: var(--color-white);
+  color: var(--color-institutional);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-ivory);
+  border-color: var(--color-border-dark);
+  color: var(--color-institutional);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-institutional);
+  border-color: var(--color-institutional);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-institutional);
+  color: var(--color-white);
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 0.8125rem;
+}
+
+/* Legal Card Container */
+.legal-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  transition: border-color 0.15s ease;
+}
+
+.legal-card:hover {
+  border-color: var(--color-secondary);
+}
+
+/* Print Stylesheet */
+@media print {
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+  body, .container {
+    background-color: white !important;
+    color: black !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .legal-card {
+    border: none !important;
+    padding: 0 !important;
+  }
+}

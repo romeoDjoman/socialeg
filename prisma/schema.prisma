@@ -1,0 +1,336 @@
+// Prisma Schema for Socialeg — Digital Infrastructure for Ivorian Social Law
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum DocumentType {
+  CODE
+  LOI
+  ORDONNANCE
+  DECRET
+  ARRETE
+  CIRCULAIRE
+  CONVENTION_COLLECTIVE
+  ACCORD_ETABLISSEMENT
+  TRAITE_OIT
+}
+
+enum LegalStatus {
+  EN_VIGUEUR
+  MODIFIE
+  ABROGE
+  PARTIELLEMENT_ABROGE
+  ENTREE_EN_VIGUEUR_DIFFIREE
+  A_VERIFIER
+}
+
+enum ConsolidationStatus {
+  OFFICIELLE_JORCI
+  CONSOLIDEE_SOCIALEG
+  NON_CONSOLIDEE
+}
+
+enum NodeType {
+  PARTIE
+  LIVRE
+  TITRE
+  CHAPITRE
+  SECTION
+  SOUS_SECTION
+}
+
+enum RelationshipType {
+  MODIFIE
+  ABROGE
+  COMPLETE
+  DECRET_APPLICATION
+  ARRETE_APPLICATION
+  CITE_PAR
+  CONFORME_A
+}
+
+enum EditorialStatus {
+  BROUILLON
+  IMPORTE
+  EN_VERIFICATION
+  VALIDE
+  PUBLIE
+  ARCHIVE
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN_DOCUMENTAIRE
+  JURISTE_VALIDATEUR
+  EDITEUR_JURIDIQUE
+  CONTRIBUTEUR
+  UTILISATEUR
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  name          String?
+  role          Role           @default(UTILISATEUR)
+  emailVerified DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  bookmarks     Bookmark[]
+  collections   Collection[]
+  savedSearches SavedSearch[]
+  legalAlerts   LegalAlert[]
+  auditLogs     AuditLog[]
+  errorReports  ErrorReport[]
+}
+
+model OfficialSource {
+  id             String          @id @default(uuid())
+  name           String          // e.g., "Journal Officiel de la République de Côte d'Ivoire"
+  code           String          @unique // JORCI, CNPS, CNAM, OIT, CS
+  organization   String
+  websiteUrl     String?
+  reliabilityScore Float         @default(1.0)
+  documents      LegalDocument[]
+  createdAt      DateTime        @default(now())
+}
+
+model LegalDocument {
+  id                  String                 @id @default(uuid())
+  slug                String                 @unique
+  title               String
+  shortTitle          String?
+  officialNumber      String                 // e.g. "Loi n° 2015-532"
+  docType             DocumentType
+  jurisdiction        String                 @default("République de Côte d'Ivoire")
+  issuingAuthority    String                 // e.g. "Assemblée Nationale", "Présidence de la République"
+  status              LegalStatus            @default(A_VERIFIER)
+  editorialStatus     EditorialStatus        @default(BROUILLON)
+  adoptionDate        DateTime?
+  promulgationDate    DateTime?
+  publicationDate     DateTime?
+  effectiveDate       DateTime?
+  sourceId            String?
+  source              OfficialSource?        @relation(fields: [sourceId], references: [id])
+  sourcePublicationRef String?               // e.g. "Numéro Spécial du 21 juillet 2015"
+  sourceUrl           String?
+  sourceFileSha256    String?
+  description         String?
+  lastVerifiedAt      DateTime?
+  verifiedBy          String?
+
+  nodes               DocumentNode[]
+  articles            Article[]
+  versions            LegalDocumentVersion[]
+  outgoingRelations   LegalRelationship[]    @relation("SourceDocRelations")
+  incomingRelations   LegalRelationship[]    @relation("TargetDocRelations")
+
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+
+  @@index([docType, status])
+  @@index([officialNumber])
+}
+
+model LegalDocumentVersion {
+  id                 String              @id @default(uuid())
+  documentId         String
+  document           LegalDocument       @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  versionNumber      Int                 @default(1)
+  startDate          DateTime
+  endDate            DateTime?
+  consolidationStatus ConsolidationStatus @default(CONSOLIDEE_SOCIALEG)
+  amendmentReference String?
+  notes              String?
+  createdAt          DateTime            @default(now())
+
+  articleVersions    ArticleVersion[]
+
+  @@unique([documentId, versionNumber])
+}
+
+model DocumentNode {
+  id          String        @id @default(uuid())
+  documentId  String
+  document    LegalDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  parentId    String?
+  parent      DocumentNode? @relation("NodeHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children    DocumentNode[] @relation("NodeHierarchy")
+  nodeType    NodeType
+  number      String        // e.g. "Livre I", "Titre II", "Chapitre premier"
+  title       String        // e.g. "Du contrat de travail"
+  orderIndex  Int           @default(0)
+
+  articles    Article[]
+
+  createdAt   DateTime      @default(now())
+
+  @@index([documentId, orderIndex])
+}
+
+model Article {
+  id              String           @id @default(uuid())
+  documentId      String
+  document        LegalDocument    @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  nodeId          String?
+  node            DocumentNode?    @relation(fields: [nodeId], references: [id])
+  articleNumber   String           // e.g. "Art. 14.1" ou "Article L. 14"
+  slug            String           // e.g. "article-14-1"
+  orderIndex      Int              @default(0)
+
+  versions        ArticleVersion[]
+  bookmarks       Bookmark[]
+  referencesInDecisions CourtDecisionReference[]
+
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@unique([documentId, slug])
+  @@index([articleNumber])
+}
+
+model ArticleVersion {
+  id                  String               @id @default(uuid())
+  articleId           String
+  article             Article              @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  docVersionId        String?
+  docVersion          LegalDocumentVersion? @relation(fields: [docVersionId], references: [id])
+  versionNumber       Int                  @default(1)
+  startDate           DateTime
+  endDate             DateTime?
+  status              LegalStatus          @default(EN_VIGUEUR)
+  consolidationStatus ConsolidationStatus  @default(CONSOLIDEE_SOCIALEG)
+  content             String               // Texte intégral officiel en alinéas
+  amendmentSource     String?              // Ex: "Modifié par Loi n° 2021-..."
+  validatedBy         String?
+  validatedAt         DateTime?
+
+  createdAt           DateTime             @default(now())
+
+  @@index([articleId, startDate, endDate])
+}
+
+model LegalRelationship {
+  id               String           @id @default(uuid())
+  sourceDocId      String
+  sourceDocument   LegalDocument    @relation("SourceDocRelations", fields: [sourceDocId], references: [id], onDelete: Cascade)
+  targetDocId      String
+  targetDocument   LegalDocument    @relation("TargetDocRelations", fields: [targetDocId], references: [id], onDelete: Cascade)
+  relationshipType RelationshipType
+  legalBasis       String?          // e.g., "Article 45 du Décret n° ..."
+  description      String?
+
+  createdAt        DateTime         @default(now())
+
+  @@index([sourceDocId, targetDocId])
+}
+
+model CourtDecision {
+  id               String                   @id @default(uuid())
+  slug             String                   @unique
+  jurisdiction     String                   // e.g. "Cour de Cassation de Côte d'Ivoire - Chambre Sociale"
+  chamber          String?
+  decisionNumber   String                   // e.g. "Arrêt n° 142/2021"
+  decisionDate     DateTime
+  litigationNature String                   // "Licenciement abusif", "Requalification de contrat"
+  keywords         String[]
+  facts            String?
+  procedure        String?
+  legalQuestions   String
+  ruling           String                   // Dispositif du jugement
+  summary          String                   // Résumé éditorial
+  sourceUrl        String?
+  isAnonymized     Boolean                  @default(true)
+  editorialStatus  EditorialStatus          @default(VALIDE)
+
+  citedArticles    CourtDecisionReference[]
+
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @updatedAt
+
+  @@index([jurisdiction, decisionDate])
+}
+
+model CourtDecisionReference {
+  id           String        @id @default(uuid())
+  decisionId   String
+  decision     CourtDecision @relation(fields: [decisionId], references: [id], onDelete: Cascade)
+  articleId    String
+  article      Article       @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  citationNote String?
+
+  @@unique([decisionId, articleId])
+}
+
+model Bookmark {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  articleId String
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  notes     String?
+  createdAt DateTime @default(now())
+
+  @@unique([userId, articleId])
+}
+
+model Collection {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  itemsCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SavedSearch {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  query       String
+  filters     Json
+  createdAt   DateTime @default(now())
+}
+
+model LegalAlert {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic       String
+  frequency   String   @default("WEEKLY")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model ErrorReport {
+  id          String   @id @default(uuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  targetUrl   String
+  documentRef String?
+  articleRef  String?
+  errorType   String   // "TYPO", "WRONG_STATUS", "MISSING_TEXT", "OUTDATED"
+  description String
+  status      String   @default("PENDING") // PENDING, REVIEWED, RESOLVED, REJECTED
+  createdAt   DateTime @default(now())
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  action      String   // "DOCUMENT_CREATE", "ARTICLE_UPDATE", "STATUS_CHANGE", etc.
+  entityType  String
+  entityId    String
+  details     Json?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, entityId])
+}

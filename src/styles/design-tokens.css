@@ -1,0 +1,67 @@
+:root {
+  /* Palette chromatique officielle Socialeg */
+  --color-institutional: #173F35;
+  --color-institutional-hover: #12322a;
+  --color-secondary: #315B4C;
+  --color-secondary-light: #467866;
+  --color-ivory: #F8F7F2;
+  --color-ivory-dark: #EDEBE0;
+  --color-white: #FFFFFF;
+  --color-ink: #202522;
+  --color-muted: #66706A;
+  --color-border: #DDE1DC;
+  --color-border-dark: #C4CCC2;
+  --color-ochre: #B67D42;
+  --color-ochre-light: #F7EFE6;
+
+  /* Couleurs sémantiques de statuts juridiques */
+  --status-in-force-text: #13543A;
+  --status-in-force-bg: #EAF6F0;
+  --status-in-force-border: #BAE3D0;
+
+  --status-amended-text: #8A5200;
+  --status-amended-bg: #FEF8ED;
+  --status-amended-border: #F7E2B5;
+
+  --status-repealed-text: #8C221C;
+  --status-repealed-bg: #FDF2F1;
+  --status-repealed-border: #F7C6C2;
+
+  --status-deferred-text: #2D5B7B;
+  --status-deferred-bg: #EFF6FB;
+  --status-deferred-border: #BDD8EC;
+
+  --status-to-verify-text: #59615D;
+  --status-to-verify-bg: #F3F5F4;
+  --status-to-verify-border: #D5DAD7;
+
+  /* Typographie */
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Espacements et grilles */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Bordures et arrondis sobres */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* Ombres subtiles institutionnelles */
+  --shadow-subtle: 0 1px 2px rgba(32, 37, 34, 0.05);
+  --shadow-dropdown: 0 4px 12px rgba(32, 37, 34, 0.08);
+
+  /* Largeurs de contenu */
+  --container-max: 1240px;
+  --reader-max: 860px;
+}
