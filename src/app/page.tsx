@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { PublicHeader } from "@/components/layouts/PublicHeader";
 import { PublicFooter } from "@/components/layouts/PublicFooter";
-import { SocialegHomeExperience } from "@/components/home/SocialegHomeExperience";
+import {
+  SocialegHomeExperience,
+  SocialegThematicExplorer,
+} from "@/components/home/SocialegHomeExperience";
 import {
   SocialegPrimaryNav,
   SocialegSmartSearchHero,
@@ -66,27 +69,33 @@ export default async function Home() {
     <div className={styles.page}>
       <PublicHeader />
 
-      <main className={styles.mainContainer}>
-        {/* MENU DE NAVIGATION PRINCIPALE THÉMATIQUE (AU-DESSUS DU CORPUS ET DU CARROUSEL) */}
-        <SocialegPrimaryNav />
+      <main className={styles.main}>
+        <div className={styles.mainContainer}>
+          {/* MENU DE NAVIGATION PRINCIPALE THÉMATIQUE (AU-DESSUS DU CORPUS ET DU CARROUSEL) */}
+          <SocialegPrimaryNav />
 
-        {/* 1. MOTEUR DE RECHERCHE JURIDIQUE & CARROUSEL ACTUALITÉS CÔTE À CÔTE */}
-        <SocialegSmartSearchHero news={news} />
+          {/* 1. MOTEUR DE RECHERCHE JURIDIQUE & CARROUSEL ACTUALITÉS CÔTE À CÔTE */}
+          <SocialegSmartSearchHero news={news} />
 
-        {/* 2. CORPUS OFFICIEL & TEXTES DE RÉFÉRENCE (CÔTE D'IVOIRE) */}
-        <SocialegCorpusSection legalDocuments={legalDocuments} />
+          {/* 2. CORPUS OFFICIEL & TEXTES DE RÉFÉRENCE (CÔTE D'IVOIRE) */}
+          <SocialegCorpusSection legalDocuments={legalDocuments} />
 
-        {/* COMPOSANT MAÎTRE EXPLORER & SHOWCASE ALIMENTÉ PAR LES VRAIES DONNÉES DE LA BDD */}
-        <SocialegHomeExperience
-          domains={domains}
-          news={news}
-          legalDocuments={legalDocuments}
-          analyses={analyses}
-          resources={resources}
-        />
+          {/* COMPOSANT MAÎTRE SHOWCASE INTERACTIF ALIMENTÉ PAR LES VRAIES DONNÉES DE LA BDD */}
+          <SocialegHomeExperience
+            domains={domains}
+            news={news}
+            legalDocuments={legalDocuments}
+            analyses={analyses}
+            resources={resources}
+          />
+        </div>
 
-        {/* ACCÈS DIRECT AU SIMULATEUR DE LICENCIEMENT (OUTIL PHARE) */}
-        <section className={styles.simulatorBanner} aria-labelledby="simulator-title">
+        {/* SECTION EXPLORER PAR THÉMATIQUE (INSPIRÉE DE LÉGIFRANCE) : SECTION PLEINE LARGEUR AVEC FOND ET CONTENEUR SIMPLE */}
+        <SocialegThematicExplorer domains={domains} analyses={analyses} />
+
+        <div className={styles.mainContainer}>
+          {/* ACCÈS DIRECT AU SIMULATEUR DE LICENCIEMENT (OUTIL PHARE) */}
+          <section className={styles.simulatorBanner} aria-labelledby="simulator-title">
           <div className={styles.simulatorHeader}>
             <div>
               <span className={styles.simulatorTag}>
@@ -238,6 +247,7 @@ export default async function Home() {
 
         {/* 7. BANDEAU DE VEILLE JURIDIQUE & ALERTES RÉGLEMENTAIRES */}
         <SocialegWatchBanner />
+        </div>
       </main>
 
       <PublicFooter />

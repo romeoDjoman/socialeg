@@ -1,0 +1,253 @@
+/* ==========================================================================
+   ESPACE MÉTIER HUB - PURE MOBBIN DESIGN SYSTEM
+   Palette monochrome slate/grey (strictement aucun bleu / vert)
+   ========================================================================== */
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-saans, "saans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+
+.container {
+  max-width: var(--socialeg-container-max, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--socialeg-container-padding, clamp(24px, 4vw, 48px));
+  box-sizing: border-box;
+  width: 100%;
+  flex: 1;
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+.header {
+  margin-bottom: 3.5rem;
+  max-width: 52rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #0f172a;
+  margin: 0 0 1rem 0;
+}
+
+.description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+/* Grille Mobbin */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
+  margin-bottom: 4.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobbin PreviewFrame */
+.previewFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.75rem;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.previewFrame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.12),
+              0 0 0 1px #0f172a;
+  border-color: #0f172a;
+  background-color: #ffffff;
+}
+
+.previewTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0f172a;
+  background: #ffffff;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.tag {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.previewContent {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cardTitle {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.summary {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.previewBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.actionArrow {
+  transition: transform 0.2s ease;
+}
+
+.previewFrame:hover .actionArrow {
+  transform: translateX(4px);
+}
+
+.cardRef {
+  font-size: 0.775rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* Card Meta (sous le cadre) */
+.cardMeta {
+  margin-top: 0.85rem;
+  padding-inline: 0.25rem;
+}
+
+.metaTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.2rem 0;
+  letter-spacing: -0.01em;
+}
+
+.metaSubtitle {
+  font-size: 0.825rem;
+  line-height: 1.4;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Section Contexte Organisationnel */
+.contextSection {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-top: 2rem;
+}
+
+.contextHeader {
+  margin-bottom: 1.75rem;
+  max-width: 44rem;
+}
+
+.contextTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.4rem 0;
+}
+
+.contextDesc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.contextCard {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

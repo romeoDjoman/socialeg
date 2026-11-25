@@ -250,15 +250,24 @@ export function PublicHeader() {
             >
               <MobbinMark />
             </Link>
-            <div className="flex items-center gap-x-24">
-              <Link className={desktopLinkClass} href="/">
-                Socialeg
+            <div className="flex items-center gap-x-20">
+              <Link className={desktopLinkClass} href="/actualites">
+                Actualité sociale
               </Link>
-              <Link className={desktopLinkClass} href="/outils">
-                Outils
+              <Link className={desktopLinkClass} href="/textes">
+                Documentation
               </Link>
               <Link className={desktopLinkClass} href="/modeles">
-                Modèles
+                Modèles &amp; guides
+              </Link>
+              <Link className={desktopLinkClass} href="/analyses">
+                Analyses
+              </Link>
+              <Link className={desktopLinkClass} href="/espace">
+                Espace métier
+              </Link>
+              <Link className={desktopLinkClass} href="/tarifs">
+                Tarifs
               </Link>
             </div>
           </div>
@@ -352,17 +361,20 @@ export function PublicHeader() {
 
             <div className="flex flex-col gap-1 py-1">
               <Link href="/textes" onClick={closeMobileMenu} className="font-semibold text-text-primary">
-                Documentation
+                Documentation officielle
               </Link>
               <div className="flex flex-col pl-3 border-l border-border-secondary text-sm gap-2 mt-1">
+                <Link href="/textes?domain=travail" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Droit du Travail
+                </Link>
+                <Link href="/textes?domain=prevoyance" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Droit de la prévoyance sociale
+                </Link>
                 <Link href="/textes" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
-                  Code &amp; textes officiels
+                  Tous les textes &amp; codes
                 </Link>
                 <Link href="/magazines" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
                   Revues
-                </Link>
-                <Link href="/analyses" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
-                  Analyses d&apos;experts
                 </Link>
                 <Link href="/lexique" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
                   Lexique du droit social
@@ -376,10 +388,27 @@ export function PublicHeader() {
               </Link>
               <div className="flex flex-col pl-3 border-l border-border-secondary text-sm gap-2 mt-1">
                 <Link href="/modeles" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
-                  Modèles
+                  Modèles &amp; trames types
                 </Link>
                 <Link href="/ressources" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
-                  Ressources pratiques
+                  Ressources &amp; guides pratiques
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1 py-1">
+              <Link href="/analyses" onClick={closeMobileMenu} className="font-semibold text-text-primary">
+                Analyses d&apos;experts
+              </Link>
+              <div className="flex flex-col pl-3 border-l border-border-secondary text-sm gap-2 mt-1">
+                <Link href="/analyses" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Toutes les analyses
+                </Link>
+                <Link href="/analyses?cat=jurisprudence" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Jurisprudence sociale
+                </Link>
+                <Link href="/analyses?cat=doctrine" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Doctrine &amp; Décryptages
                 </Link>
               </div>
             </div>
@@ -389,14 +418,17 @@ export function PublicHeader() {
                 Espace métier
               </Link>
               <div className="flex flex-col pl-3 border-l border-border-secondary text-sm gap-2 mt-1">
+                <Link href="/services" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Services &amp; accompagnement
+                </Link>
+                <Link href="/outils" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
+                  Simulateurs professionnels
+                </Link>
                 <Link href="/employeurs" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
                   Employeurs &amp; RH
                 </Link>
                 <Link href="/salaries" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
                   Salariés &amp; Assurés
-                </Link>
-                <Link href="/outils" onClick={closeMobileMenu} className="text-text-secondary hover:text-text-primary">
-                  Simulateur &amp; Repères de calculs
                 </Link>
               </div>
             </div>

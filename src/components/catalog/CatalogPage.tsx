@@ -1,14 +1,15 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { PublicHeader } from "@/components/layouts/PublicHeader";
 import { PublicFooter } from "@/components/layouts/PublicFooter";
 import { BookmarkButton } from "./BookmarkButton";
 import type { LaravelBookmark } from "@/server/laravel/types";
 import styles from "./CatalogPage.module.css";
 
-type CatalogItem = {
+export type CatalogItem = {
   id: number;
   title: string;
   description?: string | null;
@@ -16,6 +17,9 @@ type CatalogItem = {
   availability?: "available" | "restricted";
   bookmarkType?: LaravelBookmark["resource_type"];
   href?: string;
+  badge?: string;
+  tag?: string;
+  ref?: string;
 };
 
 type CatalogPageProps = {
@@ -24,6 +28,7 @@ type CatalogPageProps = {
   description: string;
   items: CatalogItem[];
   state: "ready" | "configuration_required" | "unavailable";
+  initialTag?: string;
 };
 
 const stateMessages = {
@@ -35,11 +40,11 @@ const stateMessages = {
 
 function SearchIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" style={{ width: 16, height: 16 }}>
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" style={{ width: 16, height: 16, color: "#94a3b8" }}>
       <path
         d="m14.5 14.5 3 3M15.3 9.1a6.2 6.2 0 1 1-12.4 0 6.2 6.2 0 0 1 12.4 0Z"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="1.8"
         strokeLinecap="round"
       />
     </svg>
@@ -48,11 +53,18 @@ function SearchIcon() {
 
 function ArrowIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" style={{ width: 16, height: 16 }}>
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 20 20"
+      fill="none"
+      className={styles.actionArrow}
+      aria-hidden="true"
+    >
       <path
         d="M3 10h13M10.5 4.5 16 10l-5.5 5.5"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -60,20 +72,41 @@ function ArrowIcon() {
   );
 }
 
-export function CatalogPage({
+function CatalogPageContent({
   eyebrow,
   title,
   description,
   items,
   state,
+  initialTag,
 }: CatalogPageProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedTag, setSelectedTag] = useState("Tout");
+  const searchParams = useSearchParams();
+  const domainParam = searchParams?.get("domain");
+  const catParam = searchParams?.get("cat");
 
-  // Extract filter tags from metadata
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedTag, setSelectedTag] = useState<string>("Tout");
+
+  // Synchronisation avec les query params (ex: ?domain=travail ou ?domain=prevoyance)
+  useEffect(() => {
+    if (domainParam) {
+      if (domainParam.toLowerCase().includes("travail")) {
+        setSelectedTag("Droit du Travail");
+      } else if (domainParam.toLowerCase().includes("prevoyance")) {
+        setSelectedTag("Droit de la prévoyance sociale");
+      }
+    } else if (catParam) {
+      setSelectedTag(catParam);
+    } else if (initialTag) {
+      setSelectedTag(initialTag);
+    }
+  }, [domainParam, catParam, initialTag]);
+
+  // Extract filter tags from metadata or badges
   const availableTags = useMemo(() => {
     const tags = new Set<string>();
     items.forEach((item) => {
+      if (item.badge) tags.add(item.badge);
       if (item.metadata?.[0]) tags.add(item.metadata[0]);
     });
     return ["Tout", ...Array.from(tags)];
@@ -83,7 +116,12 @@ export function CatalogPage({
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return items.filter((item) => {
-      const matchesTag = selectedTag === "Tout" || item.metadata?.[0] === selectedTag;
+      const matchesTag =
+        selectedTag === "Tout" ||
+        item.badge === selectedTag ||
+        item.metadata?.[0] === selectedTag ||
+        (item.metadata && item.metadata.some((m) => m.toLowerCase().includes(selectedTag.toLowerCase())));
+
       const matchesQuery =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -97,81 +135,42 @@ export function CatalogPage({
     <div className={styles.pageWrapper}>
       <PublicHeader />
 
-      <main className="socialeg-collection" style={{ margin: "0 auto", maxWidth: "1440px", padding: "64px 32px 96px" }}>
-        {/* EN-TÊTE COLLECTION STYLE SOCIALEG_WEB */}
-        <header className="socialeg-collection__intro" style={{ marginBottom: "2rem" }}>
-          <p style={{ color: "#717171", fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "8px" }}>
-            {eyebrow}
-          </p>
-          <h1 style={{ fontSize: "clamp(32px, 4vw, 56px)", fontWeight: 700, letterSpacing: "-0.03em", color: "#141414", margin: "0 0 12px" }}>
-            {title}
-          </h1>
-          <p style={{ fontSize: "17px", color: "#6e6e6e", maxWidth: "720px", lineHeight: 1.6, margin: 0 }}>
-            {description}
-          </p>
+      <main className={styles.container}>
+        {/* EN-TÊTE COLLECTION STYLE MOBBIN */}
+        <header className={styles.header}>
+          <p className={styles.eyebrow}>{eyebrow}</p>
+          <h1 className={styles.title}>{title}</h1>
+          <p className={styles.description}>{description}</p>
         </header>
 
-        {/* RECHERCHE ET FILTRES DANS LA COLLECTION */}
+        {/* BARRE D'OUTILS ET FILTRES STYLE MOBBIN */}
         {state === "ready" && items.length > 0 && (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "1rem",
-              marginBottom: "2rem",
-              paddingBottom: "1.5rem",
-              borderBottom: "1px solid #ededed",
-            }}
-          >
-            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  background: "#f5f5f5",
-                  border: "1px solid #e5e5e5",
-                  borderRadius: "999px",
-                  padding: "8px 16px",
-                  flex: "1",
-                  maxWidth: "400px",
-                }}
-              >
+          <div className={styles.toolbar}>
+            <div className={styles.toolbarRow}>
+              {/* Barre de recherche pill */}
+              <div className={styles.searchBox}>
                 <SearchIcon />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={`Rechercher dans ${title.toLowerCase()}…`}
-                  style={{
-                    border: "none",
-                    background: "transparent",
-                    outline: "none",
-                    fontSize: "14px",
-                    width: "100%",
-                    fontFamily: "inherit",
-                  }}
+                  placeholder={`Rechercher un document, mot-clé ou référence…`}
+                  className={styles.searchInput}
+                  aria-label="Recherche dans la collection"
                 />
               </div>
 
-              {availableTags.length > 2 && (
-                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              {/* Filtres par étiquette / tags */}
+              {availableTags.length > 1 && (
+                <div className={styles.tagsList}>
                   {availableTags.map((tag) => (
                     <button
                       key={tag}
                       type="button"
                       onClick={() => setSelectedTag(tag)}
-                      style={{
-                        padding: "6px 14px",
-                        borderRadius: "999px",
-                        fontSize: "13px",
-                        fontWeight: 600,
-                        cursor: "pointer",
-                        border: selectedTag === tag ? "1px solid #141414" : "1px solid #e5e5e5",
-                        background: selectedTag === tag ? "#141414" : "#ffffff",
-                        color: selectedTag === tag ? "#ffffff" : "#6e6e6e",
-                        transition: "all 0.15s ease",
-                      }}
+                      className={`${styles.tagPill} ${
+                        selectedTag === tag ? styles.tagPillActive : ""
+                      }`}
                     >
                       {tag}
                     </button>
@@ -180,8 +179,8 @@ export function CatalogPage({
               )}
             </div>
 
-            <div style={{ fontSize: "13px", color: "#858585" }}>
-              {filteredItems.length} {filteredItems.length > 1 ? "documents trouvés" : "document trouvé"}
+            <div className={styles.counterPill}>
+              {filteredItems.length} {filteredItems.length > 1 ? "publications disponibles" : "publication disponible"}
             </div>
           </div>
         )}
@@ -199,134 +198,71 @@ export function CatalogPage({
         ) : filteredItems.length === 0 ? (
           <div className={styles.emptyState}>
             <h2>Aucun résultat</h2>
-            <p>Aucun document ne correspond à votre filtre ou recherche.</p>
+            <p>Aucun document ne correspond à votre recherche ou filtre.</p>
             <button
               type="button"
               onClick={() => {
                 setSearchQuery("");
                 setSelectedTag("Tout");
               }}
-              style={{
-                marginTop: "1rem",
-                padding: "8px 16px",
-                background: "#141414",
-                color: "#fff",
-                border: "none",
-                borderRadius: "6px",
-                cursor: "pointer",
-              }}
+              className={styles.tagPill}
+              style={{ width: "fit-content", marginTop: "1rem" }}
             >
-              Réinitialiser la recherche
+              Réinitialiser les filtres
             </button>
           </div>
         ) : (
-          <section className="socialeg-collection__grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "20px" }}>
-            {filteredItems.map((item, index) => {
-              const formattedIndex = String(index + 1).padStart(2, "0");
+          <section className={styles.cardsGrid}>
+            {filteredItems.map((item) => {
+              const badgeLabel = item.badge || item.metadata?.[0] || "TEXTE OFFICIEL";
+              const tagLabel = item.tag || item.metadata?.[1] || "En vigueur";
+              const refLabel = item.ref || item.metadata?.[2] || "Socialeg";
+
               return (
-                <article
-                  key={item.id}
-                  style={{
-                    background: "#ffffff",
-                    border: "1px solid #ededed",
-                    borderRadius: "16px",
-                    padding: "24px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "12px",
-                    position: "relative",
-                    transition: "all 0.2s ease",
-                  }}
-                  className={styles.collectionCard}
-                >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    {item.metadata?.[0] ? (
-                      <span
-                        style={{
-                          fontSize: "11px",
-                          fontWeight: 700,
-                          textTransform: "uppercase",
-                          letterSpacing: "0.05em",
-                          color: "#2563eb",
-                          background: "#eff6ff",
-                          padding: "3px 8px",
-                          borderRadius: "4px",
-                        }}
-                      >
-                        {item.metadata[0]}
-                      </span>
-                    ) : (
-                      <span style={{ fontSize: "11px", color: "#858585" }}>Texte</span>
-                    )}
-                    <span style={{ fontSize: "12px", fontWeight: 700, color: "#adadad" }}>
-                      {formattedIndex}
-                    </span>
-                  </div>
-
-                  {item.href ? (
-                    <Link
-                      href={item.href}
-                      style={{
-                        textDecoration: "none",
-                        color: "inherit",
-                        flex: 1,
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "8px",
-                      }}
-                    >
-                      <h2 style={{ fontSize: "17px", fontWeight: 700, lineHeight: 1.4, color: "#141414", margin: 0 }}>
-                        {item.title}
-                      </h2>
-                      {item.description ? (
-                        <p style={{ fontSize: "13px", color: "#6e6e6e", lineHeight: 1.5, margin: 0 }}>
-                          {item.description}
-                        </p>
-                      ) : null}
+                <article key={item.id} className={styles.card}>
+                  {item.href && (
+                    <Link href={item.href} className="absolute inset-0 z-10" aria-label={item.title}>
+                      <span className="sr-only">{item.title}</span>
                     </Link>
-                  ) : (
-                    <div style={{ flex: 1 }}>
-                      <h2 style={{ fontSize: "17px", fontWeight: 700, lineHeight: 1.4, color: "#141414", margin: 0 }}>
-                        {item.title}
-                      </h2>
-                      {item.description ? (
-                        <p style={{ fontSize: "13px", color: "#6e6e6e", lineHeight: 1.5, margin: 0 }}>
-                          {item.description}
-                        </p>
-                      ) : null}
-                    </div>
                   )}
 
-                  {item.metadata && item.metadata.length > 1 && (
-                    <div style={{ fontSize: "12px", color: "#858585", display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                      {item.metadata.slice(1).map((val) => (
-                        <span key={val}>• {val}</span>
-                      ))}
+                  {/* Cadre Mobbin previewFrame */}
+                  <div className={styles.previewFrame}>
+                    <div className={styles.previewTop}>
+                      <span className={styles.previewBadge}>{badgeLabel}</span>
+                      <span className={styles.previewTag}>{tagLabel}</span>
                     </div>
-                  )}
 
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "auto", paddingTop: "8px", borderTop: "1px solid #f5f5f5" }}>
-                    {item.href ? (
-                      <Link
-                        href={item.href}
-                        style={{
-                          fontSize: "13px",
-                          fontWeight: 600,
-                          color: "#141414",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "6px",
-                          textDecoration: "none",
-                        }}
-                      >
+                    <div className={styles.previewContent}>
+                      <h3 className={styles.previewTitle}>{item.title}</h3>
+                      {item.description && (
+                        <p className={styles.previewSummary}>{item.description}</p>
+                      )}
+                    </div>
+
+                    <div className={styles.previewBottom}>
+                      <span className={styles.actionLink}>
                         <span>Consulter</span>
                         <ArrowIcon />
-                      </Link>
-                    ) : <span />}
+                      </span>
 
-                    {item.bookmarkType ? (
-                      <BookmarkButton resourceId={item.id} resourceType={item.bookmarkType} />
-                    ) : null}
+                      <div className="flex items-center gap-2 relative z-20">
+                        {refLabel && (
+                          <span className={styles.previewRef}>{refLabel}</span>
+                        )}
+                        {item.bookmarkType && (
+                          <BookmarkButton resourceId={item.id} resourceType={item.bookmarkType} />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Métadonnées Mobbin sous la carte */}
+                  <div className={styles.cardMeta}>
+                    <h4 className={styles.metaTitle}>{item.title}</h4>
+                    <p className={styles.metaSubtitle}>
+                      {item.metadata?.filter(Boolean).join(" • ") || "Droit social ivoirien"}
+                    </p>
                   </div>
                 </article>
               );
@@ -337,5 +273,27 @@ export function CatalogPage({
 
       <PublicFooter />
     </div>
+  );
+}
+
+export function CatalogPage(props: CatalogPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className={styles.page}>
+          <PublicHeader />
+          <main className={styles.container}>
+            <div className={styles.header}>
+              <span className={styles.eyebrow}>{props.eyebrow}</span>
+              <h1 className={styles.title}>{props.title}</h1>
+              <p className={styles.description}>{props.description}</p>
+            </div>
+          </main>
+          <PublicFooter />
+        </div>
+      }
+    >
+      <CatalogPageContent {...props} />
+    </Suspense>
   );
 }

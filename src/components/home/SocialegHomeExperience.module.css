@@ -469,19 +469,14 @@
    2. SECTION EXPLORER PAR THÉMATIQUE (STYLE LÉGIFRANCE & CONTENEUR SIMPLE)
    ========================================================================== */
 .explorerSection {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+  width: 100%;
   box-sizing: border-box;
-  background-color: #f8fafc;
+  background-color: #f1f5f9;
   border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
   padding: 4.5rem 0 5rem;
-  margin-top: 4rem;
-  margin-bottom: 6rem;
+  margin-top: 3.5rem;
+  margin-bottom: 3.5rem;
   font-family: var(--font-saans, "saans", -apple-system, sans-serif);
 }
 
@@ -493,8 +488,15 @@
   width: 100%;
 }
 
-.explorerHeader {
+.explorerTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
   margin-bottom: 2.75rem;
+}
+
+.explorerHeader {
   max-width: 54rem;
 }
 
@@ -513,6 +515,45 @@
   line-height: 1.6;
   color: #475569;
   margin: 0;
+}
+
+.backToTopBtn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #0f172a;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.backToTopBtn:hover {
+  background: #0f172a;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+.backToTopArrow {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.backToTopText {
+  font-size: 0.675rem;
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
 }
 
 .explorerGrid {
@@ -556,7 +597,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   text-decoration: none;
-  color: #1e293b;
+  color: #0f172a;
   font-size: 0.9375rem;
   line-height: 1.45;
   font-weight: 500;
@@ -568,7 +609,7 @@
 .explorerLinkText {
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: #cbd5e1;
+  text-decoration-color: #94a3b8;
   text-decoration-thickness: 1px;
   transition: text-decoration-color 0.15s ease, color 0.15s ease;
   overflow: hidden;
@@ -585,12 +626,12 @@
 }
 
 .explorerLink:hover .explorerLinkText {
-  color: #0f172a;
-  text-decoration-color: #0f172a;
+  color: #000000;
+  text-decoration-color: #000000;
 }
 
 .explorerLink:hover .explorerArrow {
-  color: #0f172a;
+  color: #000000;
   transform: translateX(4px);
 }
 
@@ -606,15 +647,21 @@
   .explorerSection {
     padding: 3.5rem 0 4rem;
     margin-top: 2.5rem;
-    margin-bottom: 4.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .explorerTopRow {
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .backToTopBtn {
+    align-self: flex-start;
   }
 
   .explorerGrid {
     grid-template-columns: 1fr;
     gap: 2rem;
-  }
-
-  .explorerHeader {
-    margin-bottom: 2rem;
   }
 }

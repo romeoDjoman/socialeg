@@ -759,180 +759,211 @@ export function SocialegHomeExperience({
           ))}
         </div>
       </section>
+    </div>
+  );
+}
 
-      {/* 2. SECTION EXPLORER PAR THÉMATIQUE (INSPIRÉE DE LÉGIFRANCE AVEC FOND DE SECTION ET CONTENEUR SIMPLE) */}
-      <section className={styles.explorerSection} aria-labelledby="socialeg-explorer-title">
-        <div className={styles.explorerContainer}>
+/**
+ * SECTION EXPLORER PAR THÉMATIQUE (INSPIRÉE DE LÉGIFRANCE)
+ * Section à fond dédié (pleine largeur) avec conteneur simple comme dans le footer
+ */
+export function SocialegThematicExplorer({
+  domains,
+  analyses,
+}: {
+  domains: LaravelDomain[];
+  analyses: LaravelAnalysis[];
+}) {
+  const scrollToTop = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <section className={styles.explorerSection} aria-labelledby="socialeg-explorer-title">
+      <div className={styles.explorerContainer}>
+        <div className={styles.explorerTopRow}>
           <div className={styles.explorerHeader}>
             <h2 id="socialeg-explorer-title" className={styles.explorerTitle}>
               Explorer par thématique
             </h2>
             <p className={styles.explorerDesc}>
-              Pour vous accompagner dans vos démarches, recherches juridiques ou gestion RH au quotidien, accédez directement aux textes officiels, analyses, simulateurs et modèles types du droit social ivoirien.
+              Pour vous accompagner dans vos démarches, recherches juridiques ou gestion RH au quotidien, accédez directement aux textes officiels, analyses d&apos;experts, simulateurs et modèles types du droit social ivoirien.
             </p>
           </div>
 
-          <div className={styles.explorerGrid}>
-            {/* COLONNE 1 : DOMAINES JURIDIQUES ISSUS DE LA BDD */}
-            <div className={styles.explorerCol}>
-              <h3 className={styles.explorerColTitle}>Domaines</h3>
-              <ul className={styles.explorerList}>
-                {domains.length > 0 ? (
-                  domains.slice(0, 4).map((domain) => (
-                    <li key={domain.id}>
-                      <Link
-                        className={styles.explorerLink}
-                        href={`/textes?domain=${domain.slugId}`}
-                        title={domain.description || domain.name}
-                      >
-                        <span className={styles.explorerLinkText}>{domain.name}</span>
-                        <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                  ))
-                ) : (
-                  <>
-                    <li>
-                      <Link className={styles.explorerLink} href="/textes?domain=travail">
-                        <span className={styles.explorerLinkText}>Travail</span>
-                        <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link className={styles.explorerLink} href="/textes?domain=prevoyance">
-                        <span className={styles.explorerLinkText}>Prévoyance</span>
-                        <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                  </>
-                )}
-                <li>
-                  <Link className={styles.explorerLink} href="/textes?domain=hygiene-securite">
-                    <span className={styles.explorerLinkText}>Hygiène &amp; Sécurité</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link className={styles.explorerLink} href="/textes?domain=relations-collectives">
-                    <span className={styles.explorerLinkText}>Relations collectives</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              </ul>
-            </div>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className={styles.backToTopBtn}
+            aria-label="Retourner en haut de page"
+          >
+            <span className={styles.backToTopArrow} aria-hidden="true">↑</span>
+            <span className={styles.backToTopText}>Haut<br />de page</span>
+          </button>
+        </div>
 
-            {/* COLONNE 2 : ANALYSES & DOCTRINES ISSUES DE LA BDD */}
-            <div className={styles.explorerCol}>
-              <h3 className={styles.explorerColTitle}>Analyses</h3>
-              <ul className={styles.explorerList}>
-                {analyses.length > 0 ? (
-                  analyses.slice(0, 4).map((analysis) => (
-                    <li key={analysis.id}>
-                      <Link
-                        className={styles.explorerLink}
-                        href={`/analyses/${analysis.id}`}
-                        title={analysis.title}
-                      >
-                        <span className={styles.explorerLinkText}>{analysis.title}</span>
-                        <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                  ))
-                ) : (
-                  <>
-                    <li>
-                      <Link className={styles.explorerLink} href="/analyses">
-                        <span className={styles.explorerLinkText}>Harcèlement au Travail</span>
-                        <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link className={styles.explorerLink} href="/analyses">
-                        <span className={styles.explorerLinkText}>Licenciement Économique</span>
-                        <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link className={styles.explorerLink} href="/analyses">
-                        <span className={styles.explorerLinkText}>Réforme CDD ivoiriens</span>
-                        <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link className={styles.explorerLink} href="/analyses">
-                        <span className={styles.explorerLinkText}>Conventions Portuaires</span>
-                        <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                  </>
-                )}
-              </ul>
-            </div>
+        <div className={styles.explorerGrid}>
+          {/* COLONNE 1 : DOMAINES JURIDIQUES ISSUS DE LA BDD */}
+          <div className={styles.explorerCol}>
+            <h3 className={styles.explorerColTitle}>Domaines</h3>
+            <ul className={styles.explorerList}>
+              {domains.length > 0 ? (
+                domains.slice(0, 4).map((domain) => (
+                  <li key={domain.id}>
+                    <Link
+                      className={styles.explorerLink}
+                      href={`/textes?domain=${domain.slugId}`}
+                      title={domain.description || domain.name}
+                    >
+                      <span className={styles.explorerLinkText}>{domain.name}</span>
+                      <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))
+              ) : (
+                <>
+                  <li>
+                    <Link className={styles.explorerLink} href="/textes?domain=travail">
+                      <span className={styles.explorerLinkText}>Travail</span>
+                      <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className={styles.explorerLink} href="/textes?domain=prevoyance">
+                      <span className={styles.explorerLinkText}>Prévoyance</span>
+                      <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                </>
+              )}
+              <li>
+                <Link className={styles.explorerLink} href="/textes?domain=hygiene-securite">
+                  <span className={styles.explorerLinkText}>Hygiène &amp; Sécurité</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.explorerLink} href="/textes?domain=relations-collectives">
+                  <span className={styles.explorerLinkText}>Relations collectives</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-            {/* COLONNE 3 : OUTILS & SIMULATEURS */}
-            <div className={styles.explorerCol}>
-              <h3 className={styles.explorerColTitle}>Outils</h3>
-              <ul className={styles.explorerList}>
-                <li>
-                  <Link className={styles.explorerLink} href="/outils#simulateur">
-                    <span className={styles.explorerLinkText}>Indemnités Licenciement</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link className={styles.explorerLink} href="/outils#simulateur-cnps">
-                    <span className={styles.explorerLinkText}>Cotisations CNPS &amp; CMU</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link className={styles.explorerLink} href="/outils">
-                    <span className={styles.explorerLinkText}>Congés payés (2,2 j/m)</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link className={styles.explorerLink} href="/outils">
-                    <span className={styles.explorerLinkText}>Durées de préavis</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              </ul>
-            </div>
+          {/* COLONNE 2 : ANALYSES & DOCTRINES ISSUES DE LA BDD */}
+          <div className={styles.explorerCol}>
+            <h3 className={styles.explorerColTitle}>Analyses</h3>
+            <ul className={styles.explorerList}>
+              {analyses.length > 0 ? (
+                analyses.slice(0, 4).map((analysis) => (
+                  <li key={analysis.id}>
+                    <Link
+                      className={styles.explorerLink}
+                      href={`/analyses/${analysis.id}`}
+                      title={analysis.title}
+                    >
+                      <span className={styles.explorerLinkText}>{analysis.title}</span>
+                      <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))
+              ) : (
+                <>
+                  <li>
+                    <Link className={styles.explorerLink} href="/analyses">
+                      <span className={styles.explorerLinkText}>Harcèlement au Travail</span>
+                      <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className={styles.explorerLink} href="/analyses">
+                      <span className={styles.explorerLinkText}>Licenciement Économique</span>
+                      <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className={styles.explorerLink} href="/analyses">
+                      <span className={styles.explorerLinkText}>Réforme CDD ivoiriens</span>
+                      <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className={styles.explorerLink} href="/analyses">
+                      <span className={styles.explorerLinkText}>Conventions Portuaires</span>
+                      <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                </>
+              )}
+            </ul>
+          </div>
 
-            {/* COLONNE 4 : MODÈLES & TRAMES RH */}
-            <div className={styles.explorerCol}>
-              <h3 className={styles.explorerColTitle}>Modèles</h3>
-              <ul className={styles.explorerList}>
-                <li>
-                  <Link className={styles.explorerLink} href="/modeles">
-                    <span className={styles.explorerLinkText}>Trame CDI Ivoirien</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link className={styles.explorerLink} href="/modeles">
-                    <span className={styles.explorerLinkText}>Modèle CDD terme précis</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link className={styles.explorerLink} href="/modeles">
-                    <span className={styles.explorerLinkText}>Lettre de licenciement</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link className={styles.explorerLink} href="/modeles">
-                    <span className={styles.explorerLinkText}>Règlement intérieur</span>
-                    <span className={styles.explorerArrow} aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              </ul>
-            </div>
+          {/* COLONNE 3 : OUTILS & SIMULATEURS */}
+          <div className={styles.explorerCol}>
+            <h3 className={styles.explorerColTitle}>Outils</h3>
+            <ul className={styles.explorerList}>
+              <li>
+                <Link className={styles.explorerLink} href="/outils#simulateur">
+                  <span className={styles.explorerLinkText}>Indemnités Licenciement</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.explorerLink} href="/outils#simulateur-cnps">
+                  <span className={styles.explorerLinkText}>Cotisations CNPS &amp; CMU</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.explorerLink} href="/outils">
+                  <span className={styles.explorerLinkText}>Congés payés (2,2 j/m)</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.explorerLink} href="/outils">
+                  <span className={styles.explorerLinkText}>Durées de préavis</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* COLONNE 4 : MODÈLES & TRAMES RH */}
+          <div className={styles.explorerCol}>
+            <h3 className={styles.explorerColTitle}>Modèles</h3>
+            <ul className={styles.explorerList}>
+              <li>
+                <Link className={styles.explorerLink} href="/modeles">
+                  <span className={styles.explorerLinkText}>Trame CDI Ivoirien</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.explorerLink} href="/modeles">
+                  <span className={styles.explorerLinkText}>Modèle CDD terme précis</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.explorerLink} href="/modeles">
+                  <span className={styles.explorerLinkText}>Lettre de licenciement</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.explorerLink} href="/modeles">
+                  <span className={styles.explorerLinkText}>Règlement intérieur</span>
+                  <span className={styles.explorerArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

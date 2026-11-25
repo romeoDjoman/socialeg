@@ -100,12 +100,13 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   },
   {
     id: "documentation",
-    label: "Documentation",
+    label: "Documentation officielle",
     href: "/textes",
     subItems: [
-      { label: "Code & textes officiels", href: "/textes" },
-      { label: "Revues", href: "/magazines" },
-      { label: "Analyses d'experts", href: "/analyses" },
+      { label: "Droit du Travail", href: "/textes?domain=travail" },
+      { label: "Droit de la prévoyance sociale", href: "/textes?domain=prevoyance" },
+      { label: "Tous les textes & codes", href: "/textes" },
+      { label: "Revues & Publications", href: "/magazines" },
       { label: "Lexique du droit social", href: "/lexique" },
     ],
   },
@@ -114,8 +115,18 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     label: "Modèles & guides",
     href: "/modeles",
     subItems: [
-      { label: "Modèles", href: "/modeles" },
-      { label: "Ressources pratiques", href: "/ressources" },
+      { label: "Modèles & trames types", href: "/modeles" },
+      { label: "Ressources & fiches pratiques", href: "/ressources" },
+    ],
+  },
+  {
+    id: "analyses",
+    label: "Analyses",
+    href: "/analyses",
+    subItems: [
+      { label: "Toutes les analyses d'experts", href: "/analyses" },
+      { label: "Jurisprudence & Décisions", href: "/analyses?cat=jurisprudence" },
+      { label: "Doctrine & Décryptages RH", href: "/analyses?cat=doctrine" },
     ],
   },
   {
@@ -123,9 +134,10 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     label: "Espace métier",
     href: "/espace",
     subItems: [
+      { label: "Services & accompagnement", href: "/services" },
+      { label: "Simulateurs professionnels", href: "/outils" },
       { label: "Employeurs & RH", href: "/employeurs" },
       { label: "Salariés & Assurés", href: "/salaries" },
-      { label: "Simulateur & Repères de calculs", href: "/outils" },
     ],
   },
   {

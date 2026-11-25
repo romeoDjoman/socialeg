@@ -9,9 +9,9 @@ export default async function NewsPage() {
 
   return (
     <CatalogPage
-      eyebrow="ACTUALITÉS"
-      title="Les publications Socialeg"
-      description="Retrouvez les actualités publiées par l’équipe dans l’application Mobile et le backend Laravel commun."
+      eyebrow="ACTUALITÉ SOCIALE • VEILLE & DÉCRYPTAGES"
+      title="Actualité Sociale & Veille Juridique"
+      description="Suivez en temps réel les réformes législatives, les accords collectifs, la jurisprudence sociale et les évolutions de prévoyance en Côte d'Ivoire."
       state={result.state}
       items={result.items.map((item) => ({
         id: item.id,
@@ -19,6 +19,9 @@ export default async function NewsPage() {
         href: `/actualites/${item.id}`,
         title: item.title,
         description: item.excerpt,
+        badge: item.category || "Actualité Sociale",
+        tag: formatContentDate(item.publishDate) || "Flash Info",
+        ref: "Socialeg Veille Direct",
         metadata: [item.category, formatContentDate(item.publishDate)].filter(
           (value): value is string => Boolean(value),
         ),

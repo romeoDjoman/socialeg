@@ -9,9 +9,9 @@ export default async function AnalysesPage() {
 
   return (
     <CatalogPage
-      eyebrow="ANALYSES"
-      title="Analyses publiées"
-      description="Les analyses sont chargées depuis Laravel. Les contenus restreints restent signalés sans afficher de parcours de paiement."
+      eyebrow="ANALYSES D'EXPERTS • DOCTRINE & JURISPRUDENCE"
+      title="Analyses & Décryptages du Droit Social"
+      description="Notes de doctrine approfondies, commentaires d'arrêts et analyses pratiques rédigées par des juristes et praticiens du droit ivoirien."
       state={result.state}
       items={result.items.map((item) => ({
         id: item.id,
@@ -20,9 +20,15 @@ export default async function AnalysesPage() {
         title: item.title,
         description: item.excerpt,
         availability: item.isLocked ? "restricted" : "available",
-        metadata: [formatPublicationStatus(item.status), formatContentDate(item.publishedAt), `${item.readingTimeMinutes} min`].filter(
-          (value): value is string => Boolean(value),
-        ),
+        badge: item.status === "published" ? "DOCTRINE" : "ANALYSE PRATIQUE",
+        tag: `${item.readingTimeMinutes || 5} min de lecture`,
+        ref: formatContentDate(item.publishedAt) || "Jurisprudence & Pratique RH",
+        metadata: [
+          item.isLocked ? "Contenu Restreint" : "En libre accès",
+          formatPublicationStatus(item.status),
+          formatContentDate(item.publishedAt),
+          `${item.readingTimeMinutes} min`,
+        ].filter((value): value is string => Boolean(value)),
       }))}
     />
   );

@@ -7,13 +7,19 @@
   overflow-x: hidden;
 }
 
+.main {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 .mainContainer {
   width: 100%;
   max-width: var(--socialeg-container-max, 1440px);
   margin-inline: auto;
   padding-inline: var(--socialeg-container-padding, clamp(24px, 4vw, 48px));
   box-sizing: border-box;
-  flex: 1;
 }
 
 .grandHero,
